@@ -2,6 +2,10 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Interrupted batch 89 (27 November 2026)
+
+Recovered targeted corrections for Pre-1900 Literature 069000 (Pride and Prejudice) and 079000 (Frankenstein): descriptions, tags and tag paths. No new full-manuscript reviews certified; full-review totals remain at batch 88. Journey to the West remains deferred. The previous ledger is preserved; no manuscripts or sources changed.
+
 ## Rank the next lectures
 
 ```bash
