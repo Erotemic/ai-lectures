@@ -28,7 +28,30 @@
       "Mathematics",
       "Discrete mathematics",
       "Counting methods"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Spectral graph theory"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Subgraph counts"
     ]
   ],
-  "description": "Develops quasirandom graph criteria through edge density and four-cycle counts, showing how local subgraph statistics constrain global behavior."
+  "description": "Explains dense-graph quasirandomness through edge density and four-cycle homomorphism counts, using the trace of the fourth adjacency-matrix power and a two-clique counterexample. Relates asymptotic count, cut, and spectral criteria, with explicit limits on finite and sparse claims.",
+  "tags": [
+    "Chung–Graham–Wilson theorem",
+    "Four-cycle homomorphisms",
+    "Closed walks",
+    "Adjacency matrix",
+    "Trace identities",
+    "Common neighbors",
+    "Codegree variance",
+    "Cauchy–Schwarz inequality",
+    "Dense graphs",
+    "Spectral quasirandomness",
+    "Cut discrepancy"
+  ]
 }

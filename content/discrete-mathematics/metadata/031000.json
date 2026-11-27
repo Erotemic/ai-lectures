@@ -89,7 +89,7 @@
       }
     ]
   },
-  "description": "Studies local constraints and global combinatorial structure through structural containers and examples where a small neighborhood test constrains a larger finite object.",
+  "description": "Introduces approximate property testing through the three-query BLR linearity test, oracle models, and triangle removal. Uses hypergraph containers, codegree bounds, and supersaturation to derive the leading exponential count of triangle-free graphs without classifying every such graph.",
   "tag_paths": [
     [
       "Mathematics",
@@ -105,6 +105,37 @@
       "Mathematics",
       "Discrete mathematics",
       "Hypergraph containers"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Linearity testing"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Graph property testing"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Extremal enumeration"
     ]
+  ],
+  "tags": [
+    "Blum–Luby–Rubinfeld test",
+    "Linearity testing",
+    "Oracle query complexity",
+    "Distance to a property",
+    "Dense graph model",
+    "Bounded-degree graph model",
+    "Triangle removal lemma",
+    "Tolerant testing",
+    "Local computation algorithms",
+    "Hypergraph independent sets",
+    "Container fingerprints",
+    "Codegrees",
+    "Supersaturation",
+    "Triangle-free graph enumeration"
   ]
 }

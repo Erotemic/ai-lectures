@@ -148,7 +148,7 @@
       }
     ]
   },
-  "description": "Connects Ramsey-type forced patterns to spectral expansion and separator methods, showing different ways global graph structure constrains local choices.",
+  "description": "Connects Ramsey upper and probabilistic lower bounds with spectral graph expansion, normalized Laplacians, and Cheeger’s inequality. Develops tree decompositions, bounded-treewidth dynamic programming, and graph minors, distinguishing minor exclusion from bounded treewidth.",
   "tag_paths": [
     [
       "Mathematics",
@@ -163,6 +163,45 @@
       "Mathematics",
       "Discrete mathematics",
       "Spectral graph theory"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Graph Laplacians"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Graph separators"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Treewidth"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Graph minors"
     ]
+  ],
+  "tags": [
+    "Ramsey numbers",
+    "Monochromatic cliques",
+    "Ramsey recurrence",
+    "Graph Laplacian",
+    "Normalized Laplacian",
+    "Rayleigh quotient",
+    "Spectral gap",
+    "Conductance",
+    "Cheeger’s inequality",
+    "Sweep cuts",
+    "Lazy random walks",
+    "Tree decompositions",
+    "Treewidth",
+    "Dynamic programming",
+    "Graph minors",
+    "Wagner’s theorem",
+    "Robertson–Seymour theorem"
   ]
 }

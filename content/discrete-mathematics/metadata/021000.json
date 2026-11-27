@@ -81,7 +81,7 @@
       }
     ]
   },
-  "description": "Explores algorithms parameterized by structural features of hard problems, then introduces expander graphs as explicit sources of robust connectivity and pseudorandom behavior.",
+  "description": "Explains fixed-parameter tractability through vertex-cover branching, kernelization, and color coding, distinguishing FPT from XP and parameterized clique hardness. Introduces expander mixing, explicit zig-zag constructions, and expander walks as pseudorandom sampling.",
   "tag_paths": [
     [
       "Mathematics",
@@ -96,6 +96,35 @@
     [
       "Mathematics",
       "Graph theory"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Kernelization"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Expander constructions"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Pseudorandomness"
     ]
+  ],
+  "tags": [
+    "Fixed-parameter tractability",
+    "XP complexity",
+    "Vertex cover",
+    "Bounded search trees",
+    "Kernelization",
+    "W[1]-completeness",
+    "Color coding",
+    "Expander mixing lemma",
+    "Zig-zag product",
+    "Expander walks",
+    "Pseudorandom sampling",
+    "Derandomization"
   ]
 }

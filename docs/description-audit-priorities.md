@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 92)
+
+- Covered 32 previously unaudited lectures: all 12 remaining Discrete Mathematics entries (001000, 005000, 009000, 011000, 013000, 014000, 021000, 031000, 040000, 042000, 043000, 050000), and 20 Dragon Ball entries. Full-manuscript review for 32 lectures (105,647 whitespace-delimited spoken words including headings), including all 12 Discrete Mathematics and Dragon Ball 001000, 002000, 003000, 004000, 005000, 007000, 009000, 010000, 012000, 013000, 014000, 015000, 017000, 018000, 019000, 020000, 021000, 022000, 023000, 025000. All 32 reviews are complete; no new partial receipts.
+- Revised 18 descriptions and retained the others; no title changes. Added 355 topical tags and 80 hierarchical paths, preserving previous indexing and avoiding duplicates against lecture-level track tags. The mathematics previews now represent previously underdescribed consolidated components (recurrences, cycle spaces, matching duality, treewidth, rounding and proof boundaries). Dragon Ball descriptions and indexing distinguish plot events from interpretive themes and manga from adaptation details. Reviewed only description, title, tags and tag paths; other metadata scopes remain unchanged.
+- Appended 32 scoped receipts and verified all 128 scoped fingerprints and depth-specific review states. Overall: **1,769 full (73.7%), 6 partial (0 new, six previously deferred), 624 never recorded of 2,399 lectures**. No manuscript, prior receipt, source registry or executable code changed. No independent factual, source or proof verification.
+- **Queue:** Complete the seven untouched Dragon Ball lectures (026000, 028000, 029000, 030000, 031000, 032000, 036000). Continue down the non-deferred priority queue. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 91)
 
 - Completed the eight remaining non-deferred Literary Classics Before 1900 entries: 334000, 367000, 378000, 389000, 400000, 411000, 424000, 433000 (Decameron Days Three, Six–Ten and both critical companions). Read 49,770 whitespace-delimited spoken-manuscript words, including headings. **All 51 non-Journey pre-1900 literature lectures now have current full-manuscript description reviews.**

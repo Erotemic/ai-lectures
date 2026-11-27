@@ -111,7 +111,7 @@
       }
     ]
   },
-  "description": "Introduces submodular functions and matroid structure, explaining the limits of greedy optimization and how randomized rounding turns fractional relaxations into discrete solutions.",
+  "description": "Distinguishes exact greedy optimization on matroids from approximation for monotone submodular objectives and the min–max theorem for matroid intersection. Develops randomized maximum-cut rounding, conditional expectations, and the need to preserve feasibility through coordinated rounding.",
   "tag_paths": [
     [
       "Mathematics",
@@ -126,6 +126,38 @@
       "Mathematics",
       "Discrete mathematics",
       "Submodularity"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Matroid intersection"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Approximation algorithms"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Randomized rounding"
     ]
+  ],
+  "tags": [
+    "Coverage functions",
+    "Diminishing returns",
+    "Submodular maximization",
+    "Cardinality constraints",
+    "Greedy approximation",
+    "Matroid intersection",
+    "Partition matroids",
+    "Edmonds’ matroid intersection theorem",
+    "Maximum cut",
+    "Conditional expectations",
+    "Dependent rounding",
+    "Pipage rounding",
+    "Multilinear extension",
+    "Matroid base polytope",
+    "Feasibility"
   ]
 }

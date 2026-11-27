@@ -102,7 +102,7 @@
       }
     ]
   },
-  "description": "Uses graph connectivity, Hall's marriage theorem, and max-flow certificates to demonstrate how a combinatorial existence claim can have a constructive proof.",
+  "description": "Develops trees, spanning forests, Euler trails, and cycle spaces, then proves Hall’s matching condition and relates bipartite matchings to vertex covers and maximum flows to minimum cuts. Uses augmenting paths, residual networks, and matching upper and lower certificates.",
   "tag_paths": [
     [
       "Mathematics",
@@ -117,6 +117,42 @@
       "Mathematics",
       "Discrete mathematics",
       "Network flows"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Graph connectivity"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Cycle spaces"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Matching theory"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Optimization duality"
     ]
+  ],
+  "tags": [
+    "Spanning trees",
+    "Spanning forests",
+    "Euler trails",
+    "Handshake lemma",
+    "Cycle space",
+    "Hall’s marriage theorem",
+    "Bipartite matchings",
+    "Augmenting paths",
+    "König’s theorem",
+    "Vertex covers",
+    "Max-flow min-cut theorem",
+    "Residual networks",
+    "Integral flow",
+    "Optimization duality"
   ]
 }

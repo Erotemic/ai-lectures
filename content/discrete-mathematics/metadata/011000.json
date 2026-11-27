@@ -161,7 +161,7 @@
       }
     ]
   },
-  "description": "Explores probabilistic methods in discrete mathematics, relating random graph thresholds, concentration estimates, and network reliability.",
+  "description": "Uses the probabilistic method, first and second moments, and concentration to establish discrete existence and random graph thresholds. Distinguishes isolated-vertex and connectivity thresholds from fixed-network reliability, then develops exposure martingales and bounded-differences bounds.",
   "tag_paths": [
     [
       "Mathematics",
@@ -176,6 +176,45 @@
       "Mathematics",
       "Discrete mathematics",
       "Random graphs"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Random graph thresholds"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Network reliability"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Concentration inequalities"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Martingales"
     ]
+  ],
+  "tags": [
+    "First moment method",
+    "Second moment method",
+    "Conditional expectations",
+    "Hypergraph coloring",
+    "Ramsey lower bounds",
+    "Independent sets",
+    "Erdős–Rényi random graphs",
+    "Isolated vertices",
+    "Connectivity threshold",
+    "Poisson limit",
+    "Chernoff bounds",
+    "Network reliability",
+    "Reliability polynomial",
+    "Cut sets",
+    "Doob martingales",
+    "Azuma–Hoeffding inequality",
+    "Bounded differences"
   ]
 }

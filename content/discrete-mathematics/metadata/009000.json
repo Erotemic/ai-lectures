@@ -117,7 +117,7 @@
       }
     ]
   },
-  "description": "Uses greedy constructions and extremal reasoning to study graph coloring, chromatic polynomials, planarity, and the obstructions that force additional colors.",
+  "description": "Explains exact greedy optimization for matroid bases, sharp clique-free edge bounds through Mantel’s and Turán’s theorems, and graph coloring through chromatic polynomials, deletion–contraction, and planar edge bounds. Proves six-colorability and distinguishes it from stronger coloring theorems.",
   "tag_paths": [
     [
       "Mathematics",
@@ -132,6 +132,37 @@
       "Mathematics",
       "Discrete mathematics",
       "Greedy algorithms"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Extremal graph theory"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Graph coloring"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Planarity"
     ]
+  ],
+  "tags": [
+    "Matroid exchange axiom",
+    "Matroid rank",
+    "Submodularity",
+    "Kruskal’s algorithm",
+    "Mantel’s theorem",
+    "Turán’s theorem",
+    "Forbidden cliques",
+    "Chromatic number",
+    "Chromatic polynomials",
+    "Deletion–contraction",
+    "Bipartite graphs",
+    "Planar graphs",
+    "Euler’s formula",
+    "Six-color theorem"
   ]
 }

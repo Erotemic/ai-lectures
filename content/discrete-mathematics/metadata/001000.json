@@ -215,7 +215,7 @@
       }
     ]
   },
-  "description": "Develops bijective counting, inclusion–exclusion, and generating functions, then uses group actions and orbit counting to count colorings without treating symmetric copies as distinct.",
+  "description": "Develops bijective and double counting, inclusion–exclusion, formal generating functions, and linear and branching recurrences. Uses Burnside’s lemma and Pólya’s cycle index to count colorings up to symmetry, including prescribed color counts.",
   "tag_paths": [
     [
       "Mathematics",
@@ -231,6 +231,21 @@
       "Mathematics",
       "Discrete mathematics",
       "Group actions"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Inclusion–exclusion"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Recurrences"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Orbit counting"
     ]
   ],
   "learning": {
@@ -249,5 +264,27 @@
       "Can you count ways to assign two different roles to five people?",
       "Can you explain why counting the same objects in two ways proves an identity?"
     ]
-  }
+  },
+  "tags": [
+    "Double counting",
+    "Binomial identities",
+    "Pigeonhole principle",
+    "Inclusion–exclusion",
+    "Derangements",
+    "Surjections",
+    "Stirling numbers",
+    "Formal power series",
+    "Convolution",
+    "Integer partitions",
+    "Compositions",
+    "Stars and bars",
+    "Linear recurrences",
+    "Characteristic roots",
+    "Fibonacci numbers",
+    "Catalan numbers",
+    "Burnside’s lemma",
+    "Pólya enumeration",
+    "Cycle index",
+    "Necklace counting"
+  ]
 }

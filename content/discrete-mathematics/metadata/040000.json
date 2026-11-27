@@ -33,7 +33,28 @@
       "Mathematics",
       "Discrete mathematics",
       "Absorption method"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Hypergraph degree conditions"
+    ],
+    [
+      "Mathematics",
+      "Discrete mathematics",
+      "Divisibility barriers"
     ]
   ],
-  "description": "Explains perfect matchings in uniform hypergraphs and how the absorption method handles the small number of vertices left uncovered by an initial matching."
+  "description": "Explains the absorption method for perfect hypergraph matchings using a six-vertex switching gadget, preselected absorbing families, and an almost-perfect matching, often obtained by a nibble. Discusses degree, codegree, and divisibility barriers and the additional obligations of a global proof.",
+  "tags": [
+    "Absorbing sets",
+    "Switching gadgets",
+    "Perfect matchings",
+    "Uniform hypergraphs",
+    "Minimum codegree",
+    "Divisibility barriers",
+    "Parity obstruction",
+    "Probabilistic nibble",
+    "Almost-perfect matchings"
+  ]
 }
