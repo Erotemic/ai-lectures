@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 91)
+
+- Completed the eight remaining non-deferred Literary Classics Before 1900 entries: 334000, 367000, 378000, 389000, 400000, 411000, 424000, 433000 (Decameron Days Three, Six–Ten and both critical companions). Read 49,770 whitespace-delimited spoken-manuscript words, including headings. **All 51 non-Journey pre-1900 literature lectures now have current full-manuscript description reviews.**
+- Revised eight descriptions; all eight titles align. Added 352 topical tags, 61 hierarchical paths and 62 place labels. Day Three now includes recovery and coercion as well as desire; Day Six distinguishes wit and truth; Days Seven–Nine reflect the differences among comic deception, commercial fraud and violence; Day Ten includes the return to Florence and the authorial epilogue. The critical companions now identify commercial institutions, manuscript and translation history, and the adaptation chains through Petrarch, Chaucer and Shakespeare. Geographic indexing reflects the locations discussed in the narration, not independently verified itineraries.
+- Appended eight scoped receipts (40 fingerprints); verified current full-manuscript state for all five scopes on each lecture. Overall: **1,737 full (72.4%), six deferred partial, 656 never recorded of 2,399 lectures**. Manuscripts, chronology, source registries, learning prerequisites, prior receipts and executable code unchanged. Independent source verification remains outside scope.
+- **Queue:** Move to Discrete Mathematics (12 untouched entries at the head of the non-deferred description ranking), then Dragon Ball or other non-deferred tracks by priority. The expanded Journey to the West sequence and six World History partials remain deferred to the end.
+
 ## Audit progress (27 November 2026, batch 90)
 
 - Completed eight full spoken-manuscript metadata reviews in Literary Classics Before 1900 (54,950 whitespace-delimited spoken words including headings). Upgraded all five outstanding non-deferred partials (069000, 079000, 095000, 217000, 252000) and completed the first three untouched entries (303000, 312000, 323000). No Journey to the West lectures were selected.
