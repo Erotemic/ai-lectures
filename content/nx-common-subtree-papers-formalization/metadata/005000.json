@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "005000",
   "transcript": "005000-the-small-world-of-d-r-and-s.md",
-  "description": "Derives the D/R/S decomposition families, a six-state example, the auxiliary inclusions, corrected actual-leaf measures, and Theorem 1.",
+  "description": "Derives the D/R/S decomposition families for balanced words and their exact union characterization, including a six-state example and the auxiliary inclusions. Proves the depth- and corrected actual-leaf-sensitive state bound of Theorem 1 and explains the Lean least-closure and tree representation results.",
   "related_resources": [
     {
       "source_id": "nx-lozano-2004",
@@ -64,6 +64,15 @@
     "Printed leaf measure",
     "True leaf measure",
     "Balanced-word contraction",
-    "Auxiliary inclusions"
+    "Auxiliary inclusions",
+    "Lozano–Valiente (2004)",
+    "Front contractions",
+    "Head contractions",
+    "First-return decomposition",
+    "Least closed state family",
+    "State cardinality",
+    "Depth-sensitive bounds",
+    "Leaf-sensitive bounds",
+    "Structural state enumeration"
   ]
 }

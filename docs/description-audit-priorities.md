@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 104)
+
+- Upgraded 18 batch 102 targeted reviews to complete spoken-manuscript reviews (57,762 whitespace-delimited words including headings): nx-common-subtree-papers-formalization: 18. Audited description, title, tags and tag paths; prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.
+- Revised 4 descriptions and retained 14; added 182 topical tags and 0 hierarchical paths, avoiding exact normalized duplicates with inherited flat indexing. No title changes. No independent factual, source, mathematical proof or musical-performance verification.
+- Appended 18 full scoped receipts and validated all 72 scoped fingerprints, preservation of earlier ledger bytes, unchanged manuscript fingerprints across the inventory, and unchanged out-of-scope metadata hashes. Overall description status: **2,128 full (88.7%), 6 partial (0 non-deferred, six deferred), 265 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Continue never-recorded entries in the existing priority queue. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 103)
 
 - Upgraded 23 batch 102 targeted reviews to complete spoken-manuscript reviews (64,032 whitespace-delimited words including headings): music-theory: 20; nx-common-subtree-papers-formalization: 3. Audited description, title, tags and tag paths; prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "008000",
   "transcript": "008000-the-definition-that-misses-an-edge.md",
-  "description": "Shows why the literal least relation from printed Definition 2 excludes a valid nested contraction, distinguishes source intent from formal clauses, and follows the Lean counterexample and operational encoding equivalence.",
+  "description": "Shows why the literal least relation from printed Definition 2 excludes a valid nested edge contraction, using the three-edge branching tree and a two-edge path whose common optima differ under the two relations. Separates finite checks and source intent from the Lean counterexample, the operational matched-pair deletion relation, and the two-way tree–word representation theorem.",
   "related_resources": [
     {
       "source_id": "nx-lozano-2004",
@@ -64,6 +64,14 @@
     "Least inductive relation",
     "Operational deletion",
     "Lemma 8",
-    "Representation equivalence"
+    "Representation equivalence",
+    "Lozano–Valiente (2004)",
+    "Contextual closure",
+    "Matched-pair deletion",
+    "Top-level pair deletion",
+    "Counterexample",
+    "Independent exhaustive checking",
+    "Semantic equivalence",
+    "Soundness and completeness"
   ]
 }

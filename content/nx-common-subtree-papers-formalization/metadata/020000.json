@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "020000",
   "transcript": "020000-one-matching-and-all-its-missing-neighbors.md",
-  "description": "Explains the rooted cost baseline, right-view reuse, top-two exclusion maxima, whole weighted matching-deletion families, rectangular repair and the main/sub evaluation schedule. Derives Lemmas 12–14 and Theorem 15 with a numerical matching example and precise theorem-versus-source verification boundaries.",
+  "description": "Derives the 2018 rooted cost baselines and their integral-weight and space qualifications, then develops all right-oriented views, top-two exclusion maxima and matching-deletion families. Uses rectangular repair regimes, degree sums, the main/sub dependency schedule and the M1/M2 join to explain Lemmas 12–14 and Theorem 15, distinguishing the paper’s complexity model from source-level verification.",
   "related_resources": [
     {
       "source_id": "nx-dkm-2018",
@@ -62,6 +62,16 @@
     "Oriented views",
     "Rectangular repair",
     "Main and sub evaluation",
-    "Degree sum"
+    "Degree sum",
+    "Droschinsky–Kriege–Mutzel (2018)",
+    "Rooted versus unrooted complexity",
+    "Integral weight scaling",
+    "Integrality hypotheses",
+    "Distinct-origin maxima",
+    "Alternating-path repair",
+    "Fixed-cardinality matching",
+    "Rectangular regime split",
+    "Two-pass message propagation",
+    "M1/M2 decomposition"
   ]
 }

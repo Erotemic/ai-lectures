@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "022000",
   "transcript": "022000-what-a-lean-theorem-actually-says.md",
-  "description": "Guided reading of actual 2016 and 2018 Lean declarations: independent validity and maximum specifications, finite optimum existence, rooted matching recurrence, proof tactics and hypotheses, local dependency correctness versus a complete reference solver.",
+  "description": "Guided reading of 2016 and 2018 Lean declarations, including independent validity and maximum specifications, finite optimum existence, typeclass and numeric hypotheses, the two-inequality rooted matching proof, basic tactics and kernel checking, and the distinction between conditional step correctness and a complete reference table theorem.",
   "related_resources": [
     {
       "source_id": "nx-dkm-2016",
@@ -66,6 +66,17 @@
     "Noncomputable specifications",
     "Existence versus construction",
     "step_correct",
-    "Mapped and skipped states"
+    "Mapped and skipped states",
+    "Lean typeclasses",
+    "Decidable equality",
+    "Quantified optimality",
+    "Finite optimum existence",
+    "Bottom values",
+    "Partial bijections",
+    "Antisymmetry",
+    "Proof terms",
+    "Lean kernel",
+    "Rewriting",
+    "Rank-based evaluation"
   ]
 }
