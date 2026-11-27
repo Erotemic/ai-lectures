@@ -70,6 +70,13 @@ Each event is append-only in `reviews/registry/description-audits-<track>.jsonl`
 
 The initial eleven-lecture scoped batch covered descriptions, title alignment, and relevant taxonomy fields, with a chronology/geography check for Ky Fan. It did **not** review learning prerequisites, source support, external historical facts, or formal proof correctness. Earlier description-only full-manuscript records remain description-only. These audits should not block importing or playing lectures.
 
+## Audit progress (27 November 2026, batch 87)
+
+- Reviewed 28 previously untouched Literary Classics Before 1900 manuscripts (four times the previous lecture count; 157,348 spoken words across the selected manuscripts), with 7 complete readings (32,841 spoken words including headings) and 21 targeted-passage reviews. The targeted reviews remain partial and require full readings; no repeated or deferred Journey to the West lectures were selected. Full review IDs: 050000, 059000, 091000, 103000, 167000, 229000, 235000.
+- Refined 22 descriptions and retained 6; added 646 topical tags, 150 hierarchical paths and 44 place labels. No tags removed or titles changed. Added textual witnesses and stage history in Shakespeare, narrative and edition distinctions in Dickens and Flaubert, household labor, economic constraints and narrative form in the Russian and English novels, and the distinct ethical and theological problems of the two Faust parts. Geography denotes narrated or source context, not verified travel.
+- Appended 28 scoped receipts (140 fingerprints) covering description, title, tags, tag paths and geography. Overall: 1,705 full, 27 partial (six deferred), 667 never recorded of 2,399 lectures. Pre-1900 Literature excluding Journey to the West: 19 full, 21 partial, 11 never recorded. No manuscripts, chronology records, source registries, learning prerequisites or prior receipts changed. Independent factual verification outside scope.
+- **Queue:** Upgrade the 21 new partials to full reviews, then the 11 remaining untouched non-Journey Pre-1900 Literature manuscripts. Defer the expanded Journey to the West sequence and six World History partials until the very end of the entire audit.
+
 ## Audit progress (27 November 2026, batch 86)
 
 - Completed seven first-time full spoken-manuscript reviews in Literary Classics Before 1900 (001000, 008000, 016000, 024000, 030000, 038000, 048000; 43,769 whitespace-delimited manuscript words including headings). The longer consolidated manuscripts were selected as a coherent opening block rather than attempting 32 shorter or targeted checks.
