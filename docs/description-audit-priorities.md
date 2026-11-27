@@ -70,6 +70,13 @@ Each event is append-only in `reviews/registry/description-audits-<track>.jsonl`
 
 The initial eleven-lecture scoped batch covered descriptions, title alignment, and relevant taxonomy fields, with a chronology/geography check for Ky Fan. It did **not** review learning prerequisites, source support, external historical facts, or formal proof correctness. Earlier description-only full-manuscript records remain description-only. These audits should not block importing or playing lectures.
 
+## Audit progress (27 November 2026, batch 83)
+
+- Completed 16 first-time full spoken-manuscript reviews in Literature Survey (145000–160000; 30,897 whitespace-delimited spoken words): Rubáiyát, Gīta Govinda, Kalevala, Kebra Nagast, Tirukkural and La Galigo. Verified all selected lectures were untouched before editing. Literature Survey now has 151 full reviews and 32 untouched lectures.
+- Refined 10 descriptions and retained 6; added 387 topical tags, 66 hierarchical paths and 28 place labels. No tags removed or titles changed. Restored the Rubáiyát potter-and-clay sequence, Gīta Govinda's opening praise and mediated reunion, the Kalevala's maternal rescue, search for words and religious succession, Kebra Nagast's political and theological continuation, the Tirukkural's distinct modes of counsel and love poetry, and La Galigo's genealogical and ceremonial episodes. Legendary Cina is not mapped to modern China; named literary settings and manuscript locations are not verified historical itineraries. Three dash-only La Galigo title variants retained.
+- Appended 16 scoped receipts (80 fingerprints) covering description, title, tags, tag paths and geography. Overall: 1,659 full, six deferred partial, 734 never recorded of 2,399 lectures. No manuscripts, chronology records, source registries, prerequisites or prior receipts changed. Independent factual and source verification outside scope.
+- **Queue:** Continue Literature Survey from 161000 (Kumulipo), followed by Water Margin, Orlando Furioso, Tristram Shandy, The Pillow Book and the remaining later works. Seven opening overview lectures (001000, 002000, 003000, 006000, 007000, 009000, 011000) remain untouched. Keep Journey to the West until the very end of the entire audit.
+
 ## Audit progress (27 November 2026, batch 82)
 
 - Completed 16 first-time full spoken-manuscript reviews in Literature Survey (129000–144000; 29,393 whitespace-delimited spoken words): Njáls Saga, Pedro Páramo, The Book of Dede Korkut, The Lusiads, Huarochirí Manuscript and Sir Gawain and the Green Knight. Verified all selected lectures were untouched before editing. Literature Survey now has 135 full reviews and 48 untouched lectures of 183.
