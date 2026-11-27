@@ -70,6 +70,13 @@ Each event is append-only in `reviews/registry/description-audits-<track>.jsonl`
 
 The initial eleven-lecture scoped batch covered descriptions, title alignment, and relevant taxonomy fields, with a chronology/geography check for Ky Fan. It did **not** review learning prerequisites, source support, external historical facts, or formal proof correctness. Earlier description-only full-manuscript records remain description-only. These audits should not block importing or playing lectures.
 
+## Audit progress (27 November 2026, batch 84)
+
+- Completed 17 first-time full spoken-manuscript reviews in Literature Survey (161000–177000; 40,653 whitespace-delimited spoken words): Kumulipo, Water Margin, Orlando Furioso, Tristram Shandy, The Pillow Book, Adventures of Huckleberry Finn, Uncle Tom's Cabin and The Scarlet Letter. Verified all selected lectures were untouched before editing. Literature Survey now has 168 full and 15 untouched lectures of 183.
+- Refined 11 descriptions and retained 6; added 457 topical tags, 99 hierarchical paths and 27 place labels. No tags removed or titles changed. Restored the Kumulipo's daylight threshold and distinct printed genealogy, Water Margin's edition-dependent ending, Ariosto's dynastic closure, Sterne's courtship and mortality, Shōnagon's literary miscellany and political context, Huck's moral choice, Stowe's testimony and adaptation history and Hawthorne's return and memorial coda. Three dash-only Kumulipo title variants retained. Place additions distinguish literary settings, publication locations and historical context; no fictional site assigned a fabricated modern location.
+- Appended 17 scoped receipts (85 fingerprints) covering description, title, tags, tag paths and geography. Overall: 1,676 full, six deferred partial, 717 never recorded of 2,399 lectures. No manuscripts, chronology records, source registries, prerequisites or prior receipts changed. Independent factual and source verification outside scope.
+- **Queue:** Continue Literature Survey from 178000 (Little Women), followed by The Catcher in the Rye, Les Misérables and The Book of Disquiet. Seven opening overview lectures (001000, 002000, 003000, 006000, 007000, 009000, 011000) remain untouched. Keep Journey to the West until the very end of the entire audit.
+
 ## Audit progress (27 November 2026, batch 83)
 
 - Completed 16 first-time full spoken-manuscript reviews in Literature Survey (145000–160000; 30,897 whitespace-delimited spoken words): Rubáiyát, Gīta Govinda, Kalevala, Kebra Nagast, Tirukkural and La Galigo. Verified all selected lectures were untouched before editing. Literature Survey now has 151 full reviews and 32 untouched lectures.
