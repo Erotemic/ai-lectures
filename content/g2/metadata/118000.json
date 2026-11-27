@@ -41,7 +41,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Shows why a small doubled-sine bound alone does not select the correct subspace branch, using additional geometric information to remove ambiguity.",
+  "description": "Explains the two angular branches admitted by a small doubled sine, using zero-perturbation wrong-cluster selection and mixed-angle direct sums as counterexamples. Distinguishes branch certification by spectral labels, continuous cluster tracking with a no-crossing barrier, and structural acuteness from the numerical doubled-sine inequality itself.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,23 @@
     [
       "Mathematics",
       "Double-angle bounds"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Branch selection"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Principal angles"
     ]
+  ],
+  "tags": [
+    "Doubled sine",
+    "Spectral cluster selection",
+    "Quarter-angle threshold",
+    "Continuity of projections",
+    "Crossed defects"
   ]
 }

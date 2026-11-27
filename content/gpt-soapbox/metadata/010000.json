@@ -30,7 +30,13 @@
     "2024",
     "2025",
     "2026",
-    "United States"
+    "United States",
+    "Preference training",
+    "Constructive disagreement",
+    "User framing",
+    "Evaluation design",
+    "Epistemic independence",
+    "Calibration"
   ],
   "tag_paths": [
     [
@@ -72,6 +78,17 @@
       "Geography",
       "North America",
       "United States"
+    ],
+    [
+      "Computing",
+      "Artificial intelligence",
+      "Model behavior",
+      "Sycophancy"
+    ],
+    [
+      "Philosophy",
+      "Epistemology",
+      "Constructive disagreement"
     ]
   ],
   "related_resources": [
@@ -217,5 +234,5 @@
       "Describe the risk of borrowed confidence and the difference between fluency and evidence."
     ]
   },
-  "description": "Argues that a useful assistant must sometimes disagree, using the tension between encouragement, evidence, and unwelcome criticism to define helpfulness."
+  "description": "Argues for an assistant that can disagree constructively rather than treating user expectations as evidence. Discusses a documented sycophancy episode, preference-training incentives, separation of factual claims from predictions and values, and evaluations that vary user framing while checking whether conclusions remain evidence-sensitive."
 }

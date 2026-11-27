@@ -56,7 +56,7 @@
       "reason": "Finite-dimensional eigenvalue and eigenvector sensitivity as background for angle estimates."
     }
   ],
-  "description": "Studies simultaneous eigenvalue movement and eigenspace rotation, showing how separate perturbation bounds interact in a joint estimate.",
+  "description": "Examines Davis–Kahan Question 10.3 on joint eigenvalue shifts and eigenvector rotations. Derives the two-level off-diagonal model, gap-weighted Rayleigh and residual relations, a moving-gap estimate and a Frobenius energy identity over overlap weights, distinguishing these concrete restrictions from a general sharp joint theorem.",
   "tag_paths": [
     [
       "Mathematics",
@@ -69,6 +69,25 @@
     [
       "Mathematics",
       "Eigenvalue inequalities"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Joint eigenvalue and angle bounds"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Eigenvalue inequalities"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Question 10.3",
+    "Eigenvalue displacement",
+    "Rayleigh quotient",
+    "Two-level model",
+    "Moving spectral gap",
+    "Frobenius energy",
+    "Spectral matching"
   ]
 }

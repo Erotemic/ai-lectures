@@ -50,7 +50,7 @@
       "reason": "The minimal distortion problem for unitary transports and its Q-norm solution."
     }
   ],
-  "description": "States the real trace-norm matching theorem, derives its singleton and pair costs from principal angles, and explains the reduction to a graph matching problem.",
+  "description": "States the minimum trace-displacement theorem for equal-dimensional real subspaces, with unrestricted orthogonal transporters. Explains the planar rotation-versus-reflection singleton cost, the paired principal-angle cost, the weighted matching formulation and the distinction between constructing a transporter for each matching and proving that no larger coupled block can improve it.",
   "tag_paths": [
     [
       "Mathematics",
@@ -63,6 +63,25 @@
     [
       "Mathematics",
       "Matchings"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Trace-norm transport"
+    ],
+    [
+      "Mathematics",
+      "Combinatorics",
+      "Weighted matching"
     ]
+  ],
+  "tags": [
+    "Real orthogonal transport",
+    "Trace-norm minimization",
+    "Singleton cost",
+    "Pair cost",
+    "Weighted matching",
+    "Principal angles",
+    "Attaining transporter"
   ]
 }

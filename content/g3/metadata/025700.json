@@ -18,7 +18,7 @@
       "reason": "Schatten p-norms between 1 and 2, used to smooth the trace norm before passing to the limit."
     }
   ],
-  "description": "Completes the matching argument through block costs and the trace-norm limit, connecting the lower bound to an attaining transporter and the final matching formula.",
+  "description": "Completes the real matching proof by optimizing smoothed one-angle and two-angle displacement costs, separating determinant classes, then combining independent singleton and paired blocks. Establishes both directions of the matching equality and passes to the trace-norm limit using the finite matching set and compact feasible transporters.",
   "tag_paths": [
     [
       "Mathematics",
@@ -31,6 +31,25 @@
     [
       "Mathematics",
       "Displacement costs"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Trace-norm transport"
+    ],
+    [
+      "Mathematics",
+      "Combinatorics",
+      "Weighted matching"
     ]
+  ],
+  "tags": [
+    "Smoothed displacement",
+    "One-angle costs",
+    "Two-angle costs",
+    "Determinant classes",
+    "Trace-norm limit",
+    "Weighted matching",
+    "Attaining transporter"
   ]
 }

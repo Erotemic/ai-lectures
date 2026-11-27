@@ -29,7 +29,7 @@
       "reason": "Invariance of a graph subspace leads to an algebraic Riccati equation whose linear part is a Sylvester equation."
     }
   ],
-  "description": "Represents a subspace as a graph over another subspace and relates the graph map to tangent-angle quantities and their domain of validity.",
+  "description": "Represents subspaces as graphs of bounded slope operators, connects graph moduli with principal tangents and identifies the projection invertibility and uniform-acuteness conditions. Relates the graph formula to the direct rotation and contrasts the right-angle obstruction and stronger tangent-theorem hypotheses with directed sine estimates.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Principal angles"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Graph subspaces"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Tangent bounds"
     ]
+  ],
+  "tags": [
+    "Graph operator",
+    "Principal tangent",
+    "Transversality",
+    "Uniform acuteness",
+    "Projection invertibility",
+    "Sz.-Nagy–Kato formula",
+    "Ritz condition"
   ]
 }

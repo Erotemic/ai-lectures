@@ -9,7 +9,13 @@
     "Calibration",
     "Truthfulness",
     "AI evaluation",
-    "Evidence and provenance"
+    "Evidence and provenance",
+    "Confabulation",
+    "Confidence calibration",
+    "Fabricated citations",
+    "Evidence receipts",
+    "Assumptions",
+    "Model limitations"
   ],
   "tag_paths": [
     [
@@ -27,6 +33,17 @@
       "Philosophy",
       "Epistemology",
       "Knowledge and uncertainty"
+    ],
+    [
+      "Computing",
+      "Artificial intelligence",
+      "Language models",
+      "Uncertainty"
+    ],
+    [
+      "Philosophy",
+      "Epistemology",
+      "Evidence"
     ]
   ],
   "related_resources": [
@@ -92,5 +109,5 @@
       "Explain why an unvalidated single-number confidence score does not establish calibrated reliability."
     ]
   },
-  "description": "Explores when a machine should express uncertainty, contrasting calibrated admissions of ignorance with confident answers that conceal a lack of evidence."
+  "description": "Argues for useful, specific admissions of uncertainty rather than fabricated confidence or blanket disclaimers. Distinguishes kinds of missing knowledge, confabulation and uncalibrated confidence, and proposes checkable receipts describing sources, assumptions and actions without pretending to reveal hidden reasoning."
 }

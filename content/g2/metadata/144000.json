@@ -64,7 +64,7 @@
       "reason": "How scalar functions become operator functions; distinguish continuous calculus from the Borel indicator construction."
     }
   ],
-  "description": "Compares polynomials, resolvents, and other functions of operators under perturbation, deriving stability estimates and explaining their dependence on spectral separation.",
+  "description": "Explores Davis–Kahan Question 10.4 on perturbation of operator functions, deriving polynomial telescoping and resolvent estimates and treating spectral projections as step functions. Illustrates the role of spectral gaps and divided differences in Hilbert–Schmidt bounds, distinguishing scalar regularity from operator-norm Lipschitz control.",
   "tag_paths": [
     [
       "Mathematics",
@@ -77,6 +77,25 @@
     [
       "Mathematics",
       "Perturbation theory"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Functional calculus"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Operator functions"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Question 10.4",
+    "Operator Lipschitz functions",
+    "Polynomial telescoping",
+    "Resolvent identity",
+    "Spectral projections",
+    "Divided differences",
+    "Hilbert–Schmidt norm"
   ]
 }

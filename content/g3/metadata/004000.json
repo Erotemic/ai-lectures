@@ -48,7 +48,7 @@
       "reason": "Halmos's two-subspace paper; its generic part is the setting where the angle operator can have continuous spectrum, as in the interval example."
     }
   ],
-  "description": "Develops the angle operator associated with two subspaces and relates its functions to projections, perpendicular displacement, and principal-angle geometry.",
+  "description": "Defines the directed and complementary angle operators by functional calculus of projection compressions and derives the ambient modulus identity for the projection difference. Relates trial-coordinate sine operators to rectangular escape maps and uses a continuous-spectrum family of planes to explain why an eigenvector list cannot represent every angle operator.",
   "tag_paths": [
     [
       "Mathematics",
@@ -61,6 +61,25 @@
     [
       "Mathematics",
       "Functional calculus"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Angle operators"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Functional calculus"
     ]
+  ],
+  "tags": [
+    "Directed angle operator",
+    "Ambient angle operator",
+    "Projection compressions",
+    "Projection difference",
+    "Escape map",
+    "Modulus identity",
+    "Continuous spectrum"
   ]
 }

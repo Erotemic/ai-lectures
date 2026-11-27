@@ -39,7 +39,7 @@
       "reason": "Principal angles; the proposition says no basis matching beats their squared-sine sum."
     }
   ],
-  "description": "Relates sums of squared basis-vector errors to principal-angle sine quantities and explains which features are independent of the chosen orthonormal basis.",
+  "description": "Derives Proposition 4.2's lower bound for the sum of squared sines of angles between source basis vectors and their transported images via orthogonal projection and the Hilbert–Schmidt identity. Explains equality for principal vectors under direct rotation, basis dependence of transported angles, the extended-valued case and the difference between line angles and chord displacement.",
   "tag_paths": [
     [
       "Mathematics",
@@ -52,6 +52,24 @@
     [
       "Mathematics",
       "Principal angles"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Frame displacement"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Principal angles"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Proposition 4.2",
+    "Basis square sums",
+    "Hilbert–Schmidt norm",
+    "Principal vectors",
+    "Squared sine",
+    "Phase-independent line angle"
   ]
 }

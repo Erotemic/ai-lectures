@@ -53,7 +53,7 @@
       "reason": "Basis-independent square-sum definition and the operator inner product."
     }
   ],
-  "description": "Develops Ky Fan sums for compact Hilbert-space operators and uses leading singular directions to establish dominance principles for symmetric operator ideals.",
+  "description": "Defines finite Ky Fan approximation gauges for bounded Hilbert-space operators, including noncompact examples, and explains the finite-frame variational principle and triangle inequality. Uses weak majorization to compare symmetric ideal norms under the appropriate dominance hypothesis, distinguishing ideal membership from finite-prefix bounds and strong convergence from trace-norm convergence.",
   "tag_paths": [
     [
       "Mathematics",
@@ -66,6 +66,25 @@
     [
       "Mathematics",
       "Majorization"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Operator ideals"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Approximation numbers"
     ]
+  ],
+  "tags": [
+    "Approximation numbers",
+    "Finite-frame variational principle",
+    "Weak majorization",
+    "Symmetric operator ideals",
+    "Trace class",
+    "Hilbert-Schmidt operators",
+    "Strong operator convergence"
   ]
 }

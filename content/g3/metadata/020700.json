@@ -39,7 +39,7 @@
       "reason": "Functional calculus, usually developed over the complex numbers, which the real theorems reach through complexification."
     }
   ],
-  "description": "Explains the distinction between real and complex scalars in the operator and transport constructions, including what can be transferred between the two settings.",
+  "description": "Explains norm-, domain- and gap-preserving real Hilbert-space complexification and the transfer of Ky Fan inequalities. Contrasts universal real operator estimates with optimization over different scalar-field transporter classes, using the complex phase construction and its four-dimensional realification as counterexamples to unsquared direct-rotation optimality.",
   "tag_paths": [
     [
       "Mathematics",
@@ -52,6 +52,24 @@
     [
       "Mathematics",
       "Complexification"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Complexification"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Subspace transport"
     ]
+  ],
+  "tags": [
+    "Realification",
+    "Ky Fan norms",
+    "Domain preservation",
+    "Complex phase",
+    "Trace-norm transport",
+    "Proposition 4.4 counterexample"
   ]
 }

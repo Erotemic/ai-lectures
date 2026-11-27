@@ -11,7 +11,11 @@
     "Overfitting",
     "Measurement and evaluation",
     "Public institutions",
-    "Artificial intelligence"
+    "Artificial intelligence",
+    "Metric gaming",
+    "Performance incentives",
+    "Evaluation design",
+    "Objective misspecification"
   ],
   "tag_paths": [
     [
@@ -33,6 +37,16 @@
       "Computing",
       "Artificial intelligence",
       "Objective design and evaluation"
+    ],
+    [
+      "Social science",
+      "Organizations",
+      "Metric gaming"
+    ],
+    [
+      "Computing",
+      "Artificial intelligence",
+      "Objective misspecification"
     ]
   ],
   "related_resources": [
@@ -136,5 +150,5 @@
       "Give a reason for using independent evaluation rather than abandoning measurement."
     ]
   },
-  "description": "Questions how metrics and scoreboards shape behavior, using measurement examples to show why optimizing a number is not equivalent to choosing a good goal."
+  "description": "Examines how performance measures can be corrupted by incentives, overfit, or accurately represent an incomplete objective. Uses Goodhart- and Campbell-style measurement problems, organizational dashboards and AI objective design to distinguish effective optimization from choosing and revising worthwhile goals."
 }

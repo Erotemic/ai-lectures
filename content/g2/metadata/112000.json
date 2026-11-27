@@ -49,7 +49,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Derives a single-angle tangent estimate for a trial subspace and a separated spectral block, making clear where spectral ordering enters the residual bound.",
+  "description": "Derives the ordered-gap single-angle tangent estimate for a Ritz trial frame, using Rayleigh quotients to exclude right-angle directions and Galerkin orthogonality in the residual argument. Gives a sharp planar example with a Ritz-dependent gap and distinguishes the supported symmetric-gauge estimates from doubled-angle theorems.",
   "tag_paths": [
     [
       "Mathematics",
@@ -62,6 +62,25 @@
     [
       "Mathematics",
       "Davis–Kahan theorems"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Ritz residuals"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Tangent bounds"
     ]
+  ],
+  "tags": [
+    "Ritz compression",
+    "Rayleigh quotient",
+    "Galerkin orthogonality",
+    "Ordered spectral separation",
+    "Transversality",
+    "Tangent theorem",
+    "Sharp constant"
   ]
 }

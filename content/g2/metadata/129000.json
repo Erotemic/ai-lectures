@@ -41,7 +41,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Reconstructs an original-paper perturbation proof from assumptions through lemmas to the final estimate, making every logical dependency explicit.",
+  "description": "Reconstructs Davis–Kahan Proposition 6.1 for ambient sine: two crossed spectral-gap and residual equations, a sharp Sylvester estimate, the singular-value decomposition of the projection difference, direct-sum Ky Fan prefix bounds and reflection pinching. Explains the ideal-membership extension and why a single directed equation cannot establish the ambient claim.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,25 @@
     [
       "Mathematics",
       "Perturbation theory"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Ambient sine bounds"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Majorization"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Proposition 6.1",
+    "Ambient sine",
+    "Crossed residual equations",
+    "Sylvester inverse",
+    "Ky Fan direct-sum inequality",
+    "Reflection pinching",
+    "Ideal membership"
   ]
 }

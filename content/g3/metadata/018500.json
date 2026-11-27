@@ -59,7 +59,7 @@
       "reason": "Schatten norms; those with p >= 2 are Q-norms, the trace norm (p = 1) is not."
     }
   ],
-  "description": "Explains squared displacement and the special role of Q-norms, preparing the distinction between valid optimality results and the overbroad printed claim.",
+  "description": "Reconstructs the squared-displacement comparison of Proposition 4.3 through positive Gram operators, complementary restricted bounds, pinching and direct-sum Ky Fan dominance. Explains the resulting Q-norm optimality, including Schatten exponents at least two, and why square-rooting a majorization inequality does not repair the unsquared trace-norm claim.",
   "tag_paths": [
     [
       "Mathematics",
@@ -72,6 +72,24 @@
     [
       "Mathematics",
       "Q-norms"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotation"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Weak majorization"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Proposition 4.3",
+    "Displacement Gram operator",
+    "Pinching",
+    "Ky Fan dominance",
+    "Schatten norms",
+    "Trace-norm obstruction"
   ]
 }

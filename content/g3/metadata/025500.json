@@ -18,7 +18,7 @@
       "reason": "Complex structures on real spaces; on each gradient level the spectral gradient defines one."
     }
   ],
-  "description": "Begins the matching proof by explaining why an optimal real transporter can be analyzed through invariant blocks rather than assuming principal planes are preserved in advance.",
+  "description": "Develops the structural half of the real trace-norm matching proof via a smoothed displacement cost on the compact feasible set. Uses first-order stationarity to constrain the skew gradient, analyzes its nonzero spectral blocks through complex projection structure and its kernel through reflection geometry, and obtains invariant blocks carrying at most two principal angles.",
   "tag_paths": [
     [
       "Mathematics",
@@ -31,6 +31,25 @@
     [
       "Mathematics",
       "Matchings"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Constrained optimization"
+    ],
+    [
+      "Mathematics",
+      "Combinatorics",
+      "Weighted matching"
     ]
+  ],
+  "tags": [
+    "Smoothed cost",
+    "Compact feasible set",
+    "First-order stationarity",
+    "Skew gradient",
+    "Invariant block decomposition",
+    "Orthogonal transport",
+    "Principal angle pairing"
   ]
 }

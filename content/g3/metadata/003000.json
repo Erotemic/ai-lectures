@@ -81,7 +81,7 @@
       "reason": "Lecture notes on Ritz values, residuals, and residual-based eigenvalue error bounds in numerical linear algebra."
     }
   ],
-  "description": "Defines a trial subspace and its compressed operator, constructs the residual, and explains what a small residual certifies before any spectral-separation estimate is applied.",
+  "description": "Develops the domain-aware residual for isometric trial frames and splits it into internal mismatch and complementary leakage. Shows how the Rayleigh–Ritz compression removes the internal component, compares perturbation and Ritz residuals, and distinguishes eigenvalue proximity from identification of a spectral subspace using a forty-degree example and Weyl's inequality.",
   "tag_paths": [
     [
       "Mathematics",
@@ -94,6 +94,25 @@
     [
       "Mathematics",
       "Residuals"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Rayleigh–Ritz method"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Residual bounds"
     ]
+  ],
+  "tags": [
+    "Trial frame",
+    "Rayleigh–Ritz compression",
+    "Galerkin orthogonality",
+    "Residual decomposition",
+    "Weyl inequality",
+    "Domain mapping",
+    "Spectral identification"
   ]
 }

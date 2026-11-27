@@ -178,7 +178,7 @@
       }
     ]
   },
-  "description": "Complexifies real Hilbert-space operators carefully, separating what transfers automatically from assertions that require the original real scope.",
+  "description": "Constructs real Hilbert-space complexification and explains preservation of norms, adjoints, real resolvent tests and self-adjoint spectral gaps. Distinguishes conjugation-invariant continuous and Borel spectral selections, then transports domain-aware unbounded Sylvester estimates and finite Ky Fan bounds to real operators without changing constants under the stated gap and ideal hypotheses.",
   "tag_paths": [
     [
       "Mathematics",
@@ -191,6 +191,26 @@
     [
       "Mathematics",
       "Complexification"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Complexification"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Sylvester equations"
     ]
+  ],
+  "tags": [
+    "Complex conjugation",
+    "Real Hilbert spaces",
+    "Real resolvents",
+    "Continuous functional calculus",
+    "Borel functional calculus",
+    "Unbounded Sylvester equations",
+    "Approximation numbers",
+    "Spectral gaps"
   ]
 }

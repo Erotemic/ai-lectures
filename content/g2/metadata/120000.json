@@ -80,7 +80,7 @@
       "reason": "Finite-dimensional eigenvalue and eigenvector sensitivity as background for angle estimates."
     }
   ],
-  "description": "Explains the hypotheses for certifying a small angle between spectral subspaces, separating the alternatives and identifying which gap information makes the conclusion valid.",
+  "description": "Examines Davis–Kahan Theorem 8.2, including its spectral-placement conditions and half-gap smallness alternatives for the full perturbation or its action on the reference subspace. Explains continuous cluster selection, the angle barrier, the role of self-adjoint completion in the residual alternative, and why branch certification precedes inversion of a doubled-sine bound.",
   "tag_paths": [
     [
       "Mathematics",
@@ -93,6 +93,25 @@
     [
       "Mathematics",
       "Principal angles"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Branch selection"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Self-adjoint completion"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Theorem 8.2",
+    "Half-gap condition",
+    "Spectral placement",
+    "Residual alternative",
+    "Krein completion",
+    "Continuation argument",
+    "Quarter-angle threshold"
   ]
 }

@@ -9,7 +9,14 @@
     "Simpson's paradox",
     "Proof and refutation",
     "Scientific reasoning",
-    "Critical thinking"
+    "Critical thinking",
+    "Continuity",
+    "Differentiability",
+    "Boundary cases",
+    "Software testing",
+    "Universal claims",
+    "Selection bias",
+    "Failure frequency"
   ],
   "tag_paths": [
     [
@@ -26,6 +33,21 @@
       "Statistics",
       "Statistical reasoning",
       "Simpson's paradox"
+    ],
+    [
+      "Mathematics",
+      "Mathematical reasoning",
+      "Falsification"
+    ],
+    [
+      "Computing",
+      "Software testing",
+      "Boundary cases"
+    ],
+    [
+      "Statistics",
+      "Statistical reasoning",
+      "Aggregation"
     ]
   ],
   "related_resources": [
@@ -82,5 +104,5 @@
       "Verify the hypothetical treatment-rate reversal and explain what aggregation changes."
     ]
   },
-  "description": "Argues for testing general claims with counterexamples and uses a statistical reversal to distinguish falsification from estimating how often a claim fails."
+  "description": "Argues for using counterexamples to expose hidden assumptions in mathematics, software and public reasoning, with continuity versus differentiability and a statistical reversal as worked examples. Distinguishes refuting a universal guarantee from estimating failure frequency or severity, and advocates deliberate searches for boundary cases without cherry-picking."
 }

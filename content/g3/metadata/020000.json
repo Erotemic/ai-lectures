@@ -66,7 +66,7 @@
       "reason": "Weyl's inequality is the usual way to certify the separation delta from an original eigengap and the size of the perturbation."
     }
   ],
-  "description": "Explains the sine-theta theorem as a residual-to-angle estimate, keeping the trial pair, exact spectral subspaces, norm assumptions, and certified separation explicit.",
+  "description": "States the domain-aware directed sine-theta theorem with its four interval or ordered spectral-gap configurations and symmetric-ideal hypotheses. Connects the projected residual equation, Sylvester estimate and sine modulus identity, gives sharp and perturbation examples, and distinguishes the certified cross-gap from the original eigengap and the directed conclusion from the ambient one.",
   "tag_paths": [
     [
       "Mathematics",
@@ -79,6 +79,25 @@
     [
       "Mathematics",
       "Residuals"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Sine bounds"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Sylvester equations"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan sine-theta theorem",
+    "Trial residual",
+    "Sylvester estimate",
+    "Sine modulus identity",
+    "Symmetric operator ideals",
+    "Certified separation",
+    "Directed angle"
   ]
 }

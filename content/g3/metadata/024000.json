@@ -81,7 +81,7 @@
       "reason": "Trace and Frobenius norms as Schatten norms, ranking the two transports differently."
     }
   ],
-  "description": "States the printed Proposition 4.4, works through its finite-dimensional counterexample, and distinguishes the false norm-general assertion from valid repairs.",
+  "description": "Examines the printed Proposition 4.4 and a four-dimensional real equal-angle counterexample with fixed and double-rotation planes, contrasting the trace and operator norms. Identifies the invalid principal-plane restriction inequality in the original proof, explains why the squared Gram-operator argument survives, and introduces the corrected matching question.",
   "tag_paths": [
     [
       "Mathematics",
@@ -94,6 +94,26 @@
     [
       "Mathematics",
       "Frame alignment"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotation"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Trace-norm transport"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Proposition 4.4",
+    "Four-dimensional real counterexample",
+    "Trace norm",
+    "Operator norm",
+    "Principal planes",
+    "Restriction inequality",
+    "Squared displacement",
+    "Matching theorem"
   ]
 }

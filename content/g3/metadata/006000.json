@@ -77,7 +77,7 @@
       "reason": "Ky Fan's original paper on extremal properties of eigenvalue and singular-value sums."
     }
   ],
-  "description": "Explains unitarily invariant norms through singular values and Ky Fan dominance, preparing comparisons of residuals, angular error, and full displacement.",
+  "description": "Explains unitarily invariant norms through singular values, normalization, the contraction law and Ky Fan weak majorization. Compares operator, Frobenius and trace norms on competing ambient transports to show why agreement in one norm does not imply dominance in every norm, and relates this comparison to the perturbation theorems.",
   "tag_paths": [
     [
       "Mathematics",
@@ -90,6 +90,25 @@
     [
       "Mathematics",
       "Majorization"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Unitarily invariant norms"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotation"
     ]
+  ],
+  "tags": [
+    "Contraction law",
+    "Ky Fan norms",
+    "Weak majorization",
+    "Operator norm",
+    "Frobenius norm",
+    "Trace norm",
+    "Transport counterexample"
   ]
 }

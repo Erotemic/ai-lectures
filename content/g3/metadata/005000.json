@@ -95,7 +95,7 @@
       "reason": "The CS decomposition shows the same cosine-sine block structure that the direct rotation has in principal-plane coordinates."
     }
   ],
-  "description": "Constructs the direct rotation between suitably positioned subspaces, explaining the geometric choice of transporter and its relationship to projections and principal angles.",
+  "description": "Constructs the direct rotation from the polar factor of the projection intertwiner, relates its block geometry to principal angles and the square root of the product of reflections, and explains its uniqueness and reversal under acuteness. Distinguishes the uniformly acute inverse-cosine formula from the polar construction and the right-angle defect problem.",
   "tag_paths": [
     [
       "Mathematics",
@@ -108,6 +108,25 @@
     [
       "Mathematics",
       "Unitary operators"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotations"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Two-projection theory"
     ]
+  ],
+  "tags": [
+    "Projection intertwiner",
+    "Polar factor",
+    "Uniform acuteness",
+    "Crossed defects",
+    "Product of reflections",
+    "Direct rotation uniqueness",
+    "Principal planes"
   ]
 }

@@ -60,7 +60,7 @@
       "reason": "Singular-value p-summability, trace class and Hilbert-Schmidt special cases."
     }
   ],
-  "description": "Measures whole-space frame movement with positive squared-displacement operators and symmetric norms, combining the two complementary source subspaces through pinching inequalities.",
+  "description": "Studies whole-space displacement through the positive Gram operator of identity minus an admissible unitary. Combines complementary restricted displacement bounds via direct-sum Ky Fan comparisons and pinching, illustrating why squared-displacement optimality descends to Q-norms but does not imply unsquared trace-norm optimality.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,24 @@
     [
       "Mathematics",
       "Q-norms"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotations"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Norm inequalities"
     ]
+  ],
+  "tags": [
+    "Displacement Gram operator",
+    "Complementary subspaces",
+    "Restricted displacement",
+    "Ky Fan sums",
+    "Pinching",
+    "Trace-norm counterexample"
   ]
 }

@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 98)
+
+- Selected the next 64 never-recorded entries: all 23 remaining g2 lectures, 26 g3 lectures, two game-theory lectures and 13 GPT Soapbox essays. Review depth by track: g2: 23 full, 0 targeted; g3: 0 full, 26 targeted; game-theory: 2 full, 0 targeted; gpt-soapbox: 0 full, 13 targeted. Completed 25 full spoken-manuscript reviews (55,466 whitespace-delimited words including headings); 39 targeted passage reviews still require complete readings. The selected manuscripts contain 169,766 words in total; this is the selection size, not a claim to have read the entire selection. Audited description, title, tags and tag paths.
+- Revised 64 descriptions and retained 0; added 423 topical tags and 129 hierarchical paths. No title changes. Clarified gap and norm hypotheses, directed versus ambient angle geometry, real versus complex transport optimization, the real matching theorem's proof structure, game-theoretic incentive conditions, and the concrete examples and qualifications of the Soapbox essays. No independent factual, mathematical proof or source verification.
+- Appended 64 scoped receipts and validated all 256 fingerprints against the updated inventory, preserving prior ledger bytes and all manuscript and out-of-scope fingerprints. Overall description status: **1,961 full (81.7%), 45 partial (39 new non-deferred, six deferred), 393 never recorded of 2,399**. No manuscript, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Upgrade the 39 new targeted reviews to full manuscript readings before treating their scopes as finished; then continue the remaining GPT Soapbox and other non-deferred tracks. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 97)
 
 - Inspected the next 64 previously unaudited operator-theory (g2) entries in lecture order, from 002000 through 096000 (skipping entries already fully reviewed). Completed 64 full spoken-manuscript reviews (109,007 whitespace-delimited spoken words including headings); The selected manuscripts contain 109,007 spoken words in total. Audited description, title, tags and tag paths only.

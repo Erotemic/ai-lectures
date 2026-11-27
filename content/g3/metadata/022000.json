@@ -55,7 +55,7 @@
       "reason": "Composition of two reflections as a rotation through twice the angle, the geometric core of the proof."
     }
   ],
-  "description": "Explains the doubled-sine estimate and the role of smallness conditions in converting a doubled-angle statement into information about the intended subspace.",
+  "description": "Derives the doubled-sine perturbation and directed residual bounds using reflected operators, pinching and the separation of the perturbed exact blocks. Gives sharp planar examples and wrong-cluster counterexamples, explaining how Theorem 8.2's half-gap smallness and spectral placement certify the near-zero angular branch.",
   "tag_paths": [
     [
       "Mathematics",
@@ -68,6 +68,25 @@
     [
       "Mathematics",
       "Double-angle bounds"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Double-angle bounds"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Branch selection"
     ]
+  ],
+  "tags": [
+    "Doubled sine",
+    "Reflection conjugation",
+    "Off-diagonal perturbation",
+    "Pinching",
+    "Perturbed spectral gap",
+    "Davis–Kahan Theorem 8.2",
+    "Spectral selection"
   ]
 }

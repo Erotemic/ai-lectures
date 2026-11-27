@@ -49,7 +49,7 @@
       "reason": "Davis's earlier extremal results for the direct rotation in Hilbert-Schmidt and Schatten norms."
     }
   ],
-  "description": "Formulates the transport problem for maps carrying one subspace to another and distinguishes displacement restricted to the source space from displacement on the whole ambient space.",
+  "description": "Formulates the unitary subspace transport problem and compares restricted, squared full and unsquared full displacement. Explains the source-vector geometric lower bound behind Proposition 4.1 and Corollary 4.1, distinguishing optimality on source directions from the additional motion of the complementary subspace.",
   "tag_paths": [
     [
       "Mathematics",
@@ -62,6 +62,24 @@
     [
       "Mathematics",
       "Frame alignment"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Subspace transport"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Frame alignment"
     ]
+  ],
+  "tags": [
+    "Subspace transport",
+    "Restricted displacement",
+    "Principal chord length",
+    "Davis–Kahan Proposition 4.1",
+    "Direct rotation",
+    "Complementary subspaces"
   ]
 }

@@ -64,7 +64,7 @@
       "reason": "Chapter VII treats AX - XB = Y, its perturbation bounds, and the operator-norm constant for interlaced spectra."
     }
   ],
-  "description": "Develops the Sylvester equation as the bridge between residuals and subspace error, identifying the spectral assumptions needed to control a solution.",
+  "description": "Derives the projected residual Sylvester equation and contrasts entrywise distance-gap Hilbert–Schmidt bounds with the interval-versus-exterior inverse estimate of Theorem 5.1. Explains the contraction-law transfer to unitarily invariant and ideal norms, the sine modulus identity, the free-beam application and the need for an integral argument when both coefficient operators are unbounded.",
   "tag_paths": [
     [
       "Mathematics",
@@ -77,6 +77,25 @@
     [
       "Mathematics",
       "Operator equations"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Sine bounds"
     ]
+  ],
+  "tags": [
+    "Projected residual",
+    "Sylvester inverse",
+    "Davis–Kahan Theorem 5.1",
+    "Interval-versus-exterior gap",
+    "Contraction law",
+    "Hilbert–Schmidt estimate",
+    "Free-beam operator"
   ]
 }

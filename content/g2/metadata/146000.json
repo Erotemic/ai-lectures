@@ -60,7 +60,7 @@
       "reason": "Geometric SVD, best low-rank approximation and the Ky Fan norms subsection."
     }
   ],
-  "description": "Extends singular-subspace perturbation ideas to rectangular maps, relating left and right singular spaces and their spectral gaps.",
+  "description": "Compares left and right singular-subspace perturbation estimates for rectangular maps via Gram-operator perturbations and Hermitian dilation. Derives the Gram perturbation bound, explains squared-singular-value versus signed-singular-value spectral gaps including ambient zero directions, and illustrates a two-by-three example and the distinction between subspaces and aligned frames.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,25 @@
     [
       "Mathematics",
       "Rectangular operators"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Singular-value perturbation"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Rectangular operators"
     ]
+  ],
+  "tags": [
+    "Right singular subspace",
+    "Left singular subspace",
+    "Gram perturbation",
+    "Squared singular-value gap",
+    "Hermitian dilation",
+    "Rectangular maps",
+    "Frame alignment"
   ]
 }

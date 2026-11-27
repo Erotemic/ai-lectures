@@ -60,7 +60,7 @@
       "reason": "How eigenvalue gaps enter first-order eigenvector perturbation formulas, a heuristic for why separation controls subspace motion."
     }
   ],
-  "description": "Distinguishes configurations of spectral sets and explains why the certified separation used in a subspace estimate is more specific than an informal eigenvalue gap.",
+  "description": "Compares ordered cut, interval-versus-exterior window and pairwise-distance spectral separations in the Sylvester mechanism. Contrasts constant-one norm estimates with the weaker distance-only Hilbert–Schmidt estimate and operator-norm obstruction, maps the gap shapes to the angle and selection theorems, and shows how trial-operator choice changes the certified gap.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,26 @@
     [
       "Mathematics",
       "Spectral selection"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Spectral separation"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Sylvester equations"
     ]
+  ],
+  "tags": [
+    "Ordered separation",
+    "Interval separation",
+    "Pairwise distance",
+    "Sylvester equation",
+    "Hilbert–Schmidt norm",
+    "Operator-norm counterexample",
+    "Ritz compression",
+    "Gap certification"
   ]
 }

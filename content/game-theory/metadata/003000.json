@@ -2,14 +2,21 @@
   "schema_version": 1,
   "lecture_id": "003000",
   "transcript": "003000-credible-threats-and-repeated-cooperation.md",
-  "description": "Uses backward induction and subgame perfection to reject an off-path threat, then derives the discount threshold for grim-trigger cooperation.",
+  "description": "Uses a sequential market-entry game to distinguish Nash equilibrium from subgame perfection and explain commitment that changes future incentives. Derives the discount threshold for grim-trigger cooperation in an indefinitely repeated dilemma, discusses backward induction, the one-shot deviation principle and the limitations of punishment under noisy observation.",
   "tags": [
     "Game theory",
     "Extensive-form games",
     "Backward induction",
     "Subgame-perfect equilibrium",
     "Repeated games",
-    "Discount factors"
+    "Discount factors",
+    "Market-entry game",
+    "Credible commitment",
+    "Nash equilibrium",
+    "Grim trigger",
+    "Discount factor",
+    "One-shot deviation principle",
+    "Imperfect monitoring"
   ],
   "tag_paths": [
     [
@@ -23,6 +30,18 @@
       "Game theory",
       "Repeated games",
       "Incentive constraints"
+    ],
+    [
+      "Mathematics",
+      "Game theory",
+      "Sequential games",
+      "Credible threats"
+    ],
+    [
+      "Mathematics",
+      "Game theory",
+      "Repeated games",
+      "Discounting"
     ]
   ],
   "related_resources": [

@@ -69,7 +69,7 @@
       "reason": "Ritz residuals and tangent-type error bounds in eigensolver practice."
     }
   ],
-  "description": "Explains the tangent theorem through graph-subspace geometry, emphasizing how its hypotheses and conclusion differ from a sine bound.",
+  "description": "Presents the ordered-gap Ritz tangent theorem through the direct-rotation crossing blocks and principal-vector residual estimate that excludes right angles. Distinguishes directed and full tangent comparisons, both order orientations, the required Rayleigh–Ritz condition and an interval-versus-exterior example where the sine bound holds but the tangent claim fails.",
   "tag_paths": [
     [
       "Mathematics",
@@ -82,6 +82,25 @@
     [
       "Mathematics",
       "Tangent bounds"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Tangent bounds"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Graph subspaces"
     ]
+  ],
+  "tags": [
+    "Ritz tangent theorem",
+    "Ordered gap",
+    "Direct rotation blocks",
+    "Principal vectors",
+    "Right-angle exclusion",
+    "Directed tangent",
+    "Interval-gap counterexample"
   ]
 }

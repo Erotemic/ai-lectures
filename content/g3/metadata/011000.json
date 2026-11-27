@@ -67,7 +67,7 @@
       "reason": "Spectral integrals for unbounded functions and domains defined by finite second moments."
     }
   ],
-  "description": "Explains unbounded self-adjoint operators through their domains, emphasizing why formal operator products and spectral decompositions require domain conditions.",
+  "description": "Introduces unbounded self-adjoint operators through the free-beam differential operator, sequence-space multiplication and spectral calculus. Distinguishes operator domains, spectral location and ordered form gaps; explains the domain mapping and bounded-extension requirements for residuals and reducing blocks, including cases with two unbounded coefficients.",
   "tag_paths": [
     [
       "Mathematics",
@@ -80,6 +80,25 @@
     [
       "Mathematics",
       "Operator domains"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Unbounded self-adjoint operators"
+    ],
+    [
+      "Mathematics",
+      "Differential equations",
+      "Beam operators"
     ]
+  ],
+  "tags": [
+    "Free-beam operator",
+    "Boundary conditions",
+    "Sequence-space multiplication",
+    "Self-adjoint domains",
+    "Spectral theorem",
+    "Quadratic-form ordering",
+    "Bounded residual"
   ]
 }

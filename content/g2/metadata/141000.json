@@ -54,7 +54,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Investigates how much a spectral distance gap alone can control a Sylvester equation, separating scalar coefficient estimates from the harder operator-norm problem.",
+  "description": "Examines Davis–Kahan Question 10.1 through the projected Sylvester equation under distance-only spectral separation. Derives the entrywise Frobenius bound, contrasts the operator-norm obstruction with the ordered-gap integral and discusses dimension-free and low-rank alternatives, keeping directed and ambient angle conclusions separate.",
   "tag_paths": [
     [
       "Mathematics",
@@ -67,6 +67,25 @@
     [
       "Mathematics",
       "Spectral gaps"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Sylvester estimates"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Weak spectral separation"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Question 10.1",
+    "Pairwise spectral distance",
+    "Sylvester multiplier",
+    "Frobenius norm",
+    "Operator norm",
+    "Ordered gap",
+    "Low-rank forcing"
   ]
 }

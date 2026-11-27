@@ -37,7 +37,7 @@
       "reason": "Finite-dimensional eigenvalue and eigenvector sensitivity as background for angle estimates."
     }
   ],
-  "description": "Organizes competing subspace-perturbation theorems into a decision procedure based on gaps, spectra, and available norm assumptions.",
+  "description": "Organizes the four Davis–Kahan angle families by residual versus perturbation input, directed versus ambient geometry, and ordered, interlaced or off-diagonal spectral configurations. Includes a decision checklist for gap certification, Sylvester domains, ideal membership, crossed defects and doubled-angle branch selection.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,26 @@
     [
       "Mathematics",
       "Davis–Kahan theorems"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Davis–Kahan theorem selection"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Norm classes"
     ]
+  ],
+  "tags": [
+    "Theorem selection",
+    "Directed angles",
+    "Ambient angles",
+    "Interlaced spectra",
+    "Off-diagonal perturbations",
+    "Ky Fan dominance",
+    "Spectral branch",
+    "Crossed residuals"
   ]
 }

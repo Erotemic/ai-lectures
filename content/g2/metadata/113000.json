@@ -61,7 +61,7 @@
       "reason": "Finite-dimensional eigenvalue and eigenvector sensitivity as background for angle estimates."
     }
   ],
-  "description": "Compares operator-norm and other norm-class angle estimates with sharp examples that identify the limits of each inequality.",
+  "description": "Uses sharp planar sine and Ritz tangent examples to show why the certified gap depends on the trial operator. Contrasts the constant-one Frobenius estimate for pairwise separation with the failing operator-norm analogue, and compares direct-sum examples, Ky Fan inequalities, and operator, Frobenius and trace norms.",
   "tag_paths": [
     [
       "Mathematics",
@@ -74,6 +74,25 @@
     [
       "Mathematics",
       "Sharpness"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Sylvester estimates"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Norm inequalities"
     ]
+  ],
+  "tags": [
+    "Sharpness examples",
+    "Ritz gap",
+    "Pairwise spectral separation",
+    "Frobenius norm",
+    "Trace norm",
+    "Ky Fan norms",
+    "Direct sums"
   ]
 }

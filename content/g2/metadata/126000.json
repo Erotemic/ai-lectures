@@ -60,7 +60,7 @@
       "reason": "Basis-independent square-sum definition and the operator inner product."
     }
   ],
-  "description": "Uses weaker spectral separation and Hilbert–Schmidt structure to derive estimates that need not hold in the operator norm.",
+  "description": "Explains the pairwise spectral-distance hypothesis of Theorem 6.2 and its Hilbert–Schmidt multiplier estimate, first for matrices and then with spectral cutoffs and domain qualifications. Relates the estimate to trial-frame residuals, illustrates failure of constant one in operator norm, and distinguishes finite-energy and extended-valued bounds.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,25 @@
     [
       "Mathematics",
       "Spectral gaps"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Hilbert–Schmidt estimates"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Weak spectral separation"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Theorem 6.2",
+    "Hilbert–Schmidt norm",
+    "Pairwise spectral distance",
+    "Spectral multiplier",
+    "Polar decomposition",
+    "Spectral cutoffs",
+    "Operator-norm counterexample"
   ]
 }

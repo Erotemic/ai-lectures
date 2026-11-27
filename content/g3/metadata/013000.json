@@ -67,7 +67,7 @@
       "reason": "The best low-rank approximation result that identifies approximation numbers with singular values for compact operators."
     }
   ],
-  "description": "Introduces operator ideals and finite ideal norms, explaining how infinite-dimensional norm statements differ from finite-matrix calculations.",
+  "description": "Introduces approximation numbers and compatible extended-valued operator-ideal gauges, separating ideal membership from norm inequalities. Uses a decaying diagonal operator to contrast Schatten classes and cutoff convergence, and explains the two-sided contraction law, finite Ky Fan prefix comparisons and the approximation-number limit needed for infinite-dimensional proofs.",
   "tag_paths": [
     [
       "Mathematics",
@@ -80,6 +80,26 @@
     [
       "Mathematics",
       "Schatten norms"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Operator ideals"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Approximation numbers"
     ]
+  ],
+  "tags": [
+    "Approximation numbers",
+    "Ideal membership",
+    "Two-sided contraction law",
+    "Schatten classes",
+    "Trace class",
+    "Hilbert–Schmidt class",
+    "Strong cutoffs",
+    "Ky Fan sums"
   ]
 }

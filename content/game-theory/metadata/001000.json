@@ -2,14 +2,20 @@
   "schema_version": 1,
   "lecture_id": "001000",
   "transcript": "001000-when-randomness-becomes-a-strategy.md",
-  "description": "Derives optimal mixed strategies for an asymmetric two-by-two zero-sum game, then obtains minimax as a primal-dual certificate.",
+  "description": "Derives optimal mixed strategies and the common value of an asymmetric two-by-two zero-sum game, comparing pure security guarantees with simultaneous randomized play. Formulates the primal and dual linear programs, explains the matching lower and upper certificates and distinguishes support indifference from equalizing every action in larger games.",
   "tags": [
     "Game theory",
     "Zero-sum games",
     "Mixed strategies",
     "Minimax theorem",
     "Linear programming",
-    "Duality"
+    "Duality",
+    "Security guarantee",
+    "Simultaneous moves",
+    "Probability simplex",
+    "Primal-dual certificates",
+    "Support indifference",
+    "Strong duality"
   ],
   "tag_paths": [
     [
@@ -23,6 +29,17 @@
       "Optimization",
       "Linear programming",
       "Duality"
+    ],
+    [
+      "Mathematics",
+      "Game theory",
+      "Mixed strategies"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Linear programming",
+      "Strong duality"
     ]
   ],
   "related_resources": [

@@ -91,7 +91,7 @@
       "audit_status": "pending_primary_passage_comparison"
     }
   ],
-  "description": "Introduces the Davis–Kahan eigenvector-rotation problem, a small illustrative example, and the relationship between the original paper, its formalization, a refuted proposition, and the repaired transport problem.",
+  "description": "Introduces the Davis–Kahan rotation problem in residual and perturbation forms, contrasting Weyl eigenvalue stability with sharp planar eigenvector rotation. Outlines the role of gap geometry, angle operators, unitarily invariant norms and formal proof, including the four-dimensional counterexample to Proposition 4.4 and the repaired transport problem.",
   "tag_paths": [
     [
       "Mathematics",
@@ -104,6 +104,25 @@
     [
       "Mathematics",
       "Spectral subspaces"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Davis–Kahan theorems"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotation"
     ]
+  ],
+  "tags": [
+    "Weyl inequality",
+    "Residual form",
+    "Perturbation form",
+    "Spectral separation",
+    "Unitarily invariant norms",
+    "Proposition 4.4 counterexample",
+    "Formalization"
   ]
 }

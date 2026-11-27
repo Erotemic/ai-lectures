@@ -84,7 +84,11 @@
     "Philosophy of technology",
     "Governance",
     "Migrations",
-    "Change management"
+    "Change management",
+    "Flag-day migration",
+    "Protocol translation",
+    "Kilogram redefinition",
+    "Technical consensus"
   ],
   "tag_paths": [
     [
@@ -171,6 +175,16 @@
       "Geography",
       "Europe",
       "France"
+    ],
+    [
+      "Engineering",
+      "Systems engineering",
+      "Migration planning"
+    ],
+    [
+      "Computing",
+      "Networking",
+      "Protocol transition"
     ]
   ],
   "related_resources": [
@@ -399,5 +413,5 @@
       "Describe concrete design choices that make future changes less disruptive."
     ]
   },
-  "description": "Uses Sweden's coordinated switch in road traffic direction to explore changes that require many people to act together rather than upgrade individually."
+  "description": "Uses Sweden's coordinated change of traffic direction to compare flag-day and staged migrations, including IPv6 coexistence and kilogram redefinition. Examines backward compatibility, dual-stack and translation approaches, responsible end-of-support, stable interface boundaries and the distinction between technical coordination and political consent."
 }

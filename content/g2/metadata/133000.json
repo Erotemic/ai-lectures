@@ -352,7 +352,7 @@
       }
     ]
   },
-  "description": "Shows why unsquared ambient frame displacement need not obey the analogous minimization rule, then identifies the corrected real matching geometry through a planar rotation example.",
+  "description": "Explains why unrestricted real ambient displacement can beat direct rotation, deriving the planar sixty-degree test and a four-dimensional equal-angle counterexample. Separates squared and unsquared costs, reviews two-projection classification and rotation existence, and describes the real Schatten matching formulation with optimized singleton and pair costs and separate realization and lower-bound obligations.",
   "tag_paths": [
     [
       "Mathematics",
@@ -365,6 +365,32 @@
     [
       "Mathematics",
       "Matchings"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotations"
+    ],
+    [
+      "Mathematics",
+      "Combinatorics",
+      "Weighted matching"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Schatten displacement"
     ]
+  ],
+  "tags": [
+    "Direct rotation",
+    "Real orthogonal transport",
+    "Trace norm",
+    "Schatten norms",
+    "Four-dimensional counterexample",
+    "Halmos decomposition",
+    "Crossed defects",
+    "Weighted matching",
+    "Pair costs"
   ]
 }

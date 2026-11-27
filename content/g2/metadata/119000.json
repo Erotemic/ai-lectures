@@ -60,7 +60,7 @@
       "reason": "Read the Hermitian eigenvalue-perturbation corollary based on ordered eigenvalues, separate from the number-theory usage."
     }
   ],
-  "description": "Analyzes how spectral selection and eigenvalue repulsion constrain which perturbed invariant subspace can be compared with a target.",
+  "description": "Explains Davis–Kahan Theorem 8.1 for ordered spectral blocks and self-adjoint off-diagonal perturbations: gap repulsion, canonical spectral selection and the strict quarter-angle branch. Develops cosine-weighted compression inequalities and describes the further approximation-number and symmetric-gauge comparisons, with directed-angle and defect-compatibility qualifications.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,25 @@
     [
       "Mathematics",
       "Spectral selection"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Off-diagonal perturbations"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Spectral projections"
     ]
+  ],
+  "tags": [
+    "Off-diagonal perturbations",
+    "Gap repulsion",
+    "Davis–Kahan Theorem 8.1",
+    "Spectral projection",
+    "Quarter-angle threshold",
+    "Compression inequalities",
+    "Approximation numbers"
   ]
 }

@@ -48,7 +48,7 @@
       "reason": "Resolvents and the Riesz contour-integral projection onto an isolated part of the spectrum."
     }
   ],
-  "description": "Introduces exact spectral subspaces and reducing decompositions for self-adjoint operators, explaining how spectral blocks separate the wanted and unwanted parts of an operator.",
+  "description": "Constructs exact wanted and unwanted reducing frames and their zero-residual intertwining identities. Explains Borel spectral projections, contour-resolvent selection and a multiplication-operator example with touching spectra, distinguishing general reducing decompositions in Davis–Kahan from spectrally selected subspaces and positive-gap hypotheses.",
   "tag_paths": [
     [
       "Mathematics",
@@ -61,6 +61,25 @@
     [
       "Mathematics",
       "Spectral projections"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Spectral projections"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Reducing subspaces"
     ]
+  ],
+  "tags": [
+    "Reducing decomposition",
+    "Intertwining identity",
+    "Borel spectral projection",
+    "Resolvent contour",
+    "Multiplication operator",
+    "Continuous spectrum",
+    "Repeated eigenvalues"
   ]
 }

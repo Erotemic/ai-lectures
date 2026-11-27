@@ -69,7 +69,7 @@
       "reason": "Chapter VII: perturbation of spectral subspaces under distance-only separation and the pi/2 constant."
     }
   ],
-  "description": "Explains the Hilbert–Schmidt estimate under a distance gap, contrasting its norm and separation assumptions with the ordered-separation case.",
+  "description": "Develops the distance-gap Sylvester estimate on the Hilbert–Schmidt operator space using commuting left and right multiplication. Explains why constant one fails in operator norm, discusses the rank-dependent and universal pi-over-two alternatives, and relates Theorem 6.2 to nonisometric trial frames and finite residual energy.",
   "tag_paths": [
     [
       "Mathematics",
@@ -82,6 +82,25 @@
     [
       "Mathematics",
       "Hilbert–Schmidt estimates"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Hilbert–Schmidt estimates"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Weak spectral separation"
     ]
+  ],
+  "tags": [
+    "Hilbert–Schmidt space",
+    "Commuting multiplication operators",
+    "Pairwise spectral distance",
+    "Davis–Kahan Theorem 6.2",
+    "Lower frame bound",
+    "Rank-dependent estimate",
+    "Operator-norm constant"
   ]
 }

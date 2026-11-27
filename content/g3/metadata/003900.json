@@ -83,7 +83,7 @@
       "reason": "Research-level survey of cosine, sine, and tangent formulas for principal angles via projectors and frames; useful after the lecture."
     }
   ],
-  "description": "Constructs principal angles from the singular values of overlapping orthonormal frames and explains how principal coordinates describe the relative position of two subspaces.",
+  "description": "Develops principal angles from successive extremal directions and the cross-Gram SVD, constructing orthogonal principal coordinates and the associated sine and cosine compressions. Distinguishes common and right-angle directions, unequal dimensions and ambient projector distance, relates the construction to the CS decomposition, and explains the limitations of finite principal lists in Hilbert space.",
   "tag_paths": [
     [
       "Mathematics",
@@ -96,6 +96,25 @@
     [
       "Mathematics",
       "Subspace geometry"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Principal angles"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Cosine–sine decomposition"
     ]
+  ],
+  "tags": [
+    "Cross-Gram SVD",
+    "Principal vectors",
+    "Cosine–sine decomposition",
+    "Directed sine",
+    "Projection difference",
+    "Unequal-dimensional subspaces",
+    "Infinite-dimensional angles"
   ]
 }

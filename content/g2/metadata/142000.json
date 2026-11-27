@@ -34,7 +34,7 @@
       "reason": "Decomposing a vector space into independent pieces for block calculations."
     }
   ],
-  "description": "Studies three interacting subspaces, tracking what unitarity constrains and why intermediate blocks introduce geometry that cannot be inferred from pairwise angles alone.",
+  "description": "Investigates Davis–Kahan Question 10.2 for three or more orthogonal summands through a block overlap unitary, row and column identities and constraints beyond squared overlap totals. Uses sequential planar rotations and a three-block perturbation example to illustrate mediated coupling, develops block Sylvester equations, and distinguishes these constraints from an optimal joint estimate.",
   "tag_paths": [
     [
       "Mathematics",
@@ -47,6 +47,24 @@
     [
       "Mathematics",
       "Subspace geometry"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Block operators"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Multiblock geometry"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Question 10.2",
+    "Block overlap unitary",
+    "Orthostochastic constraints",
+    "Mediated coupling",
+    "Three-block perturbations",
+    "Block Sylvester equations"
   ]
 }

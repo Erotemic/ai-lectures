@@ -41,7 +41,7 @@
       "reason": "Quadratic matrix equations related to invariant graph-subspace calculations."
     }
   ],
-  "description": "Represents nearby subspaces as graphs of operators and uses tangent-like coordinates to study their geometry and perturbations.",
+  "description": "Constructs a closed graph subspace and its normalized isometric frame, identifying the modulus of the slope with the positive tangent operator. Recovers the graph map from sine and cosine coordinate maps, distinguishes finite-dimensional transversality from bounded invertibility in Hilbert space, and explains the right-angle obstruction and connection to Riccati equations.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,25 @@
     [
       "Mathematics",
       "Principal angles"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Graph subspaces"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Riccati equations"
     ]
+  ],
+  "tags": [
+    "Graph frames",
+    "Transversality",
+    "Bounded inverse",
+    "Tangent operator",
+    "Moore–Penrose inverse",
+    "Riccati equation",
+    "Positive functional calculus"
   ]
 }

@@ -46,7 +46,7 @@
       "reason": "Finite-dimensional Sylvester equations, spectral separation and uniqueness."
     }
   ],
-  "description": "Develops finite-rank spectral cutoffs and approximation-number estimates, then explains how compactness strengthens source lemmas used in operator-ideal arguments.",
+  "description": "Compares strong basis cutoffs with compact-operator norm approximation and Hilbert–Schmidt energy convergence. Develops the finite-rank near-saturation leakage estimate in Lemma 6.3 using projected singular-value energy and a Pythagorean budget, with an explicit two-by-two witness and topology qualifications.",
   "tag_paths": [
     [
       "Mathematics",
@@ -59,6 +59,25 @@
     [
       "Mathematics",
       "Finite-rank approximation"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Finite-rank approximation"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Operator ideals"
     ]
+  ],
+  "tags": [
+    "Finite-rank cutoffs",
+    "Strong convergence",
+    "Approximation numbers",
+    "Compactness",
+    "Hilbert–Schmidt energy",
+    "Davis–Kahan Lemma 6.3",
+    "Leakage estimate"
   ]
 }

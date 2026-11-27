@@ -60,7 +60,7 @@
       "reason": "Singular-value p-summability, trace class and Hilbert-Schmidt special cases."
     }
   ],
-  "description": "Compares squared displacement of orthonormal frames with projection error, deriving universal lower bounds and summing the one-vector inequalities over a basis.",
+  "description": "Derives the one-vector projection lower bound for squared sine of angular displacement and sums it over orthonormal source frames to obtain directed Hilbert–Schmidt escape energy. Distinguishes the basis-independent escape sum from basis-dependent transported-vector angles and from phase-sensitive chord displacement, with compact-angle and infinite-dimensional qualifications.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,24 @@
     [
       "Mathematics",
       "Squared displacement"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Frame displacement"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Principal angles"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan Proposition 4.2",
+    "Squared angular displacement",
+    "Directed projection error",
+    "Hilbert–Schmidt energy",
+    "Orthonormal frames",
+    "Phase invariance"
   ]
 }

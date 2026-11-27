@@ -60,7 +60,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Extends tangent bounds to more general trial-space settings, using principal vectors to show why a right-angle obstruction is excluded and what separation is required.",
+  "description": "Develops the one-sided generalized Ritz tangent estimate using spectral placement and principal vectors to exclude perpendicular trial directions. Distinguishes the graph over the trial projection's image from an equal-rank graph, the single-vector calculation from the all-prefix theorem, and the requisite transversality, domain and symmetric-ideal conditions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,25 @@
     [
       "Mathematics",
       "Tangent bounds"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Tangent bounds"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Graph subspaces"
     ]
+  ],
+  "tags": [
+    "Generalized tangent bound",
+    "Ritz residual",
+    "One-sided transversality",
+    "Principal vectors",
+    "Graph subspace",
+    "Ky Fan prefixes",
+    "Ideal membership"
   ]
 }

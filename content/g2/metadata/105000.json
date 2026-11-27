@@ -159,7 +159,7 @@
       }
     ]
   },
-  "description": "Reconstructs the residual-based proof of Davis–Kahan spectral-subspace estimates, progressing from a two-dimensional example through Sylvester equations, spectral separation, trial-coordinate normalization, and the original theorem families.",
+  "description": "Reconstructs the domain-aware directed residual estimate, including polar normalization of nonisometric trial frames and the lower frame bound. Organizes the Davis–Kahan theorem families through their spectral-gap, angle-operator and norm proof obligations. Distinguishes the four angle families, unbounded-domain and scalar-field requirements, direct-rotation optimality corrections, the free-beam example and the original paper's remaining questions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -172,6 +172,27 @@
     [
       "Mathematics",
       "Davis–Kahan theorems"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Spectral perturbation"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Direct rotations"
     ]
+  ],
+  "tags": [
+    "Proof reconstruction",
+    "Sylvester equation",
+    "Spectral gap",
+    "Principal angles",
+    "Domain preservation",
+    "Direct rotation",
+    "Free beam",
+    "Lower frame bound",
+    "Polar normalization"
   ]
 }
