@@ -29,7 +29,7 @@
       "reason": "Finite-dimensional Sylvester equations, spectral separation and uniqueness."
     }
   ],
-  "description": "Derives Sylvester identities from compressed operator blocks and tracks how residual and off-diagonal terms control subspace rotation.",
+  "description": "Derives exact compressed Sylvester identities for leakage between old and new reducing spectral subspaces and for a trial subspace with a Ritz residual. Distinguishes the projected exterior residual from the full perturbation or residual, identifies the specific spectra and norms needed for estimates, and explains the separate reverse leakage and unbounded-domain caveats.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Compressions"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Residual estimates"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Sylvester equations"
     ]
+  ],
+  "tags": [
+    "Directed sines",
+    "Ritz residuals",
+    "Cross projections",
+    "Spectral separation",
+    "Trial subspaces",
+    "Projected residual",
+    "Operator domains"
   ]
 }

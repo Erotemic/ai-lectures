@@ -29,7 +29,7 @@
       "reason": "Analysis/synthesis operators, frame bounds and Parseval-type identities."
     }
   ],
-  "description": "Explains why Gram matrices determine a frame’s internal geometry but not its position, and uses cross-frame overlap to distinguish alignment from shape.",
+  "description": "Distinguishes internal Gram geometry from relative subspace position using cross-Gram overlap between orthonormal frames. Establishes the unitary overlap criterion for equal-dimensional frames with the same span, interprets smaller singular values as loss of alignment, and formulates squared frame alignment as an overlap-trace optimization.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Gram operators"
+    ],
+    [
+      "Mathematics",
+      "Frame theory",
+      "Frame alignment"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Principal angles"
     ]
+  ],
+  "tags": [
+    "Cross-Gram matrices",
+    "Gram rigidity",
+    "Principal angles",
+    "Orthonormal frames",
+    "Overlap trace",
+    "Procrustes alignment",
+    "Contractions"
   ]
 }

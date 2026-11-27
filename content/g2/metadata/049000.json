@@ -37,7 +37,7 @@
       "reason": "Initial and final spaces, the kernel-zero convention, and the polar factor."
     }
   ],
-  "description": "Constructs the canonical direct rotation between sufficiently aligned subspaces from their projections, comparing planar rotations with the operator-theoretic requirement for a uniform angle gap.",
+  "description": "Constructs the canonical direct rotation as the polar factor of the projection intertwiner. Shows existence and uniqueness under the no-crossed-defects condition, not only under a uniform gap, with positivity of diagonal compressions selecting the transport. Relates its square to the ordered product of reflections, reversal to its adjoint, and right angles to a half-angle branch ambiguity.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,25 @@
     [
       "Mathematics",
       "Unitary operators"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Direct rotations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Reflections"
     ]
+  ],
+  "tags": [
+    "Polar decomposition",
+    "Crossed defects",
+    "Positive compressions",
+    "Reflection product",
+    "Half-angle rotation",
+    "Uniform acuteness",
+    "Unitary transport"
   ]
 }

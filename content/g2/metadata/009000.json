@@ -29,7 +29,7 @@
       "reason": "Recovering an inner product from its quadratic norm data."
     }
   ],
-  "description": "Develops real and complex inner products, including conjugate symmetry and polarization identities that recover the inner product from lengths and angles.",
+  "description": "Develops real and complex inner products with a specified conjugate-linearity convention, proves Cauchy–Schwarz and the induced triangle inequality, and derives Pythagoras and the parallelogram law. Uses the one-norm to show that not every norm is an inner-product norm, and recovers real and complex inner products by polarization.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,24 @@
     [
       "Mathematics",
       "Polarization"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Inner-product spaces"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Orthogonality"
     ]
+  ],
+  "tags": [
+    "Cauchy–Schwarz inequality",
+    "Parallelogram law",
+    "Sesquilinearity",
+    "Conjugate symmetry",
+    "Pythagorean theorem",
+    "Orthogonality"
   ]
 }

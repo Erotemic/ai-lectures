@@ -37,7 +37,7 @@
       "reason": "Analysis/synthesis operators, frame bounds and Parseval-type identities."
     }
   ],
-  "description": "Builds synthesis from coefficient vectors and analysis from inner products, then compares their composites for orthonormal, incomplete, and redundant families.",
+  "description": "Builds synthesis from coefficients and analysis from inner products, proves that they are adjoints, and distinguishes the positive Gram and frame operators by their domains. Compares exact reconstruction, projection and redundancy for finite orthonormal and nonorthogonal families, with infinite expansions requiring convergence arguments.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,19 @@
     [
       "Mathematics",
       "Analysis and synthesis"
+    ],
+    [
+      "Mathematics",
+      "Frame theory",
+      "Gram and frame operators"
     ]
+  ],
+  "tags": [
+    "Synthesis kernel",
+    "Gram operator",
+    "Frame operator",
+    "Redundant frames",
+    "Orthonormal families",
+    "Adjoints"
   ]
 }

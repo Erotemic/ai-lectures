@@ -29,7 +29,7 @@
       "reason": "Pairwise inner products, positive Gram operators, and geometric reconstruction."
     }
   ],
-  "description": "Compares the positive Gram operators on the domain and codomain of a rectangular map, using singular values and explicit matrices to identify their shared nonzero spectral data.",
+  "description": "Compares the positive Gram operators on the domain and codomain of a rectangular map, transporting eigenvectors to prove equality of their positive eigenvalues with multiplicity. Separates the two kernels and zero-eigenvalue multiplicities and relates the shared positive spectral data to singular values and the operator norm.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,24 @@
     [
       "Mathematics",
       "Singular values"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Rectangular operators"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Singular values"
     ]
+  ],
+  "tags": [
+    "Positive spectrum",
+    "Eigenvalue multiplicity",
+    "Kernel",
+    "Rank",
+    "Operator norm",
+    "Singular-value decomposition"
   ]
 }

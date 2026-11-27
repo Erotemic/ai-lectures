@@ -29,7 +29,7 @@
       "reason": "The Cauchy criterion and the distinction between completeness and convergence in an ambient space."
     }
   ],
-  "description": "Builds the Cauchy criterion from distances between sequence terms, explains why completeness makes limits available, and introduces Banach spaces through examples where expected limits do or do not exist.",
+  "description": "Develops the Cauchy criterion and completeness, proves completeness in finite dimensions and for continuous functions with the uniform norm, and exhibits an incomplete polynomial space using geometric-series truncations. Establishes the characterization of Banach spaces by convergence of norm-absolutely summable series.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,24 @@
     [
       "Mathematics",
       "Banach spaces"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Normed spaces"
+    ],
+    [
+      "Mathematics",
+      "Real analysis",
+      "Uniform convergence"
     ]
+  ],
+  "tags": [
+    "Cauchy sequences",
+    "Uniform convergence",
+    "Supremum norm",
+    "Geometric series",
+    "Absolutely convergent series",
+    "Incomplete normed spaces"
   ]
 }

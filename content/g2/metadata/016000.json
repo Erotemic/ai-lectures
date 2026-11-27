@@ -33,7 +33,7 @@
       "reason": "Decomposing a vector space into independent pieces for block calculations."
     }
   ],
-  "description": "Decomposes an operator into four maps between orthogonal subspaces and uses the block form to calculate adjoints and off-diagonal interactions.",
+  "description": "Builds block-operator matrices on orthogonal direct sums, derives their adjoints and the block conditions for invariance and reduction, and separates the diagonal and off-diagonal parts by projection pinching. Conjugation by a reflection yields the diagonal and crossing parts through an average and a difference.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,24 @@
     [
       "Mathematics",
       "Block decompositions"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Block operator matrices"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Pinching"
     ]
+  ],
+  "tags": [
+    "Orthogonal direct sums",
+    "Block operator matrices",
+    "Pinching",
+    "Off-diagonal operators",
+    "Reflections",
+    "Adjoints"
   ]
 }

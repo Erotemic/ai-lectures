@@ -33,7 +33,7 @@
       "reason": "Sequence-space examples such as ℓ² and diagonal operators."
     }
   ],
-  "description": "Characterizes compact operators through finite-rank approximation and explains how compactness changes the spectral picture.",
+  "description": "Characterizes compact bounded operators between Hilbert spaces by norm approximation with finite-rank maps, proving both directions via finite covers and orthogonal projections. Contrasts a decaying diagonal operator with identity and strongly convergent coordinate truncations, and explains norm closedness and the two-sided ideal property.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,25 @@
     [
       "Mathematics",
       "Finite-rank approximation"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Compact operators"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Operator ideals"
     ]
+  ],
+  "tags": [
+    "Finite-rank operators",
+    "Operator-norm convergence",
+    "Strong operator convergence",
+    "Total boundedness",
+    "Orthogonal projections",
+    "Compact operator ideal",
+    "Diagonal operators"
   ]
 }

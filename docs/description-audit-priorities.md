@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 97)
+
+- Inspected the next 64 previously unaudited operator-theory (g2) entries in lecture order, from 002000 through 096000 (skipping entries already fully reviewed). Completed 64 full spoken-manuscript reviews (109,007 whitespace-delimited spoken words including headings); The selected manuscripts contain 109,007 spoken words in total. Audited description, title, tags and tag paths only.
+- Revised 64 descriptions and retained 0; no title changes. Added 417 topical tags and 126 hierarchical paths, avoiding exact normalized duplicates against inherited tags. Changes distinguish local Hahn–Banach extension from the general theorem, acute from uniformly acute projection pairs, ambient from directed angle operators, fixed-shape invariance from compatible operator ideals, pairwise-gap Frobenius from ordered-gap operator-norm bounds, and generator convergence from strong resolvent and spectral projection convergence. No independent mathematical proof, source or factual verification.
+- Appended 64 scoped receipts and validated all 256 fingerprints against the updated metadata, exact preservation of all prior receipts, all manuscript fingerprints, and unchanged out-of-scope hashes. Overall description status: **1,936 full (80.7%), 6 partial (0 new non-deferred, six deferred), 457 never recorded of 2,399**. No manuscript, chronology, geography, source registry, prior receipt, or executable code changed.
+- **Queue:** Continue the 23 never-recorded g2 entries. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 96)
 
 - Completed 32 previously unaudited full spoken-manuscript reviews (71,409 whitespace-delimited spoken words including headings), covering all 26 remaining Fiction Writing entries, all four Functions and Modeling entries, and the first two outstanding operator-theory (g2) entries (000000 and 001000). Fiction Writing is now 44/44 and Functions and Modeling 4/4 fully reviewed for description. Reviewed description, title, tags and tag paths only.

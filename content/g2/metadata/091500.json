@@ -33,7 +33,7 @@
       "reason": "Convergence on each fixed input as distinct from uniform operator-norm convergence."
     }
   ],
-  "description": "Distinguishes strong resolvent convergence from stronger operator limits and studies its consequences for spectral projections.",
+  "description": "Distinguishes strong from norm-resolvent convergence using a diagonal regularization example that satisfies the former but not the latter. Explains approximation of graph-domain vectors, the strong functional-calculus and unitary-evolution consequences for self-adjoint operators, and why convergence of spectral interval projections requires absence of limiting spectral mass at the boundary.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,25 @@
     [
       "Mathematics",
       "Spectral projections"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Resolvent convergence"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Spectral projections"
     ]
+  ],
+  "tags": [
+    "Norm-resolvent convergence",
+    "Strong operator convergence",
+    "Graph convergence",
+    "Bounded continuous functional calculus",
+    "Unitary groups",
+    "Spectral boundary atoms",
+    "Spectral cutoffs"
   ]
 }

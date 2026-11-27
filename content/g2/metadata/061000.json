@@ -45,7 +45,7 @@
       "reason": "Elementary quadratic forms and associated matrices before unbounded form-domain questions."
     }
   ],
-  "description": "Transfers quadratic-form order into eigenvalue and singular-value comparisons, noting where positivity is essential and squaring can mislead.",
+  "description": "Uses the min–max principle to pass from positive Loewner order to ordered eigenvalue and singular-value inequalities, including comparisons of rectangular maps through their Gram operators. Explains why signed self-adjoint order does not suffice and demonstrates failure of squaring a positive Loewner inequality for noncommuting operators.",
   "tag_paths": [
     [
       "Mathematics",
@@ -58,6 +58,25 @@
     [
       "Mathematics",
       "Singular values"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Operator inequalities"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Min–max principles"
     ]
+  ],
+  "tags": [
+    "Loewner order",
+    "Min–max principle",
+    "Gram operators",
+    "Noncommuting operators",
+    "Positive operators",
+    "Eigenvalue monotonicity",
+    "Unitarily invariant norms"
   ]
 }

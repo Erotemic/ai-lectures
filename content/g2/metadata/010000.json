@@ -33,7 +33,7 @@
       "reason": "Complete inner-product spaces, orthogonal projections and foundational examples."
     }
   ],
-  "description": "Extends Euclidean orthogonality to complete inner-product spaces, using square-summable sequences to introduce Hilbert spaces, closed subspaces, and orthogonal complements.",
+  "description": "Introduces Hilbert spaces through square-summable sequences and proves their completeness using finite-coordinate bounds. Distinguishes coordinatewise from norm convergence, span from closed span, and completeness of an orthonormal family from completeness of the ambient space; establishes closedness of orthogonal complements and explains why they cannot distinguish a subspace from its closure.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,25 @@
     [
       "Mathematics",
       "Orthogonal complements"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Hilbert spaces"
+    ],
+    [
+      "Mathematics",
+      "Hilbert spaces",
+      "Orthogonality"
     ]
+  ],
+  "tags": [
+    "Square-summable sequences",
+    "Closed span",
+    "Coordinatewise convergence",
+    "Norm convergence",
+    "Orthonormal families",
+    "Dense subspaces",
+    "Double orthogonal complement"
   ]
 }

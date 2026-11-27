@@ -40,7 +40,7 @@
       "reason": "Orthogonal projections, matrix formulas and their connection to subspace distance."
     }
   ],
-  "description": "Builds Halmos’s canonical decomposition for two orthogonal projections, separating common, exclusive, and generic-angle parts and illustrating the resulting block matrices.",
+  "description": "Builds Halmos's two-projection decomposition by identifying four elementary intersections and their common reducing complement. Derives the finite-dimensional principal-plane description, previews rather than proves the full infinite-dimensional operator representation, and explains why generic position does not guarantee uniform angle separation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -53,6 +53,24 @@
     [
       "Mathematics",
       "Canonical decompositions"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Two projections"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Subspace geometry"
     ]
+  ],
+  "tags": [
+    "Halmos decomposition",
+    "Generic position",
+    "Defect spaces",
+    "Continuous angle spectrum",
+    "Uniform angle bounds",
+    "Reducing subspaces"
   ]
 }

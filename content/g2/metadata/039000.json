@@ -21,7 +21,7 @@
       "reason": "Exponentials of matrices and one-parameter linear evolution."
     }
   ],
-  "description": "Defines matrix exponentials by convergent power series, calculates nilpotent and diagonal examples, and connects the construction to solutions of linear differential equations.",
+  "description": "Defines matrix exponentials through norm-convergent power series, including diagonal and nilpotent examples. Derives the differential equation, group and inverse identities, distinguishes commuting from noncommuting generators, and recovers ordinary rotations and unitary flows from skew-adjoint generators.",
   "tag_paths": [
     [
       "Mathematics",
@@ -34,6 +34,24 @@
     [
       "Mathematics",
       "Matrix exponentials"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Operator exponentials"
+    ],
+    [
+      "Mathematics",
+      "Dynamical systems",
+      "Linear flows"
     ]
+  ],
+  "tags": [
+    "Matrix differential equations",
+    "Nilpotent operators",
+    "Commuting operators",
+    "One-parameter groups",
+    "Skew-adjoint operators",
+    "Rotation matrices"
   ]
 }

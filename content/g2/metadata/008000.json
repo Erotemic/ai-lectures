@@ -29,7 +29,7 @@
       "reason": "Spectrum, resolvent set and the difference between eigenvalues and spectral points."
     }
   ],
-  "description": "Defines the resolvent as the inverse of a shifted operator, calculates it for a matrix, and follows its growth and failure as the spectral parameter approaches an eigenvalue.",
+  "description": "Defines resolvents and spectra for bounded operators on complex Banach spaces, comparing a diagonal matrix with multiplication by the coordinate on continuous functions, where zero is spectral without being an eigenvalue. Derives local invertibility by a Neumann series, the resolvent identity and a spectral-radius bound, and distinguishes the exact normal-operator distance formula from general resolvent growth.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Invertibility"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Resolvents"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Spectrum"
     ]
+  ],
+  "tags": [
+    "Resolvent identity",
+    "Neumann series",
+    "Approximate eigenvectors",
+    "Multiplication operators",
+    "Normal operators",
+    "Resolvent norm",
+    "Spectral enclosure"
   ]
 }

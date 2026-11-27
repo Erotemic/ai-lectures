@@ -45,7 +45,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Extends Sylvester-equation estimates beyond bounded operators, using ordered spectral separation and convergent operator integrals to control complementary spectral components.",
+  "description": "Constructs the bounded solution of an unbounded self-adjoint Sylvester equation with ordered spectral separation by integrating a two-sided decaying semigroup. Uses weak test-vector identities to establish domain preservation and the equation, proves uniqueness and the sharp constant-one bound, and contrasts the unordered distance-gap theorem and its Fourier representation before applying the estimate to directed subspace angles.",
   "tag_paths": [
     [
       "Mathematics",
@@ -58,6 +58,25 @@
     [
       "Mathematics",
       "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Unbounded Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Norm estimates"
     ]
+  ],
+  "tags": [
+    "Ordered spectral separation",
+    "Weak operator identities",
+    "Domain preservation",
+    "Semigroup integrals",
+    "Fourier kernels",
+    "Distance gaps",
+    "Directed sine estimates"
   ]
 }

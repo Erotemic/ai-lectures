@@ -33,7 +33,7 @@
       "reason": "Closed graphs and domains of operators that are not defined everywhere."
     }
   ],
-  "description": "Explains why the domain is part of an unbounded operator, using graphs and graph limits to distinguish densely defined, closed, and closable operators.",
+  "description": "Uses an unbounded diagonal operator to distinguish dense domains from everywhere-defined bounded operators, and studies graph convergence and the graph norm. Proves the equivalence between closedness and graph-norm completeness and contrasts closable restrictions with a densely defined operator that has no closed extension.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,24 @@
     [
       "Mathematics",
       "Operator domains"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Unbounded operators"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Closed operators"
     ]
+  ],
+  "tags": [
+    "Graph norm",
+    "Closed operators",
+    "Closable operators",
+    "Densely defined operators",
+    "Weighted square summability",
+    "Graph convergence"
   ]
 }

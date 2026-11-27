@@ -37,7 +37,7 @@
       "reason": "Shifted inverses and the resolvent identity; notes use their own sign convention."
     }
   ],
-  "description": "Studies resolvents of unbounded self-adjoint operators, using coercive estimates and nonreal spectral parameters to show where inverses exist and how their norms are controlled.",
+  "description": "Derives nonreal resolvent bounds and coercive real-shift estimates for unbounded self-adjoint operators, using closed range and the adjoint kernel to prove surjectivity rather than assuming a lower bound suffices. Illustrates the estimates on a diagonal sequence operator and distinguishes the Hilbert space, form domain and operator domain in the energy-form construction.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,24 @@
     [
       "Mathematics",
       "Coercivity"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Unbounded resolvents"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Quadratic forms"
     ]
+  ],
+  "tags": [
+    "Nonreal resolvents",
+    "Closed range",
+    "Adjoint kernel",
+    "Form domains",
+    "Self-adjoint operators",
+    "Spectral bounds"
   ]
 }

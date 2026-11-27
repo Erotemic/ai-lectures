@@ -37,7 +37,7 @@
       "reason": "Strongly continuous semigroups, generators, and examples of evolution operators."
     }
   ],
-  "description": "Introduces strongly continuous one-parameter unitary groups, their infinitesimal generators, and the distinction between continuous evolution and differentiability on a generator’s domain.",
+  "description": "Constructs strongly continuous unitary groups for self-adjoint operators using diagonal and spectral-calculus models, showing that differentiability at zero recovers precisely the generator domain even when norm continuity fails. Explains Stone's theorem and its converse, the sign convention for the generator, and domain discipline when differentiating bounded unitary motions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,25 @@
     [
       "Mathematics",
       "Unitary operators"
+    ],
+    [
+      "Mathematics",
+      "Dynamical systems",
+      "Unitary groups"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Unbounded generators"
     ]
+  ],
+  "tags": [
+    "Stone's theorem",
+    "Strong continuity",
+    "Generator domains",
+    "Spectral calculus",
+    "Differentiability",
+    "Norm continuity",
+    "Self-adjoint operators"
   ]
 }

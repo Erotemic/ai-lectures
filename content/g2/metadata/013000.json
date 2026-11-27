@@ -17,7 +17,7 @@
       "reason": "Self-adjoint matrix structure, real eigenvalues and orthogonal eigenspaces."
     }
   ],
-  "description": "Distinguishes self-adjoint, normal, and unitary operators through adjoint identities, geometric examples, and the spectral consequences of symmetry and length preservation.",
+  "description": "Distinguishes self-adjoint, normal and unitary operators through reflections, rotations and a nonnormal shear-like map. Proves real eigenvalues and orthogonality of distinct eigenspaces for self-adjoint operators, characterizes normality by equality of the lengths of T x and T* x, and uses the unilateral shift to show that isometry need not imply unitarity in infinite dimensions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -30,6 +30,21 @@
     [
       "Mathematics",
       "Normal operators"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Operator classes"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Self-adjoint operators"
     ]
+  ],
+  "tags": [
+    "Unilateral shift",
+    "Polarization",
+    "Orthogonal eigenspaces"
   ]
 }

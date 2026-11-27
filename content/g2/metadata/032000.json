@@ -29,7 +29,7 @@
       "reason": "Spectral representation including operator and unbounded-operator cases."
     }
   ],
-  "description": "Builds finite functional calculus from eigenprojections and shows how a function of an operator can be defined without choosing eigenvectors one at a time.",
+  "description": "Builds coordinate-free finite functional calculus from whole-eigenspace projections, deriving algebraic, positivity and norm identities by evaluating scalar functions on the spectrum. Explains exact polynomial interpolation for finite spectra and why continuous and Borel functional calculus need additional machinery for general infinite-dimensional spectra.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,24 @@
     [
       "Mathematics",
       "Polynomial approximation"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Functional calculus"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Spectral projections"
     ]
+  ],
+  "tags": [
+    "Spectral projections",
+    "Polynomial interpolation",
+    "Indicator functions",
+    "Positivity",
+    "Borel functional calculus",
+    "Operator norm"
   ]
 }

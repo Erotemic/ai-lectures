@@ -25,7 +25,7 @@
       "reason": "Pairwise inner products, positive Gram operators, and geometric reconstruction."
     }
   ],
-  "description": "Constructs Gram matrices and Gram operators from vector families, showing how pairwise inner products encode dependence, positivity, and the geometry of measurement maps.",
+  "description": "Constructs Gram matrices as analysis after synthesis and uses their positive quadratic forms to characterize independence, kernels and rank. Shows that equal Gram matrices determine an isometry of the spans, not automatically of the whole ambient spaces; distinguishes Gram data from pairwise distances without a fixed origin.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,25 @@
     [
       "Mathematics",
       "Positivity"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Gram matrices"
+    ],
+    [
+      "Mathematics",
+      "Metric geometry",
+      "Distance geometry"
     ]
+  ],
+  "tags": [
+    "Gram rigidity",
+    "Positive definiteness",
+    "Linear dependence",
+    "Synthesis kernel",
+    "Rank",
+    "Centered configurations",
+    "Pairwise distances"
   ]
 }

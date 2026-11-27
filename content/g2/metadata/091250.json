@@ -25,7 +25,7 @@
       "reason": "Resolvent-set definitions and the spectral complement for closed operators."
     }
   ],
-  "description": "Constructs Yosida approximations from resolvents of dissipative operators, showing how bounded approximants retain stability while converging toward an unbounded generator.",
+  "description": "Constructs classical Yosida approximants of dissipative generators from shifted resolvents and a diagonal damping example. Explains the resolvent range condition, contraction estimates, strong convergence of the resolvent-based contractions, generator convergence on its domain, and contractivity of the bounded approximants' semigroups. Contrasts the symmetric self-adjoint regularization used for unitary evolution.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,24 @@
     [
       "Mathematics",
       "Yosida approximation"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Yosida approximation"
+    ],
+    [
+      "Mathematics",
+      "Dynamical systems",
+      "Contraction semigroups"
     ]
+  ],
+  "tags": [
+    "Dissipative operators",
+    "Contraction semigroups",
+    "Resolvent estimates",
+    "Range conditions",
+    "Strong convergence",
+    "Symmetric Yosida regularization"
   ]
 }

@@ -53,7 +53,7 @@
       "reason": "Relative compactness and finite-rank approximation in Hilbert spaces."
     }
   ],
-  "description": "Defines approximation numbers and singular-value sequences by optimal finite-rank errors, comparing finite and infinite dimensions.",
+  "description": "Defines approximation numbers by best errors among maps of rank strictly less than a specified index and derives their source-space minimax characterization. Proves decay characterizes compactness, identifies approximation numbers with singular values for compact Hilbert-space operators using truncation and a dimension lower bound, and gives stability under bounded compositions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -66,6 +66,25 @@
     [
       "Mathematics",
       "Approximation numbers"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Approximation numbers"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Low-rank approximation"
     ]
+  ],
+  "tags": [
+    "Low-rank approximation",
+    "Minimax principle",
+    "Compact operators",
+    "Operator norm",
+    "Singular-value sequences",
+    "Ideal property",
+    "Approximation errors"
   ]
 }

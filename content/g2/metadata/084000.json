@@ -29,7 +29,7 @@
       "reason": "Closed graphs and domains of operators that are not defined everywhere."
     }
   ],
-  "description": "Explains why an unbounded operator's domain is part of its definition and how the adjoint is determined by a bounded functional on that domain.",
+  "description": "Defines the adjoint of a densely defined operator using boundedness of its inner-product functional in the ambient norm rather than the graph norm. Computes the adjoint domain for a diagonal restriction, distinguishes symmetric, essentially self-adjoint and self-adjoint operators, and uses differential operators to explain why boundary conditions and maximal adjoint domains matter.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Adjoints"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Unbounded adjoints"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Self-adjoint operators"
     ]
+  ],
+  "tags": [
+    "Adjoint domain",
+    "Symmetric operators",
+    "Self-adjoint operators",
+    "Essential self-adjointness",
+    "Weak derivatives",
+    "Boundary conditions",
+    "Graph norm"
   ]
 }

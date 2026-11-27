@@ -45,7 +45,7 @@
       "reason": "Orthogonal projections, matrix formulas and their connection to subspace distance."
     }
   ],
-  "description": "Defines principal angles between subspaces using cross-Gram overlaps and singular values, deriving basis-independent measures of alignment from the one-dimensional case.",
+  "description": "Defines principal angles through the singular values of cross-Gram overlaps between orthonormal frames, proving basis independence and interpreting principal vectors via singular-value decomposition. Relates overlap to compressed projections and distinguishes paired angle lists from directed lists with unmatched right-angle defects for unequal dimensions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -58,6 +58,24 @@
     [
       "Mathematics",
       "Gram operators"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Principal angles"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Subspace geometry"
     ]
+  ],
+  "tags": [
+    "Cross-Gram matrices",
+    "Principal vectors",
+    "Singular-value decomposition",
+    "Projection compression",
+    "Unequal-dimensional subspaces",
+    "Defect angles"
   ]
 }

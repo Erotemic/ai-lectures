@@ -73,7 +73,7 @@
       "reason": "Geometric SVD, best low-rank approximation and the Ky Fan norms subsection."
     }
   ],
-  "description": "Derives min–max descriptions of singular values by restricting input subspaces and relates them to best low-rank approximation.",
+  "description": "Derives both source-space min–max formulas for singular values using dimension intersections and the positive modulus, with explicit conventions for zeros of rectangular maps. Applies the variational characterization to the lower bound for rank-constrained approximation, without assuming invertibility.",
   "tag_paths": [
     [
       "Mathematics",
@@ -86,6 +86,25 @@
     [
       "Mathematics",
       "Variational principles"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Singular values"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Low-rank approximation"
     ]
+  ],
+  "tags": [
+    "Min–max principle",
+    "Courant–Fischer theorem",
+    "Positive modulus",
+    "Rank constraints",
+    "Eckart–Young theorem",
+    "Null spaces",
+    "Rectangular operators"
   ]
 }

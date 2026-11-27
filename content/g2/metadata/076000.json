@@ -45,7 +45,7 @@
       "reason": "Spectral representation including operator and unbounded-operator cases."
     }
   ],
-  "description": "Introduces projection-valued measures as the spectral data of self-adjoint operators, explains strong countable additivity, and constructs scalar measures from vector inner products.",
+  "description": "Introduces projection-valued measures through spectral-set identities and strong countable additivity, contrasting strong and operator-norm convergence of finite coordinate projections. Relates scalar spectral measures to vector energy, explains spectral integration and the construction of projections from Borel indicators, and distinguishes atomic endpoints from sets of zero spectral mass.",
   "tag_paths": [
     [
       "Mathematics",
@@ -58,6 +58,25 @@
     [
       "Mathematics",
       "Projection-valued measures"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Projection-valued measures"
+    ],
+    [
+      "Mathematics",
+      "Measure theory",
+      "Spectral measures"
     ]
+  ],
+  "tags": [
+    "Strong operator convergence",
+    "Spectral integration",
+    "Borel functional calculus",
+    "Scalar spectral measures",
+    "Spectral atoms",
+    "Countable additivity",
+    "Spectral projections"
   ]
 }

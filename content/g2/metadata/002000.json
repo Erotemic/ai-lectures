@@ -29,7 +29,7 @@
       "reason": "Definitions of norms, norm convergence, and basic examples."
     }
   ],
-  "description": "Compares several norms on the same vector space, derives their associated distances, and explains why finite- and infinite-dimensional convergence behave differently.",
+  "description": "Compares the one-, two-, and maximum norms, derives norm-induced distance and the reverse triangle inequality, and proves equivalence of all norms in fixed finite dimensions using compactness. A finitely supported sequence illustrates how convergence can differ in infinite dimensions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,23 @@
     [
       "Mathematics",
       "Metric spaces"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Normed spaces"
+    ],
+    [
+      "Mathematics",
+      "Real analysis",
+      "Convergence"
     ]
+  ],
+  "tags": [
+    "Norm equivalence",
+    "Reverse triangle inequality",
+    "Norm convergence",
+    "Compactness",
+    "Finitely supported sequences"
   ]
 }

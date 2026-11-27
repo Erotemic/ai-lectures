@@ -25,7 +25,7 @@
       "reason": "Convergence on each fixed input as distinct from uniform operator-norm convergence."
     }
   ],
-  "description": "Explains the Hille–Yosida conditions characterizing contraction semigroup generators, relating resolvent bounds to stable time evolution for possibly unbounded operators.",
+  "description": "Develops strongly continuous contraction semigroups through a diagonal heat-like evolution, separating generator differentiability from everywhere-defined forward motion. Explains dissipativity, shifted-resolvent surjectivity and Hille–Yosida resolvent bounds, outlines construction through Yosida approximants, and contrasts contractive diffusion with reversible unitary groups.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,24 @@
     [
       "Mathematics",
       "Hille–Yosida theorem"
+    ],
+    [
+      "Mathematics",
+      "Dynamical systems",
+      "Contraction semigroups"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Semigroup generators"
     ]
+  ],
+  "tags": [
+    "Maximal dissipativity",
+    "Lumer–Phillips theorem",
+    "Resolvent bounds",
+    "Yosida approximation",
+    "Heat equation",
+    "Generator domains"
   ]
 }

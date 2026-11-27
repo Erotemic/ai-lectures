@@ -21,7 +21,7 @@
       "reason": "Finite-dimensional Sylvester equations, spectral separation and uniqueness."
     }
   ],
-  "description": "Solves diagonal Sylvester equations entry by entry and uses the denominators to distinguish existence, uniqueness, and stability.",
+  "description": "Solves diagonal Sylvester equations entry by entry, giving existence, uniqueness and compatibility conditions at vanishing denominators. Derives the sharp Frobenius bound for pairwise spectral separation, explains why it does not supply the same operator-norm bound, and reconstructs the solution using spectral projection blocks, with the resolvent as a scalar-right-action special case.",
   "tag_paths": [
     [
       "Mathematics",
@@ -34,6 +34,25 @@
     [
       "Mathematics",
       "Diagonalization"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Norm estimates"
     ]
+  ],
+  "tags": [
+    "Sylvester inverse",
+    "Spectral blocks",
+    "Compatibility conditions",
+    "Frobenius norm",
+    "Operator norm",
+    "Resolvents",
+    "Spectral projections"
   ]
 }

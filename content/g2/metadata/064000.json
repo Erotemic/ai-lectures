@@ -25,7 +25,7 @@
       "reason": "Finite-dimensional Sylvester equations, spectral separation and uniqueness."
     }
   ],
-  "description": "Recasts a Sylvester equation through Kronecker sums and tensor-product coordinates to characterize invertibility via spectral differences.",
+  "description": "Recasts the Sylvester equation by column-stacking vectorization and Kronecker products, deriving the transpose in the right-action factor. Uses triangularization to obtain the full multiset of left-minus-right eigenvalue differences and the disjoint-spectra invertibility criterion even for nondiagonalizable finite matrices; a nonnormal example separates invertibility from conditioning.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,25 @@
     [
       "Mathematics",
       "Tensor products"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Kronecker products"
     ]
+  ],
+  "tags": [
+    "Vectorization",
+    "Kronecker products",
+    "Triangularization",
+    "Eigenvalue differences",
+    "Algebraic multiplicity",
+    "Nonnormal operators",
+    "Conditioning"
   ]
 }

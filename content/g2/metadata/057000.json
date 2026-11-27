@@ -61,7 +61,7 @@
       "reason": "Trace-norm summability, basis-independent traces and trace-class properties."
     }
   ],
-  "description": "Constructs Schatten norms from singular values and compares operator, Frobenius, trace, and intermediate norms on concrete matrices.",
+  "description": "Constructs Schatten norms from singular-value lists, derives the Frobenius column-energy and trace formulas, and explains the triangle inequality through weak majorization. Compares operator, Frobenius and nuclear norms with rank-dependent bounds and uses a compact diagonal example to distinguish Hilbert–Schmidt from trace-class membership.",
   "tag_paths": [
     [
       "Mathematics",
@@ -74,6 +74,26 @@
     [
       "Mathematics",
       "Hilbert–Schmidt estimates"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Schatten norms"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Operator ideals"
     ]
+  ],
+  "tags": [
+    "Schatten classes",
+    "Trace norm",
+    "Nuclear norm",
+    "Frobenius norm",
+    "Weak majorization",
+    "Rank-dependent inequalities",
+    "Trace class",
+    "Compact operators"
   ]
 }

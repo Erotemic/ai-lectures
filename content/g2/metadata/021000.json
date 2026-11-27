@@ -41,7 +41,7 @@
       "reason": "Extremal eigenvalue characterizations through quadratic forms."
     }
   ],
-  "description": "Constructs the Rayleigh–Ritz compression of a large operator to a trial subspace and explains Ritz values, residuals, and the limits of a projected eigenvector.",
+  "description": "Constructs the Rayleigh–Ritz compression of a bounded self-adjoint operator and the Galerkin-orthogonal residual measuring the part of its action outside a trial subspace. Distinguishes Ritz values from exact eigenvalues, relates Ritz residuals to spectral proximity without identifying an eigenspace absent a gap, and shows why compression need not preserve products.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,26 @@
     [
       "Mathematics",
       "Rayleigh–Ritz method"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Rayleigh–Ritz method"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Residual estimates"
     ]
+  ],
+  "tags": [
+    "Rayleigh quotient",
+    "Ritz values",
+    "Trial subspaces",
+    "Residuals",
+    "Spectral proximity",
+    "Compression",
+    "Spectral gaps",
+    "Galerkin orthogonality"
   ]
 }

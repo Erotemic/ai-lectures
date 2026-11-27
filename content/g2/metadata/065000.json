@@ -25,7 +25,7 @@
       "reason": "Basic interpretations of gaps between spectral regions; definitions vary by setting."
     }
   ],
-  "description": "Uses an ordered spectral gap to obtain Sylvester estimates stronger than those supplied by pairwise spectral distance alone.",
+  "description": "Derives the dimension-free constant-one Sylvester estimate for ordered spectra of bounded self-adjoint operators by integrating a two-sided decaying exponential. Proves convergence, verifies the equation by differentiation and establishes uniqueness, distinguishing this ordered-gap mechanism from mere pairwise separation and discussing sharpness and reversed ordering.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,25 @@
     [
       "Mathematics",
       "Spectral separation"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Ordered spectral separation"
     ]
+  ],
+  "tags": [
+    "Ordered spectral gaps",
+    "Operator-valued integrals",
+    "Semigroup decay",
+    "Functional calculus",
+    "Constant-one estimates",
+    "Self-adjoint operators",
+    "Sylvester inverse"
   ]
 }

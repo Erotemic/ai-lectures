@@ -29,7 +29,7 @@
       "reason": "Initial and final spaces, the kernel-zero convention, and the polar factor."
     }
   ],
-  "description": "Compares isometries, coisometries, and partial isometries by examining both products with the adjoint, then explains the initial and final spaces of a partial isometry.",
+  "description": "Derives the adjoint identities for isometries, coisometries and partial isometries, using coordinate inclusions, coordinate deletion and unilateral shifts. Explains initial and final spaces, their closedness and orthogonal projections, and the connection to reflections and the partial-isometric factor in polar decomposition.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Partial isometries"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Partial isometries"
+    ],
+    [
+      "Mathematics",
+      "Hilbert spaces",
+      "Orthogonal projections"
     ]
+  ],
+  "tags": [
+    "Initial space",
+    "Final space",
+    "Closed range",
+    "Unilateral shift",
+    "Orthogonal projections",
+    "Polar decomposition",
+    "Reflections"
   ]
 }

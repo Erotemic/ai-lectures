@@ -40,7 +40,7 @@
       "reason": "Orthonormal columns, rotations, and change of basis in real spaces."
     }
   ],
-  "description": "Constructs the Sz.-Nagy–Kato intertwiner for close projections and uses a polar factor to obtain a unitary map between their ranges.",
+  "description": "Constructs the Sz.-Nagy–Kato intertwiner from two projections, derives its intertwining and squared-modulus identities, and uses a uniform projection gap to obtain a bounded inverse and a unitary polar factor transporting both subspaces and complements. Distinguishes this inverse-cosine formula from polar-factor existence when the gap reaches one.",
   "tag_paths": [
     [
       "Mathematics",
@@ -53,6 +53,24 @@
     [
       "Mathematics",
       "Orthogonal projections"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Direct rotations"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Polar decomposition"
     ]
+  ],
+  "tags": [
+    "Sz.-Nagy–Kato intertwiner",
+    "Polar decomposition",
+    "Positive cosine",
+    "Projection gap",
+    "Unitary transport",
+    "Neumann series"
   ]
 }

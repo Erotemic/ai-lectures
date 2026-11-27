@@ -29,7 +29,7 @@
       "reason": "Defining functions of matrices and recognizing analytic versus discontinuous functional calculus."
     }
   ],
-  "description": "Approximates unbounded generators with bounded Yosida operators and analyzes which semigroup properties survive the approximation.",
+  "description": "Constructs bounded self-adjoint approximations by hard spectral truncation and symmetric Yosida regularization, using an unbounded diagonal example. Distinguishes domain-wise convergence of the generator from strong convergence of its unitary evolution on the whole Hilbert space, and discusses spectral-gap preservation and evolution estimates.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Yosida approximation"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Yosida approximation"
+    ],
+    [
+      "Mathematics",
+      "Dynamical systems",
+      "Unitary flows"
     ]
+  ],
+  "tags": [
+    "Symmetric Yosida regularization",
+    "Spectral truncation",
+    "Self-adjoint operators",
+    "Unitary groups",
+    "Strong operator convergence",
+    "Domain convergence",
+    "Spectral gaps"
   ]
 }

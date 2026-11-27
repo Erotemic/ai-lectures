@@ -41,7 +41,7 @@
       "reason": "Initial and final spaces, the kernel-zero convention, and the polar factor."
     }
   ],
-  "description": "Derives the cosine–sine decomposition by splitting two subspaces into orthogonal paired planes, making the principal-angle structure of a block unitary transformation explicit.",
+  "description": "Derives the finite cosine–sine geometry from singular vectors of cross-Gram overlaps, constructing mutually orthogonal reducing principal planes for the two projections. Accounts separately for intersections, right-angle defects and exterior directions, and explains the balanced block form and how independent planar rotations motivate direct rotation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,24 @@
     [
       "Mathematics",
       "Canonical decompositions"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Canonical decompositions"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Subspace geometry"
     ]
+  ],
+  "tags": [
+    "Cosine–sine decomposition",
+    "Principal vectors",
+    "Principal planes",
+    "Singular-value decomposition",
+    "Defect spaces",
+    "Direct rotation"
   ]
 }

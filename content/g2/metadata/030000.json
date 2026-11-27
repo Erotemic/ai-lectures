@@ -41,7 +41,7 @@
       "reason": "Spectral representation including operator and unbounded-operator cases."
     }
   ],
-  "description": "Uses repeated eigenvalues to motivate spectral projections, then shows how a whole eigenspace can be selected independently of a particular eigenbasis.",
+  "description": "Constructs finite-dimensional spectral projections by selecting whole eigenspaces, including all directions at a repeated eigenvalue. Explains their commutation and set-operation identities, distinguishes spectral selection from arbitrary reducing subspaces, and separates the fixed-operator definition from stability under perturbations.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,22 @@
     [
       "Mathematics",
       "Spectral selection"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Spectral projections"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Functional calculus"
     ]
+  ],
+  "tags": [
+    "Repeated eigenvalues",
+    "Reducing subspaces",
+    "Commuting projections",
+    "Indicator functions"
   ]
 }

@@ -25,7 +25,7 @@
       "reason": "What it means for a subspace to be preserved under a linear map."
     }
   ],
-  "description": "Distinguishes invariant subspaces, where an operator restricts, from reducing subspaces, which prevent mixing in both directions and support block decompositions.",
+  "description": "Distinguishes invariant subspaces, reducing subspaces, restrictions and compressions by their block couplings. Proves the projection-commutation test for reduction and explains why a closed invariant subspace of a bounded self-adjoint operator reduces it, while the corresponding implication fails for arbitrary operators. Relates reduction to commutation with a reflection.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,23 @@
     [
       "Mathematics",
       "Reducing subspaces"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Invariant subspaces"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Compressions"
     ]
+  ],
+  "tags": [
+    "Operator compression",
+    "Operator restriction",
+    "Block operator matrices",
+    "Commuting projections",
+    "Reflections"
   ]
 }

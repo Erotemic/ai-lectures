@@ -37,7 +37,7 @@
       "reason": "Spectral representation including operator and unbounded-operator cases."
     }
   ],
-  "description": "Uses polarization to recover complex cross-spectral measures from positive scalar spectral measures, preparing the measure-theoretic form of the spectral theorem.",
+  "description": "Recovers complex mixed spectral measures from positive diagonal measures using polarization with a specified inner-product convention. Develops their boundedness and spectral integrals as operator matrix elements via Riesz representation, and explains the passage to bounded Borel symbols and the significance of atoms and convergence modes.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,25 @@
     [
       "Mathematics",
       "Scalar spectral measures"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Scalar spectral measures"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Borel functional calculus"
     ]
+  ],
+  "tags": [
+    "Complex spectral measures",
+    "Polarization identity",
+    "Riesz representation theorem",
+    "Spectral integrals",
+    "Borel functions",
+    "Simple functions",
+    "Spectral atoms"
   ]
 }

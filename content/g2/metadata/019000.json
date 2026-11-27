@@ -25,7 +25,7 @@
       "reason": "Pairwise inner products, positive Gram operators, and geometric reconstruction."
     }
   ],
-  "description": "Develops analysis, synthesis, and frame operators, explains how redundant vector families reconstruct signals, and relates Parseval identities to tightness and energy preservation.",
+  "description": "Develops analysis, synthesis and frame operators, contrasting redundant measurements with orthonormal projection and Parseval identities. Explains frame bounds, reconstruction and normalization by the inverse square root in finite dimensions, and why a redundant Parseval frame can reconstruct exactly without unique coefficients.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,25 @@
     [
       "Mathematics",
       "Parseval identities"
+    ],
+    [
+      "Mathematics",
+      "Frame theory",
+      "Parseval frames"
+    ],
+    [
+      "Mathematics",
+      "Frame theory",
+      "Frame bounds"
     ]
+  ],
+  "tags": [
+    "Frame bounds",
+    "Tight frames",
+    "Parseval frames",
+    "Bessel's inequality",
+    "Inverse square root",
+    "Redundancy",
+    "Closed span"
   ]
 }

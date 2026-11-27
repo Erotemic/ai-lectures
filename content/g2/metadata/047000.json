@@ -29,7 +29,7 @@
       "reason": "Principal angles defined using subspace vectors and singular values of overlaps."
     }
   ],
-  "description": "Introduces acute subspace pairs and quantitative transversality, showing when a subspace can be represented as a bounded graph over another and how angle conditions control inversion.",
+  "description": "Distinguishes absence of crossed right-angle defects from a uniform projection gap strictly below one. Derives bounded invertibility and graph representation under the uniform condition, including a tangent bound on the graph slope, and constructs an infinite-dimensional example with no exact defects but cosines tending to zero.",
   "tag_paths": [
     [
       "Mathematics",
@@ -42,6 +42,25 @@
     [
       "Mathematics",
       "Transversality"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Transversality"
+    ],
+    [
+      "Mathematics",
+      "Hilbert spaces",
+      "Graph subspaces"
     ]
+  ],
+  "tags": [
+    "Uniform acuteness",
+    "Crossed defects",
+    "Projection gap",
+    "Bounded inverse",
+    "Graph subspaces",
+    "Tangent bounds",
+    "Closed range"
   ]
 }

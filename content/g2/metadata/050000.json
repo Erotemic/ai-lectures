@@ -33,7 +33,7 @@
       "reason": "Principal angles defined using subspace vectors and singular values of overlaps."
     }
   ],
-  "description": "Handles right-angle components where an acute-angle formula fails, matching defect spaces and completing the remaining transporter.",
+  "description": "Separates crossed right-angle defects from the regular polar factor and proves that a matching isometry between the two defect spaces is necessary and sufficient for a direct-rotation completion. Explains nonuniqueness of the matching, an infinite-dimensional obstruction despite ordinary unitary equivalence, and finite defect dimensions for compact projection differences.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,25 @@
     [
       "Mathematics",
       "Defect matching"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Direct rotations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Defect matching"
     ]
+  ],
+  "tags": [
+    "Crossed defects",
+    "Polar decomposition",
+    "Unitary completion",
+    "Right-angle rotations",
+    "Compact projection differences",
+    "Bilateral shift",
+    "Nonuniqueness"
   ]
 }

@@ -17,7 +17,7 @@
       "reason": "Exponentials of matrices and one-parameter linear evolution."
     }
   ],
-  "description": "Constructs trigonometric functions of operators and checks how familiar scalar identities translate to commuting operator expressions.",
+  "description": "Constructs operator sine and cosine by power series and spectral calculus, deriving identities for commuting expressions and distinguishing operator composition from entrywise operations. Explains principal inverse-trigonometric branches and spectral-range restrictions, including the support on which a quarter-turn generator squares to minus the identity.",
   "tag_paths": [
     [
       "Mathematics",
@@ -30,6 +30,20 @@
     [
       "Mathematics",
       "Operator trigonometry"
+    ],
+    [
+      "Mathematics",
+      "Functional calculus",
+      "Operator trigonometry"
     ]
+  ],
+  "tags": [
+    "Operator sine",
+    "Operator cosine",
+    "Power series",
+    "Inverse trigonometric functions",
+    "Principal branches",
+    "Spectral range",
+    "Rotation generators"
   ]
 }

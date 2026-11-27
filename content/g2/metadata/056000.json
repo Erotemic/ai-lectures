@@ -33,7 +33,7 @@
       "reason": "Weak majorization and the interpretation of sorted prefix-sum comparisons."
     }
   ],
-  "description": "Explains majorization through finite transfers of mass and uses convexity to compare sums under stronger and weaker notions of concentration.",
+  "description": "Derives majorization descent by finite equalizing transfers and shows how convex permutation-invariant functions decrease under ordinary majorization. Extends the mechanism to weak majorization using sign symmetry and coordinate shrinkage, explaining the hypotheses behind Ky Fan dominance and why nonconvex or label-dependent measurements are excluded.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,25 @@
     [
       "Mathematics",
       "Majorization"
+    ],
+    [
+      "Mathematics",
+      "Convex geometry",
+      "Majorization"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Unitarily invariant norms"
     ]
+  ],
+  "tags": [
+    "T-transforms",
+    "Symmetric convex functions",
+    "Weak majorization",
+    "Ky Fan dominance",
+    "Sign symmetry",
+    "Convex gauges",
+    "Quasi-norms"
   ]
 }

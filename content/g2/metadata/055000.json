@@ -41,7 +41,7 @@
       "reason": "Weak majorization and the interpretation of sorted prefix-sum comparisons."
     }
   ],
-  "description": "Defines majorization and weak majorization through sorted partial sums, and shows how these inequalities control weighted sums and comparisons of singular-value lists.",
+  "description": "Defines ordinary and weak majorization by sorted prefix sums and derives comparisons for decreasing weights by summation by parts, distinguishing the equal-total case. Discusses T-transforms, Ky Fan sums, zero padding and the limits of coordinatewise comparisons for singular-value lists.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,25 @@
     [
       "Mathematics",
       "Norm inequalities"
+    ],
+    [
+      "Mathematics",
+      "Convex geometry",
+      "Majorization"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Ky Fan inequalities"
     ]
+  ],
+  "tags": [
+    "Weak majorization",
+    "Ky Fan sums",
+    "Summation by parts",
+    "T-transforms",
+    "Zero padding",
+    "Weighted sums",
+    "Symmetric gauges"
   ]
 }

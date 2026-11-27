@@ -21,7 +21,7 @@
       "reason": "Finite-dimensional Sylvester equations, spectral separation and uniqueness."
     }
   ],
-  "description": "Introduces the Sylvester equation by generalizing scalar division to two-sided operator multiplication, exposing the role of spectral separation.",
+  "description": "Introduces the Sylvester equation as a linear map on rectangular operators, identifying left-minus-right spectral differences in separate input and output eigenbases. Explains disjoint finite spectra, shared-eigenvalue obstructions and free components, and the difference between a sharp entrywise Frobenius estimate and ordered-gap operator-norm arguments.",
   "tag_paths": [
     [
       "Mathematics",
@@ -34,6 +34,25 @@
     [
       "Mathematics",
       "Operator equations"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Spectral gaps"
     ]
+  ],
+  "tags": [
+    "Sylvester operator",
+    "Spectral differences",
+    "Matrix units",
+    "Spectral separation",
+    "Frobenius norm",
+    "Ordered spectral gaps",
+    "Rectangular operators"
   ]
 }

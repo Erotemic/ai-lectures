@@ -37,7 +37,7 @@
       "reason": "How scalar functions become operator functions; distinguish continuous calculus from the Borel indicator construction."
     }
   ],
-  "description": "Builds cyclic subspaces and multiplication-operator models to explain how abstract spectral data can be represented by functions.",
+  "description": "Constructs a cyclic reducing subspace and identifies it isometrically with L2 of a vector's scalar spectral measure, intertwining the operator with multiplication by the spectral coordinate. Assembles orthogonal cyclic summands, explains spectral multiplicity and the atomic, absolutely continuous and singular continuous cases, and distinguishes dominated strong convergence from operator-norm convergence.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,24 @@
     [
       "Mathematics",
       "Cyclic representations"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Cyclic representations"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Multiplication models"
     ]
+  ],
+  "tags": [
+    "Cyclic vectors",
+    "Scalar spectral measures",
+    "L2 spaces",
+    "Spectral multiplicity",
+    "Orthogonal direct sums",
+    "Continuous spectrum"
   ]
 }

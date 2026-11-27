@@ -37,7 +37,7 @@
       "reason": "Polar factors, positive modulus, and rectangular matrix examples; compare full-unitary extensions with the canonical kernel-zero partial isometry."
     }
   ],
-  "description": "Derives positive cosine and sine operators from the geometry of two subspaces, including their relation to projections and principal angles.",
+  "description": "Constructs positive ambient sine and cosine operators from the squared difference of two orthogonal projections and directed operators from compressed projection Gram operators. Derives commutation and Pythagorean identities, distinguishes ambient from directed multiplicities and defects, and uses functional calculus to define the angle operator without requiring discrete principal-angle eigenvectors.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,25 @@
     [
       "Mathematics",
       "Positivity"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Angle operators"
+    ],
+    [
+      "Mathematics",
+      "Hilbert spaces",
+      "Orthogonal projections"
     ]
+  ],
+  "tags": [
+    "Angle operators",
+    "Projection difference",
+    "Positive square roots",
+    "Directed angles",
+    "Ambient angles",
+    "Functional calculus",
+    "Defect spaces"
   ]
 }

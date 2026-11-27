@@ -33,7 +33,7 @@
       "reason": "Schatten and unitarily invariant norms for finite matrices."
     }
   ],
-  "description": "Explains how isometric embeddings and zero padding affect rectangular matrices, proving which singular values and unitarily invariant norms stay unchanged under enlargement.",
+  "description": "Derives preservation of positive singular values under isometric output embeddings and zero-extended inputs using Gram operators and singular-vector decompositions. Distinguishes fixed-shape unitary invariance from cross-space norm compatibility and explains why compression of a nonzero direction differs from zero padding.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,25 @@
     [
       "Mathematics",
       "Unitarily invariant norms"
+    ],
+    [
+      "Mathematics",
+      "Matrix analysis",
+      "Rectangular operators"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Operator ideals"
     ]
+  ],
+  "tags": [
+    "Zero padding",
+    "Isometric embeddings",
+    "Gram operators",
+    "Singular values",
+    "Ideal property",
+    "Operator compression",
+    "Rectangular invariance"
   ]
 }

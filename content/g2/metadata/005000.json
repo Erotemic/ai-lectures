@@ -33,7 +33,7 @@
       "reason": "Bounded linear maps and their equivalence with continuity."
     }
   ],
-  "description": "Explains why bounded operators on a Banach space form a complete normed algebra, with operator composition, Neumann-series inverses, and stability under small perturbations.",
+  "description": "Proves completeness of the bounded-operator algebra on a Banach space and uses its submultiplicative norm to construct Neumann-series inverses with quantitative remainder and inverse-norm bounds. Explains stability of invertibility under small perturbations and why the norm-smallness test is sufficient but not necessary.",
   "tag_paths": [
     [
       "Mathematics",
@@ -46,6 +46,24 @@
     [
       "Mathematics",
       "Banach algebras"
+    ],
+    [
+      "Mathematics",
+      "Functional analysis",
+      "Banach algebras"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Invertibility"
     ]
+  ],
+  "tags": [
+    "Neumann series",
+    "Submultiplicativity",
+    "Operator norm",
+    "Inverse norm bounds",
+    "Nilpotent operators",
+    "Perturbation of inverses"
   ]
 }

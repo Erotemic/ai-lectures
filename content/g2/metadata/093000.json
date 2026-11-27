@@ -37,7 +37,7 @@
       "reason": "Closed graphs and domains of operators that are not defined everywhere."
     }
   ],
-  "description": "Revisits Sylvester identities with explicit domains and cutoffs, keeping unbounded products and limiting operations mathematically justified.",
+  "description": "Derives domain-aware Sylvester identities by explicitly requiring X to map the domain of B into the domain of A, with a diagonal example and spectral-subspace application. Explains why zero-filled spectral cutoffs may destroy an ordered gap, how filled truncations preserve it, and how uniform bounds pass through strong convergence.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,24 @@
     [
       "Mathematics",
       "Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Operator equations",
+      "Unbounded Sylvester equations"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Spectral cutoffs"
     ]
+  ],
+  "tags": [
+    "Domain mapping",
+    "Filled truncations",
+    "Ordered spectral gaps",
+    "Reducing domains",
+    "Strong convergence",
+    "Uniform bounds"
   ]
 }

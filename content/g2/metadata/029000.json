@@ -37,7 +37,7 @@
       "reason": "Read the Hermitian eigenvalue-perturbation corollary based on ordered eigenvalues, separate from the number-theory usage."
     }
   ],
-  "description": "Uses quadratic-form ordering and the min–max principle to derive eigenvalue monotonicity and perturbation bounds without trying to pair individual eigenvectors.",
+  "description": "Derives Weyl monotonicity and the operator-norm bound for corresponding ordered eigenvalues of self-adjoint matrices via min–max, then proves an additive eigenvalue inequality by intersecting trailing spectral subspaces. Distinguishes eigenvalue stability from eigenvector and spectral-subspace stability.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,6 +50,26 @@
     [
       "Mathematics",
       "Positivity"
+    ],
+    [
+      "Mathematics",
+      "Spectral theory",
+      "Eigenvalue inequalities"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Loewner order"
     ]
+  ],
+  "tags": [
+    "Loewner order",
+    "Min–max principle",
+    "Weyl monotonicity",
+    "Ordered eigenvalues",
+    "Rayleigh quotient",
+    "Weyl inequalities",
+    "eigenvalues of sums",
+    "quadratic-form order"
   ]
 }
