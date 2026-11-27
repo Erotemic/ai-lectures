@@ -70,6 +70,13 @@ Each event is append-only in `reviews/registry/description-audits-<track>.jsonl`
 
 The initial eleven-lecture scoped batch covered descriptions, title alignment, and relevant taxonomy fields, with a chronology/geography check for Ky Fan. It did **not** review learning prerequisites, source support, external historical facts, or formal proof correctness. Earlier description-only full-manuscript records remain description-only. These audits should not block importing or playing lectures.
 
+## Audit progress (27 November 2026, batch 86)
+
+- Completed seven first-time full spoken-manuscript reviews in Literary Classics Before 1900 (001000, 008000, 016000, 024000, 030000, 038000, 048000; 43,769 whitespace-delimited manuscript words including headings). The longer consolidated manuscripts were selected as a coherent opening block rather than attempting 32 shorter or targeted checks.
+- Refined 6 descriptions and retained 1; added 330 topical tags, 61 hierarchical paths and 28 place labels. No tags removed or titles changed. Expanded Hamlet's early witnesses and excluded testimony, Don Quixote's inset stories and Avellaneda continuation, Dante's moral geography and comparative criticism, King Lear's Quarto/Folio and stage reception, and Flatland's dimensional constructions and social satire.
+- Appended seven scoped receipts (35 fingerprints) covering description, title, tags, tag paths and geography. Overall: 1,698 full, six deferred partial, 695 never recorded of 2,399 lectures. Pre-1900 Literature: 24 full, 119 never recorded. No manuscripts, chronology records, source registries, prerequisites or prior receipts changed. Independent factual and source verification outside scope. Places are narrated settings or source context, not verified historical itineraries. The invented afterlife and Flatland settings were not assigned real-world coordinates.
+- **Queue:** Continue Pre-1900 Literature from Macbeth (050000), then Othello, Pride and Prejudice and Frankenstein. Defer the expanded Journey to the West sequence in this track as well as the six World History partials until the very end of the audit.
+
 ## Audit progress (27 November 2026, batch 85)
 
 - Completed the final 15 first-time full spoken-manuscript reviews in Literature Survey (001000, 002000, 003000, 006000, 007000, 009000, 011000, 178000–185000; 48,201 whitespace-delimited spoken words). All 183 Literature Survey lectures now have current full-manuscript description reviews.
