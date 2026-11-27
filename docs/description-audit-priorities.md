@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 96)
+
+- Completed 32 previously unaudited full spoken-manuscript reviews (71,409 whitespace-delimited spoken words including headings), covering all 26 remaining Fiction Writing entries, all four Functions and Modeling entries, and the first two outstanding operator-theory (g2) entries (000000 and 001000). Fiction Writing is now 44/44 and Functions and Modeling 4/4 fully reviewed for description. Reviewed description, title, tags and tag paths only.
+- Revised 26 descriptions and retained 6; no title changes. Added 454 topical tags and 96 hierarchical paths, avoiding exact case-insensitive duplicates against inherited lecture/track indexing. Fiction Writing previews now represent named critical works, craft exercises, the distinct traditions of futurisms, narrative knowledge and authority, institutional publishing history, workshop methods, the fictional nature of the 1912 archive, and state-based computational authorship. Mathematics previews now represent scaling, inverse functions, fitting and validation caveats, signal sampling, the introductory spectral perturbation proof and course roadmap, and the distinction between coordinate matrices and intrinsic linear maps.
+- Appended 32 scoped receipts and validated all 128 scoped fingerprints and full-review states, unchanged manuscript fingerprints across the inventory, all untouched scope fingerprints, and append-only preservation of earlier receipts. Overall description status: **1,872 full (78.0%), six partial (deferred), 521 never recorded of 2,399**. No prior receipt, manuscript, source registry, chronology, geography, or executable code changed. Independent source, factual and mathematical proof verification remains outside scope.
+- **Queue:** Continue operator theory (g2) or other non-deferred tracks by priority. Journey to the West and the six existing World History partials remain deferred. Literature/history chronology reviews remain a separate workstream.
+
 ## Audit progress (27 November 2026, batch 95)
 
 - Completed 32 previously unaudited full spoken-manuscript reviews (66,757 whitespace-delimited spoken words including headings), covering the remaining 21 Earth Systems entries (024000–044000) and 11 Fiction Writing entries (001000–011000). Earth Systems is now 45/45 fully reviewed for description. Reviewed description, title, tags and tag paths only.

@@ -211,7 +211,7 @@
       }
     ]
   },
-  "description": "Introduces how eigenvalues and invariant subspaces respond to perturbations, and why changes of basis, gaps, and geometric angles matter to later spectral estimates.",
+  "description": "Introduces Davis–Kahan spectral-subspace perturbation theory through a two-by-two matrix, eigenvalue crossings and isolated spectral clusters. Derives the finite-dimensional Weyl bound, explains residual and Sylvester-equation mechanisms for angle estimates, and previews the four angle families, operator-theoretic foundations, direct-rotation optimality and its unsquared displacement counterexample, and applications to approximate modes.",
   "tag_paths": [
     [
       "Mathematics",
@@ -224,6 +224,41 @@
     [
       "Mathematics",
       "Perturbation theory"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Spectral theory"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Perturbation theory"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Subspace geometry"
     ]
+  ],
+  "tags": [
+    "Davis–Kahan theorem",
+    "Weyl perturbation bound",
+    "Min–max principle",
+    "Eigenvalue crossings",
+    "Spectral clusters",
+    "Principal angles",
+    "Orthogonal projections",
+    "Sylvester equation",
+    "Ordered spectral separation",
+    "Sine and tangent angle bounds",
+    "Double-angle bounds",
+    "Graph subspaces",
+    "Unitarily invariant norms",
+    "Functional calculus",
+    "Direct rotation",
+    "Displacement optimality",
+    "Rayleigh–Ritz method",
+    "Free-beam problem"
   ]
 }

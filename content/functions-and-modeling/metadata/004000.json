@@ -8,7 +8,20 @@
     "Least squares",
     "Regression",
     "Extrapolation",
-    "Model validation"
+    "Model validation",
+    "Polynomial interpolation",
+    "Residuals",
+    "Training error",
+    "Overfitting",
+    "Residual plots",
+    "Heteroscedasticity",
+    "Holdout evaluation",
+    "Time-ordered validation",
+    "Autocorrelation",
+    "Model misspecification",
+    "Prediction uncertainty",
+    "Confounding",
+    "Causal inference"
   ],
   "tag_paths": [
     [
@@ -25,6 +38,21 @@
       "Mathematics",
       "Functions and modeling",
       "Least squares"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Model fitting"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Model validation"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Prediction and uncertainty"
     ]
   ],
   "related_resources": [
@@ -83,5 +111,5 @@
       "evidence_detail": "The claim and any example are explained or computed in the manuscript, with standard definitions and theorems linked in source records."
     }
   ],
-  "description": "Distinguishes interpolation from prediction, comparing polynomial fits and model choices to show why finitely many observations do not determine a unique law."
+  "description": "Distinguishes interpolation from regression and prediction through a three-point dataset, comparing exact polynomial interpolation with least-squares fitting. Explores extrapolation, overfitting, residual diagnostics, holdout evaluation, temporal splitting, model uncertainty and why predictive association does not by itself establish causation."
 }

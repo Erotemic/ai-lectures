@@ -7,7 +7,19 @@
     "Radian measure",
     "Sinusoids",
     "Frequency",
-    "Aliasing"
+    "Aliasing",
+    "Unit circle",
+    "Angular frequency",
+    "Phase shift",
+    "Periodicity",
+    "Trigonometric identities",
+    "Rotation composition",
+    "Superposition",
+    "Fourier analysis",
+    "Small-angle approximation",
+    "Simple harmonic motion",
+    "Uniform sampling",
+    "Anti-aliasing filters"
   ],
   "tag_paths": [
     [
@@ -24,6 +36,21 @@
       "Mathematics",
       "Functions and modeling",
       "Sinusoids"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Trigonometric functions"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Periodic signals"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Sampling and aliasing"
     ]
   ],
   "related_resources": [
@@ -82,5 +109,5 @@
       "evidence_detail": "The claim and any example are explained or computed in the manuscript, with standard definitions and theorems linked in source records."
     }
   ],
-  "description": "Derives sine and cosine from circular motion, then uses amplitude, frequency, phase, and periodicity to model oscillations and signals."
+  "description": "Develops sine and cosine as coordinates of rotation, then uses amplitude, angular frequency, phase and periodicity to model oscillations. Connects trigonometric identities to geometry and composition of rotations, introduces superposition and Fourier analysis, and demonstrates sampling ambiguity and aliasing with two indistinguishable sampled sine waves."
 }

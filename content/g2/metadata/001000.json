@@ -25,7 +25,7 @@
       "reason": "Linearity, kernels, coordinate matrices, and how an abstract map is represented."
     }
   ],
-  "description": "Explains why a linear map is independent of its coordinate matrix, derives change of basis, and identifies properties that survive a new choice of coordinates.",
+  "description": "Explains why a linear map is independent of its coordinate matrix, deriving change-of-basis formulas for endomorphisms and maps between different spaces. Uses a nonorthogonal basis to distinguish matrix symmetry from intrinsic self-adjointness, and examines kernel, range, rank, nullity, eigenvalues and composition as coordinate-independent structure.",
   "tag_paths": [
     [
       "Mathematics",
@@ -38,6 +38,35 @@
     [
       "Mathematics",
       "Linear maps"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Linear maps"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Coordinate invariance"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Change of basis"
     ]
+  ],
+  "tags": [
+    "Basis representation",
+    "Similarity transformation",
+    "Nonorthogonal bases",
+    "Endomorphisms",
+    "Kernel",
+    "Range",
+    "Rank",
+    "Nullity",
+    "Eigenvalues",
+    "Self-adjointness",
+    "Coordinate inner products",
+    "Composition of linear maps"
   ]
 }

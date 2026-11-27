@@ -7,7 +7,19 @@
     "Domains and ranges",
     "Function composition",
     "Power laws",
-    "Dimensional analysis"
+    "Dimensional analysis",
+    "Codomain",
+    "Inverse functions",
+    "Injectivity",
+    "Piecewise functions",
+    "Ceiling function",
+    "Scaling laws",
+    "Geometric similarity",
+    "Asymptotic scale",
+    "Dimensionless ratios",
+    "Log-log plots",
+    "Pendulum scaling",
+    "Model regimes"
   ],
   "tag_paths": [
     [
@@ -24,6 +36,21 @@
       "Mathematics",
       "Functions and modeling",
       "Function composition"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Functions and inverses"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Scaling laws"
+    ],
+    [
+      "Mathematics",
+      "Functions and modeling",
+      "Dimensional reasoning"
     ]
   ],
   "related_resources": [
@@ -77,5 +104,5 @@
       "evidence_detail": "The claim and any example are explained or computed in the manuscript, with standard definitions and theorems linked in source records."
     }
   ],
-  "description": "Builds mathematical functions from real-world rules, checking domains, units, scaling, and dimensional consistency before interpreting a formula as a model."
+  "description": "Builds functions from real-world rules, distinguishing domains, codomains, ranges, composition, inverses and piecewise definitions. Uses geometric scaling and power laws to examine additive versus multiplicative change, dimensional consistency, asymptotic scale, logarithmic plots and the conditions under which a model ceases to apply."
 }
