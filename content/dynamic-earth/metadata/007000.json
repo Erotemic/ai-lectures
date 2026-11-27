@@ -11,7 +11,14 @@
     "Seismic intensity",
     "Site amplification",
     "Tsunami physics",
-    "Earthquake early warning"
+    "Earthquake early warning",
+    "P–S arrival time",
+    "First-motion polarity",
+    "Rupture directivity",
+    "Sedimentary basins",
+    "Seismic resonance",
+    "Seafloor displacement",
+    "Seismic hazard"
   ],
   "tag_paths": [
     [
@@ -19,6 +26,18 @@
       "Earth science",
       "Geology",
       "Seismology And Hazards"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Earthquake ground motion"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Tsunami hazards"
     ]
   ],
   "related_resources": [
@@ -96,5 +115,5 @@
       ]
     }
   },
-  "description": "Connects seismic-wave observations to shaking and tsunami generation, showing what a seismogram can and cannot reveal about rupture."
+  "description": "Connects seismic arrival times and first-motion patterns to earthquake location and fault geometry, distinguishing source magnitude from local shaking intensity. Explains site amplification, rupture directivity, tsunami generation and propagation, and the limits of early warning and probabilistic hazard maps."
 }

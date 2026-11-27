@@ -12,7 +12,16 @@
     "Sampling bias",
     "Assay quality control",
     "Grade-tonnage models",
-    "Geological inverse problem"
+    "Geological inverse problem",
+    "Core recovery",
+    "Weighted average grade",
+    "Block modeling",
+    "Spatial correlation",
+    "Resource confidence",
+    "Mineral resources and reserves",
+    "Stripping ratio",
+    "Mineral processing",
+    "Mine dewatering"
   ],
   "tag_paths": [
     [
@@ -20,6 +29,12 @@
       "Earth science",
       "Geology",
       "Geological Exploration And Resources"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Geological inverse problems"
     ]
   ],
   "related_resources": [
@@ -58,5 +73,5 @@
     ]
   },
   "places": [],
-  "description": "Shows how cores, samples, and geological models are combined to infer an unseen ore body, including what a single drill hole cannot establish."
+  "description": "Shows how mapping, geochemistry, geophysics, and drill cores test competing models of a hidden ore body. Explains assay quality control, weighted grades, block models, spatial uncertainty, and the distinction between resources and reserves, then connects deposit geometry and mineralogy to processing, mining, and environmental constraints."
 }

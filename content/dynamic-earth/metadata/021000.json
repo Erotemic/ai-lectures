@@ -12,7 +12,14 @@
     "Sand boils",
     "Seismic site effects",
     "Site investigation",
-    "Niigata earthquake"
+    "Niigata earthquake",
+    "Liquefaction susceptibility",
+    "Differential settlement",
+    "Cyclic softening",
+    "Cone penetration testing",
+    "Standard penetration testing",
+    "Shear-wave velocity",
+    "Ground improvement"
   ],
   "tag_paths": [
     [
@@ -20,6 +27,18 @@
       "Earth science",
       "Geology",
       "Earthquake ground failure"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Earthquake-induced soil failure"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Geotechnical site characterization"
     ]
   ],
   "related_resources": [
@@ -78,5 +97,5 @@
       ]
     }
   },
-  "description": "Explains how saturated sediments can lose strength during earthquake shaking and why liquefaction damages ground and foundations."
+  "description": "Explains how repeated shaking raises pore pressure and reduces effective stress in susceptible saturated sediments, producing settlement, lateral spreading, and other ground failures. Uses the Niigata earthquake to distinguish liquefaction from shaking amplification, and discusses site investigation and engineering mitigation."
 }

@@ -11,7 +11,13 @@
     "Asthenosphere",
     "Rheology",
     "Mantle heat",
-    "Geodynamics"
+    "Geodynamics",
+    "Mantle viscosity",
+    "Planetary cooling",
+    "Mantle traction",
+    "Seismic tomography",
+    "Back-arc extension",
+    "Force balance"
   ],
   "tag_paths": [
     [
@@ -19,6 +25,18 @@
       "Earth science",
       "Geology",
       "Plate Forces And Rheology"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Mantle rheology"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Plate driving forces"
     ]
   ],
   "related_resources": [
@@ -78,5 +96,5 @@
       "Which observations would constrain a proposed model of plate-driving forces, and which remain model-dependent?"
     ]
   },
-  "description": "Explains plate motion through gravity-driven forces and mantle dynamics rather than treating the mantle as a simple conveyor belt."
+  "description": "Explains plate motion as a coupled system of gravity-driven slab pull, ridge-related forces, mantle flow, and resistance to deformation. Connects planetary heat and cooling to solid-rock rheology, then considers how geodesy and seismic imaging constrain competing force balances."
 }

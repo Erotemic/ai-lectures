@@ -12,7 +12,15 @@
     "Folds",
     "Faults",
     "Strike and dip",
-    "Geological cross section"
+    "Geological cross section",
+    "Original horizontality",
+    "Stratigraphic facing",
+    "Disconformity",
+    "Nonconformity",
+    "Dike intrusion",
+    "Anticlines and synclines",
+    "Fault reactivation",
+    "Fossil correlation"
   ],
   "tag_paths": [
     [
@@ -20,6 +28,18 @@
       "Earth science",
       "Geology",
       "Relative Time And Structure"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Structural geology"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Geology",
+      "Relative geological chronology"
     ]
   ],
   "related_resources": [
@@ -84,5 +104,5 @@
       ]
     }
   },
-  "description": "Uses superposition, cross-cutting relations, and unconformities to reconstruct geological sequences without assigning numerical ages."
+  "description": "Uses superposition, cross-cutting relations, and unconformities to reconstruct relative geological time, from Hutton’s Siccar Point to worked outcrop examples. Explains how facing indicators, folds, fault repetitions, and strike and dip constrain competing geological maps and cross sections, with fossils and numerical ages providing additional tests."
 }
