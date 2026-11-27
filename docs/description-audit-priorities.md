@@ -2,6 +2,14 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 99)
+
+- Upgraded 39 batch 98 targeted receipts to complete spoken-manuscript reviews (114,300 whitespace-delimited words including headings): g3: 26 full; gpt-soapbox: 13 full. Audited description, title, tags and tag paths. Prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.
+- Revised 21 descriptions and retained 18; added 321 topical tags and 90 hierarchical paths. No title changes. Clarified theorem hypotheses, angle and transport conventions, the historical and experimental examples, and distinctions among evidential, rhetorical and ethical claims. No independent source, mathematical proof or factual verification.
+- Separate manuscript-review flags (not manuscript changes): g3 020700's closing summary conflates realification with complexification and overgeneralizes the doubling of Ky Fan sums; g3 014000's tangent-norm equality needs a separate check of its norm hypotheses.
+- Appended 39 full scoped receipts and validated all 156 fingerprints, preserved all prior ledger bytes, all manuscript fingerprints and untouched scope hashes. Overall description status: **2,000 full (83.4%), 6 partial (0 non-deferred, six deferred), 393 never recorded of 2,399**. No chronology, geography, manuscript, source registry, prior receipt or executable code changed.
+- **Queue:** Continue the never-recorded GPT Soapbox and subsequent tracks by priority. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 98)
 
 - Selected the next 64 never-recorded entries: all 23 remaining g2 lectures, 26 g3 lectures, two game-theory lectures and 13 GPT Soapbox essays. Review depth by track: g2: 23 full, 0 targeted; g3: 0 full, 26 targeted; game-theory: 2 full, 0 targeted; gpt-soapbox: 0 full, 13 targeted. Completed 25 full spoken-manuscript reviews (55,466 whitespace-delimited words including headings); 39 targeted passage reviews still require complete readings. The selected manuscripts contain 169,766 words in total; this is the selection size, not a claim to have read the entire selection. Audited description, title, tags and tag paths.

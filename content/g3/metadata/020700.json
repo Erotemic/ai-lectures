@@ -39,7 +39,7 @@
       "reason": "Functional calculus, usually developed over the complex numbers, which the real theorems reach through complexification."
     }
   ],
-  "description": "Explains norm-, domain- and gap-preserving real Hilbert-space complexification and the transfer of Ky Fan inequalities. Contrasts universal real operator estimates with optimization over different scalar-field transporter classes, using the complex phase construction and its four-dimensional realification as counterexamples to unsquared direct-rotation optimality.",
+  "description": "Explains singular-value-, domain- and gap-preserving complexification of real operators and transfer of Ky Fan inequalities. Distinguishes complexification from realification, which doubles singular-value multiplicities, and contrasts universal operator estimates with optimization over different transporter classes. Uses a complex phase, its four-dimensional realification, and unequal-angle pairing costs to explain the real trace-norm matching problem.",
   "tag_paths": [
     [
       "Mathematics",
@@ -62,6 +62,16 @@
       "Mathematics",
       "Optimization",
       "Subspace transport"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Realification"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Trace-norm transport"
     ]
   ],
   "tags": [
@@ -70,6 +80,12 @@
     "Domain preservation",
     "Complex phase",
     "Trace-norm transport",
-    "Proposition 4.4 counterexample"
+    "Proposition 4.4 counterexample",
+    "Singular-value multiplicity",
+    "Phase-modified transport",
+    "Complex trace-norm minimum",
+    "Real orthogonal transport",
+    "Unequal-angle coupling",
+    "Weighted matching"
   ]
 }

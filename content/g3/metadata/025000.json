@@ -50,7 +50,7 @@
       "reason": "The minimal distortion problem for unitary transports and its Q-norm solution."
     }
   ],
-  "description": "States the minimum trace-displacement theorem for equal-dimensional real subspaces, with unrestricted orthogonal transporters. Explains the planar rotation-versus-reflection singleton cost, the paired principal-angle cost, the weighted matching formulation and the distinction between constructing a transporter for each matching and proving that no larger coupled block can improve it.",
+  "description": "States the unrestricted minimum trace-displacement theorem for equal-dimensional subspaces in finite-dimensional real space. Derives the rotation-or-reflection singleton costs and paired principal-angle costs, converts their minimization to maximum-weight general-graph matching, and works a six-dimensional example. Distinguishes constructing attaining block transporters from proving that larger coupled blocks cannot improve the optimum.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,16 @@
       "Mathematics",
       "Combinatorics",
       "Weighted matching"
+    ],
+    [
+      "Mathematics",
+      "Combinatorics",
+      "Maximum-weight matching"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Block costs"
     ]
   ],
   "tags": [
@@ -82,6 +92,14 @@
     "Pair cost",
     "Weighted matching",
     "Principal angles",
-    "Attaining transporter"
+    "Attaining transporter",
+    "General graph matching",
+    "Blossom algorithm",
+    "Edmonds matching",
+    "Finite-dimensional real spaces",
+    "Reflection threshold",
+    "Complex lower bound",
+    "Matching savings",
+    "Right angles"
   ]
 }

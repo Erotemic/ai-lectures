@@ -81,7 +81,7 @@
       "reason": "Lecture notes on Ritz values, residuals, and residual-based eigenvalue error bounds in numerical linear algebra."
     }
   ],
-  "description": "Develops the domain-aware residual for isometric trial frames and splits it into internal mismatch and complementary leakage. Shows how the Rayleigh–Ritz compression removes the internal component, compares perturbation and Ritz residuals, and distinguishes eigenvalue proximity from identification of a spectral subspace using a forty-degree example and Weyl's inequality.",
+  "description": "Develops the domain-aware residual for isometric trial frames and splits it into internal mismatch and complementary leakage. Shows how Rayleigh–Ritz compression minimizes residual norms, compares perturbation and Ritz residuals in a planar example and the free beam, and explains why each residual must be paired with its own gap. Discusses residual eigenvalue bounds and Weyl's inequality, distinguishing eigenvalue proximity from spectral-subspace identification.",
   "tag_paths": [
     [
       "Mathematics",
@@ -104,6 +104,16 @@
       "Mathematics",
       "Spectral perturbation",
       "Residual bounds"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Ritz values"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Eigenvalue bounds"
     ]
   ],
   "tags": [
@@ -113,6 +123,13 @@
     "Residual decomposition",
     "Weyl inequality",
     "Domain mapping",
-    "Spectral identification"
+    "Spectral identification",
+    "Rayleigh quotient",
+    "Ritz values",
+    "Courant–Fischer principle",
+    "Residual eigenvalue bounds",
+    "Free beam",
+    "Eigenvalue matching",
+    "Spectral separation"
   ]
 }

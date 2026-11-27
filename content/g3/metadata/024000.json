@@ -81,7 +81,7 @@
       "reason": "Trace and Frobenius norms as Schatten norms, ranking the two transports differently."
     }
   ],
-  "description": "Examines the printed Proposition 4.4 and a four-dimensional real equal-angle counterexample with fixed and double-rotation planes, contrasting the trace and operator norms. Identifies the invalid principal-plane restriction inequality in the original proof, explains why the squared Gram-operator argument survives, and introduces the corrected matching question.",
+  "description": "Constructs a real four-dimensional equal-angle counterexample to Proposition 4.4 at every positive acute angle. Computes the trace-norm advantage, contrasts operator-norm optimality, and shows that the competitor attains the universal projection-difference lower bound. Identifies the invalid principal-plane restriction inequality, explains why squared-displacement optimality survives, and relates the example to complex realification and the matching theorem.",
   "tag_paths": [
     [
       "Mathematics",
@@ -104,6 +104,16 @@
       "Mathematics",
       "Optimization",
       "Trace-norm transport"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Commutator inequalities"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Trace-norm lower bounds"
     ]
   ],
   "tags": [
@@ -114,6 +124,14 @@
     "Principal planes",
     "Restriction inequality",
     "Squared displacement",
-    "Matching theorem"
+    "Matching theorem",
+    "Projection-difference lower bound",
+    "Commutator identity",
+    "Global trace-norm minimizer",
+    "Ky Fan restriction inequality",
+    "Overlapping output ranges",
+    "Complex realification",
+    "Minimal dimension",
+    "Q-norms"
   ]
 }

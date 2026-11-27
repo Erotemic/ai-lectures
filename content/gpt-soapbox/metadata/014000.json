@@ -88,7 +88,17 @@
     "Flag-day migration",
     "Protocol translation",
     "Kilogram redefinition",
-    "Technical consensus"
+    "Technical consensus",
+    "International Prototype of the Kilogram",
+    "Silicon crystal mass realization",
+    "Pete Resnick",
+    "RFC 7282",
+    "Transition cost distribution",
+    "Version negotiation",
+    "Reference implementations",
+    "Compatibility testing",
+    "Calibration traceability",
+    "Security-driven deprecation"
   ],
   "tag_paths": [
     [
@@ -185,6 +195,21 @@
       "Computing",
       "Networking",
       "Protocol transition"
+    ],
+    [
+      "Engineering",
+      "Systems engineering",
+      "Migration cost distribution"
+    ],
+    [
+      "Computing",
+      "Software engineering",
+      "Compatibility and deprecation"
+    ],
+    [
+      "Metrology",
+      "SI units",
+      "Continuity of unit realization"
     ]
   ],
   "related_resources": [
@@ -413,5 +438,5 @@
       "Describe concrete design choices that make future changes less disruptive."
     ]
   },
-  "description": "Uses Sweden's coordinated change of traffic direction to compare flag-day and staged migrations, including IPv6 coexistence and kilogram redefinition. Examines backward compatibility, dual-stack and translation approaches, responsible end-of-support, stable interface boundaries and the distinction between technical coordination and political consent."
+  "description": "Uses Sweden's coordinated traffic-direction switch, staged IPv6 deployment and the kilogram redefinition to compare three different forms of standards migration. Examines coexistence, compatibility costs, continuity of numerical meaning, responsible end-of-support and minimal stable interfaces, while distinguishing technical consensus from political consent and asking who bears the transition costs."
 }

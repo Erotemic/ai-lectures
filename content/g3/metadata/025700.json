@@ -18,7 +18,7 @@
       "reason": "Schatten p-norms between 1 and 2, used to smooth the trace norm before passing to the limit."
     }
   ],
-  "description": "Completes the real matching proof by optimizing smoothed one-angle and two-angle displacement costs, separating determinant classes, then combining independent singleton and paired blocks. Establishes both directions of the matching equality and passes to the trace-norm limit using the finite matching set and compact feasible transporters.",
+  "description": "Completes the real trace-norm matching proof by optimizing smoothed one-angle and two-angle costs over determinant classes. Describes the phase parameter between the half-difference and half-sum of the angles, the rotation and reflection alternatives, and both directions of the smoothed matching equality. Passes to the trace norm by uniform convergence and finiteness of the matching set, where the optimal pair endpoint concentrates motion in one plane.",
   "tag_paths": [
     [
       "Mathematics",
@@ -41,6 +41,16 @@
       "Mathematics",
       "Combinatorics",
       "Weighted matching"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Uniform limits of minima"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Two-angle block costs"
     ]
   ],
   "tags": [
@@ -50,6 +60,14 @@
     "Determinant classes",
     "Trace-norm limit",
     "Weighted matching",
-    "Attaining transporter"
+    "Attaining transporter",
+    "Uniform convergence",
+    "Schatten power limit",
+    "Reciprocal characteristic polynomial",
+    "Half-sum and half-difference",
+    "Eigenphase parameterization",
+    "Zero-angle labels",
+    "Compact feasible set",
+    "Pair endpoint"
   ]
 }

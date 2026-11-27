@@ -83,7 +83,7 @@
       "reason": "Research-level survey of cosine, sine, and tangent formulas for principal angles via projectors and frames; useful after the lecture."
     }
   ],
-  "description": "Develops principal angles from successive extremal directions and the cross-Gram SVD, constructing orthogonal principal coordinates and the associated sine and cosine compressions. Distinguishes common and right-angle directions, unequal dimensions and ambient projector distance, relates the construction to the CS decomposition, and explains the limitations of finite principal lists in Hilbert space.",
+  "description": "Develops principal angles from Jordan's successive extremal directions and the cross-Gram SVD, constructing orthogonal principal coordinates and the associated sine and cosine compressions. Distinguishes common and right-angle directions, unequal dimensions and ambient projector distance, relates the geometry to the CS decomposition and canonical correlation analysis, and discusses accurate small-angle computation and the limitations of finite principal lists in Hilbert space.",
   "tag_paths": [
     [
       "Mathematics",
@@ -106,6 +106,16 @@
       "Mathematics",
       "Matrix analysis",
       "Cosine–sine decomposition"
+    ],
+    [
+      "Mathematics",
+      "Numerical linear algebra",
+      "Principal angle computation"
+    ],
+    [
+      "Statistics",
+      "Multivariate analysis",
+      "Canonical correlation analysis"
     ]
   ],
   "tags": [
@@ -115,6 +125,13 @@
     "Directed sine",
     "Projection difference",
     "Unequal-dimensional subspaces",
-    "Infinite-dimensional angles"
+    "Infinite-dimensional angles",
+    "Canonical correlation analysis",
+    "Camille Jordan",
+    "Björck–Golub methods",
+    "Small-angle accuracy",
+    "Orthogonal projections",
+    "Principal planes",
+    "Nonattained extrema"
   ]
 }

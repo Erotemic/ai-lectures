@@ -69,7 +69,7 @@
       "reason": "Ritz residuals and tangent-type error bounds in eigensolver practice."
     }
   ],
-  "description": "Presents the ordered-gap Ritz tangent theorem through the direct-rotation crossing blocks and principal-vector residual estimate that excludes right angles. Distinguishes directed and full tangent comparisons, both order orientations, the required Rayleigh–Ritz condition and an interval-versus-exterior example where the sine bound holds but the tangent claim fails.",
+  "description": "Presents the ordered-gap Rayleigh–Ritz tangent theorem using direct-rotation crossing blocks and a principal-vector estimate that excludes right angles. Gives planar equality, a two-sided-gap counterexample, the refined free-beam bound and the extension beyond compact crossing blocks. Distinguishes the directed residual conclusion from the full-angle perturbation conclusion, including the latter's infinite-dimensional equal-defect qualification.",
   "tag_paths": [
     [
       "Mathematics",
@@ -92,6 +92,16 @@
       "Mathematics",
       "Operator theory",
       "Graph subspaces"
+    ],
+    [
+      "Mathematics",
+      "Spectral perturbation",
+      "Ritz tangent theorem"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Defect spaces"
     ]
   ],
   "tags": [
@@ -101,6 +111,13 @@
     "Principal vectors",
     "Right-angle exclusion",
     "Directed tangent",
-    "Interval-gap counterexample"
+    "Interval-gap counterexample",
+    "Davis–Kahan Theorem 6.3",
+    "Equal-defect hypothesis",
+    "Pinching",
+    "Ky Fan sums",
+    "Finite-rank compression",
+    "Free beam",
+    "Noncompact angle data"
   ]
 }

@@ -67,7 +67,7 @@
       "reason": "Spectral integrals for unbounded functions and domains defined by finite second moments."
     }
   ],
-  "description": "Introduces unbounded self-adjoint operators through the free-beam differential operator, sequence-space multiplication and spectral calculus. Distinguishes operator domains, spectral location and ordered form gaps; explains the domain mapping and bounded-extension requirements for residuals and reducing blocks, including cases with two unbounded coefficients.",
+  "description": "Introduces unbounded self-adjoint operators through the free-beam differential operator, sequence-space multiplication and the Hellinger–Toeplitz theorem. Explains self-adjoint domains via spectral second moments, bounded spectral cutoffs and ordered form gaps. Develops the domain mapping and bounded-extension requirements for residuals and reducing blocks, including the case of two unbounded coefficients.",
   "tag_paths": [
     [
       "Mathematics",
@@ -90,6 +90,16 @@
       "Mathematics",
       "Differential equations",
       "Beam operators"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Hellinger–Toeplitz theorem"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Spectral cutoffs"
     ]
   ],
   "tags": [
@@ -99,6 +109,13 @@
     "Self-adjoint domains",
     "Spectral theorem",
     "Quadratic-form ordering",
-    "Bounded residual"
+    "Bounded residual",
+    "Hellinger–Toeplitz theorem",
+    "Closed graph theorem",
+    "Spectral second moment",
+    "Spectral cutoffs",
+    "Symmetric versus self-adjoint operators",
+    "Bounded perturbations",
+    "Rigid beam modes"
   ]
 }

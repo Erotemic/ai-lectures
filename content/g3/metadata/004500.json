@@ -84,7 +84,7 @@
       "reason": "Background for the multiplicity-function invariant; the Hahn-Hellinger multiplicity theory goes beyond this article."
     }
   ],
-  "description": "Constructs the four elementary intersection spaces and the generic Halmos two-projection block form via polar decomposition. Gives the relative-position classification by elementary dimensions and generic cosine data, distinguishing crossed-defect compatibility, finite equal ranks and compact-angle spectral lists from the separate choice of a transporter.",
+  "description": "Constructs the four elementary intersection spaces and the generic Halmos two-projection block form via polar decomposition. Classifies pairs by elementary dimensions and unitary equivalence of generic cosine operators, including spectral multiplicity and the compact-angle case. Uses a bilateral-shift example to distinguish equal subspace and complement dimensions from equal crossed-defect dimensions and the existence of a direct rotation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -107,6 +107,16 @@
       "Mathematics",
       "Operator theory",
       "Subspace classification"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Spectral multiplicity"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Defect spaces"
     ]
   ],
   "tags": [
@@ -116,6 +126,12 @@
     "Polar decomposition",
     "Crossed defects",
     "Compact-angle pairs",
-    "Unitary equivalence"
+    "Unitary equivalence",
+    "Hahn–Hellinger theorem",
+    "Spectral multiplicity",
+    "Bilateral shift",
+    "Defect dimensions",
+    "Positive contractions",
+    "Halmos two-subspace theorem"
   ]
 }

@@ -18,7 +18,7 @@
       "reason": "Complex structures on real spaces; on each gradient level the spectral gradient defines one."
     }
   ],
-  "description": "Develops the structural half of the real trace-norm matching proof via a smoothed displacement cost on the compact feasible set. Uses first-order stationarity to constrain the skew gradient, analyzes its nonzero spectral blocks through complex projection structure and its kernel through reflection geometry, and obtains invariant blocks carrying at most two principal angles.",
+  "description": "Develops the structural half of the real trace-norm matching proof by minimizing the differentiable sum of p-th powers of displacement singular values for 1 < p < 2. Derives first-order stationarity along feasible orthogonal curves, forcing the source reflection to anticommute with the skew gradient. Analyzes nonzero gradient levels through complex structures and two eigenphases, and the kernel through reflection geometry, to obtain invariant blocks carrying at most two principal angles.",
   "tag_paths": [
     [
       "Mathematics",
@@ -41,6 +41,16 @@
       "Mathematics",
       "Combinatorics",
       "Weighted matching"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "First-order stationarity"
+    ],
+    [
+      "Mathematics",
+      "Operator theory",
+      "Invariant block decompositions"
     ]
   ],
   "tags": [
@@ -50,6 +60,14 @@
     "Skew gradient",
     "Invariant block decomposition",
     "Orthogonal transport",
-    "Principal angle pairing"
+    "Principal angle pairing",
+    "Schatten power smoothing",
+    "Feasible variation",
+    "Source reflection",
+    "Anticommutation",
+    "Complex structure",
+    "Spectral gradient levels",
+    "Two eigenphases",
+    "Halmos decomposition"
   ]
 }

@@ -15,7 +15,16 @@
     "Fabricated citations",
     "Evidence receipts",
     "Assumptions",
-    "Model limitations"
+    "Model limitations",
+    "TruthfulQA",
+    "NIST generative AI risk profile",
+    "Epistemic receipts",
+    "Decorative precision",
+    "Forecast calibration",
+    "Value judgments",
+    "Underspecified requests",
+    "User agency",
+    "Selective prediction"
   ],
   "tag_paths": [
     [
@@ -44,6 +53,17 @@
       "Philosophy",
       "Epistemology",
       "Evidence"
+    ],
+    [
+      "Computing",
+      "Artificial intelligence",
+      "Language models",
+      "Truthfulness evaluation"
+    ],
+    [
+      "Philosophy",
+      "Epistemology",
+      "Provenance"
     ]
   ],
   "related_resources": [
@@ -109,5 +129,5 @@
       "Explain why an unvalidated single-number confidence score does not establish calibrated reliability."
     ]
   },
-  "description": "Argues for useful, specific admissions of uncertainty rather than fabricated confidence or blanket disclaimers. Distinguishes kinds of missing knowledge, confabulation and uncalibrated confidence, and proposes checkable receipts describing sources, assumptions and actions without pretending to reveal hidden reasoning."
+  "description": "Argues for useful, specific admissions of uncertainty rather than fabricated confidence or blanket disclaimers. Distinguishes unchecked facts, uncertain outcomes, disputed values and underspecified requests, discussing TruthfulQA, confabulation and calibration. Proposes checkable epistemic receipts for sources, assumptions, calculations and observable actions, without pretending to disclose hidden reasoning or making uncertainty an excuse for inaction."
 }
