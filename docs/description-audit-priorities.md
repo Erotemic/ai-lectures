@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 100)
+
+- Selected 64 previously unaudited entries (gpt-soapbox: 5 full, 0 targeted; information-theory: 4 full, 0 targeted; lie-groups-representation-theory: 3 full, 0 targeted; linear-algebra: 0 full, 15 targeted; logic-types: 0 full, 2 targeted; mathematical-proof: 0 full, 2 targeted; multivariable-calculus: 0 full, 21 targeted; music-theory: 0 full, 12 targeted). Completed 12 full spoken-manuscript reviews (30,766 whitespace-delimited words including headings) and 52 targeted passage reviews. The selected manuscripts contain 149,473 words; this is the selection size, not a claim of complete reading. Audited description, title, tags and tag paths only.
+- Revised 35 descriptions and retained 29; added 426 topical tags and 102 hierarchical paths, avoiding exact normalized duplicates with inherited indexing. No title changes. Clarified the historical evidence in the Soapbox essays, proof criteria and theorem hypotheses, exact versus numerical linear algebra, optimization and sensitivity assumptions, and musical composition exercises, modal harmony, and interlocking rhythm. No independent factual, source, mathematical proof or musical-performance verification.
+- Appended 64 scoped receipts and validated all 256 scoped fingerprints, prior ledger bytes, manuscript fingerprints and all untouched scope hashes. Overall description status: **2,012 full (83.9%), 58 partial (52 new non-deferred, six deferred), 329 never recorded of 2,399**. No manuscript, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Complete the 52 new partial reviews before clearing their description scopes; then continue the next never-recorded entries in priority order. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 99)
 
 - Upgraded 39 batch 98 targeted receipts to complete spoken-manuscript reviews (114,300 whitespace-delimited words including headings): g3: 26 full; gpt-soapbox: 13 full. Audited description, title, tags and tag paths. Prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.

@@ -8,7 +8,10 @@
     "Mutual information",
     "Data processing inequality",
     "Channel capacity",
-    "Error-correcting codes"
+    "Error-correcting codes",
+    "Joint entropy",
+    "Binary symmetric channel",
+    "Markov chains"
   ],
   "tag_paths": [
     [
@@ -25,6 +28,12 @@
       "Mathematics",
       "Information theory",
       "Data processing inequality"
+    ],
+    [
+      "Mathematics",
+      "Information theory",
+      "Channel coding",
+      "Channel capacity"
     ]
   ],
   "related_resources": [
@@ -87,5 +96,5 @@
       "evidence_detail": "The claim and any example are explained or computed in the manuscript, with standard definitions and theorems linked in source records."
     }
   ],
-  "description": "Measures how much a noisy signal reveals with conditional entropy and mutual information, then studies data processing and the capacity of a binary communication channel."
+  "description": "Uses a noisy coin signal to develop joint and conditional entropy, mutual information and data processing, then turns to reliable coding over a binary symmetric channel and the meaning of its capacity."
 }

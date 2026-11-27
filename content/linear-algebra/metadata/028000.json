@@ -9,7 +9,13 @@
     "QR factorization",
     "Statistical inference",
     "Regression",
-    "Conditioning"
+    "Conditioning",
+    "Design matrix",
+    "Weighted least squares",
+    "Parameter covariance",
+    "Gaussian noise",
+    "Ridge regularization",
+    "Identifiability"
   ],
   "tag_paths": [
     [
@@ -26,6 +32,18 @@
       "Mathematics",
       "Linear algebra",
       "Normal equations"
+    ],
+    [
+      "Mathematics",
+      "Statistics",
+      "Regression",
+      "Weighted least squares"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Least squares",
+      "Regularization"
     ]
   ],
   "related_resources": [
@@ -116,5 +134,5 @@
     "integration_model": "GPT-6 (Codex; weights/config variant unknown)",
     "scope": "Recover supplied source and metadata; preserve spoken prose. Remap colliding playback IDs and citation records without replacing existing lectures."
   },
-  "description": "Fits one dataset in three connected ways—as orthogonal projection, numerical optimization, and statistical estimation—while separating residual size, conditioning, and predictive uncertainty."
+  "description": "Fits the same small dataset through orthogonal projection, quadratic optimization and statistical estimation. Distinguishes QR from normal equations, explains covariance under explicit noise assumptions and weighted least squares, and separates numerical stability from regularization and inferential uncertainty."
 }

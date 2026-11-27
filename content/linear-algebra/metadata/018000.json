@@ -40,7 +40,7 @@
       "Can you explain how polynomials in A commute with A?"
     ]
   },
-  "description": "Constructs polynomial spectral projectors via coprime factors, then uses them to decompose a linear map into primary invariant subspaces.",
+  "description": "Constructs commuting polynomial projectors from coprime factors of a split minimal polynomial, using interpolation and the polynomial Chinese remainder theorem. Distinguishes algebraic from orthogonal projection and explains how nilpotent blocks lead to derivative conditions in finite matrix functional calculus.",
   "tag_paths": [
     [
       "Mathematics",
@@ -56,6 +56,20 @@
       "Mathematics",
       "Linear algebra",
       "Spectral projections"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Polynomial functional calculus",
+      "Primary projectors"
     ]
+  ],
+  "tags": [
+    "Chinese remainder theorem",
+    "Lagrange interpolation",
+    "Algebraic projections",
+    "Minimal polynomial",
+    "Nilpotent operators",
+    "Splitting field"
   ]
 }

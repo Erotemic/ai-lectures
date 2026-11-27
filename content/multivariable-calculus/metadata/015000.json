@@ -166,7 +166,7 @@
       "Can you use the chain rule to express the derivative of f along a path as gradient f dotted with the path velocity, then integrate a scalar rate by endpoint subtraction?"
     ]
   },
-  "description": "Builds line and surface integrals with orientations and boundary terms, preparing the geometric meaning of the classical integral theorems.",
+  "description": "Develops scalar and vector line integrals, Green's theorem, surface area and oriented flux, then works through Stokes' and divergence theorems and their common boundary-cancellation mechanism. Distinguishes local curl from global path independence and connects these calculations to differential forms.",
   "tag_paths": [
     [
       "Mathematics",
@@ -182,6 +182,28 @@
       "Mathematics",
       "Multivariable calculus",
       "Vector calculus"
+    ],
+    [
+      "Mathematics",
+      "Multivariable calculus",
+      "Vector calculus",
+      "Integral theorems"
+    ],
+    [
+      "Mathematics",
+      "Differential geometry",
+      "Oriented integration"
     ]
+  ],
+  "tags": [
+    "Arc length",
+    "Line integrals",
+    "Circulation",
+    "Flux",
+    "Green's theorem",
+    "Divergence theorem",
+    "Surface integrals",
+    "Orientation",
+    "Conservative fields"
   ]
 }

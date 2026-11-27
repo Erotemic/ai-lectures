@@ -148,7 +148,7 @@
       "Can you explain why a bounded nondecreasing real sequence converges by using the supremum of its values?"
     ]
   },
-  "description": "Builds first epsilon-style limit proofs and compactness arguments from explicit quantifiers, using examples to show how a correct proof chooses its hypotheses.",
+  "description": "Builds epsilon proofs for sequences and function limits, including uniqueness, nonconvergence and the quantifier distinction between continuity and uniform continuity. Uses open covers and convergent subsequences to explain compactness, continuous images and extremum attainment.",
   "tag_paths": [
     [
       "Mathematics",
@@ -163,6 +163,26 @@
       "Mathematics",
       "Mathematical reasoning",
       "Compactness"
+    ],
+    [
+      "Mathematics",
+      "Real analysis",
+      "Limits"
+    ],
+    [
+      "Mathematics",
+      "Topology",
+      "Compactness"
     ]
+  ],
+  "tags": [
+    "Epsilon-N proofs",
+    "Epsilon-delta proofs",
+    "Quantifier order",
+    "Uniform continuity",
+    "Open covers",
+    "Sequential compactness",
+    "Bolzano–Weierstrass theorem",
+    "Extreme value theorem"
   ]
 }

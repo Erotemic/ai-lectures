@@ -32,7 +32,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains inductive types through constructors and eliminators, then develops recursion, structural induction, and termination proofs using data shaped by its own definitions.",
+  "description": "Develops natural numbers, lists and inductive evidence from constructors, recursion and dependent elimination, with worked addition and list-associativity proofs. Distinguishes definitional computation from proved equality and discusses indexed families, positivity and termination.",
   "tag_paths": [
     [
       "Mathematics",
@@ -48,6 +48,27 @@
       "Mathematics",
       "Mathematical logic",
       "Structural induction"
+    ],
+    [
+      "Mathematics",
+      "Type theory",
+      "Inductive types",
+      "Elimination principles"
+    ],
+    [
+      "Mathematics",
+      "Mathematical reasoning",
+      "Structural induction"
     ]
+  ],
+  "tags": [
+    "Constructors",
+    "Eliminators",
+    "Definitional equality",
+    "Propositional equality",
+    "Indexed families",
+    "Inductive propositions",
+    "List concatenation",
+    "Well-founded recursion"
   ]
 }

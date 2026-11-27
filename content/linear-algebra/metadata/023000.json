@@ -60,7 +60,7 @@
       "Can you explain why solving the exact least-squares problem may amplify measurement error?"
     ]
   },
-  "description": "Interprets singular values as geometric stretching, constructs the pseudoinverse, and uses least squares to explain stable and unstable notions of numerical rank.",
+  "description": "Uses singular-value decomposition and the minimum-norm least-squares solution to distinguish exact rank from noise-dependent numerical rank. Compares truncated pseudoinversion and quadratic regularization, relates singular-value perturbations to rank decisions, and explains why exact pseudoinversion can amplify noise.",
   "tag_paths": [
     [
       "Mathematics",
@@ -76,6 +76,25 @@
       "Mathematics",
       "Linear algebra",
       "Pseudoinverse"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Least squares",
+      "Minimum-norm solutions"
+    ],
+    [
+      "Mathematics",
+      "Inverse problems",
+      "Spectral regularization"
     ]
+  ],
+  "tags": [
+    "Singular-value decomposition",
+    "Minimum-norm solutions",
+    "Truncated SVD",
+    "Tikhonov regularization",
+    "Perturbation bounds",
+    "Bidiagonalization"
   ]
 }

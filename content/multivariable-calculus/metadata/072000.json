@@ -9,7 +9,13 @@
     "Covariance",
     "Sensitivity",
     "Nonlinear remainder",
-    "Error budgets"
+    "Error budgets",
+    "Jacobian",
+    "Correlated errors",
+    "Nonlinear bias",
+    "Parameter covariance",
+    "Linear approximation",
+    "Singular values"
   ],
   "tag_paths": [
     [
@@ -26,6 +32,12 @@
       "Mathematics",
       "Multivariable calculus",
       "Covariance"
+    ],
+    [
+      "Mathematics",
+      "Statistics",
+      "Error propagation",
+      "Nonlinear uncertainty"
     ]
   ],
   "related_resources": [

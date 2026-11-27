@@ -52,7 +52,7 @@
       "Derive the r factor in polar coordinates and identify the one-to-one chart restriction."
     ]
   },
-  "description": "Derives the Jacobian change-of-variables factor by comparing integration orders and coordinate systems, with triangle integrals, determinants, and polar coordinates as worked examples.",
+  "description": "Compares two integration orders on a triangular region, then derives the absolute Jacobian determinant as local area or volume scaling. Works through polar, cylindrical and spherical coordinates, accounting for orientation, overlap, seams and the transformed region.",
   "tag_paths": [
     [
       "Mathematics",
@@ -68,6 +68,20 @@
       "Mathematics",
       "Multivariable calculus",
       "Jacobian determinant"
+    ],
+    [
+      "Mathematics",
+      "Multivariable calculus",
+      "Multiple integrals",
+      "Change of variables"
     ]
+  ],
+  "tags": [
+    "Cylindrical coordinates",
+    "Area scaling",
+    "Volume scaling",
+    "Orientation",
+    "Coordinate multiplicity",
+    "Fubini theorem"
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "006000",
   "transcript": "006000-roots-weights-and-the-triangle-of-su-three.md",
-  "description": "Computes the A2 root system of sl-three, Weyl permutations, fundamental weights, highest-weight dimensions and the 3-tensor-3 decomposition.",
+  "description": "Computes the A2 root system of sl(3), distinguishing roots from weights, and uses Weyl reflections, fundamental dominant weights and highest-weight dimension formulas to describe SU(3) representations. Splits the tensor square of the defining representation into symmetric and exterior squares, with general classification results stated rather than proved.",
   "tags": [
     "SU(3)",
     "sl(3)",
@@ -10,7 +10,13 @@
     "Weyl group",
     "Fundamental weights",
     "Highest-weight classification",
-    "Tensor representations"
+    "Tensor representations",
+    "Cartan subalgebra",
+    "Adjoint representation",
+    "Dominant chamber",
+    "Simple roots",
+    "Symmetric square",
+    "Exterior square"
   ],
   "tag_paths": [
     [
@@ -22,6 +28,17 @@
       "Mathematics",
       "Representation theory",
       "Su3 Roots Weights"
+    ],
+    [
+      "Mathematics",
+      "Lie theory",
+      "Root systems",
+      "A2"
+    ],
+    [
+      "Mathematics",
+      "Representation theory",
+      "Highest weights"
     ]
   ],
   "related_resources": [

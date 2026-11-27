@@ -60,7 +60,7 @@
       "Can you distinguish a robust data loss from a prior preference for particular parameters?"
     ]
   },
-  "description": "Separates measurement weighting, Tikhonov regularization, and algorithmic damping, then explores robust losses and validation when inverse-problem parameters are weakly identified.",
+  "description": "Separates measurement weighting, structured Tikhonov regularization and algorithmic damping. Uses singular-value filters, conditional Gaussian-prior interpretations, robust losses and iteratively reweighted least squares to explain how fitting and validation depend on measurement and modeling assumptions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -76,6 +76,26 @@
       "Mathematics",
       "Multivariable calculus",
       "Inverse problems"
+    ],
+    [
+      "Mathematics",
+      "Inverse problems",
+      "Regularization"
+    ],
+    [
+      "Mathematics",
+      "Statistics",
+      "Robust estimation"
     ]
+  ],
+  "tags": [
+    "Covariance weighting",
+    "Tikhonov regularization",
+    "Singular-value filters",
+    "Gaussian priors",
+    "Maximum a posteriori estimation",
+    "Iteratively reweighted least squares",
+    "Outliers",
+    "Model validation"
   ]
 }

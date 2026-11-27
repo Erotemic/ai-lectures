@@ -40,7 +40,7 @@
       "What does it mean for a matrix N to have N squared equal to zero?"
     ]
   },
-  "description": "Explains why ordinary eigenvectors can be insufficient and constructs Jordan chains to recover the structure of a defective linear transformation.",
+  "description": "Constructs Jordan chains and generalized eigenspaces using growing kernels and multiplicities. Explains what the Jordan form theorem asserts, how block sizes govern powers and continuous evolution, and why exact Jordan structure is sensitive to numerical perturbation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -56,6 +56,26 @@
       "Mathematics",
       "Linear algebra",
       "Nilpotent operators"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Jordan form",
+      "Block sizes"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Numerical spectral theory"
     ]
+  ],
+  "tags": [
+    "Kernel filtration",
+    "Algebraic multiplicity",
+    "Geometric multiplicity",
+    "Minimal polynomial",
+    "Matrix powers",
+    "Transient growth",
+    "Numerical sensitivity"
   ]
 }

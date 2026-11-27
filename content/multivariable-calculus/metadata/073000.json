@@ -9,7 +9,13 @@
     "Backpropagation",
     "Adjoints",
     "Implicit differentiation",
-    "Sensitivity"
+    "Sensitivity",
+    "Computational graphs",
+    "Forward-mode differentiation",
+    "Vector–Jacobian products",
+    "Implicit state equations",
+    "Transposed linear systems",
+    "Nondifferentiable branches"
   ],
   "tag_paths": [
     [
@@ -26,6 +32,16 @@
       "Mathematics",
       "Multivariable calculus",
       "Reverse mode"
+    ],
+    [
+      "Mathematics",
+      "Automatic differentiation",
+      "Reverse mode"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Adjoint sensitivity"
     ]
   ],
   "related_resources": [

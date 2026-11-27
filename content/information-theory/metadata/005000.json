@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "005000",
   "transcript": "005000-how-reliable-messages-cross-a-noisy-channel.md",
-  "description": "Develops a random-codebook achievability proof for the binary symmetric channel and Fano/data-processing converse, with careful error criteria.",
+  "description": "Develops random-codebook achievability for the binary symmetric channel using typical noise patterns and confusion bounds, then uses Fano's inequality and data processing for the converse. Separates code existence from efficient construction and specifies the error criteria.",
   "tags": [
     "Information theory",
     "Channel coding theorem",
@@ -10,7 +10,11 @@
     "Binary symmetric channel",
     "Fano inequality",
     "Channel capacity",
-    "Typical decoding"
+    "Typical decoding",
+    "Typical noise sets",
+    "Hamming balls",
+    "Average error probability",
+    "Converse bounds"
   ],
   "tag_paths": [
     [
@@ -23,6 +27,12 @@
       "Mathematics",
       "Probability",
       "Random coding"
+    ],
+    [
+      "Mathematics",
+      "Information theory",
+      "Channel coding",
+      "Converse"
     ]
   ],
   "related_resources": [

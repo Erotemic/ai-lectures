@@ -2,14 +2,20 @@
   "schema_version": 1,
   "lecture_id": "003000",
   "transcript": "003000-a-sphere-as-a-space-of-symmetries.md",
-  "description": "Models the sphere as SO(3)/SO(2), computes orbit-stabilizer tangent dimensions, and derives the adjoint and isotropy representations.",
+  "description": "Models the sphere as SO(3)/SO(2), derives its tangent space from the orbit map and stabilizer algebra, and connects conjugation to adjoint and isotropy representations. Explains invariant metrics and compares the SO(3) description with its SU(2) double cover.",
   "tags": [
     "Lie group actions",
     "Homogeneous spaces",
     "Orbit-stabilizer",
     "SO(3)/SO(2)",
     "Adjoint representation",
-    "Invariant metric"
+    "Invariant metric",
+    "Stabilizer subgroup",
+    "Tangent space",
+    "Isotropy representation",
+    "Conjugation",
+    "SU(2) double cover",
+    "Grassmannian"
   ],
   "tag_paths": [
     [
@@ -21,6 +27,16 @@
       "Mathematics",
       "Representation theory",
       "Actions Homogeneous Spaces"
+    ],
+    [
+      "Mathematics",
+      "Lie theory",
+      "Homogeneous spaces"
+    ],
+    [
+      "Mathematics",
+      "Differential geometry",
+      "Invariant metrics"
     ]
   ],
   "related_resources": [

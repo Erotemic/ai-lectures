@@ -52,7 +52,7 @@
       "Can you solve an upper-triangular three-by-three system by backward substitution?"
     ]
   },
-  "description": "Derives LU factorization with pivoting from elimination, tracks row operations and rank, and explains when the factorization reveals linear dependence or instability.",
+  "description": "Derives pivoted LU from elimination, including row-swap bookkeeping and reuse for multiple right-hand sides. Explains exact rank factorization, small pivots, floating-point instability, sparse fill-in and determinant recovery.",
   "tag_paths": [
     [
       "Mathematics",
@@ -68,6 +68,20 @@
       "Mathematics",
       "Linear algebra",
       "Rank factorization"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Numerical factorization",
+      "Sparse fill-in"
     ]
+  ],
+  "tags": [
+    "Row permutation",
+    "Triangular solves",
+    "Pivot growth",
+    "Sparse fill-in",
+    "Numerical rank",
+    "Determinants"
   ]
 }

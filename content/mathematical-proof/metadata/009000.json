@@ -252,7 +252,7 @@
       "Can you distinguish proving P implies Q from proving its converse, and explain what extra argument an if-and-only-if claim needs?"
     ]
   },
-  "description": "Builds proofs about sets, images, inverse images, quotients, induction, and existence, emphasizing how definitions determine the witness a proof must construct.",
+  "description": "Practices proofs of set equality, images and preimages, injectivity, equivalence relations and well-defined quotient constructions. Builds ordinary and strong induction, recursion, countability and Cantor diagonalization, then distinguishes existence, uniqueness, well-definedness and effective construction.",
   "tag_paths": [
     [
       "Mathematics",
@@ -268,6 +268,29 @@
       "Mathematics",
       "Mathematical reasoning",
       "Quotient structures"
+    ],
+    [
+      "Mathematics",
+      "Mathematical reasoning",
+      "Induction"
+    ],
+    [
+      "Mathematics",
+      "Set theory",
+      "Cardinality"
     ]
+  ],
+  "tags": [
+    "Set equality",
+    "Image and preimage",
+    "Injectivity",
+    "Surjectivity",
+    "Equivalence relations",
+    "Strong induction",
+    "Well-ordering",
+    "Countability",
+    "Cantor diagonal argument",
+    "Existence and uniqueness",
+    "Well-definedness"
   ]
 }

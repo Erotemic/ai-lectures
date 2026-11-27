@@ -60,7 +60,7 @@
       "Can you perform forward and backward substitution?"
     ]
   },
-  "description": "Explains when a positive-definite matrix admits a Cholesky factorization and how the factorization supports stable linear-system solutions.",
+  "description": "Derives Cholesky factorization from positive Schur complements and leading principal minors, works through a triangular solve, and explains failure for semidefinite or indefinite matrices. Discusses sparse fill-in and the distinction between exact positivity and floating-point diagnostics.",
   "tag_paths": [
     [
       "Mathematics",
@@ -76,6 +76,26 @@
       "Mathematics",
       "Linear algebra",
       "Quadratic forms"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Positive-definite matrices",
+      "Principal minor criterion"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Numerical factorization",
+      "Cholesky"
     ]
+  ],
+  "tags": [
+    "Sylvester criterion",
+    "Leading principal minors",
+    "Positive semidefinite matrices",
+    "LDL transpose factorization",
+    "Sparse fill-in",
+    "Triangular solves"
   ]
 }

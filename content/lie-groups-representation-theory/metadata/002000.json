@@ -2,14 +2,18 @@
   "schema_version": 1,
   "lecture_id": "002000",
   "transcript": "002000-why-tiny-rotations-do-not-commute.md",
-  "description": "Calculates commutators of infinitesimal transformations, derives the leading group-commutator and BCH terms, and explains why topology constrains integration.",
+  "description": "Calculates leading group-commutator and Baker–Campbell–Hausdorff terms, explains the Lie bracket and Jacobi identity, and connects infinitesimal rotations to cross products. Discusses the simply connected hypothesis for integrating Lie-algebra homomorphisms and the implications for orientation updates.",
   "tags": [
     "Lie bracket",
     "Commutator",
     "Baker-Campbell-Hausdorff",
     "Jacobi identity",
     "SO(3)",
-    "Lie algebra homomorphisms"
+    "Lie algebra homomorphisms",
+    "Matrix exponential",
+    "Cross product",
+    "Simply connected Lie groups",
+    "Lie group integration"
   ],
   "tag_paths": [
     [
@@ -21,6 +25,16 @@
       "Mathematics",
       "Representation theory",
       "Brackets Exponentials"
+    ],
+    [
+      "Mathematics",
+      "Lie theory",
+      "Lie brackets"
+    ],
+    [
+      "Mathematics",
+      "Lie theory",
+      "Exponential map"
     ]
   ],
   "related_resources": [

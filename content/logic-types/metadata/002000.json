@@ -42,7 +42,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Develops natural-deduction proofs alongside typed lambda terms, explaining assumptions, introduction and elimination rules, substitution, and normalization through the proofs-as-programs correspondence.",
+  "description": "Connects natural-deduction introduction and elimination rules to typed lambda terms, including assumption discharge, substitution, capture avoidance and normalization. Uses conjunction, disjunction, negation and case reductions to explain computational proofs and the limits imposed by the chosen logic.",
   "tag_paths": [
     [
       "Mathematics",
@@ -58,6 +58,29 @@
       "Mathematics",
       "Mathematical logic",
       "Normalization"
+    ],
+    [
+      "Mathematics",
+      "Mathematical logic",
+      "Proof theory",
+      "Curry–Howard correspondence"
+    ],
+    [
+      "Mathematics",
+      "Mathematical logic",
+      "Lambda calculus",
+      "Substitution"
     ]
+  ],
+  "tags": [
+    "Curry–Howard correspondence",
+    "Assumption discharge",
+    "Beta reduction",
+    "Capture-avoiding substitution",
+    "Conjunction",
+    "Disjunction",
+    "Negation",
+    "Gentzen",
+    "Alonzo Church"
   ]
 }

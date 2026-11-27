@@ -56,7 +56,7 @@
       "Can you verify a two-by-two orthogonal matrix preserves dot products?"
     ]
   },
-  "description": "Derives real or complex Schur decomposition using orthogonal or unitary similarities, then connects triangular form to the practical QR eigenvalue algorithm.",
+  "description": "Proves complex Schur triangularization and describes real quasi-triangular form, distinguishing Schur vectors, invariant subspaces and commuting spectral projectors. Derives QR iteration by similarity and explains shifts, Hessenberg reduction and deflation without claiming that individual eigenvalues are always insensitive.",
   "tag_paths": [
     [
       "Mathematics",
@@ -72,6 +72,21 @@
       "Mathematics",
       "Linear algebra",
       "Invariant subspaces"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Numerical spectral theory",
+      "QR iteration"
     ]
+  ],
+  "tags": [
+    "Unitary similarity",
+    "Quasi-triangular form",
+    "Schur vectors",
+    "Spectral projectors",
+    "Hessenberg reduction",
+    "Shifted QR",
+    "Deflation"
   ]
 }

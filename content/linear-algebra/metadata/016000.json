@@ -44,7 +44,7 @@
       "Can you evaluate A squared minus 2A plus I for a given matrix?"
     ]
   },
-  "description": "Introduces Cayley–Hamilton, sketches its adjugate-based proof, and uses the minimal polynomial to simplify matrix powers and understand generalized eigenvectors.",
+  "description": "Develops Cayley–Hamilton and the minimal polynomial using matrix identities, polynomial remainders and inverses. Uses repeated factors to distinguish independent eigendirections from generalized eigenvector chains and separates exact algebraic identities from numerical computation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -60,6 +60,18 @@
       "Mathematics",
       "Linear algebra",
       "Matrix powers"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Matrix polynomials",
+      "Minimal polynomial"
     ]
+  ],
+  "tags": [
+    "Polynomial functional calculus",
+    "Annihilating polynomial",
+    "Algebraic multiplicity",
+    "Generalized eigenvectors"
   ]
 }

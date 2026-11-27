@@ -48,7 +48,7 @@
       "Can you multiply an upper-triangular matrix by itself and identify a nilpotent part?"
     ]
   },
-  "description": "Defines the matrix exponential from its power series, shows how it solves linear differential systems, and relates eigenstructure and Jordan blocks to continuous evolution.",
+  "description": "Defines the matrix exponential by a convergent power series and uses it to solve homogeneous and forced linear differential systems. Connects Jordan chains, real rotations and transient growth to continuous evolution, and explains why exponentials of noncommuting generators cannot generally be combined.",
   "tag_paths": [
     [
       "Mathematics",
@@ -64,6 +64,26 @@
       "Mathematics",
       "Linear algebra",
       "Jordan chains"
+    ],
+    [
+      "Mathematics",
+      "Differential equations",
+      "Linear systems",
+      "Variation of constants"
+    ],
+    [
+      "Mathematics",
+      "Linear algebra",
+      "Matrix exponential",
+      "Noncommuting generators"
     ]
+  ],
+  "tags": [
+    "Power series",
+    "Variation of constants",
+    "Commutators",
+    "Transient growth",
+    "Linear oscillators",
+    "Time-dependent evolution"
   ]
 }
