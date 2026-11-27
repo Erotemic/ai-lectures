@@ -52,7 +52,7 @@
       "Can you find a feasible direction that changes when an active set switches?"
     ]
   },
-  "description": "Introduces feasible-direction and critical cones, complementary slackness, and multiplier conditions, showing why active-set changes complicate local optimality tests.",
+  "description": "Introduces feasible-direction and critical cones, complementary slackness and KKT multiplier conditions. Distinguishes positive-multiplier constraints from weakly active constraints, explains constraint qualifications and second-order tests, and uses an active-set change to illustrate nonsmooth solution sensitivity.",
   "tag_paths": [
     [
       "Mathematics",
@@ -82,6 +82,11 @@
     "Linearized cone",
     "LICQ",
     "Lagrangian Hessian",
-    "Nondifferentiable solution maps"
+    "Nondifferentiable solution maps",
+    "Weak activity",
+    "Strict complementarity",
+    "Mangasarian–Fromovitz constraint qualification",
+    "Karush–Kuhn–Tucker conditions",
+    "Second-order sufficient conditions"
   ]
 }

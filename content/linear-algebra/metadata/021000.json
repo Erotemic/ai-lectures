@@ -52,7 +52,7 @@
       "Do you see why two perpendicular error components have additive squared lengths?"
     ]
   },
-  "description": "Derives QR factorization using orthogonal geometry, then compares Gram–Schmidt and Householder reflections in least-squares computation.",
+  "description": "Derives QR factorization and least squares by orthogonal projection, with a worked three-measurement example. Compares classical and modified Gram–Schmidt with Householder reflections, explains why normal equations square the condition number, and distinguishes full-rank triangular solves from column-pivoted rank decisions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -82,6 +82,10 @@
     "Numerical rank",
     "Normal equations",
     "Conditioning",
-    "Triangular solves"
+    "Triangular solves",
+    "Reorthogonalization",
+    "Orthogonal projection",
+    "Residual orthogonality",
+    "Rank-revealing QR"
   ]
 }

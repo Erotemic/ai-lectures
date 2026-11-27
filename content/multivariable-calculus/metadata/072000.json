@@ -15,7 +15,12 @@
     "Nonlinear bias",
     "Parameter covariance",
     "Linear approximation",
-    "Singular values"
+    "Singular values",
+    "Worst-case error bounds",
+    "Covariance ellipse",
+    "Joint Gaussian distribution",
+    "Heavy-tailed ratios",
+    "Numerical solver error"
   ],
   "tag_paths": [
     [
@@ -127,5 +132,5 @@
     "integration_model": "GPT-6 (Codex; weights/config variant unknown)",
     "scope": "Recover supplied source and metadata; preserve spoken prose. Remap colliding playback IDs and citation records without replacing existing lectures."
   },
-  "description": "Propagates measurement uncertainty through a nonlinear function using Jacobians, covariance matrices, correlations, and first-order error estimates, then examines limits of linearization."
+  "description": "Derives deterministic error bounds and first-order covariance propagation through a Jacobian using correlated length and width measurements. Compares the linearized estimate with exact Gaussian product moments, uses a square and a ratio to expose nonlinear failures, and distinguishes parameter uncertainty, output uncertainty and solver error."
 }

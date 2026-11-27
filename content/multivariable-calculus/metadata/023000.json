@@ -52,7 +52,7 @@
       "Can you differentiate half of a squared residual norm?"
     ]
   },
-  "description": "Derives Gauss–Newton by linearizing residuals rather than the squared-error objective, then examines the small-residual assumptions and examples where the step fails.",
+  "description": "Derives Gauss–Newton by linearizing residuals and comparing its approximate Hessian with the exact residual-weighted Hessian. Uses an exponential fit to illustrate overshooting, rank deficiency and QR/SVD solves, and distinguishes zero-residual quadratic convergence from qualified small-residual behavior.",
   "tag_paths": [
     [
       "Mathematics",
@@ -83,6 +83,12 @@
     "Rank deficiency",
     "QR factorization",
     "Singular-value decomposition",
-    "Convergence rate"
+    "Convergence rate",
+    "Residual orthogonality",
+    "Residual-weighted Hessians",
+    "Exponential fitting",
+    "Zero-residual convergence",
+    "Automatic differentiation",
+    "Finite differences"
   ]
 }

@@ -56,7 +56,7 @@
       "Can you explain why a nearly singular matrix makes inverse recovery sensitive?"
     ]
   },
-  "description": "Separates residual, backward error, and forward error for linear systems, deriving why a small equation error may conceal a large solution error in an ill-conditioned problem.",
+  "description": "Separates residual, backward error, and forward error through a nearly singular two-variable system and induced-norm condition estimates. Explains conditional perturbation bounds, backward stability of LU and QR, residual recomputation and iterative refinement, and why regularization changes the problem rather than merely improving the solver.",
   "tag_paths": [
     [
       "Mathematics",
@@ -85,6 +85,11 @@
     "Relative residual",
     "Matrix condition number",
     "Pivot growth",
-    "Iterative refinement"
+    "Iterative refinement",
+    "Normwise backward error",
+    "Backward stability",
+    "Coefficient perturbations",
+    "Residual recomputation",
+    "Regularization"
   ]
 }

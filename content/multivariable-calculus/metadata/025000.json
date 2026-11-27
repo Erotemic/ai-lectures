@@ -56,7 +56,7 @@
       "Can you distinguish a good data fit from an accurate parameter estimate?"
     ]
   },
-  "description": "Uses singular values of the residual Jacobian to distinguish a good fit from identifiable parameters and to qualify uncertainty estimates derived from local covariance.",
+  "description": "Uses exact and near parameter confounding to distinguish a good fit from structural and practical identifiability. Explains Jacobian singular values, noise amplification, whitening and assumptions behind local covariance, and compares parameter scaling, profile objectives, regularization and experimental design.",
   "tag_paths": [
     [
       "Mathematics",
@@ -91,6 +91,12 @@
     "Residual Jacobian",
     "Local covariance",
     "Parameter scaling",
-    "Truncated SVD"
+    "Truncated SVD",
+    "Profile objective",
+    "Experimental design",
+    "Whitening",
+    "Degrees of freedom",
+    "Noise amplification",
+    "Global ambiguity"
   ]
 }

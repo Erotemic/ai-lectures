@@ -56,7 +56,7 @@
       "Can you evaluate a one-variable definite integral and compute a Hessian?"
     ]
   },
-  "description": "Turns the second-order Taylor picture into a quantitative statement, with assumptions strong enough to justify an error bound and examples that distinguish them.",
+  "description": "Derives the exact Taylor integral identity by restricting a multivariable function to a line. Distinguishes a continuous-Hessian little-oh quadratic remainder from the Lipschitz-Hessian cubic bound, and uses worked examples to certify model error, descent, and local curvature conclusions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -78,12 +78,23 @@
       "Multivariable calculus",
       "Taylor theorem",
       "Remainder estimates"
+    ],
+    [
+      "Mathematics",
+      "Multivariable calculus",
+      "Taylor theorem",
+      "Integral remainder"
     ]
   ],
   "tags": [
     "Taylor remainder",
     "Directional derivatives",
     "Hessian",
-    "Local error bounds"
+    "Local error bounds",
+    "Integral Taylor remainder",
+    "Lipschitz Hessian",
+    "Little-oh notation",
+    "Lipschitz gradient",
+    "Certified descent"
   ]
 }

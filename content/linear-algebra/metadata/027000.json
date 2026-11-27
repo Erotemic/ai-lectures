@@ -56,7 +56,7 @@
       "Can you explain why a small eigenpair residual is not necessarily a small forward eigenvalue error?"
     ]
   },
-  "description": "Explains nonnormal amplification through resolvents and pseudospectra, showing why eigenvalue locations alone can be misleading about perturbations and dynamics.",
+  "description": "Explains nonnormal amplification through nilpotent and stable triangular examples. Relates epsilon-pseudospectra to small singular values, large resolvent norms and norm-bounded eigenvalue perturbations, compares normal matrices and Bauer–Fike bounds, and separates backward eigenpair accuracy from forward error and transient dynamics.",
   "tag_paths": [
     [
       "Mathematics",
@@ -85,6 +85,8 @@
     "Singular-value characterization",
     "Rank-one perturbations",
     "Eigenpair residuals",
-    "Bauer–Fike theorem"
+    "Bauer–Fike theorem",
+    "Defective eigenvalues",
+    "Backward error"
   ]
 }

@@ -56,7 +56,7 @@
       "Can you distinguish positive definiteness at one point from a lower Hessian bound on a domain?"
     ]
   },
-  "description": "Explains how the Hessian captures local curvature and conditioning, distinguishing local minima from global claims and motivating step choices in optimization.",
+  "description": "Uses a tilted quadratic valley to relate Hessian eigenvalues to gradient descent, Newton steps, conditioning and rescaling. Derives strong-convexity and upper-curvature inequalities on convex regions, including gradient-based error certificates, and distinguishes local second-order tests from global conclusions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -85,6 +85,11 @@
     "Strong convexity",
     "Gradient error bounds",
     "Eigenvalue bounds",
-    "Anisotropic curvature"
+    "Anisotropic curvature",
+    "Quadratic energy",
+    "Preconditioning",
+    "Gradient descent",
+    "Objective gap",
+    "Uniform Hessian bounds"
   ]
 }

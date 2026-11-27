@@ -60,7 +60,7 @@
       "Can you distinguish a stationary point from a local minimum?"
     ]
   },
-  "description": "Derives Newton steps for nonlinear systems and minimization, works through two iterations, and explains why a locally accurate linear model offers no global convergence guarantee.",
+  "description": "Derives Newton corrections for nonlinear systems and stationary points, with two explicit iterations and a saddle counterexample. Explains singular and ill-conditioned Jacobians, positive-definite descent directions, damping and trust regions, and the assumptions behind local quadratic convergence.",
   "tag_paths": [
     [
       "Mathematics",
@@ -90,6 +90,11 @@
     "Descent direction",
     "Merit function",
     "Line search",
-    "Conditioning"
+    "Conditioning",
+    "Inexact Newton method",
+    "Trust region",
+    "Backtracking",
+    "Jacobian singularity",
+    "Quadratic convergence"
   ]
 }

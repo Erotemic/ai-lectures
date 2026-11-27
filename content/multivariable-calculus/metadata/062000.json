@@ -64,7 +64,7 @@
       "Compute the leading third-harmonic correction, identify the fold singularity, and explain the bordered corrector."
     ]
   },
-  "description": "Explains nonlinear bifurcation near a singular Jacobian using Lyapunov–Schmidt reduction, pitchfork and fold examples, stability analysis, and pseudo-arclength continuation.",
+  "description": "Uses a semilinear Dirichlet problem to derive the local pitchfork by Lyapunov–Schmidt reduction and explains the simple-eigenvalue and transversality hypotheses for a true bifurcating branch. Contrasts folds with pitchforks, derives pseudo-arclength continuation and distinguishes linear stability from branch existence.",
   "tag_paths": [
     [
       "Mathematics",
@@ -99,6 +99,12 @@
     "Reaction–diffusion equations",
     "Implicit function theorem",
     "Bordered Jacobian",
-    "Linear stability"
+    "Linear stability",
+    "Crandall–Rabinowitz theorem",
+    "Transversality condition",
+    "Simple eigenvalue",
+    "Fourier sine modes",
+    "Branch switching",
+    "Reaction-diffusion equation"
   ]
 }

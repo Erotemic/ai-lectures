@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 101)
+
+- Upgraded 52 batch 100 targeted reviews to complete spoken-manuscript reviews (118,707 whitespace-delimited words including headings): linear-algebra: 15; logic-types: 2; mathematical-proof: 2; multivariable-calculus: 21; music-theory: 12. Audited description, title, tags and tag paths; prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.
+- Revised 19 descriptions and retained 33; added 294 topical tags and 15 hierarchical paths, avoiding exact normalized duplicates with inherited flat indexing. No title changes. No independent factual, source, mathematical proof or musical-performance verification.
+- Appended 52 full scoped receipts and validated all 208 scoped fingerprints, preservation of earlier ledger bytes, unchanged manuscript fingerprints across the inventory, and unchanged out-of-scope metadata hashes. Overall description status: **2,064 full (86.0%), 6 partial (0 non-deferred, six deferred), 329 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Continue never-recorded entries in the existing priority queue. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 100)
 
 - Selected 64 previously unaudited entries (gpt-soapbox: 5 full, 0 targeted; information-theory: 4 full, 0 targeted; lie-groups-representation-theory: 3 full, 0 targeted; linear-algebra: 0 full, 15 targeted; logic-types: 0 full, 2 targeted; mathematical-proof: 0 full, 2 targeted; multivariable-calculus: 0 full, 21 targeted; music-theory: 0 full, 12 targeted). Completed 12 full spoken-manuscript reviews (30,766 whitespace-delimited words including headings) and 52 targeted passage reviews. The selected manuscripts contain 149,473 words; this is the selection size, not a claim of complete reading. Audited description, title, tags and tag paths only.

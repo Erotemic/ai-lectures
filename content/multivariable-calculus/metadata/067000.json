@@ -47,7 +47,7 @@
       "Explain why the directional derivatives of x cubed divided by x squared plus y squared are not a linear function of direction."
     ]
   },
-  "description": "Derives Jacobian matrices from the total derivative and works through chain-rule calculations that keep input and output coordinates straight.",
+  "description": "Derives the Jacobian as a linear approximation with a remainder negligible relative to the displacement, using a two-output example. Distinguishes total differentiability from existence of partial or directional derivatives, then works through composition, path derivatives and coordinate changes.",
   "tag_paths": [
     [
       "Mathematics",
@@ -76,6 +76,10 @@
     "Remainder estimate",
     "Coordinate bases",
     "Partial derivative counterexample",
-    "Velocity along curves"
+    "Velocity along curves",
+    "Little-oh remainder",
+    "Derivative uniqueness",
+    "Continuous partial derivatives",
+    "Coordinate transformations"
   ]
 }

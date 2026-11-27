@@ -15,7 +15,14 @@
     "Weighted inner product",
     "Constrained gradients",
     "Tangent spaces",
-    "Parameter scaling"
+    "Parameter scaling",
+    "Riesz representation",
+    "Metric gradient",
+    "Positive-definite metric",
+    "Natural gradient",
+    "Fisher information",
+    "Tangent projection",
+    "Nondimensionalization"
   ],
   "tag_paths": [
     [
@@ -132,5 +139,5 @@
     "integration_model": "GPT-6 (Codex; weights/config variant unknown)",
     "scope": "Recover supplied source and metadata; preserve spoken prose. Remap colliding playback IDs and citation records without replacing existing lectures."
   },
-  "description": "Explains why a differential is intrinsic but a gradient depends on a chosen inner product; derives steepest descent and adjoint operators from that metric choice."
+  "description": "Distinguishes the differential as a covector from the gradient vector representing it under an inner product. Derives metric-dependent steepest descent, compares scaled quadratic steps and coordinate changes, and connects preconditioning, Fisher information and feasible tangent projections."
 }
