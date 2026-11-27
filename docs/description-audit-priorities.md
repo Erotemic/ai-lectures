@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 90)
+
+- Completed eight full spoken-manuscript metadata reviews in Literary Classics Before 1900 (54,950 whitespace-delimited spoken words including headings). Upgraded all five outstanding non-deferred partials (069000, 079000, 095000, 217000, 252000) and completed the first three untouched entries (303000, 312000, 323000). No Journey to the West lectures were selected.
+- Refined four descriptions and retained four; added 226 topical tags, 39 hierarchical paths and 50 place labels. All eight titles match the manuscripts. Expanded Great Expectations II to cover Estella, Miss Havisham, setting and serial publication; the Canterbury companion now identifies its dedicated analysis of the Prioress’s false antisemitic blood libel and textual incompletion; Decameron Days One and Two now better distinguish religious authority, witty rebukes, Fortune, coerced travel and the limits of happy endings. Indexing distinguishes testimony from observed events, particular property arrangements from universal legal claims, and literary settings from verified historical itineraries. Milton’s invented and theological cosmic settings were not geocoded.
+- Appended eight scoped receipts (40 fingerprints) covering description, title, tags, tag paths and geography. Overall: **1,729 full (72.1%), six deferred partial, 664 never recorded of 2,399 lectures**. Pre-1900 Literature excluding Journey to the West: 43 full, eight never recorded, no partials. No manuscripts, chronology records, source registries, learning prerequisites or prior receipts changed. Independent factual and source verification outside scope.
+- **Queue:** Complete the eight untouched non-Journey Pre-1900 lectures: 334000, 367000, 378000, 389000, 400000, 411000, 424000, 433000 (Decameron Days Three, Six–Ten and both critical readings). Then move to the next non-deferred track. The expanded Journey to the West sequence and six World History partials remain deferred until the end of the audit.
+
 ## Interrupted batch 89 (27 November 2026)
 
 Recovered targeted corrections for Pre-1900 Literature 069000 (Pride and Prejudice) and 079000 (Frankenstein): descriptions, tags and tag paths. No new full-manuscript reviews certified; full-review totals remain at batch 88. Journey to the West remains deferred. The previous ledger is preserved; no manuscripts or sources changed.
