@@ -127,7 +127,16 @@
     "Blind listening",
     "Discrimination versus preference",
     "Monitoring",
-    "Mastering provenance"
+    "Mastering provenance",
+    "ITU-R BS.1770",
+    "EBU R 128",
+    "ITU-R BS.1116",
+    "MUSHRA",
+    "Loudness normalization",
+    "Intersample peaks",
+    "Loudness range",
+    "DawDreamer",
+    "Ardour"
   ],
   "tag_paths": [
     [
@@ -143,5 +152,5 @@
       "Mastering"
     ]
   ],
-  "description": "Compares mix evaluation methods, including loudness and true-peak measurements, controlled listening, blind comparisons, and provenance."
+  "description": "Distinguishes sample peaks, estimated true peaks, RMS and gated programme loudness, explaining delivery targets and gain normalization versus compression. Uses Ardour and DawDreamer to design aligned, level-matched and blinded comparisons, separating standardized audio-quality measures, discrimination, musical preference, and reproducible mastering provenance."
 }

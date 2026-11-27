@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "003000",
   "transcript": "003000-balanced-words-and-ordered-tree-contractions.md",
-  "description": "Explains ordered-tree Dyck encodings, first-return decomposition, matched-pair deletions and the printed containment discrepancy.",
+  "description": "Develops the ordered-tree–Dyck-word bijection, first-return split, and three-branch common-contraction recurrence. Explains the printed Definition 2 containment counterexample, the restricted D/R/S state families and depth and leaf bounds, and the distinction between recurrence and memoization results and open source-level costs.",
   "related_resources": [
     {
       "source_id": "nx-lozano-2004",
@@ -55,6 +55,16 @@
     "Reflexive transitive closure",
     "Child promotion",
     "Operational containment",
-    "Printed containment relation"
+    "Printed containment relation",
+    "Lozano–Valiente (2004)",
+    "Depth-first traversal",
+    "Tree encoding bijection",
+    "Three-branch recurrence",
+    "Decomposition families",
+    "State cardinality",
+    "Actual leaf count",
+    "Expected dictionary cost",
+    "Memoization",
+    "Lean formalization"
   ]
 }

@@ -148,7 +148,16 @@
     "Rhythmic notation",
     "Note durations",
     "Score reconstruction",
-    "Note-event revision"
+    "Note-event revision",
+    "Automatic music transcription",
+    "Polyphonic transcription",
+    "Spectrograms",
+    "Short-time Fourier transform",
+    "Harmonic inference",
+    "Articulation",
+    "Controlled revision",
+    "DawDreamer",
+    "Ardour"
   ],
   "tag_paths": [
     [
@@ -164,5 +173,5 @@
       "Transcription"
     ]
   ],
-  "description": "Connects listening, transcription, notation, reconstruction, and revision as a cycle between recorded sound and musical score."
+  "description": "Works through an original eight-bar melody and bass study, inferring pulse, attacks, contour, pitches, rhythm and harmony from sound. Examines the limits of spectrograms and symbolic reconstruction, then compares controlled seventh-bar revisions that change melodic range and dominant-seventh color, preserving the note-event and render provenance."
 }

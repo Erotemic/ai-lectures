@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "001000",
   "transcript": "001000-trees-roots-order-and-witnesses.md",
-  "description": "Develops the unique path property, rooted orientations, ordered/unordered structure and independently valid common-subtree witnesses.",
+  "description": "Develops the unique-path property, directed-edge views and the highest-selected-vertex lemma for connected induced subtrees. Contrasts ordered child sequences with unordered branch matching, and separates independently checkable contraction, strict-isomorphism and topological-embedding witnesses from finite optimum existence and recurrence correctness.",
   "related_resources": [
     {
       "source_id": "nx-lozano-2004",
@@ -53,6 +53,14 @@
     "Connected induced subtrees",
     "Lowest common ancestor",
     "Permutation invariance",
-    "Finite optimum existence"
+    "Finite optimum existence",
+    "Directed-edge views",
+    "Highest selected vertex",
+    "Fixed-root reduction",
+    "Unordered trees",
+    "Child promotion",
+    "Topological embeddings",
+    "Exhaustive reference algorithms",
+    "Soundness and completeness"
   ]
 }

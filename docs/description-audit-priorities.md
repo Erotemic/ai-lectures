@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 103)
+
+- Upgraded 23 batch 102 targeted reviews to complete spoken-manuscript reviews (64,032 whitespace-delimited words including headings): music-theory: 20; nx-common-subtree-papers-formalization: 3. Audited description, title, tags and tag paths; prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.
+- Revised 15 descriptions and retained 8; added 217 topical tags and 0 hierarchical paths, avoiding exact normalized duplicates with inherited flat indexing. No title changes. No independent factual, source, mathematical proof or musical-performance verification.
+- Appended 23 full scoped receipts and validated all 92 scoped fingerprints, preservation of earlier ledger bytes, unchanged manuscript fingerprints across the inventory, and unchanged out-of-scope metadata hashes. Overall description status: **2,110 full (88.0%), 24 partial (18 non-deferred, six deferred), 265 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Complete the remaining 18 non-deferred partials before advancing to new entries. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 102)
 
 - Selected 64 previously unaudited entries (music-theory: 6 full, 20 targeted; numerical-analysis: 14 full, 0 targeted; nx-common-subtree-papers-formalization: 0 full, 21 targeted; optimal-transport: 3 full, 0 targeted). Completed 23 full spoken-manuscript reviews (49,120 whitespace-delimited words including headings) and 41 targeted passage reviews. The selected manuscripts contain 170,914 words; this is the selection size, not a claim of complete reading. Audited description, title, tags and tag paths only.

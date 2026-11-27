@@ -125,7 +125,15 @@
     "Predelay",
     "Shared reverb",
     "Tempo-synchronized delay",
-    "Convolution cost"
+    "Convolution cost",
+    "Linear time-invariant systems",
+    "Image-source method",
+    "Deconvolution",
+    "Partitioned convolution",
+    "Algorithmic reverb",
+    "Feedback delay networks",
+    "Reverberation time",
+    "Effect returns"
   ],
   "tag_paths": [
     [
@@ -141,5 +149,5 @@
       "Spatial effects"
     ]
   ],
-  "description": "Builds artificial room acoustics using delay, early reflections, impulse responses, convolution, and reverberation, connecting each effect to perceived space in audio."
+  "description": "Models room reflections with delayed copies and convolution under a linear time-invariant assumption, contrasting measured or modeled impulse responses with algorithmic feedback reverb. Examines block-convolution costs, shared sends and effect-return export accounting, decay, pre-delay, and rhythmic echoes as compositional choices."
 }

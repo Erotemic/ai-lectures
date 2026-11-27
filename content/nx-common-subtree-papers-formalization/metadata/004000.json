@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "004000",
   "transcript": "004000-matchings-child-branches-and-reuse.md",
-  "description": "Builds weighted partial matchings, dual assignment certificates, vertex-deletion reuse and their role in both Droschinsky algorithms.",
+  "description": "Builds weighted partial matchings, assignment reductions and dual certificates, then explains how vertex-deletion reuse avoids repeated matching work. Relates the method to the fixed-root and topological-embedding algorithms of Droschinsky and colleagues, distinguishing direct-edge rewards from skipped-path penalties and mathematical complexity bounds from source-level verification.",
   "related_resources": [
     {
       "source_id": "nx-dkm-2016",
@@ -54,6 +54,17 @@
     "Dual potentials",
     "Alternating paths",
     "Matched vertex deletion",
-    "Skipped-path penalties"
+    "Skipped-path penalties",
+    "Maximum-weight matching",
+    "Fixed-cardinality matching",
+    "Forbidden edges",
+    "Copied-vertex reduction",
+    "Unmatched vertex deletion",
+    "Weighted augmenting paths",
+    "Fixed-root reduction",
+    "Direct-edge rewards",
+    "Mapped and skipped states",
+    "Degree sums",
+    "Source refinement"
   ]
 }

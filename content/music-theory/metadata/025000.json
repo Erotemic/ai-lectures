@@ -122,7 +122,14 @@
     "Acoustic propagation delay",
     "Hardware monitoring",
     "Ardour",
-    "Recording provenance"
+    "Recording provenance",
+    "Microphone preamplifiers",
+    "Proximity effect",
+    "Analog-to-digital conversion",
+    "Round-trip latency",
+    "Loopback calibration",
+    "Latency compensation",
+    "Comb filtering"
   ],
   "tag_paths": [
     [
@@ -138,5 +145,5 @@
       "Recording"
     ]
   ],
-  "description": "Introduces microphone placement, room acoustics, monitoring, and recording latency through practical differences between takes."
+  "description": "Traces sound from a performer through room acoustics, microphone placement, preamplification and digital recording. Distinguishes proximity effect and propagation delay from interface and buffer latency, then compares monitoring paths, loopback calibration, and compensation of recorded timeline placement in Ardour."
 }
