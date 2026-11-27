@@ -70,6 +70,13 @@ Each event is append-only in `reviews/registry/description-audits-<track>.jsonl`
 
 The initial eleven-lecture scoped batch covered descriptions, title alignment, and relevant taxonomy fields, with a chronology/geography check for Ky Fan. It did **not** review learning prerequisites, source support, external historical facts, or formal proof correctness. Earlier description-only full-manuscript records remain description-only. These audits should not block importing or playing lectures.
 
+## Audit progress (27 November 2026, batch 85)
+
+- Completed the final 15 first-time full spoken-manuscript reviews in Literature Survey (001000, 002000, 003000, 006000, 007000, 009000, 011000, 178000–185000; 48,201 whitespace-delimited spoken words). All 183 Literature Survey lectures now have current full-manuscript description reviews.
+- Refined 10 descriptions and retained 5; added 568 topical tags, 100 hierarchical paths and 55 place labels. No tags removed or titles changed; all 15 titles matched exactly. Expanded selected-tale indexing for Decameron, the dynastic arc of Three Kingdoms and Shahnameh, the epic arcs of Aeneid and Argonautica, Nala and Damayanti's frame and exchange of skills, the Klamath traditions' distinct attributed witnesses and geological context, the March sisters' work and education, Holden's retrospective narration and symbols, Hugo's final reconciliation, and Pessoa's two personas and editorial history.
+- Appended 15 scoped receipts (75 fingerprints) covering description, title, tags, tag paths and geography. Overall: 1,691 full, six deferred partial, 702 never recorded of 2,399 lectures. No manuscripts, chronology records, source registries, prerequisites or prior receipts changed. Independent factual and source verification outside scope. The Klamath manuscript explicitly lacks direct inspection of Robert David's full Klamath-language text; this audit does not resolve that source-access boundary. Places are literary settings or named source context, not verified itineraries.
+- **Queue:** Continue with previously untouched Pre-1900 Literature (verify current inventory before selecting). Keep Journey to the West until the very end of the entire audit.
+
 ## Audit progress (27 November 2026, batch 84)
 
 - Completed 17 first-time full spoken-manuscript reviews in Literature Survey (161000–177000; 40,653 whitespace-delimited spoken words): Kumulipo, Water Margin, Orlando Furioso, Tristram Shandy, The Pillow Book, Adventures of Huckleberry Finn, Uncle Tom's Cabin and The Scarlet Letter. Verified all selected lectures were untouched before editing. Literature Survey now has 168 full and 15 untouched lectures of 183.
