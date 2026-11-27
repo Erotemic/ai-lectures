@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "031000",
   "transcript": "031000-testing-a-climate-model.md",
-  "description": "Explains how climate models are evaluated against observations and independent tests, separating climate statistics from weather trajectories while accounting for ensemble spread and physical budgets.",
+  "description": "Explains how weather forecasts and climate projections are evaluated through calibration, sharpness, reference skill, process tests, hindcasts, independent observations, and physical budgets. Distinguishes internal variability, model response, and scenario uncertainty, and explains why ensemble agreement is not automatically independent evidence or a probability forecast.",
   "tags": [
     "Climate model evaluation",
     "Model skill",
@@ -20,7 +20,15 @@
     "Model independence",
     "Ensemble weighting",
     "Uncertainty decomposition",
-    "Model intercomparison"
+    "Model intercomparison",
+    "Forecast sharpness",
+    "Reference forecasts",
+    "Process validation",
+    "Compensating errors",
+    "Perturbed-parameter ensembles",
+    "Ed Hawkins",
+    "Rowan Sutton",
+    "Reto Knutti"
   ],
   "tag_paths": [
     [
@@ -28,6 +36,18 @@
       "Earth science",
       "Earth systems",
       "Models Evaluation"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Earth systems",
+      "Climate model verification"
+    ],
+    [
+      "Science",
+      "Earth science",
+      "Earth systems",
+      "Ensemble interpretation"
     ]
   ],
   "related_resources": [
