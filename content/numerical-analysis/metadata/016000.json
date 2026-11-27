@@ -118,7 +118,7 @@
       }
     ]
   },
-  "description": "Develops derivatives of computational pipelines and explains why branches, nonsmooth operations, and event times complicate automatic differentiation.",
+  "description": "Distinguishes differentiation of exact solution maps from differentiation of finite algorithms and nonsmooth outputs. Covers adjoint sensitivity, Clarke generalized gradients, and event-time derivatives, including the saltation matrix correction for transverse switching and resets.",
   "tag_paths": [
     [
       "Mathematics",
@@ -133,6 +133,34 @@
       "Mathematics",
       "Numerical analysis",
       "Adjoint methods"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Algorithmic differentiation"
+    ],
+    [
+      "Mathematics",
+      "Differential equations",
+      "Hybrid systems"
     ]
+  ],
+  "tags": [
+    "Implicit differentiation",
+    "Adjoint solves",
+    "Clarke generalized gradient",
+    "Finite-difference error",
+    "Hybrid systems",
+    "Transversality",
+    "Saltation matrix",
+    "Reset maps",
+    "Forward-mode AD",
+    "Reverse-mode AD",
+    "Dual numbers",
+    "Checkpointing",
+    "Soft thresholding",
+    "KKT sensitivity",
+    "Grazing events",
+    "Adjoint jumps"
   ]
 }

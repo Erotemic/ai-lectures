@@ -38,6 +38,11 @@
       "Computer Science",
       "Formal methods",
       "Lean 4"
+    ],
+    [
+      "Mathematics",
+      "Graph algorithms",
+      "Assignment reductions"
     ]
   ],
   "learning": {
@@ -52,5 +57,13 @@
       "Prove the dual bound, explain tightness, and calculate the initial smaller-side assignment deficit",
       "Derive Lemma 5 complexity under the paper augmentation model and locate the proved Lean subclaims and open source-cost boundary"
     ]
-  }
+  },
+  "tags": [
+    "Copied bipartite graph",
+    "Zero-weight identity edges",
+    "Perfect assignment",
+    "Dual potentials",
+    "Tight edges",
+    "Augmentation cost"
+  ]
 }

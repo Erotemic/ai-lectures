@@ -110,7 +110,7 @@
       }
     ]
   },
-  "description": "Builds finite-element error estimates from residual and flux information, distinguishing global energy bounds from goal-oriented accuracy.",
+  "description": "Develops residual estimators and equilibrated flux reconstruction for finite-element Poisson problems, separating estimator reliability from efficiency and identifying the exact balance hypothesis for a constant-one energy bound. Explains dual-weighted residuals, why an adjoint in the primal test space can give a misleading zero, and when independent energy bounds yield a goal-error certificate.",
   "tag_paths": [
     [
       "Mathematics",
@@ -126,6 +126,28 @@
       "Mathematics",
       "Numerical analysis",
       "A posteriori estimates"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Finite element error estimation"
     ]
+  ],
+  "tags": [
+    "Energy norm",
+    "Equilibrated fluxes",
+    "Flux reconstruction",
+    "Data oscillation",
+    "Goal-oriented refinement",
+    "Residual weighting",
+    "Numerical quadrature error",
+    "Dual norm",
+    "Residual estimator reliability",
+    "Estimator efficiency",
+    "H(div)",
+    "Galerkin orthogonality",
+    "Dual-weighted residuals",
+    "Enriched adjoint",
+    "Certified product bound"
   ]
 }

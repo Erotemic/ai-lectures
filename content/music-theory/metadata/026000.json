@@ -117,7 +117,15 @@
   "historical_claims": [],
   "citation_policy": "Anchor is a verbatim substring of the spoken lecture. source_backed and supported_interpretation mean the linked source actually addresses the topic; original_* claims are authored examples, not claims that a linked source measured or endorsed the example.",
   "tags": [
-    "Reverb and Spatial Dsp"
+    "Reverb and Spatial Dsp",
+    "Impulse response",
+    "Convolution",
+    "Early reflections",
+    "Reverberation",
+    "Predelay",
+    "Shared reverb",
+    "Tempo-synchronized delay",
+    "Convolution cost"
   ],
   "tag_paths": [
     [
@@ -125,6 +133,12 @@
       "Music",
       "Music theory",
       "Reverb And Spatial Dsp"
+    ],
+    [
+      "Arts",
+      "Music",
+      "Audio production",
+      "Spatial effects"
     ]
   ],
   "description": "Builds artificial room acoustics using delay, early reflections, impulse responses, convolution, and reverberation, connecting each effect to perceived space in audio."

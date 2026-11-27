@@ -17,7 +17,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Introduces Jacobi and conjugate-gradient iterations, relating residuals, eigenvalues, preconditioning, and positive definiteness to convergence of linear solvers.",
+  "description": "Compares Jacobi and Gauss–Seidel stationary iterations with conjugate gradients for symmetric positive-definite systems. Connects spectral convergence, the energy-norm estimate, preconditioning, and residual-based stopping rules to conditioning and finite-precision residual drift.",
   "tag_paths": [
     [
       "Mathematics",
@@ -31,6 +31,26 @@
     [
       "Mathematics",
       "Spectral theory"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Iterative linear solvers"
     ]
+  ],
+  "tags": [
+    "Jacobi iteration",
+    "Spectral radius",
+    "Residual-to-error conversion",
+    "Symmetric positive definite matrices",
+    "Quadratic minimization",
+    "Preconditioned conjugate gradients",
+    "Gauss–Seidel iteration",
+    "Diagonal dominance",
+    "A-conjugate directions",
+    "Krylov subspaces",
+    "Energy norm",
+    "Eigenvalue clustering",
+    "Residual drift"
   ]
 }

@@ -35,6 +35,11 @@
       "Computer Science",
       "Algorithms",
       "Graph algorithms"
+    ],
+    [
+      "Computer science",
+      "Formal verification",
+      "Dynamic programming"
     ]
   ],
   "learning": {
@@ -50,5 +55,14 @@
       "Prove conceptually why the combined remaining-depth rank strictly decreases on all dependency shapes",
       "Use FiniteTable.rounds_correct to explain evaluate_correct and solve_correct and distinguish the all-root-pairs baseline from optimized runtime claims"
     ]
-  }
+  },
+  "tags": [
+    "sourceState",
+    "step_correct",
+    "evaluate_correct",
+    "Synchronous rounds",
+    "Rank induction",
+    "Dependency graph",
+    "Reference evaluator"
+  ]
 }

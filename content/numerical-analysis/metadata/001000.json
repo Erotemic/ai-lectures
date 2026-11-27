@@ -17,7 +17,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Separates mathematical modeling, measurement error, approximation error, and algorithmic error, showing how a trustworthy numerical answer requires a stated target and tolerance.",
+  "description": "Separates model discrepancy, measurement uncertainty, discretization, iteration error, and rounding. Develops absolute and relative tolerances, residual-to-error certificates, and deterministic interval propagation as parts of a numerical error budget.",
   "tag_paths": [
     [
       "Mathematics",
@@ -33,6 +33,11 @@
       "Mathematics",
       "Numerical analysis",
       "Error bounds"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Error analysis"
     ]
   ],
   "learning": {
@@ -51,5 +56,20 @@
       "Can you tell a measurement uncertainty from a rounding error?",
       "Can you state the quantity and units an algorithm is supposed to approximate?"
     ]
-  }
+  },
+  "tags": [
+    "Model error",
+    "Measurement uncertainty",
+    "Residuals",
+    "Sensitivity",
+    "Input intervals",
+    "Tolerance specification",
+    "Numerical provenance",
+    "Discretization error",
+    "Iteration error",
+    "Rounding error",
+    "Absolute and relative tolerances",
+    "Outward rounding",
+    "Uncertainty propagation"
+  ]
 }

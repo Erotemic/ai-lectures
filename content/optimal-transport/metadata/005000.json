@@ -2,14 +2,26 @@
   "schema_version": 1,
   "lecture_id": "005000",
   "transcript": "005000-smoothing-a-sharp-transport-plan.md",
-  "description": "Derives the entropic objective, exponential kernel and Sinkhorn updates, with a closed-form two-by-two example and clear distinctions among regularized and unregularized losses.",
+  "description": "Derives entropy-regularized transport, the Gibbs kernel, and alternating Sinkhorn scaling with a closed-form two-by-two example. Distinguishes transport cost from the regularized objective, discusses fixed-marginal KL equivalence, log-domain stability and stopping checks, and explains self-transport bias and the Sinkhorn divergence.",
   "tags": [
     "Optimal transport",
     "Entropic regularization",
     "Sinkhorn algorithm",
     "Matrix scaling",
     "Kullback-Leibler divergence",
-    "Numerical stability"
+    "Numerical stability",
+    "Entropy",
+    "Exponential Gibbs kernel",
+    "Marginal residuals",
+    "Primal-dual gap",
+    "Fixed-marginal KL regularization",
+    "Regularized objective",
+    "Log-sum-exp",
+    "Log-domain scaling",
+    "Epsilon continuation",
+    "Sinkhorn divergence",
+    "Self-transport bias",
+    "Kernel underflow"
   ],
   "tag_paths": [
     [

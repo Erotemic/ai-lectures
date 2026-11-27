@@ -118,7 +118,7 @@
       }
     ]
   },
-  "description": "Explains how multigrid removes error at different scales and why anisotropy and near-nullspace structure affect the choice of smoothers and coarse spaces.",
+  "description": "Explains multigrid through weighted-Jacobi smoothing, Galerkin coarse correction, and matrix-free preconditioning. Uses Fourier modes to show how anisotropy defeats point relaxation and uniform coarsening; compares line relaxation, semicoarsening, and algebraic coarse spaces for rotated couplings and near-nullspace modes.",
   "tag_paths": [
     [
       "Mathematics",
@@ -134,5 +134,23 @@
       "Numerical analysis",
       "Multigrid"
     ]
+  ],
+  "tags": [
+    "Smoothing",
+    "Coarse-grid correction",
+    "Fourier error modes",
+    "Near-nullspace",
+    "Semicoarsening",
+    "Directional smoothers",
+    "Algebraic multigrid",
+    "Strength of connection",
+    "Weighted Jacobi",
+    "V-cycle",
+    "Galerkin coarse operator",
+    "Matrix-free preconditioning",
+    "Line relaxation",
+    "Rotated anisotropy",
+    "Rigid-body modes",
+    "Bootstrap algebraic multigrid"
   ]
 }

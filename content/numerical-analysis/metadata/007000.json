@@ -21,7 +21,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Distinguishes iteration convergence from accurate answers, developing computable error bounds and stopping criteria for numerical approximations.",
+  "description": "Distinguishes convergence from an accurate answer, deriving a trapezoidal-rule bound and a contraction-based a posteriori certificate. Compares a priori and a posteriori estimates, Richardson extrapolation, scaled residuals, and stopping rules when arithmetic or data uncertainty dominates.",
   "tag_paths": [
     [
       "Mathematics",
@@ -37,6 +37,24 @@
       "Mathematics",
       "Numerical analysis",
       "Error bounds"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Stopping criteria"
     ]
+  ],
+  "tags": [
+    "Contraction mapping theorem",
+    "Fixed-point iteration",
+    "Residual tolerances",
+    "Grid refinement",
+    "Interval arithmetic",
+    "Error certification",
+    "Data uncertainty",
+    "A priori estimates",
+    "Composite trapezoidal rule",
+    "Richardson extrapolation",
+    "Contraction factor"
   ]
 }

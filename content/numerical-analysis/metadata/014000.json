@@ -105,7 +105,7 @@
       }
     ]
   },
-  "description": "Introduces Krylov subspace methods for eigenproblems, including Lanczos and Arnoldi, and connects them to implicit integration, Newton–Krylov solvers, and preconditioning.",
+  "description": "Connects power iteration, Arnoldi, Lanczos, and shift-and-invert eigenproblems with implicit time stepping and Newton–Krylov methods. Distinguishes Hermitian residual enclosures from eigenvector accuracy, A-stability from stiff damping, and temporal discretization error from inexact nonlinear and linear solves.",
   "tag_paths": [
     [
       "Mathematics",
@@ -119,6 +119,31 @@
       "Mathematics",
       "Numerical analysis",
       "Krylov methods"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Time integration"
     ]
+  ],
+  "tags": [
+    "Arnoldi iteration",
+    "Lanczos iteration",
+    "Ritz values",
+    "Eigenvalue residuals",
+    "Stiff equations",
+    "Implicit integration",
+    "Newton–Krylov methods",
+    "Jacobian-vector products",
+    "Matrix-free methods",
+    "Power method",
+    "Shift-and-invert",
+    "Rayleigh–Ritz method",
+    "Loss of orthogonality",
+    "A-stability",
+    "L-stability",
+    "Implicit Euler",
+    "GMRES",
+    "Inexact Newton solves"
   ]
 }

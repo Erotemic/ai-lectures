@@ -33,7 +33,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains backward stability by finding a nearby input for which the computed answer is exact, and relates the resulting perturbation to forward error through conditioning.",
+  "description": "Explains backward error as the smallest allowed data perturbation making a computed output exact. Compares normwise and componentwise perturbations, relates backward and forward error through conditioning, and uses a cancellation-prone quadratic formula to illustrate stable reformulation and residual checks.",
   "tag_paths": [
     [
       "Mathematics",
@@ -50,5 +50,19 @@
       "Numerical analysis",
       "Certificates"
     ]
+  ],
+  "tags": [
+    "Forward error",
+    "Backward stability",
+    "Perturbation models",
+    "Quadratic formula",
+    "Cancellation",
+    "Condition numbers",
+    "James Wilkinson",
+    "Normwise backward error",
+    "Componentwise backward error",
+    "Pivot growth",
+    "Vieta relations",
+    "Mixed stability"
   ]
 }

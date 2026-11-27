@@ -89,7 +89,7 @@
       }
     ]
   },
-  "description": "Develops numerical quadrature and adaptive subdivision, comparing local error estimates, convergence behavior, and when refinement yields reliable integral approximations.",
+  "description": "Develops trapezoidal, Simpson, and Gaussian quadrature through polynomial exactness and derivative-based bounds. Explains adaptive Simpson subdivision, Gauss–Kronrod pairs, Richardson extrapolation, and why difference-based error indicators need regularity assumptions and may miss unresolved features.",
   "tag_paths": [
     [
       "Mathematics",
@@ -104,6 +104,26 @@
       "Mathematics",
       "Numerical analysis",
       "Adaptive methods"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Quadrature"
     ]
+  ],
+  "tags": [
+    "Simpson's rule",
+    "Adaptive quadrature",
+    "Asymptotic error expansion",
+    "Local error budgets",
+    "Unobserved features",
+    "Nonsmooth integrands",
+    "Trapezoid rule",
+    "Gaussian quadrature",
+    "Gauss–Kronrod quadrature",
+    "Orthogonal polynomials",
+    "Richardson extrapolation",
+    "Quadrature exactness",
+    "Breakpoints"
   ]
 }

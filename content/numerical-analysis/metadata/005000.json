@@ -17,7 +17,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Compares bisection and Newton iteration for scalar roots, specifying convergence assumptions, stopping certificates, and failure modes caused by finite precision.",
+  "description": "Compares bisection, Newton, secant, and fixed-point iterations for scalar roots. Distinguishes certified sign brackets from local convergence and residual tests, including multiple roots, finite-precision sign evaluation, and safeguarded hybrid methods.",
   "tag_paths": [
     [
       "Mathematics",
@@ -34,5 +34,19 @@
       "Numerical analysis",
       "Newton methods"
     ]
+  ],
+  "tags": [
+    "Intermediate value theorem",
+    "Bisection",
+    "Sign-changing brackets",
+    "Safeguarded Newton iteration",
+    "Brent-style methods",
+    "Stopping criteria",
+    "Multiple roots",
+    "Secant method",
+    "Fixed-point iteration",
+    "Local quadratic convergence",
+    "Derivative lower bounds",
+    "Interval arithmetic"
   ]
 }

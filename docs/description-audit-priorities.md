@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 102)
+
+- Selected 64 previously unaudited entries (music-theory: 6 full, 20 targeted; numerical-analysis: 14 full, 0 targeted; nx-common-subtree-papers-formalization: 0 full, 21 targeted; optimal-transport: 3 full, 0 targeted). Completed 23 full spoken-manuscript reviews (49,120 whitespace-delimited words including headings) and 41 targeted passage reviews. The selected manuscripts contain 170,914 words; this is the selection size, not a claim of complete reading. Audited description, title, tags and tag paths only.
+- Revised 31 descriptions and retained 33; added 592 topical tags and 60 hierarchical paths, avoiding exact normalized duplicates with inherited indexing. No title changes. Clarified tonal modulation, music production and perception, numerical error certificates, event sensitivity, multigrid, common-subtree proof boundaries and finite optimal transport. No independent factual, source, mathematical proof or musical-performance verification.
+- Appended 64 scoped receipts and validated all 256 scoped fingerprints, prior ledger bytes, manuscript fingerprints and all untouched scope hashes. Overall description status: **2,087 full (87.0%), 47 partial (41 new non-deferred, six deferred), 265 never recorded of 2,399**. No manuscript, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Complete the 41 new partial reviews before clearing their description scopes; then continue the next never-recorded entries in priority order. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 101)
 
 - Upgraded 52 batch 100 targeted reviews to complete spoken-manuscript reviews (118,707 whitespace-delimited words including headings): linear-algebra: 15; logic-types: 2; mathematical-proof: 2; multivariable-calculus: 21; music-theory: 12. Audited description, title, tags and tag paths; prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.

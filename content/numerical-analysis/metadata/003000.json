@@ -17,7 +17,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Derives absolute and relative condition numbers, with subtraction and differentiation examples showing how a well-implemented algorithm can still face an ill-conditioned problem.",
+  "description": "Develops absolute and relative sensitivity, from subtraction and differentiation to simple and multiple roots and the matrix condition number. Distinguishes local derivative estimates from uncertainty that crosses singularities, branch changes, or active-set changes.",
   "tag_paths": [
     [
       "Mathematics",
@@ -34,5 +34,17 @@
       "Numerical analysis",
       "Error bounds"
     ]
+  ],
+  "tags": [
+    "Absolute condition number",
+    "Relative condition number",
+    "Multiple roots",
+    "Singular values",
+    "Matrix condition number",
+    "Local sensitivity",
+    "Active sets",
+    "Neumann series",
+    "Finite perturbation bounds",
+    "Near singularity"
   ]
 }

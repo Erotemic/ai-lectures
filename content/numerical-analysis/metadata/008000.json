@@ -17,7 +17,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Constructs polynomial interpolants and examines interpolation error, including why increasing polynomial degree at equispaced nodes can make approximations worse.",
+  "description": "Constructs Lagrange polynomial interpolants and contrasts equispaced Runge oscillations with Chebyshev grids. Uses the Lebesgue constant to connect data sensitivity and best approximation, then compares barycentric evaluation and piecewise polynomials with less stable representations.",
   "tag_paths": [
     [
       "Mathematics",
@@ -33,6 +33,24 @@
       "Mathematics",
       "Numerical analysis",
       "Conditioning"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Interpolation"
     ]
+  ],
+  "tags": [
+    "Runge phenomenon",
+    "Chebyshev nodes",
+    "Lebesgue constant",
+    "Polynomial approximation",
+    "Interpolation uniqueness",
+    "Analytic functions",
+    "Lagrange interpolation",
+    "Barycentric interpolation",
+    "Vandermonde matrices",
+    "Splines",
+    "Complex singularities"
   ]
 }

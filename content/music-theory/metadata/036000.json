@@ -141,7 +141,14 @@
   "historical_claims": [],
   "citation_policy": "Claim anchors are exact spoken substrings. A source ID and locator report what a source does and does not establish. Original calculations/scores remain author-derived, not misattributed primary findings. The URL/anchor validator cannot independently prove support.",
   "tags": [
-    "Transcription and Revision"
+    "Transcription and Revision",
+    "Melodic transcription",
+    "Onset detection",
+    "Contour",
+    "Rhythmic notation",
+    "Note durations",
+    "Score reconstruction",
+    "Note-event revision"
   ],
   "tag_paths": [
     [
@@ -149,6 +156,12 @@
       "Music",
       "Music theory",
       "Transcription And Revision"
+    ],
+    [
+      "Arts",
+      "Music",
+      "Music theory",
+      "Transcription"
     ]
   ],
   "description": "Connects listening, transcription, notation, reconstruction, and revision as a cycle between recorded sound and musical score."

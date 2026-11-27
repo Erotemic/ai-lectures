@@ -26,7 +26,16 @@
   ],
   "historical_claims": [],
   "tags": [
-    "Eq and Dynamics"
+    "Eq and Dynamics",
+    "Equalization",
+    "Dynamic range compression",
+    "Threshold",
+    "Compression ratio",
+    "Envelope followers",
+    "Sidechain compression",
+    "Bus compression",
+    "Limiting",
+    "Phase interference"
   ],
   "tag_paths": [
     [
@@ -34,7 +43,13 @@
       "Music",
       "Music theory",
       "Eq And Dynamics"
+    ],
+    [
+      "Arts",
+      "Music",
+      "Audio production",
+      "Dynamics processing"
     ]
   ],
-  "description": "Explains equalization and compression as transformations of frequency balance and dynamic level, with attention to masking and musical context."
+  "description": "Explains equalization, compression, and limiting through filter behavior, static transfer curves, attack and release, and sidechain dependencies. Connects these mechanisms to masking, bus processing, phase cancellation, and real-time computation rather than treating processors as musical judgments."
 }

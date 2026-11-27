@@ -2,14 +2,24 @@
   "schema_version": 1,
   "lecture_id": "001000",
   "transcript": "001000-the-mass-has-to-go-somewhere.md",
-  "description": "Derives the finite Kantorovich transport polytope, calculates an optimal two-by-two coupling, and explains why Monge maps can fail when atoms must split.",
+  "description": "Derives the finite Kantorovich transport polytope and solves a two-by-two coupling for distance and squared-distance costs. Compares the optimum with independent coupling and infeasible Monge maps, extends to joint measures, and distinguishes balanced transport from unbalanced transport and general costs from metrics.",
   "tags": [
     "Optimal transport",
     "Couplings",
     "Marginals",
     "Kantorovich problem",
     "Monge problem",
-    "Linear programming"
+    "Linear programming",
+    "Independent coupling",
+    "Product measures",
+    "Transport polytope",
+    "Pushforward measures",
+    "Squared transport cost",
+    "Unbalanced transport",
+    "Existence of optima",
+    "Joint distributions",
+    "Expected transport cost",
+    "Compact feasible polytope"
   ],
   "tag_paths": [
     [
@@ -26,6 +36,11 @@
       "Mathematics",
       "Optimization",
       "Linear programming"
+    ],
+    [
+      "Mathematics",
+      "Optimal transport",
+      "Transport polytope"
     ]
   ],
   "related_resources": [

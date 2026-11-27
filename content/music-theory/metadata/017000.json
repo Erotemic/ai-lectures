@@ -22,7 +22,27 @@
   ],
   "historical_claims": [],
   "tags": [
-    "Digital Audio Foundations"
+    "Digital Audio Foundations",
+    "Digital audio workstations",
+    "Sample rate",
+    "Bit depth",
+    "Audio summation",
+    "Gain",
+    "Buffer deadlines",
+    "Offline rendering",
+    "Signal routing",
+    "PCM",
+    "Floating-point audio",
+    "MIDI",
+    "Sample-rate conversion",
+    "Clock drift",
+    "Clips",
+    "Clipping",
+    "Panning",
+    "Critical path",
+    "DawDreamer",
+    "Ardour",
+    "Oversampling"
   ],
   "tag_paths": [
     [
@@ -30,7 +50,13 @@
       "Music",
       "Music theory",
       "Digital Audio Foundations"
+    ],
+    [
+      "Arts",
+      "Music",
+      "Audio production",
+      "Digital audio"
     ]
   ],
-  "description": "Explains what a digital audio workstation computes, including samples, signal routing, track processing, buffers, and real-time deadlines."
+  "description": "Explains a digital audio workstation as a timeline, a signal-processing graph, and a scheduler. Uses sample rates, numerical representation, summation, gain, routing, and buffer deadlines to distinguish interactive playback from offline rendering."
 }

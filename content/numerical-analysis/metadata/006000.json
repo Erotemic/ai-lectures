@@ -17,7 +17,7 @@
     }
   ],
   "historical_claims": [],
-  "description": "Analyzes pivoting and residuals in floating-point linear algebra, distinguishing matrix conditioning from algorithmic stability and explaining when a small residual is informative.",
+  "description": "Explains partial pivoting and residual-based bounds, separating the conditioning of a system from the stability of its solution algorithm. Extends the discussion to overdetermined least squares, QR, singular-value decomposition, and regularization of near-dependent columns.",
   "tag_paths": [
     [
       "Mathematics",
@@ -32,6 +32,27 @@
       "Mathematics",
       "Numerical analysis",
       "Floating-point arithmetic"
+    ],
+    [
+      "Mathematics",
+      "Numerical analysis",
+      "Numerical linear algebra"
     ]
+  ],
+  "tags": [
+    "Gaussian elimination",
+    "Partial pivoting",
+    "Backward stability",
+    "Least squares",
+    "QR factorization",
+    "Singular-value decomposition",
+    "Regularization",
+    "Growth factor",
+    "Normal equations",
+    "Householder reflections",
+    "Cholesky factorization",
+    "Sparse fill-in",
+    "Truncated SVD",
+    "Iterative refinement"
   ]
 }

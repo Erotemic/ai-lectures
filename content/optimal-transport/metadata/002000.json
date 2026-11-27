@@ -2,14 +2,23 @@
   "schema_version": 1,
   "lecture_id": "002000",
   "transcript": "002000-prices-that-prove-a-shipment-optimal.md",
-  "description": "Constructs an exact primal-dual transport certificate, derives the finite Kantorovich dual, and connects it to the one-Lipschitz dual for W-one.",
+  "description": "Derives the finite Kantorovich dual and constructs an exact primal-dual certificate with complementary slackness. Connects the metric-cost case to one-Lipschitz test functions and Kantorovich–Rubinstein duality, distinguishing weak bounds from equality and exact certificates from numerical tolerances.",
   "tags": [
     "Optimal transport",
     "Kantorovich duality",
     "Linear programming duality",
     "Transport potentials",
     "Complementary slackness",
-    "Kantorovich-Rubinstein duality"
+    "Kantorovich-Rubinstein duality",
+    "Primal-dual certificates",
+    "Weak duality",
+    "Strong duality",
+    "One-Lipschitz functions",
+    "Gauge freedom",
+    "Lagrangian multipliers",
+    "Lipschitz test functions",
+    "Finite first moments",
+    "Exact certificates"
   ],
   "tag_paths": [
     [
@@ -26,6 +35,11 @@
       "Mathematics",
       "Probability",
       "Wasserstein distance"
+    ],
+    [
+      "Mathematics",
+      "Optimal transport",
+      "Duality"
     ]
   ],
   "related_resources": [

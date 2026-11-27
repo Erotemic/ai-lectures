@@ -42,7 +42,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains floating-point rounding, accumulated error, conditioning, and algorithmic stability, comparing summation strategies and equivalent formulas that produce different numerical results.",
+  "description": "Develops the standard floating-point rounding model and worst-case summation error bounds, comparing sequential, pairwise, and compensated summation. Uses cancellation and algebraic reformulation to distinguish conditioning from algorithmic stability, with explicit underflow and overflow qualifications.",
   "tag_paths": [
     [
       "Mathematics",
@@ -59,5 +59,23 @@
       "Numerical analysis",
       "Stability"
     ]
+  ],
+  "tags": [
+    "IEEE 754",
+    "Subnormal numbers",
+    "Rounding modes",
+    "Reduction order",
+    "Cancellation",
+    "Rationalization",
+    "Summation error",
+    "Numerical reproducibility",
+    "Unit roundoff",
+    "ULP",
+    "Gamma error bounds",
+    "Pairwise summation",
+    "Compensated summation",
+    "William Kahan",
+    "Continuous extensions",
+    "Directed rounding"
   ]
 }

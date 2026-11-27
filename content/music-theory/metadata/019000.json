@@ -22,7 +22,24 @@
   ],
   "historical_claims": [],
   "tags": [
-    "Routing and Dsp"
+    "Routing and Dsp",
+    "DawDreamer",
+    "Ardour",
+    "DSP graphs",
+    "Plugin order",
+    "Latency compensation",
+    "Parallel processing",
+    "Critical path",
+    "Audio buses",
+    "Reverb sends",
+    "Linear time-invariant filters",
+    "Sidechain compression",
+    "Buffer size",
+    "Real-time deadlines",
+    "Track freezing",
+    "Offline rendering",
+    "Feedback routing",
+    "Benchmarking"
   ],
   "tag_paths": [
     [
@@ -30,7 +47,13 @@
       "Music",
       "Music theory",
       "Routing And Dsp"
+    ],
+    [
+      "Arts",
+      "Music",
+      "Audio production",
+      "Signal routing"
     ]
   ],
-  "description": "Models audio mixing as a processing graph, connecting DawDreamer and Ardour workflows to plugin order, routing, and CPU costs."
+  "description": "Models mixing as a processing graph in DawDreamer and Ardour. Compares processing before and after summation, including linear-filter equivalence and nonlinear dynamics, shared buses and sends, latency compensation, track freezing, and parallel scheduling constrained by the graph's critical path."
 }

@@ -39,6 +39,11 @@
       "Mathematics",
       "Discrete mathematics",
       "Graph theory"
+    ],
+    [
+      "Computer science",
+      "Formal verification",
+      "Correctness specifications"
     ]
   ],
   "learning": {
@@ -54,5 +59,13 @@
       "Separate local step correctness from reference table correctness, production refinement and runtime bounds",
       "Recognize the roles of noncomputable definitions, typeclasses and common proof tactics"
     ]
-  }
+  },
+  "tags": [
+    "Valid",
+    "IsMaximum",
+    "Noncomputable specifications",
+    "Existence versus construction",
+    "step_correct",
+    "Mapped and skipped states"
+  ]
 }

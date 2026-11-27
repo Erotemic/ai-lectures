@@ -26,7 +26,16 @@
   ],
   "historical_claims": [],
   "tags": [
-    "Notes to Sound"
+    "Notes to Sound",
+    "MIDI",
+    "Sampling",
+    "Synthesis",
+    "Microphone recording",
+    "MIDI velocity",
+    "Tempo maps",
+    "Sample-rate conversion",
+    "Waveform provenance",
+    "DawDreamer"
   ],
   "tag_paths": [
     [
@@ -34,7 +43,13 @@
       "Music",
       "Music theory",
       "Notes To Sound"
+    ],
+    [
+      "Arts",
+      "Music",
+      "Audio production",
+      "Synthesis and sampling"
     ]
   ],
-  "description": "Connects symbolic MIDI notes to audible recordings through synthesis, sampling, instrumentation, and microphone capture."
+  "description": "Distinguishes symbolic note events, instrument presets, and recorded waveforms. Follows MIDI timing and velocity through synthesis, sampling, and recording, including sample origins, tempo maps, sample-rate conversion, and the information needed to reproduce rendered stems."
 }
