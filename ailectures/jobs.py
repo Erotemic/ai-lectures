@@ -81,6 +81,26 @@ class JobStore:
                 )
             ]
 
+    def active_audio(self):
+        """Read queue coverage without loading transcripts or block inventories."""
+        with self.connect() as db:
+            rows = db.execute(
+                """SELECT id, state, requested_blocks,
+                          json_extract(specification, '$.row.id') AS lecture_id,
+                          json_extract(specification, '$.row.spoken_sha256') AS spoken_sha256,
+                          json_extract(specification, '$.profile') AS profile,
+                          json_extract(specification, '$.voice_profile.revision') AS profile_revision,
+                          COALESCE(json_extract(specification, '$.voice'),
+                                   json_extract(specification, '$.configuration.environment.DKVIS_AUDIO_TTS_VOICE'),
+                                   json_extract(specification, '$.configuration.settings.voice')) AS voice,
+                          json_extract(specification, '$.speed') AS speed
+                   FROM jobs WHERE state IN ('queued','running')"""
+            )
+            return [
+                dict(row, requested_blocks=json.loads(row["requested_blocks"]) if row["requested_blocks"] is not None else None)
+                for row in rows
+            ]
+
     @staticmethod
     def has_pending(directory):
         database = Path(directory) / "production.sqlite3"
@@ -96,12 +116,27 @@ class JobStore:
         with self.connect() as db:
             return dict(db.execute("SELECT id,state FROM jobs"))
 
-    def enqueue(self, specifications, *, blocks=None, requeue_ready=False, fresh_cache=False):
+    def enqueue(self, specifications, *, blocks=None, requeue_ready=False, fresh_cache=False, skip_active_audio=False):
         now = time.time()
+        accepted = []
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            if skip_active_audio:
+                active = set(map(tuple, db.execute(
+                    """SELECT json_extract(specification, '$.row.id'),
+                              json_extract(specification, '$.row.spoken_sha256')
+                       FROM jobs
+                       WHERE state IN ('queued','running') AND requested_blocks IS NULL"""
+                )))
             for job_id, specification in specifications:
                 checksum(job_id)
+                if skip_active_audio:
+                    row = specification["row"]
+                    speech = (row["id"], row["spoken_sha256"])
+                    if speech in active:
+                        continue
+                    active.add(speech)
+                accepted.append(job_id)
                 scope = self.cache_scope(specification)
                 if fresh_cache:
                     new_epoch = specification.get("cache_epoch")
@@ -164,6 +199,7 @@ class JobStore:
                                 "UPDATE jobs SET requested_blocks=?,published=NULL,updated_at=? WHERE id=?",
                                 (merged, now, job_id),
                             )
+        return accepted
 
     @staticmethod
     def cache_scope(spec):

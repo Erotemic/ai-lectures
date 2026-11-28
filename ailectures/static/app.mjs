@@ -22,6 +22,7 @@ import { migrateLearningState } from "./learning-state.mjs";
 import { dateAxes, chronologyLine } from "./chronology.mjs";
 import { recentListening } from "./listening-history.mjs";
 import { topicLinks } from "./topics.mjs";
+import { bulkAudioControl, refreshBulkAudioCounts } from "./narration.mjs";
 import {
   legacyPositions,
   approximateLegacyPosition,
@@ -1063,10 +1064,17 @@ function listeningPage() {
 }
 function packsPage(deploymentControls, showStorage) {
   const main = $("main");
+  const packLectures = new Map();
+  for (const row of catalog.lectures) {
+    const packId = lecturePackId(row);
+    if (!packLectures.has(packId)) packLectures.set(packId, []);
+    packLectures.get(packId).push(row);
+  }
   main.replaceChildren(
     title("Content packs"),
     el("p", { class: "intro" }, "Manage bundles of transcripts, metadata, and any included recordings. ",
       link("Browse collections in the Library", "/#library-categories"), " to find something to listen to."),
+    bulkAudioControl(catalog.lectures, "Whole library", { byId }),
   );
   main.append(
     el(
@@ -1079,6 +1087,7 @@ function packsPage(deploymentControls, showStorage) {
           el("h3", {}, link(pack.title, "/lectures?" + new URLSearchParams({ pack: pack.id }))),
           el("p", {}, link("Browse pack inventory", "/lectures?" + new URLSearchParams({ pack: pack.id }))),
           el("p", { "data-coverage": "", class: "muted" }),
+          bulkAudioControl(packLectures.get(pack.id) || [], pack.title || pack.id, { byId }),
           el("p", { text: pack.id }),
           el("span", {
             class: "badge",
@@ -1310,7 +1319,7 @@ async function render(autoplay = false) {
     const load = routeModules.get(path);
     const view = load && await loadPageModule(load, token);
     if (token !== renderToken || (load && !view)) return;
-    if (path === "/lectures") view.renderAllLectures($("main"), catalog, { item: (row, axis) => browser.item(row, null, axis), link, reactions });
+    if (path === "/lectures") view.renderAllLectures($("main"), catalog, { item: (row, axis) => browser.item(row, null, axis), link, reactions, byId });
     else if (path.startsWith("/courses/") || path.startsWith("/collections/"))
       coursePage(
         decodeURIComponent(
@@ -1392,6 +1401,7 @@ async function init() {
     try {
       const changed = await refresh();
       const path = location.pathname;
+      if (changed && path === "/packs") refreshBulkAudioCounts($("main"));
       if (
         changed &&
         (["/", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||

@@ -229,200 +229,208 @@ export function matchesPreparation(item, settings) {
   );
 }
 
-export function collectionPreparationProgress(lectures, jobs, settings) {
-  const byId = new Map(lectures.map((row) => [row.id, row]));
-  const active = jobs.filter((job) => {
+export function audioPreparationCoverage(lectures, jobs = [], settings = null) {
+  const byId = new Map(lectures.filter(row => row?.kind === "audio").map(row => [row.id, row]));
+  const active = jobs.filter(job => {
     const row = byId.get(job.lecture_id);
-    return row && job.spoken_sha256 === row.spoken_sha256 &&
-      ["queued", "running"].includes(job.state) && matchesPreparation(job, settings);
+    return row && row.spoken_sha256 === job.spoken_sha256 &&
+      ["queued", "running"].includes(job.state) && (!settings || matchesPreparation(job, settings));
   });
-  const ready = [...byId.values()].filter((row) => row.recordings.some((recording) =>
-    recording.complete && recording.generator && matchesPreparation(recording.generator, settings),
-  )).length;
-  return { active, ready, total: byId.size, generating: new Set(active.map((job) => job.lecture_id)).size };
-}
-
-export function wholePreparationQueued(jobs, selection) {
-  const ids = selection.lecture_id
-    ? [selection.lecture_id]
-    : selection.lecture_ids;
-  const active = jobs.filter(
-    (job) =>
-      ["queued", "running"].includes(job.state) &&
-      job.requested_blocks === null,
-  );
-  if (ids) {
-    const queued = new Set(active.map((job) => job.lecture_id));
-    return ids.length > 0 && ids.every((id) => queued.has(id));
+  const scheduled = new Set(active.filter(job => job.requested_blocks === null).map(job => job.lecture_id));
+  const missing = [];
+  let ready = 0, partial = 0, generating = 0;
+  for (const row of byId.values()) {
+    const recordings = (row.recordings || []).filter(recording =>
+      (!recording.spoken_sha256 || recording.spoken_sha256 === row.spoken_sha256) &&
+      (!settings || recording.generator && matchesPreparation(recording.generator, settings)),
+    );
+    if (recordings.some(recording => recording.complete)) {
+      ready++;
+    } else {
+      if (recordings.length) partial++;
+      if (scheduled.has(row.id)) generating++;
+      else missing.push(row.id);
+    }
   }
-  return active.length > 0 && active.length === jobs.length;
+  return { active, ready, partial, missing, total: byId.size, generating };
 }
 
-export function preparationPanel({
-  lectureId = null,
-  courseId = null,
-  lectures = null,
-  revision = null,
-  label,
-  description,
-  onPlay = null,
-}) {
-  const root = el(
-    "section",
-    { class: "preparation-panel section" },
-    el("h2", { text: label || "Generate audio" }),
-  );
-  if (description) root.append(el("p", { class: "muted", text: description }));
+const bulkAudioCounts = new WeakMap();
+
+export function refreshBulkAudioCounts(root) {
+  for (const control of root.querySelectorAll(".bulk-audio-control")) bulkAudioCounts.get(control)?.();
+}
+
+export function bulkAudioControl(lectures, scope, { byId, canStop = false } = {}) {
+  const coverage = audioPreparationCoverage(lectures);
+  if (!coverage.total) return null;
+  const audioRows = lectures.filter(row => row?.kind === "audio");
+  const getRows = () => byId ? audioRows.map(row => byId(row.id)) : audioRows;
+  const count = el("small");
+  const control = el("button", {
+    class: "bulk-audio-control",
+    type: "button",
+    "aria-label": "Generate all audio for " + scope,
+    onclick: () => openBulkAudio(getRows, scope, canStop),
+  }, "Generate all audio", count);
+  const update = ({ total, ready } = audioPreparationCoverage(getRows())) => {
+    const incomplete = total - ready;
+    count.textContent = incomplete === 1 ? "1 needs audio"
+      : incomplete ? incomplete.toLocaleString() + " need audio" : "Audio complete";
+    control.setAttribute("aria-description", count.textContent);
+    control.hidden = !total;
+  };
+  update(coverage);
+  bulkAudioCounts.set(control, update);
+  return control;
+}
+
+function openBulkAudio(lectures, scope, canStop) {
+  const heading = el("h2", { id: "bulk-audio-heading", text: "Generate all audio" });
+  const coverageLine = el("p", { class: "muted" });
   const controls = el("div");
-  const status = el("p", { role: "status", class: "muted" });
-  const submit = el("button", {
-    type: "button",
-    class: "primary",
-    disabled: true,
-    text: lectureId
-      ? "Cache whole lecture"
-      : courseId
-        ? "Queue whole collection"
-        : "Queue all lectures",
-  });
-  const stop = el("button", {
-    type: "button",
-    disabled: true,
-    text: "Stop generation",
-  });
-  const ready = el("button", {
-    type: "button",
-    hidden: true,
-    text: "Play this narrator",
-  });
-  const actions = el(
-    "div",
-    { class: "actions" },
-    submit,
-    stop,
-    ready,
-    el("a", {
-      href: "/production#jobs",
-      "data-nav": "",
-      text: "View generation queue",
-    }),
+  const queueLine = el("p", { role: "status", class: "muted" });
+  const status = el("p", { role: "status" });
+  const voiceOnly = el("input", { type: "checkbox" });
+  const mode = el("label", { class: "check", hidden: true }, voiceOnly, "Fill gaps in this voice");
+  const submit = el("button", { type: "button", class: "primary", disabled: true, text: "Queue missing audio" });
+  const stop = el("button", { type: "button", hidden: true, text: "Stop generation for this voice" });
+  const close = el("button", { type: "button", text: "Close", onclick: () => dialog.close() });
+  const dialog = el("dialog", { class: "bulk-audio-dialog", "aria-labelledby": heading.id },
+    heading, el("p", { class: "bulk-audio-scope", text: scope }),
+    coverageLine, controls, mode, queueLine,
+    el("div", { class: "actions" }, submit, stop, close),
+    status,
+    el("a", { href: "/production#jobs", "data-nav": "", text: "View generation queue" }),
   );
-  root.append(controls, actions, status);
+  let jobs = [], narrator, pollTimer, polling = false, busy = false, available = false, queueLoaded = false;
+  let queueVersion = 0;
+  const jobsURL = "/api/library/production/jobs?active=1";
+  function render() {
+    const rows = lectures();
+    const all = audioPreparationCoverage(rows, jobs);
+    coverageLine.textContent = [
+      all.ready.toLocaleString() + " of " + all.total.toLocaleString() + " complete",
+      all.partial.toLocaleString() + " partial",
+      (all.total - all.ready - all.partial).toLocaleString() + " without current audio",
+    ].join(" · ");
+    const settings = narrator?.settings();
+    const selected = settings ? audioPreparationCoverage(rows, jobs, settings) : null;
+    const target = voiceOnly.checked ? selected : all;
+    if (queueLoaded && target) {
+      queueLine.textContent = [
+        ...(voiceOnly.checked ? [target.ready.toLocaleString() + " complete in this voice"] : []),
+        target.generating.toLocaleString() + " queued or running",
+        target.missing.length.toLocaleString() + " to queue",
+      ].join(" · ");
+    }
+    submit.disabled = busy || !available || !queueLoaded || !settings?.profile || !target?.missing.length;
+    const toQueue = target?.missing.length || 0;
+    submit.textContent = toQueue && queueLoaded
+      ? "Queue " + toQueue.toLocaleString() + (toQueue === 1 ? " lecture" : " lectures")
+      : "Queue missing audio";
+    stop.hidden = !canStop || !selected?.active.length;
+    stop.disabled = busy;
+    mode.hidden = !available;
+    return { target, selected, settings };
+  }
+  async function poll() {
+    if (polling || busy || !dialog.open) return;
+    polling = true;
+    const version = queueVersion;
+    try {
+      const latest = (await api(jobsURL)).jobs;
+      if (version !== queueVersion || !dialog.open) return;
+      jobs = latest;
+      queueLoaded = true;
+      render();
+    } catch (error) {
+      if (version !== queueVersion || !dialog.open) return;
+      queueLoaded = false;
+      queueLine.textContent = error.message;
+      render();
+    } finally {
+      polling = false;
+    }
+  }
+  voiceOnly.onchange = () => render();
+  submit.onclick = async () => {
+    const { target, settings } = render();
+    if (submit.disabled) return;
+    const voiceLabel = narrator.selectedProfile().label;
+    queueVersion++;
+    busy = true;
+    render();
+    status.textContent = "Queueing audio…";
+    try {
+      const result = await api("/api/library/production/prepare", {
+        method: "POST",
+        body: JSON.stringify({
+          ...settings,
+          coverage: voiceOnly.checked ? "voice" : "any",
+          lecture_ids: target.missing,
+        }),
+      });
+      jobs = [...jobs, ...result.jobs];
+      status.textContent = result.jobs.length
+        ? "Queued " + result.jobs.length.toLocaleString() + " for " + voiceLabel + "."
+        : "This selection is now covered by recordings or the generation queue.";
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      busy = false;
+      render();
+      await poll();
+    }
+  };
+  stop.onclick = async () => {
+    const { selected } = render();
+    if (!selected?.active.length || busy) return;
+    queueVersion++;
+    busy = true;
+    render();
+    try {
+      const results = await Promise.allSettled(selected.active.map(job =>
+        api("/api/library/production/jobs/" + job.id, { method: "DELETE" })));
+      const error = results.find(result => result.status === "rejected");
+      status.textContent = error ? error.reason.message : "Generation stopped for this voice.";
+    } finally {
+      busy = false;
+      await poll();
+    }
+  };
+  dialog.addEventListener("close", () => {
+    clearInterval(pollTimer);
+    dialog.remove();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target.closest("a[data-nav]") && !event.ctrlKey && !event.metaKey
+        && !event.shiftKey && !event.altKey) dialog.close();
+  });
+  render();
+  document.body.append(dialog);
+  dialog.showModal();
   (async () => {
     try {
-      // Showing playback controls never probes a remote speech service.
+      // Coverage is useful even on servers with no generation backend.
       const profiles = await api("/api/library/production?probe=0");
-      if (!profiles.profiles.length) {
-        status.textContent =
-          "No TTS connection is configured. Prepared recordings are still available.";
+      if (!dialog.open) return;
+      available = Boolean(profiles.tools_available && profiles.profiles.some(row => row.available !== false));
+      if (!available) {
+        status.textContent = profiles.playback_only
+          ? "Audio generation is disabled on this playback-only server."
+          : "Audio generation requires an available voice profile and production tools.";
         return;
       }
-      const narrator = new NarrationControls(profiles, { compact: true });
+      narrator = new NarrationControls(profiles, { profileId: "bulk-audio-profile", compact: true });
+      narrator.onChange = () => render();
       controls.append(narrator.root);
-      submit.disabled = !profiles.tools_available;
-      if (!profiles.tools_available)
-        status.textContent =
-          "Generation requires the production tools on this server.";
-      let pending = [];
-      const selection = lectureId
-        ? { lecture_id: lectureId, ...(revision ? { revision } : {}) }
-        : courseId
-          ? { course_id: courseId }
-          : { lecture_ids: lectures?.map((row) => row.id) };
-      const poll = async () => {
-        const listed = (await api("/api/library/production/jobs")).jobs;
-        const settings = narrator.settings();
-        const progress = lectures && collectionPreparationProgress(lectures, listed, settings);
-        const jobs = progress?.active ?? listed.filter(
-          (job) =>
-            (lectureId
-              ? job.lecture_id === lectureId &&
-                (!revision || job.revision === revision)
-              : pending.some((item) => item.id === job.id)) &&
-            matchesPreparation(job, settings),
-        );
-        pending = jobs;
-        const unfinished = jobs.filter((job) =>
-          ["queued", "running"].includes(job.state),
-        );
-        stop.disabled = !unfinished.length;
-        submit.disabled =
-          !profiles.tools_available || wholePreparationQueued(jobs, selection);
-        const completed = jobs.find((job) => job.state === "ready");
-        ready.hidden = !completed || !onPlay;
-        ready.onclick = () => onPlay?.(completed);
-        if (progress) {
-          status.textContent = `${progress.ready}/${progress.total} lectures ready in this voice · ${progress.generating} queued or running`;
-        } else if (jobs.length === 1)
-          status.textContent = `${jobs[0].state} · ${jobs[0].inventory.ready}/${jobs[0].inventory.total || "?"} audio blocks ready${jobs[0].error ? " · " + jobs[0].error : ""}`;
-        else if (jobs.length)
-          status.textContent = `${unfinished.length} queued or running · ${jobs.filter((job) => job.state === "ready").length} finished jobs`;
-        else
-          status.textContent =
-            "Queue all audio blocks for the selected narrator. Completed matching blocks are reused.";
-      };
-      stop.onclick = async () => {
-        stop.disabled = true;
-        try {
-          const results = await Promise.allSettled(
-            pending
-              .filter((job) => ["queued", "running"].includes(job.state))
-              .map((job) =>
-                api("/api/library/production/jobs/" + job.id, {
-                  method: "DELETE",
-                }),
-              ),
-          );
-          const failed = results.find((result) => result.status === "rejected");
-          if (failed) status.textContent = failed.reason.message;
-          else await poll();
-        } catch (error) {
-          status.textContent = error.message;
-        }
-      };
-      submit.onclick = async () => {
-        submit.disabled = true;
-        try {
-          const settings = narrator.settings();
-          const result = await api("/api/library/production/prepare", {
-            method: "POST",
-            body: JSON.stringify({ ...selection, ...settings }),
-          });
-          pending = result.jobs || [result];
-          stop.disabled = !pending.some((job) =>
-            ["queued", "running"].includes(job.state),
-          );
-          if (lectures) await poll();
-          else {
-            const count = result.jobs?.length || 1;
-            status.textContent = `${count === 1 ? "Lecture" : count + " lectures"} queued for ${narrator.selectedProfile()?.label || settings.voice || settings.profile}. Completed matching audio blocks are reused.`;
-          }
-        } catch (error) {
-          status.textContent = error.message;
-        } finally {
-          submit.disabled =
-            !profiles.tools_available ||
-            wholePreparationQueued(pending, selection);
-        }
-      };
-      narrator.onChange = () => {
-        ready.hidden = true;
-        stop.disabled = true;
-        poll().catch((error) => {
-          status.textContent = error.message;
-        });
-      };
-      const timer = setInterval(() => {
-        if (!root.isConnected) clearInterval(timer);
-        else
-          poll().catch((error) => {
-            status.textContent = error.message;
-          });
-      }, 2000);
+      status.textContent = "";
+      render();
+      pollTimer = setInterval(poll, 4000);
       await poll();
     } catch (error) {
       status.textContent = error.message;
     }
   })();
-  return root;
 }

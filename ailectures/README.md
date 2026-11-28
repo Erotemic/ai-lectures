@@ -22,8 +22,11 @@ Collections provide title/ID search, section and session jumps, and expandable
 contents. Each indexed lecture has one home collection and playback order.
 Return links preserve the search used to open a lecture. Resources & connections
 provides references and links to related collections.
-**Generate all audio** appears under **Resources & connections** when generation
-is available. **Cache whole lecture** is under **Audio blocks & generation**.
+**Generate all audio** shows how many lectures need recordings for the whole
+library, a category, a collection, a section or session, a pack, or a filtered
+lecture list. Open it to see complete, partial, and unrecorded counts. Choose a
+voice to queue the gaps, or select **Fill gaps in this voice** for coverage in
+one profile. **Cache whole lecture** is under **Audio blocks & generation**.
 Older recordings remain playable. Select a current profile to generate new
 audio. The reader distinguishes
 missing audio for the selected profile revision from available older recordings.

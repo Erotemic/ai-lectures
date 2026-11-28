@@ -801,6 +801,13 @@ configuration. Course batches enqueue their full selection before processing.
 The Production page lists these server-owned requests across browsers and provides
 cancellation and retry controls.
 
+**Generate all audio** is available alongside the whole library, categories,
+collections, sections, sessions, packs, and filtered lecture lists. Its preview
+counts current complete and partial recordings before you queue anything. By
+default a complete recording in any voice covers the lecture. **Fill gaps in
+this voice** checks the selected profile instead. Preview is available on
+playback-only servers.
+
 Queued and running preparations appear first, followed by requests needing
 attention. Completed and cancelled requests remain in collapsed finished history,
 ordered by their latest update. History shows compact narrator/date summaries in

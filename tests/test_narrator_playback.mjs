@@ -227,7 +227,7 @@ assert.equal(opened,true);
 assert.equal(immediate.select.value,'prepared');
 completeDiscovery();await immediate.optionsReady;
 
-const {matchesPreparation, collectionPreparationProgress}=await import('../ailectures/static/narration.mjs');
+const {matchesPreparation, audioPreparationCoverage}=await import('../ailectures/static/narration.mjs');
 assert.ok(matchesPreparation({profile:'voice-one',profile_revision:'revision-a',voice:'reference-one',speed:1},{profile:'voice-one',profile_revision:'revision-a'}));
 assert.equal(matchesPreparation({profile:'voice-one',profile_revision:'revision-b'},{profile:'voice-one',profile_revision:'revision-a'}),false);
 assert.ok(matchesPreparation({profile:'legacy',voice:'af_alloy',speed:1},{profile:'legacy',voice:'af_alloy',speed:1}));
@@ -236,34 +236,32 @@ console.log('Collection generation tracks saved recipe revisions and legacy voic
 
 const voice = {profile:'voice-one',profile_revision:'revision-a'};
 const recorded = {complete:true,generator:voice};
-const first = {...row,recordings:[recorded,recorded]};
-const second = {...row,id:'stories:002000',recordings:[recorded]};
-const third = {...row,id:'stories:003000',recordings:[
+const first = {...row,kind:'audio',recordings:[recorded,recorded]};
+const second = {...first,id:'stories:002000',recordings:[recorded]};
+const third = {...first,id:'stories:003000',recordings:[
   {...recorded,complete:false},
   {...recorded,generator:{...voice,profile_revision:'revision-b'}},
 ]};
+const fourth = {...first,id:'stories:004000',recordings:[
+  {...recorded,spoken_sha256:'earlier'},
+]};
+const presentation = {...first,id:'stories:005000',kind:'presentation',recordings:[]};
 const matchingJob = {...voice,lecture_id:third.id,spoken_sha256:third.spoken_sha256};
-const queued = {...matchingJob,id:'current',state:'queued'};
+const queued = {...matchingJob,id:'current',state:'queued',requested_blocks:null};
 const extra = {...queued,id:'additional-blocks',state:'running',requested_blocks:[0]};
 const jobHistory = [
   {...matchingJob,lecture_id:first.id,state:'ready'},
-  {...matchingJob,lecture_id:first.id,state:'ready'},
   {...matchingJob,lecture_id:second.id,state:'cancelled'},
-  {...matchingJob,state:'ready'},
   {...matchingJob,state:'running',spoken_sha256:'earlier'},
   {...matchingJob,state:'queued',profile_revision:'revision-b'},
 ];
-assert.deepEqual(collectionPreparationProgress([first,second,third],jobHistory,voice),
-  {active:[],ready:2,total:3,generating:0});
-assert.deepEqual(collectionPreparationProgress([first,second,third],[...jobHistory,queued,extra],voice),
-  {active:[queued,extra],ready:2,total:3,generating:1});
-assert.deepEqual(collectionPreparationProgress([first,second],[],voice),
-  {active:[],ready:2,total:2,generating:0});
-
-const {wholePreparationQueued}=await import('../ailectures/static/narration.mjs');
-const collectionScope={lecture_ids:['first','second']};
-const firstQueued={lecture_id:'first',state:'queued',requested_blocks:null};
-assert.equal(wholePreparationQueued([firstQueued],collectionScope),false);
-assert.equal(wholePreparationQueued([firstQueued,{...firstQueued,lecture_id:'second'}],collectionScope),true);
-assert.equal(wholePreparationQueued([{...firstQueued,requested_blocks:[0]}],{lecture_id:'first'}),false);
-console.log('Queue-all remains available when only part of a collection is queued.');
+const lectures = [first,first,second,third,fourth,presentation];
+assert.deepEqual(audioPreparationCoverage(lectures,jobHistory,voice),
+  {active:[],ready:2,total:4,partial:1,generating:0,missing:[third.id,fourth.id]});
+assert.deepEqual(audioPreparationCoverage(lectures,[...jobHistory,extra],voice),
+  {active:[extra],ready:2,total:4,partial:1,generating:0,missing:[third.id,fourth.id]});
+assert.deepEqual(audioPreparationCoverage(lectures,[...jobHistory,queued,extra],voice),
+  {active:[queued,extra],ready:2,total:4,partial:1,generating:1,missing:[fourth.id]});
+assert.deepEqual(audioPreparationCoverage(lectures,[]),
+  {active:[],ready:3,total:4,partial:0,generating:0,missing:[fourth.id]});
+console.log('Bulk preparation counts current recordings and whole jobs by lecture and voice.');

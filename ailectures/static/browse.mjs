@@ -1,7 +1,7 @@
 import { tagLabels } from "./tag-model.mjs";
 import { creatorLine } from "./creators.mjs";
-import { api, el, getStored, store, randomId } from "./api.mjs";
-import { preparationPanel } from "./narration.mjs";
+import { el, getStored, store, randomId } from "./api.mjs";
+import { bulkAudioControl } from "./narration.mjs";
 import { collectionRows, collectionSections, formatMinutes, matchesLecture, matchesTag } from "./browse-model.mjs";
 import { dateOrder, chronologyLine, chronologyOptions, sortChronologically } from "./chronology.mjs";
 import { topicLinks } from "./topics.mjs";
@@ -41,6 +41,9 @@ export function rootCollections(collections) {
 export class CatalogBrowser {
   constructor(context) {
     Object.assign(this, context);
+  }
+  audioControl(rows, scope, canStop = false) {
+    return bulkAudioControl(rows, scope, { byId: this.byId, canStop });
   }
   item(row, collection = null, dateAxis = null) {
     const saved = this.progress()[row.id];
@@ -91,6 +94,7 @@ export class CatalogBrowser {
           ? `${rows.length} items · ${formatMinutes(rows.reduce((minutes, row) => minutes + (row.estimated_minutes || (row.words || 0) / 145), 0))} · ${rows.filter(this.ready).length} ready${completed ? " · " + completed + " completed" : ""}`
           : collection.browse_sections?.length ? `${guideCount(collection)} collections` : "0 items",
       }),
+      this.audioControl(rows, collection.series_title || collection.title),
     );
   }
   directorySections(collection, origin = null) {
@@ -101,6 +105,7 @@ export class CatalogBrowser {
       el("details", { class: "subject-family", open: opened[section.title] ?? index === 0 },
         el("summary", {}, el("h2", { text: section.title }), el("small", { class: "muted", text: `${section.collections.length} collections` })),
         section.summary ? el("p", { class: "muted", text: section.summary }) : null,
+        this.audioControl(section.collections.flatMap(id => collectionRows(courses.get(id), [], this.byId)), section.title),
         el("div", { class: "subject-links" }, ...section.collections.map(key => {
           const row = courses.get(key);
           if (!row) return el("article", { class: "subject-link unavailable" },
@@ -336,6 +341,12 @@ export class CatalogBrowser {
         }
       }
       results.replaceChildren();
+      const filteredAudio = q || state.tag || state.audience || state.audio;
+      const scope = state.category
+        ? (filteredAudio ? "Matching lectures in " : "") + state.category
+        : filteredAudio ? "Matching lectures" : "Whole library";
+      const bulkAudio = this.audioControl(rows, scope);
+      if (bulkAudio) results.append(el("div", { class: "browse-bulk-audio" }, bulkAudio));
       if (dateOrder(state.sort)) results.append(el("p", { class: "muted chronology-hint", text: "Ranges sort by their starting year. Approximate or overlapping ranges do not imply a precise sequence. Undated items stay last; authored playback orders remain available." }));
       if (state.category || state.audience || state.audio || q || state.tag || state.view || state.sort)
         results.append(el("div", { class: "browse-status" },
@@ -380,16 +391,18 @@ export class CatalogBrowser {
             el(
               "div",
               { class: "grid category-grid" },
-              ...groups.map((group) =>
-                el(
+              ...groups.map(group => {
+                const members = data.lectures.filter(row => row.categories?.includes(group.title));
+                return el(
                   "article",
                   { class: "card" },
                   el("h3", {}, categoryLink(group)),
                   el("p", {
-                    text: `${group.collections.length} ${group.collections.length === 1 ? "collection" : "collections"} · ${data.lectures.filter((row) => row.categories?.includes(group.title)).length} items`,
+                    text: `${group.collections.length} ${group.collections.length === 1 ? "collection" : "collections"} · ${members.length} items`,
                   }),
-                ),
-              ),
+                  this.audioControl(members, group.title),
+                );
+              }),
             ),
           ),
         );
@@ -486,6 +499,11 @@ export class CatalogBrowser {
     const origin = courses.find(c => c.id === params.get("from") && c.id !== id);
     const directRows = collection.lectures.map(this.byId).filter(Boolean);
     const cover = this.sectionVisual(collection, collection.lectures);
+    const coveredCategories = collection.guide_for || [];
+    const audioRows = coveredCategories.length
+      ? this.catalog().lectures.filter(row => row.categories?.some(category => coveredCategories.includes(category)))
+      : directRows;
+    const bulkAudio = this.audioControl(audioRows, collection.series_title || collection.title, Boolean(directRows.length));
     const completed = directRows.filter(row => this.progress()[row.id]?.completed).length;
     const inProgress = directRows.filter(row => this.progress()[row.id] && !this.progress()[row.id].completed)
       .sort((a, b) => (this.progress()[b.id].updated_at || "").localeCompare(this.progress()[a.id].updated_at || ""));
@@ -522,7 +540,7 @@ export class CatalogBrowser {
         completed ? el("span", { text: `${completed} completed` }) : null,
         collection.sequence_recommended ? el("span", { text: "Listen in episode order" }) : null,
       ),
-      start ? el("div", { class: "actions collection-start" }, start) : null,
+      start || bulkAudio ? el("div", { class: "actions collection-start" }, start, bulkAudio) : null,
       visualFigure(cover),
     );
     main.replaceChildren(breadcrumbs);
@@ -550,24 +568,6 @@ export class CatalogBrowser {
       resources.append(el("details", {}, el("summary", { text: "Related collections" }),
         el("div", { class: "route-links" }, ...collection.related_collections.map(key => this.routeLink(key, null, id))),
       ));
-    const audioRows = directRows.filter(row => row.kind === "audio");
-    if (audioRows.length) {
-      const preparation = el("details", {class:"collection-preparation",hidden:true},el("summary",{text:"Generate all audio"}));
-      resources.append(preparation);
-      let loaded=false;
-      preparation.ontoggle=()=>{
-        if (!preparation.open || loaded) return;
-        loaded = true;
-        preparation.append(preparationPanel({
-          lectures: audioRows,
-          label: "Generate collection audio",
-          description: "Queue all audio lectures in this collection using one saved voice profile. Existing matching audio is reused.",
-        }));
-      };
-      api("/api/library/production?probe=0").then(profiles=>{
-        if(preparation.isConnected)preparation.hidden = !profiles.tools_available || !profiles.profiles.some(profile=>profile.available!==false);
-      }).catch(()=>{});
-    }
     const contents = el("div", { class: "collection-contents" });
     if (collection.browse_sections?.length) contents.append(this.directorySections(collection, id));
     if (collection.lectures.length) this.collectionContents(contents, collection, refreshStart, cover);
@@ -590,6 +590,7 @@ export class CatalogBrowser {
       ]),
     );
     const count = el("small", { role: "status", "aria-live": "polite" });
+    const matchingAudio = el("div");
     const results = el("div", { class: "collection-sections" });
     const openedKey = `contents:${this.listener()}:${id}`;
     const openState = getStored(openedKey, {});
@@ -607,7 +608,7 @@ export class CatalogBrowser {
       el("div", { class: "actions" }, order, sections.length > 1 || sections.some(s => s.sessions?.length) ? jump : null,
         expand, collapse,
         this.button("Clear search", () => { search.value = ""; update(); search.focus(); }),
-      ), count, chronologicalActions, chronologicalHint,
+      ), count, matchingAudio, chronologicalActions, chronologicalHint,
     );
     contents.append(el("h2", { class: "contents-heading", text: collection.audiences?.includes("children") && /stor/i.test(collection.genre || "") ? "Stories" : "Contents" }), controls, results);
     const update = () => {
@@ -620,6 +621,7 @@ export class CatalogBrowser {
       history.replaceState(history.state, "", url);
       refreshStart();
       results.replaceChildren();
+      matchingAudio.replaceChildren();
       const chronological = dateOrder(order.value);
       if (expand) expand.hidden = Boolean(chronological);
       if (collapse) collapse.hidden = Boolean(chronological);
@@ -652,12 +654,17 @@ export class CatalogBrowser {
             if (anchor.collection) item.querySelector(".copy")?.append(el("div", { class: "topic-link" }, this.routeLink(anchor.collection, "Explore the full topic →", id)));
           }
         }
+        if (q) {
+          const bulkAudio = this.audioControl(displayed.map(this.byId), "Matching lectures in " + collection.title);
+          if (bulkAudio) matchingAudio.append(bulkAudio);
+        }
         results.append(list);
         count.textContent = `${displayed.length}${q ? " of " + collection.lectures.length : ""} items · ${order.selectedOptions[0].text}`;
         if (!displayed.length) results.append(el("p", { class: "notice", text: "No matching items. Clear the search to see the full collection." }));
         return;
       }
       let shown = 0;
+      const matchedKeys = [];
       for (const section of sections) {
         const wholeSection = Boolean(q && section.title.toLocaleLowerCase().includes(q));
         const sourceGroups = section.sessions?.length ? section.sessions : [{ lectures: section.lectures }];
@@ -666,6 +673,7 @@ export class CatalogBrowser {
         const keys = groups.flatMap(group => group.lectures);
         const illustration = cover ? null : this.sectionVisual(collection, section.lectures);
         shown += keys.length;
+        if (q) matchedKeys.push(...keys);
         if (flat) {
           const list = el("ol", { class: "list", id: section.id, tabindex: "-1" });
           for (const key of keys) this.appendItem(list, key, id);
@@ -694,8 +702,16 @@ export class CatalogBrowser {
         });
         if (section.collection)
           detail.append(el("div", { class: "topic-link" }, this.routeLink(section.collection, "Explore the full topic →", id)));
+        if (keys.length > 1) {
+          const bulkAudio = this.audioControl(keys.map(this.byId), (q ? "Matching lectures in " : "") + section.title);
+          if (bulkAudio) detail.append(bulkAudio);
+        }
         for (const group of groups) {
           if (group.title) detail.append(el("h3", { id: group.id, tabindex: "-1", class: "session-heading", text: group.title }));
+          if (groups.length > 1 && group.title && group.lectures.length > 1) {
+            const bulkAudio = this.audioControl(group.lectures.map(this.byId), (q ? "Matching lectures in " : "") + group.title);
+            if (bulkAudio) detail.append(bulkAudio);
+          }
           const list = el("ol", { class: "list" });
           for (const key of group.lectures) this.appendItem(list, key, id);
           detail.append(list);
@@ -703,6 +719,10 @@ export class CatalogBrowser {
         results.append(detail);
       }
       count.textContent = q ? `${shown} of ${collection.lectures.length} items match` : `${collection.lectures.length} items · Collection order`;
+      if (q) {
+        const bulkAudio = this.audioControl(matchedKeys.map(this.byId), "Matching lectures in " + collection.title);
+        if (bulkAudio) matchingAudio.append(bulkAudio);
+      }
       if (!shown) results.append(el("p", { class: "notice", text: "No matching items. Try another title or ID, or clear the search." }));
     };
     search.addEventListener("input", update);

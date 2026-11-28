@@ -731,12 +731,15 @@ class GenerationManager:
         return dict(**catalog, choices=choices, pages=pages)
 
     def prepare_saved(
-        self, lecture_ids, profile_id, *, profile_revision=None, blocks=None
+        self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, skip_active_audio=False
     ):
         requests = self.saved_requests(lecture_ids, profile_id, profile_revision=profile_revision, blocks=blocks)
-        self.jobs.enqueue(requests, blocks=sorted(set(blocks)) if blocks is not None else None)
+        accepted = self.jobs.enqueue(
+            requests, blocks=sorted(set(blocks)) if blocks is not None else None,
+            skip_active_audio=skip_active_audio,
+        )
         self.tick()
-        return [self._public(self.jobs.get(key)) for key, _ in requests]
+        return [self._public(self.jobs.get(key)) for key in accepted]
 
     def saved_requests(self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, snapshot=None):
         """Validate and freeze job specifications without opening an engine or queueing."""
@@ -1256,6 +1259,7 @@ class GenerationManager:
         speed=1,
         blocks=None,
         base_recording_id=None,
+        skip_active_audio=False,
     ):
         finite(speed, 0.5)
         if speed > 2 or (
@@ -1373,9 +1377,9 @@ class GenerationManager:
                 **({"base_recording": base} if base else {}),
             }
             requests.append((job_id, specification))
-        self.jobs.enqueue(requests, blocks=blocks)
+        accepted = self.jobs.enqueue(requests, blocks=blocks, skip_active_audio=skip_active_audio)
         self.tick()
-        return [self._public(self.jobs.get(job_id)) for job_id, _ in requests]
+        return [self._public(self.jobs.get(job_id)) for job_id in accepted]
 
     def _heartbeat(self):
         while not self._heartbeat_stop.wait(max(0.05, self.lease_seconds / 3)):
@@ -1734,6 +1738,9 @@ class GenerationManager:
             for record in self.jobs.list(lecture_id)
             if record["state"] != "cleared"
         ]
+
+    def active_audio(self):
+        return self.jobs.active_audio()
 
     def tick(self):
         with self._lock:

@@ -3,9 +3,10 @@ import { inventoryItem, lectureView, initialLectureLimit } from "./all-lecture-v
 import { el, getStored, store } from "./api.mjs";
 import { allLectureRows } from "./all-lectures-model.mjs";
 import { lecturePackId } from "./browse-model.mjs";
+import { bulkAudioControl } from "./narration.mjs";
 import { chronologyOptions, dateOrder, chronologyRecord, dateAxes } from "./chronology.mjs";
 
-export function renderAllLectures(main, catalog, { item, link, reactions }) {
+export function renderAllLectures(main, catalog, { item, link, reactions, byId }) {
   const params = new URLSearchParams(location.search);
   const lectures = catalog.lectures || [];
   const total = new Set(lectures.map(row => row.id)).size;
@@ -39,6 +40,7 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
   const tag = el("input", { type: "search", list: "all-lecture-tags", "aria-label": "Tag",
     placeholder: "Topic, place, author, or period", value: params.get("tag") || "" });
   const count = el("p", { class: "muted", role: "status", "aria-live": "polite" });
+  const audioControl = el("div");
   const results = el("div");
   const clear = el("button", { type: "button", text: "Clear filters" });
   const showAll = el("button", { type: "button" });
@@ -66,7 +68,7 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
     el("p", {}, link("Browse collections", "/#library-categories"), " · ", link("Content stats", "/stats"))),
     query,
     filters,
-    el("div", { class: "actions all-lectures-status" }, count, el("label", { class: "inventory-view" }, "View", view), showAll, clear), coverage, results);
+    el("div", { class: "actions all-lectures-status" }, count, el("label", { class: "inventory-view" }, "View", view), showAll, clear), audioControl, coverage, results);
   function update() {
     const filters = { q: query.value.trim(), category: category.value, pack: pack.value, tag: tag.value.trim(), audio: audio.value, personal: personal.value, sort: sort.value, date: dateOrder(sort.value) ? dateState.value : "" };
     const search = new URLSearchParams(Object.entries(filters).filter(([key, value]) => value && !(key === "sort" && value === "title")));
@@ -77,6 +79,12 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
     heading.textContent = filters.pack ? `Lectures in ${packs.get(filters.pack)}` : "All lectures";
     document.title = heading.textContent + " · AI Lectures";
     const rows = allLectureRows(lectures, filters, reactions?.records);
+    const filtered = filters.q || filters.tag || filters.audio || filters.personal || filters.date;
+    const group = [packs.get(filters.pack), filters.category].filter(Boolean).join(" · ");
+    const scope = group ? (filtered ? "Matching lectures in " : "") + group
+      : filtered ? "Matching lectures" : "Whole library";
+    const bulkAudio = bulkAudioControl(rows, scope, { byId });
+    audioControl.replaceChildren(...(bulkAudio ? [bulkAudio] : []));
     const axis = dateOrder(sort.value)?.axis;
     dateFilter.hidden = !axis;
     coverage.hidden = !axis;

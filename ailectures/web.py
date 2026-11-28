@@ -1214,6 +1214,47 @@ def create_app(
     async def prepare(request):
         require_local_action(request)
         payload = await body(request)
+        queue_options = {}
+        if "coverage" in payload:
+            coverage = payload["coverage"]
+            ids = payload.get("lecture_ids")
+            if (coverage not in ("any", "voice") or not isinstance(ids, list)
+                    or any(field in payload for field in ("lecture_id", "course_id", "blocks", "base_recording_id"))):
+                raise ValueError("Supply a lecture list and an audio coverage mode")
+            manager = production()
+            settings = dict(
+                profile=payload["profile"], profile_revision=payload.get("profile_revision"),
+                voice=payload.get("voice"), speed=payload.get("speed", 1),
+            )
+
+            def matches(item):
+                if coverage == "any":
+                    return True
+                if item.get("profile") != settings["profile"]:
+                    return False
+                if settings["profile_revision"]:
+                    return item.get("profile_revision") == settings["profile_revision"]
+                return (item.get("voice") == settings["voice"]
+                        and item.get("speed", item.get("speech_speed", 1)) == settings["speed"])
+
+            active = {
+                (job["lecture_id"], job["spoken_sha256"])
+                for job in await run_in_threadpool(manager.active_audio)
+                if job["requested_blocks"] is None and matches(job)
+            }
+            snapshot = library.snapshot(copy=False)
+            payload["lecture_ids"] = [
+                key for key in dict.fromkeys(qualified(item) for item in ids)
+                if (row := snapshot["lectures"].get(key)) and row.get("kind") == "audio"
+                and (key, row["spoken_sha256"]) not in active
+                and not any(r["complete"] and r["spoken_sha256"] == row["spoken_sha256"]
+                            and matches(r.get("generator") or {})
+                            for r in row["recordings"])
+            ]
+            if not payload["lecture_ids"]:
+                return JSONResponse({"jobs": []}, status_code=202)
+            if coverage == "any":
+                queue_options["skip_active_audio"] = True
         if isinstance(payload.get("profile"), str) and payload["profile"].startswith(
             "voice-"
         ):
@@ -1261,6 +1302,7 @@ def create_app(
                 payload["profile"],
                 profile_revision=profile["revision"],
                 blocks=payload.get("blocks"),
+                **queue_options,
             )
             return JSONResponse(jobs[0] if single else {"jobs": jobs}, status_code=202)
         if payload.get("course_id") or payload.get("lecture_ids"):
@@ -1284,6 +1326,7 @@ def create_app(
                 payload["profile"],
                 voice=payload.get("voice"),
                 speed=payload.get("speed", 1),
+                **queue_options,
             )
             return JSONResponse({"jobs": result}, status_code=202)
         if (
@@ -1325,6 +1368,8 @@ def create_app(
     def jobs(request):
         if playback_disabled():
             return JSONResponse({"jobs": []})
+        if request.query_params.get("active") == "1":
+            return JSONResponse({"jobs": production().active_audio()})
         lecture_id = request.query_params.get("lecture_id")
         return JSONResponse(
             {"jobs": production().list(qualified(lecture_id) if lecture_id else None)}

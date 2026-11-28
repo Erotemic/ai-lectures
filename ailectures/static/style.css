@@ -216,16 +216,6 @@ main {
 .section {
   margin-top: 2rem;
 }
-.preparation-panel {
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel);
-  margin-bottom: 1.5rem;
-}
-.preparation-panel h2 { font-size: 1.3rem; }
-.preparation-panel .filters { margin: 0.7rem 0; }
-.preparation-panel .actions { margin: 0.8rem 0; }
 .audio-tools > summary { cursor: pointer; color: var(--accent); padding: 0.4rem 0; }
 .audio-tools > button, .audio-tools > a { margin: 0.7rem 0.6rem 0.4rem 0; }
 .filters,
@@ -285,6 +275,33 @@ main {
 .category-grid h3 a::after { content: ""; position: absolute; inset: 0; }
 .category-grid .card:hover, .category-grid .card:focus-within { border-color: var(--accent); }
 .category-grid .card p { margin: 0; }
+.bulk-audio-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .55rem;
+  row-gap: .1rem;
+  margin: .55rem 0;
+  padding: .28rem .6rem;
+  font-size: .84rem;
+  text-align: left;
+}
+.category-grid .bulk-audio-control { position: relative; z-index: 1; }
+.browse-bulk-audio { margin-top: .7rem; }
+.card .bulk-audio-control { margin-bottom: 0; }
+.bulk-audio-dialog {
+  width: min(calc(100% - 2rem), 36rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 4vw, 1.8rem);
+  overflow: auto;
+}
+.bulk-audio-dialog .bulk-audio-scope { font-weight: 600; overflow-wrap: anywhere; }
+.bulk-audio-dialog .actions { margin: .9rem 0; }
+.bulk-audio-dialog .filters { margin: .65rem 0; }
+.bulk-audio-dialog select { max-width: 100%; }
+.bulk-audio-dialog label.check { margin: .65rem 0; }
+.bulk-audio-dialog [role="status"]:empty { display: none; }
 .library-search { width: 100%; margin: 1.3rem 0 0.6rem; }
 .browse-header > .library-search { margin-top: .25rem; }
 .browse-header > .browsing-options { margin-top: 0; }
@@ -322,15 +339,10 @@ main {
 .lecture-header > a:first-child { font-size: .9rem; }
 .lecture-header > h1 { margin-top: .35rem; }
 .lecture-length { font-size: .85rem; }
-.lecture-header > .preparation-panel { margin: .9rem 0 .5rem; }
 .lecture-audio-main { display: flex; align-items: end; gap: .7rem; }
 .lecture-audio-main > label { flex: 1; min-width: 0; font-size: .82rem; color: var(--muted); }
 .lecture-audio-main > label > select { width: 100%; min-width: 0; font-size: 1rem; color: var(--ink); }
 .lecture-audio-main > button { min-height: 44px; min-width: 5.7rem; max-width: 8rem; font-weight: 600; }
-.lecture-header .preparation-panel p:empty { display: none; }
-.lecture-header .preparation-panel details { margin-top: .45rem; font-size: .9rem; }
-.lecture-header .preparation-panel summary { cursor: pointer; color: var(--accent); }
-.lecture-header .preparation-panel > p { margin: .65rem 0 0; }
 .lecture-actions a { display: inline-flex; align-items: center; min-height: 44px; }
 .reading-visual {
   width: 100%;
@@ -416,7 +428,6 @@ main {
 .collection-resources > a, .route-links > a, .route-links > span { display: block; margin: 0.65rem 0; font-size: 0.85rem; }
 .collection-resources details { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.8rem; font-size: 0.85rem; }
 .collection-resources details p { margin-top: 0.7rem; }
-.collection-resources .preparation-panel { padding: 0; margin-top: 0.8rem; border: 0; background: transparent; }
 .collection-resources .filters { display: block; }
 .collection-resources .filters label { min-width: 0; margin: 0.7rem 0; }
 .collection-resources input, .collection-resources select { max-width: 100%; }
@@ -888,8 +899,7 @@ progress {
   .category-grid .card { padding: .7rem .65rem; }
   .category-grid h3 { font-size: .92rem; line-height: 1.3; overflow-wrap: anywhere; }
   .category-grid .card p { font-size: .75rem; line-height: 1.4; }
-  .preparation-panel { padding: 0.9rem; }
-  .preparation-panel select { width: 100%; min-width: 0; }
+  .category-grid .bulk-audio-control { font-size: .76rem; }
   .audio-tools { margin-top: 0.7rem; }
   .transcript { font-size: 1.06rem; line-height: 1.8; }
   .passage { padding: 0.65rem 0.35rem; }
