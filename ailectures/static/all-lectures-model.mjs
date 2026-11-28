@@ -1,6 +1,6 @@
 import { reactionValue } from "./reactions.mjs";
 /** A flat catalog view never rewrites collection membership or playback order. */
-import { matchesLecture, matchesTag } from "./browse-model.mjs";
+import { lecturePackId, matchesLecture, matchesTag } from "./browse-model.mjs";
 import { dateOrder, sortChronologically, chronologyRecord } from "./chronology.mjs";
 
 export function allLectureRows(lectures, filters = {}, reactions = {}) {
@@ -16,7 +16,7 @@ export function allLectureRows(lectures, filters = {}, reactions = {}) {
       : personal === "rated" ? rating !== null : personal === "unrated" ? rating === null
       : rating >= Number(personal)))
       && (!filters.category || row.categories?.includes(filters.category))
-      && (!filters.pack || (row.origin?.pack || row.namespace) === filters.pack)
+      && (!filters.pack || lecturePackId(row) === filters.pack)
       && matchesTag(row, filters.tag)
       && matchesLecture(row.id, id => byId.get(id), filters.q)
       && (!filters.audio || (filters.audio === "ready" ? complete

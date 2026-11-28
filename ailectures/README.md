@@ -99,8 +99,9 @@ Their `g1:` IDs and slide links remain stable; authored scene narration is adapt
 to the shared transcript format without speaking editorial Why/Recall notes.
 Content discovery and playback need no deck or Manim imports. The old production
 parser delegates to the shared parser in `ailectures/manuscripts.py`.
-Every lecture page links to its owning track, independently of search, graph,
-or listening-route return links. Expanded inventory rows link to that track too.
+**About this lecture** links to the content pack's inventory and the listening
+route used on the page, when available. Expanded inventory rows link to the
+pack inventory too.
 “Not generated” means a usable transcript exists and audio can be queued.
 
 Named references to lectures, tracks, collections, and content packs should link

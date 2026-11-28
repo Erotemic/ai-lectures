@@ -1,6 +1,6 @@
 import { el } from "./api.mjs";
 import { chronologyRecord } from "./chronology.mjs";
-import { owningTrack, formatMinutes } from "./browse-model.mjs";
+import { lecturePackId, formatMinutes } from "./browse-model.mjs";
 import { reactionControls } from "./reactions.mjs";
 
 export const lectureViews = ["compact", "detail", "cards"];
@@ -8,7 +8,7 @@ export const lectureView = (value, fallback = "compact") => lectureViews.include
 export const initialLectureLimit = view => view === "compact" ? 250 : 100;
 
 /** All views retain the same identities, links, filters, and playback order. */
-export function inventoryItem(row, view, { item, reactions, packs, returnTo, axis, courses = [] }) {
+export function inventoryItem(row, view, { item, link, reactions, packs, returnTo, axis }) {
   const node = item(row, axis);
   node.dataset.lectureId = row.id;
   const copy = node.querySelector(".copy");
@@ -16,10 +16,9 @@ export function inventoryItem(row, view, { item, reactions, packs, returnTo, axi
   const target = new URL(anchor.href, location.origin);
   target.searchParams.set("return", returnTo);
   anchor.href = target.pathname + target.search;
-  const track = owningTrack(row, courses);
-  copy.append(el("small", { class: "lecture-identity" }, row.id + " · ",
-    el("a", {href: track ? "/collections/"+encodeURIComponent(track.id) : "/lectures?"+new URLSearchParams({pack:row.origin?.pack || row.namespace}),
-      "data-nav":"",text:track?.title || packs.get(row.origin?.pack || row.namespace) || row.namespace || "Content pack"})));
+  const packId = lecturePackId(row);
+  copy.append(el("small", { class: "lecture-identity" }, row.id + " · Content pack · ",
+    link(packs.get(packId) || packId, "/lectures?" + new URLSearchParams({ pack: packId }))));
 
   const feedback = reactions ? reactionControls(row, reactions, { compact: true }) : null;
   if (view === "compact") {

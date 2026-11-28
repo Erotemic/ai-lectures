@@ -16,7 +16,7 @@ import { ListeningQueue } from "./queue.mjs";
 import { transcriptBlocks, recordingTranscriptParts, words } from "./transcript.mjs";
 import { visualFigure } from "./visuals.mjs";
 import { CatalogBrowser, revealAnchor } from "./browse.mjs";
-import { collectionReturnPath, owningTrack } from "./browse-model.mjs";
+import { collectionReturnPath, lecturePackId } from "./browse-model.mjs";
 import { listeningCourse, followingLecture, precedingLecture } from "./playback-route.mjs";
 import { migrateLearningState } from "./learning-state.mjs";
 import { dateAxes, chronologyLine } from "./chronology.mjs";
@@ -217,7 +217,7 @@ const player = new Player({
     }
     if (!player.row) return;
     const { course, next } = followingLecture(catalog.courses, player.course, player.row.id);
-    if (!course) return message("Choose a playing track in the player’s More controls.");
+    if (!course) return message("Choose a listening route in the player’s More controls.");
     if (next && byId(next)) {
       if (byId(next).kind === "presentation") {
         if (automatic) return message("The next step is a presentation. Choose Next to open it.");
@@ -226,8 +226,8 @@ const player = new Player({
       }
       return navigate(lectureLink(next, course.id), automatic ? "prepared" : true);
     } else if (next)
-      message("The next lecture in this track is not installed on this server.");
-    else message("You’ve reached the end of this track.");
+      message("The next lecture in this route is not installed on this server.");
+    else message("You’ve reached the end of this route.");
   },
 });
 const listeningQueue = new ListeningQueue({
@@ -289,7 +289,7 @@ async function updatePlaybackRoute() {
   const routes = catalog.courses.filter((candidate) => candidate.lectures.includes(row.id));
   const signature = JSON.stringify([course?.id, routes.map((candidate) => [candidate.id, candidate.title])]);
   if (selector.dataset.routes !== signature) {
-    selector.replaceChildren(el("option", { value: "", text: "Choose a track" }),
+    selector.replaceChildren(el("option", { value: "", text: "Choose a route" }),
       ...routes.map((candidate) => el("option", { value: candidate.id, text: candidate.title })));
     selector.value = course?.id || "";
     selector.dataset.routes = signature;
@@ -339,7 +339,7 @@ async function updatePlaybackRoute() {
   upNext.replaceChildren(nextRow
     ? link(`Next${queued ? " in queue" : ""}: ${nextRow.title}`, lectureLink(nextRow.id, nextCourse))
     : document.createTextNode(nextId ? "Next lecture is not installed on this server"
-      : queued ? "End of listening queue" : course ? "Last lecture in this track" : "Choose a playing track in More"));
+      : queued ? "End of listening queue" : course ? "Last lecture in this route" : "Choose a listening route in More"));
   $("next-lecture").setAttribute("aria-label", nextRow ? "Play next: " + nextRow.title : "No next installed lecture");
   upNext.title = upNext.textContent;
 }
@@ -501,13 +501,15 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     })
     .catch(() => {});
   const course = catalog.courses.find((c) => c.id === currentCourse);
-  const track = owningTrack(row, catalog.courses);
+  const packId = lecturePackId(row);
+  const pack = catalog.packs.find(candidate => candidate.id === packId);
   const returnTo = collectionReturnPath(new URLSearchParams(location.search).get("return"), course?.id, location.origin)
     || (course ? courseLink(course) : "/");
   const details = el("div", {},
-    el("p", { class: "lecture-track muted" }, track ? "Track: " : "Content pack: ",
-      link(track?.title || catalog.packs.find(pack => pack.id === row.namespace)?.title || row.namespace,
-        track ? courseLink(track) : "/lectures?" + new URLSearchParams({ pack: row.namespace }))),
+    course ? el("p", { class: "muted" }, "Listening route · ",
+      link(course.series_title || course.title, courseLink(course))) : null,
+    el("p", { class: "muted" }, "Content pack · ",
+      link(pack?.title || packId, "/lectures?" + new URLSearchParams({ pack: packId }))),
     topicLinks(row.tags, link, 8),
   );
   const about = el("details", { class: "lecture-about" }, el("summary", { text: "About this lecture" }));
@@ -980,7 +982,7 @@ function listeningPage() {
     );
   const values = recentListening(progress);
   const params = new URLSearchParams(location.search);
-  const search = el("input", { type: "search", "aria-label": "Search listening history", placeholder: "Find a lecture or track", value: params.get("q") || "", class: "library-search" });
+  const search = el("input", { type: "search", "aria-label": "Search listening history", placeholder: "Find a lecture or route", value: params.get("q") || "", class: "library-search" });
   const status = el("select", { "aria-label": "Listening status" },
     el("option", { value: "", text: "All listening" }),
     el("option", { value: "in-progress", text: "In progress" }),
@@ -1097,9 +1099,8 @@ function packsPage(deploymentControls, showStorage) {
   const main = $("main");
   main.replaceChildren(
     title("Content packs"),
-    description(
-      "Independent collections of source material and recordings. New releases appear without restarting this server.",
-    ),
+    el("p", { class: "intro" }, "Manage bundles of transcripts, metadata, and any included recordings. ",
+      link("Browse collections in the Library", "/#library-categories"), " to choose a listening route."),
   );
   main.append(
     el(
@@ -1110,7 +1111,7 @@ function packsPage(deploymentControls, showStorage) {
           "article",
           { class: "card", "data-pack": pack.id },
           el("h3", {}, link(pack.title, "/lectures?" + new URLSearchParams({ pack: pack.id }))),
-          el("p", {}, link("Browse contents", "/lectures?" + new URLSearchParams({ pack: pack.id }))),
+          el("p", {}, link("Browse pack inventory", "/lectures?" + new URLSearchParams({ pack: pack.id }))),
           el("p", { "data-coverage": "", class: "muted" }),
           el("p", { text: pack.id }),
           el("span", {

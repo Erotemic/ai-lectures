@@ -13,10 +13,15 @@ global lecture list, or navigation edit is required.
 
 ## Browse collections
 
-The UI uses **Collections** for ordered listening groups, including lectures,
-stories, and mixed material. The existing `courses` API records, collection IDs,
-progress context, and `/courses/...` bookmarks stay compatible. New links use
-`/collections/...`.
+The Library uses **Collections** for groups of lectures or stories and for
+guides that link to those groups. An ordered collection is a **listening route**.
+It determines which lecture comes next in playback. A **content pack** is a
+bundle of source material and any included recordings. One pack can define
+several routes, and a route can draw from several packs. **Content packs** in
+the app lists each pack's inventory and provides install and export controls.
+
+The existing `courses` API records, collection IDs, progress context, and
+`/courses/...` bookmarks stay compatible. New links use `/collections/...`.
 
 Library starts with broad category cards. Mathematics contains its individual
 collections; Children's Stories groups standalone stories and episodic series.

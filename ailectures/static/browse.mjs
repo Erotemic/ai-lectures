@@ -147,14 +147,14 @@ export class CatalogBrowser {
     if (course) copy.append(el("small", {},
       this.link(course.series_title || course.title, this.courseLink(course)),
       ` · ${index + 1} of ${course.lectures.length}`));
-    else if (position.course_id) copy.append(el("small", { text: "Previous listening track is no longer available." }));
+    else if (position.course_id) copy.append(el("small", { text: "Previous listening route is no longer available." }));
     const actions = el("div", { class: "actions history-actions" });
     if (row && row.kind !== "presentation")
       actions.append(this.button(position.completed ? "Listen again" : "Resume", () => this.play(href), !position.completed));
     const nextRow = this.byId(next);
     if (nextRow) actions.append(this.link("Next: " + nextRow.title, this.itemURL(next, course.id)));
     else if (next) copy.append(el("small", { text: "Next lecture is not installed on this server." }));
-    else if (course) copy.append(el("small", { text: "Last lecture in this track" }));
+    else if (course) copy.append(el("small", { text: "Last lecture in this route" }));
     copy.append(actions);
     return item;
   }
@@ -224,9 +224,9 @@ export class CatalogBrowser {
       el("option", { value: "partial", text: "Has audio" }),
     );
     audio.value = initial("audio");
-    const view = el("select", { "aria-label": "Collection depth" },
-      el("option", { value: "", text: "Starting routes" }),
-      el("option", { value: "all", text: "Every collection and deep dive" }),
+    const view = el("select", { "aria-label": "Collections" },
+      el("option", { value: "", text: "Starting points" }),
+      el("option", { value: "all", text: "All collections" }),
     );
     view.value = initial("view");
     const sort = el("select", { "aria-label": "Sort results" },
@@ -266,8 +266,19 @@ export class CatalogBrowser {
     filters.addEventListener("toggle", loadTopics);
     loadTopics();
     search.className = "library-search";
+    const guideToTerms = el("details", { class: "library-terms" },
+      el("summary", { text: "What are collections, routes, and packs?" }),
+      el("dl", {},
+        el("dt", { text: "Collection" }),
+        el("dd", { text: "A page in the Library that groups lectures or stories. Some collections are guides that link to several routes." }),
+        el("dt", { text: "Listening route" }),
+        el("dd", { text: "A collection with a listening order. A lecture can appear in several routes, and the next lecture can vary by route." }),
+        el("dt", { text: "Content pack" }),
+        el("dd", {}, "An installable bundle of source material and any included recordings. A route can draw from several packs. ", this.link("Browse content packs", "/packs")),
+      ),
+    );
     main.replaceChildren(
-      el("section", { class: "browse-header" }, heading, search, filters),
+      el("section", { class: "browse-header" }, heading, search, filters, guideToTerms),
       results,
     );
     const update = () => {
@@ -433,10 +444,7 @@ export class CatalogBrowser {
       }
       if (!data.lectures.length)
         results.append(
-          el("p", {
-            class: "notice",
-            text: "No content packs are installed yet. Add a pack in Packs.",
-          }),
+          el("p", { class: "notice" }, "No lectures are available yet. ", this.link("Browse or install content packs", "/packs")),
         );
       else if (!filtered.length || (q && !collections.length && !rows.length))
         results.append(
@@ -475,7 +483,7 @@ export class CatalogBrowser {
     const inProgress = directRows.filter(row => this.progress()[row.id] && !this.progress()[row.id].completed)
       .sort((a, b) => (this.progress()[b.id].updated_at || "").localeCompare(this.progress()[a.id].updated_at || ""));
     const next = inProgress[0] || directRows.find(row => !this.progress()[row.id]?.completed) || directRows[0];
-    const start = next ? this.link(Object.keys(this.progress()).some(key => collection.lectures.includes(key)) ? "Continue collection →" : "Start collection →", this.itemURL(next.id, id)) : null;
+    const start = next ? this.link(Object.keys(this.progress()).some(key => collection.lectures.includes(key)) ? "Continue route →" : "Start route →", this.itemURL(next.id, id)) : null;
     const refreshStart = () => { if (start) start.href = this.itemURL(next.id, id); };
     const breadcrumbs = el("nav", { class: "breadcrumbs", "aria-label": "Breadcrumb" },
       this.link("Library", "/"),
@@ -536,7 +544,7 @@ export class CatalogBrowser {
       ));
     const archives = children.filter(c => c.role === "archive");
     if (archives.length)
-      resources.append(el("details", {}, el("summary", { text: "Full collections" }),
+      resources.append(el("details", {}, el("summary", { text: "Complete original sequences" }),
         el("div", { class: "route-links" }, ...archives.map(c => this.routeLink(c.id, null, id))),
       ));
     const audioRows = rows.filter(row => row.kind === "audio");

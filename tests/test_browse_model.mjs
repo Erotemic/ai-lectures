@@ -7,6 +7,7 @@ import {
   matchesLecture,
   matchesTag,
   collectionReturnPath,
+  lecturePackId,
 } from "../ailectures/static/browse-model.mjs";
 
 assert.equal(formatMinutes(0), "0 min");
@@ -116,11 +117,6 @@ assert.equal(collectionReturnPath("/topic-graph?facet=Places&node=Japan", null, 
 assert.equal(collectionReturnPath("/metadata-audit?status=approved", null, reader), "/metadata-audit?status=approved");
 assert.equal(collectionReturnPath("https://other.test/topic-graph", null, reader), null);
 
-const {owningTrack}=await import('../ailectures/static/browse-model.mjs');
-const sourceTrack={id:'source:main',title:'Source track',lectures:['source:one']};
-const alternateRoute={id:'another:route',title:'Curated route',lectures:['source:one']};
-assert.equal(owningTrack({id:'source:one',namespace:'source'},[alternateRoute,sourceTrack]),sourceTrack);
-assert.equal(owningTrack({id:'source:unindexed'},[sourceTrack]),sourceTrack);
-assert.equal(owningTrack({id:'source:one'},[alternateRoute]),alternateRoute);
-assert.equal(owningTrack({id:'missing:one'},[sourceTrack]),null);
-console.log('Lecture track links prefer their source track over the current listening route.');
+assert.equal(lecturePackId({ id: "source:one", namespace: "source", origin: { pack: "portable-library" } }), "portable-library");
+assert.equal(lecturePackId({ id: "source:one", namespace: "source" }), "source");
+assert.equal(lecturePackId({ id: "source:unindexed" }), "source");

@@ -289,6 +289,11 @@ main {
 .browse-header > .library-search { margin-top: .25rem; }
 .browse-header > .browsing-options { margin-top: 0; }
 .browse-header summary { cursor: pointer; }
+.library-terms { margin-top: 0.65rem; font-size: 0.9rem; }
+.library-terms > summary { color: var(--accent); }
+.library-terms dl { max-width: 62ch; margin: 0.75rem 0 0; }
+.library-terms dt { font-weight: 600; }
+.library-terms dd { margin: 0 0 0.6rem; color: var(--muted); }
 .browse-results-more { margin-top: .75rem; }
 .card p {
   font-size: 0.92rem;

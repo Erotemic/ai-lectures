@@ -47,7 +47,7 @@ restart after changing server code and reload after changing browser code.
 | Lecture | Read the transcript, play or prepare audio, follow the text, and open references or companions |
 | Listening | Resume saved positions and manage a listening queue |
 | Production | Prepare recordings and inspect, cancel, or retry generation jobs |
-| Packs | Inspect installed content, audio coverage, and storage |
+| Content packs | Browse pack inventories, install or export packs, and inspect audio coverage and storage |
 | References and Feedback | Find further reading and record feedback against the relevant content revision |
 
 The [content pack guide](docs/content-packs.md) documents the reader, server,
@@ -69,11 +69,12 @@ library for the current inventory and audio availability.
 | Practical subjects and trades | [Household maintenance](content/practical-household-maintenance/), [food science](content/practical-food-science/), [tools and measurement](content/practical-tools-and-measurement/), [electrical systems](content/trades-electrical/), and other practical/trade packs |
 | Children's stories | [Standalone bedtime stories](content/bedtime-stories/), [episodic stories](content/childrens-bedtime-stories-episodic-ages-3-4/), and [Brook Road Builders](content/brook-road-builders-ages-3-4/) |
 
-A **pack** owns its manuscripts, metadata, sources, and examples. A
-**collection** is an ordered listening route through that material. Pack-local
-navigation can offer a survey and deeper branches using the same lecture IDs
-and recordings. Reorganizing a route does not require copying transcripts or
-regenerating speech.
+A **content pack** bundles manuscripts, metadata, and any included recordings
+for installation or transfer. A **collection** is a Library page grouping
+lectures or stories, or a guide that links to other collections. A **listening
+route** is a collection with a playback order. Routes can draw from several
+packs, and a lecture can appear in several routes using the same transcript
+and recording.
 
 Mathematics opens a [subject guide](content/mathematics-guide/) with four suggested
 learning paths and six subject families. Click topic tags to follow concepts

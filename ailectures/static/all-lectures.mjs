@@ -2,6 +2,7 @@ import { tagLabels } from "./tag-model.mjs";
 import { inventoryItem, lectureView, initialLectureLimit } from "./all-lecture-views.mjs";
 import { el, getStored, store } from "./api.mjs";
 import { allLectureRows } from "./all-lectures-model.mjs";
+import { lecturePackId } from "./browse-model.mjs";
 import { chronologyOptions, dateOrder, chronologyRecord, dateAxes } from "./chronology.mjs";
 
 export function renderAllLectures(main, catalog, { item, link, reactions }) {
@@ -21,7 +22,7 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
   const category = select("Category", [["", "All categories"], ...categories.map(name => [name, name])], params.get("category"));
   const packs = new Map((catalog.packs || []).map(pack => [pack.id, pack.title || pack.id]));
   for (const row of lectures) {
-    const id = row.origin?.pack || row.namespace;
+    const id = lecturePackId(row);
     if (id && !packs.has(id)) packs.set(id, id);
   }
   const pack = select("Content pack", [["", "All packs"], ...[...packs].sort((a, b) => a[1].localeCompare(b[1]))], params.get("pack"));
@@ -60,7 +61,8 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
     history.replaceState({ ...history.state, inventoryFiltersOpen: filters.open }, "");
     loadTags();
   });
-  main.replaceChildren(el("div", { class: "inventory-heading" }, el("h1", { text: "All lectures" }),
+  const heading = el("h1");
+  main.replaceChildren(el("div", { class: "inventory-heading" }, heading,
     el("p", {}, link("Browse collections", "/#library-categories"), " · ", link("Content stats", "/stats"))),
     query,
     filters,
@@ -72,6 +74,8 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
     if (limit >= total && total > initialLectureLimit(view.value)) search.set("show", "all");
     const returnTo = "/lectures" + (search.size ? "?" + search : "");
     history.replaceState({ ...history.state, allLecturesLimit: limit }, "", returnTo);
+    heading.textContent = filters.pack ? `Lectures in ${packs.get(filters.pack)}` : "All lectures";
+    document.title = heading.textContent + " · AI Lectures";
     const rows = allLectureRows(lectures, filters, reactions?.records);
     const axis = dateOrder(sort.value)?.axis;
     dateFilter.hidden = !axis;
@@ -88,7 +92,7 @@ export function renderAllLectures(main, catalog, { item, link, reactions }) {
     showAll.textContent = `Show all ${rows.length.toLocaleString()} matching lectures`;
     showAll.onclick = () => { limit = Math.max(total, rows.length); update(); };
     const list = el("ul", { class: `list all-lectures-list view-${view.value}` }, ...visible.map(row => inventoryItem(row, view.value, {
-      item, link, reactions, packs, returnTo, courses: catalog.courses, axis: dateOrder(sort.value)?.axis,
+      item, link, reactions, packs, returnTo, axis: dateOrder(sort.value)?.axis,
     })));
     results.replaceChildren(list);
     if (!rows.length) results.append(el("p", { class: "notice", text: total ? "No lectures match these filters." : "No lectures are available yet. Add a content pack to begin." }));
