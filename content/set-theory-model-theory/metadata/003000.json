@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "003000",
   "transcript": "003000-counting-after-forever.md",
-  "description": "Separates order type from cardinality, derives transfinite induction and recursion, and uses ordinal-valued rankings to explain termination.",
+  "description": "Separates cardinality from ordinal order type, develops transfinite induction and states the recursion principle through the cumulative hierarchy, and uses ordinal-valued rankings to explain termination without a uniform finite step bound.",
   "tags": [
     "Set theory",
     "Ordinals",
@@ -14,7 +14,12 @@
     "Order types",
     "Successor ordinals",
     "Limit ordinals",
-    "Ordinal-valued rankings"
+    "Ordinal-valued rankings",
+    "Cumulative hierarchy",
+    "Axiom of choice",
+    "ZF set theory",
+    "Proper classes",
+    "Well-founded rankings"
   ],
   "tag_paths": [
     [

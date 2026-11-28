@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "005000",
   "transcript": "005000-when-a-sentence-meets-a-structure.md",
-  "description": "Defines first-order signatures, truth in a structure, theories and consequence, with graph examples and a compactness-based limit on connectivity expressibility.",
+  "description": "Defines first-order signatures, satisfaction, theories and logical consequence with graph examples. Explains isomorphism invariance and the compactness argument against defining connectivity by a single first-order sentence over arbitrary graphs.",
   "tags": [
     "Model theory",
     "First-order logic",
@@ -15,7 +15,14 @@
     "Quantifier order",
     "Graph connectivity",
     "Logical definability",
-    "Isomorphism invariance"
+    "Isomorphism invariance",
+    "Variable assignments",
+    "Free variables",
+    "Semantic entailment",
+    "Soundness theorem",
+    "Completeness theorem",
+    "Compactness theorem",
+    "Elementary equivalence"
   ],
   "tag_paths": [
     [

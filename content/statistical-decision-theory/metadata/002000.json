@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "002000",
   "transcript": "002000-risk-admissibility-and-the-minimax-choice.md",
-  "description": "Develops the frequentist risk function, dominance, admissibility, Bayes average risk and minimax worst-case risk with a coin estimator and a complete two-state game.",
+  "description": "Develops frequentist risk, dominance, admissibility, Bayes average risk and minimax worst-case risk through a coin estimator, a projection argument and a two-state randomized game. Uses least-favorable priors for minimax certificates and distinguishes Bayes or minimax optimality from admissibility.",
   "tags": [
     "Statistical decision theory",
     "Risk functions",
@@ -13,7 +13,14 @@
     "Dominance",
     "Randomized decision rules",
     "Prior robustness",
-    "Worst-case risk"
+    "Worst-case risk",
+    "Projection estimators",
+    "Beta-Bernoulli conjugacy",
+    "Least-favorable priors",
+    "Minimax certificates",
+    "Squared-error loss",
+    "Risk curves",
+    "Zero-sum games"
   ],
   "tag_paths": [
     [

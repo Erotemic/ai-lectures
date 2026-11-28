@@ -6,6 +6,13 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+## Audit progress (27 November 2026, batch 110)
+
+- Upgraded 16 batch 109 targeted reviews to complete spoken-manuscript reviews (38,261 whitespace-delimited spoken-text words including headings): set-theory-model-theory: 4, statistical-decision-theory: 5, topology-geometry: 7. Audited description, title, tags and tag paths. No newly selected never-recorded entries.
+- Revised 10 descriptions and retained 6; added 144 topical tags, avoiding normalized exact duplicates against inherited indexing. No title or hierarchical-path changes. Clarified logical definability, induction versus recursion, minimax certification, covering classification, Hodge and gauge-theory hypotheses, instanton expected dimension, critical curvature concentration, and the geometric versus physical claims of Berry curvature. No independent factual, source or mathematical proof verification.
+- Appended 16 full scoped receipts and validated all 64 final field fingerprints, unchanged spoken-manuscript fingerprints across the inventory, untouched metadata, and the byte prefixes of the previous ledgers. Overall description status: **2,229 full (92.9%), 33 partial (27 non-deferred, six deferred), 137 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** Complete the 27 remaining batch 109 partials (11 Topology and Geometry and 16 Stargate SG-1) before advancing to never-recorded entries. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 109)
 
 - Reviewed 64 previously never-recorded lectures: 21 complete spoken-manuscript reviews (34,544 words), 43 targeted-passage reviews; selected manuscripts contain 181,657 whitespace-delimited words including headings. probability-measure: 21 full, 0 targeted, set-theory-model-theory: 0 full, 4 targeted, stargate-sg1: 0 full, 16 targeted, statistical-decision-theory: 0 full, 5 targeted, topology-geometry: 0 full, 18 targeted. Audited description, title, tags and tag paths; partial receipts explicitly record limited review depth.
