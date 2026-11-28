@@ -134,10 +134,35 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Compares heuristics, base-rate reasoning, framing effects, and expected utility, questioning both human judgment errors and simplistic assumptions about perfect rationality.",
+  "description": "Compares base-rate reasoning, natural frequencies, heuristics, conjunction errors, framing, expected utility and prospect theory. Contrasts normative and descriptive models with ecological rationality, and develops forecast calibration and squared-error scoring as ways to evaluate judgment over time.",
   "tags": [
     "Decision-making",
     "Cognitive biases",
-    "Probability"
+    "Probability",
+    "Daniel Kahneman",
+    "Amos Tversky",
+    "Gerd Gigerenzer",
+    "Natural frequencies",
+    "Conjunction fallacy",
+    "Representativeness heuristic",
+    "Availability heuristic",
+    "Anchoring",
+    "Prospect theory",
+    "Ecological rationality",
+    "Forecast calibration",
+    "Proper scoring rules",
+    "Description invariance"
+  ],
+  "tag_paths": [
+    [
+      "Psychology",
+      "Judgment and decision-making",
+      "Heuristics"
+    ],
+    [
+      "Mathematics",
+      "Probability",
+      "Decision theory"
+    ]
   ]
 }

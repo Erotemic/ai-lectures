@@ -337,7 +337,16 @@
     }
   ],
   "tags": [
-    "Electrical Distribution"
+    "Electrical Distribution",
+    "Center-tapped transformer",
+    "Split-phase power",
+    "Three-phase wye",
+    "Phase voltage",
+    "Line-to-line voltage",
+    "Neutral current",
+    "Phasor cancellation",
+    "Load imbalance",
+    "Balanced three-phase power"
   ],
   "tag_paths": [
     [
@@ -346,5 +355,5 @@
       "Electrical Distribution"
     ]
   ],
-  "description": "Compares split-phase and three-phase supplies, explaining how line-to-line and line-to-neutral voltages depend on the wiring arrangement."
+  "description": "Compares center-tapped split-phase and three-phase supplies through line-to-line and line-to-neutral voltages, phase relationships, neutral currents, and balanced power. Distinguishes ideal cancellation from the behavior of unbalanced and nonsinusoidal loads."
 }

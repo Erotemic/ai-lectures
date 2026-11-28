@@ -144,10 +144,33 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains cooperation through repeated games, trust, reciprocity, and the governance of common resources, showing how institutions alter incentives and outcomes.",
+  "description": "Explains cooperation through the prisoner’s dilemma, repeated games, coordination, and Axelrod’s tournaments, including errors that can undermine reciprocity. Uses Ostrom’s study of common-pool resources to examine monitoring, rule-making, conflict resolution, and the costs and limits of institutional trust.",
   "tags": [
     "Cooperation",
     "Game theory",
-    "Trust"
+    "Trust",
+    "Prisoner’s dilemma",
+    "Repeated games",
+    "Coordination games",
+    "Robert Axelrod",
+    "Elinor Ostrom",
+    "Common-pool resources",
+    "Tit for tat",
+    "Institutional design",
+    "Monitoring",
+    "Conflict resolution",
+    "Implementation errors"
+  ],
+  "tag_paths": [
+    [
+      "Mathematics",
+      "Game theory",
+      "Repeated games"
+    ],
+    [
+      "Social science",
+      "Institutions",
+      "Common-pool resources"
+    ]
   ]
 }

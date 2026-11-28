@@ -285,12 +285,20 @@
     "Qualified electrical/safety review remains pending for applications involving exposed electrical systems",
     "Full IEC normative clauses and jurisdiction-specific installation requirements not reviewed in this batch"
   ],
-  "description": "Explains what voltage, current, resistance, and continuity measurements really mean, including how probes and clamp meters interact with the circuits they test.",
+  "description": "Distinguishes voltage, current, resistance, and continuity measurements through instrument models, including clamp meters and internally generated resistance-test signals. Explains why resolution, repeatability, accuracy, and measurement context matter when interpreting a reading.",
   "tags": [
     "Electrical Measurement",
     "Electric circuits",
     "Voltage is between two points",
-    "Current is through a path"
+    "Current is through a path",
+    "Voltmeter input impedance",
+    "Ammeter burden",
+    "Clamp meter",
+    "Ohmmeter",
+    "Continuity testing",
+    "Measurement resolution",
+    "Measurement accuracy",
+    "Repeatability"
   ],
   "tag_paths": [
     [

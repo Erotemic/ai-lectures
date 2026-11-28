@@ -80,10 +80,32 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains Claude Shannon’s information theory through messages, entropy, and coding, then separates measurable communication uncertainty from a message’s meaning.",
+  "description": "Introduces Shannon entropy, prefix coding, noisy channels, channel capacity and mutual information through worked examples. Separates reliable transmission and statistical dependence from semantic value, measurement quality, useful decisions, and practical coding constraints such as latency and power.",
   "tags": [
     "Information theory",
     "Meaning",
-    "Uncertainty"
+    "Uncertainty",
+    "Claude Shannon",
+    "Shannon entropy",
+    "Prefix codes",
+    "Source coding",
+    "Noisy-channel coding theorem",
+    "Channel capacity",
+    "Mutual information",
+    "Redundancy",
+    "Coding latency",
+    "Boolean switching circuits"
+  ],
+  "tag_paths": [
+    [
+      "Mathematics",
+      "Information theory",
+      "Entropy"
+    ],
+    [
+      "Engineering",
+      "Communications",
+      "Channel coding"
+    ]
   ]
 }

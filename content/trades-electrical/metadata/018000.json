@@ -252,11 +252,20 @@
     "Qualified electrical/safety review remains pending for applications involving exposed electrical systems",
     "Full IEC normative clauses and jurisdiction-specific installation requirements not reviewed in this batch"
   ],
-  "description": "Uses circuit nodes, branches, and return paths to trace current and voltage in a complete electrical network.",
+  "description": "Uses nodes, branches, reference potentials, and Kirchhoff’s laws to trace a worked network. Examines open and shared return paths, floating nodes, separate control and power paths, and the limits of ideal wiring models when interpreting real electrical symptoms.",
   "tags": [
     "Electrical Drawings",
     "Conservation organizes the problem",
-    "One example with three branches"
+    "One example with three branches",
+    "Nodal analysis",
+    "Kirchhoff’s laws",
+    "Reference potential",
+    "Conventional current",
+    "Lumped circuit approximation",
+    "Open circuits",
+    "Shared impedance",
+    "Power and control paths",
+    "Floating nodes"
   ],
   "tag_paths": [
     [

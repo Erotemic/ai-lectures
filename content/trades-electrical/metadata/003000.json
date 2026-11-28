@@ -241,11 +241,20 @@
     "claim_level_corroboration": "Not all technical/safety claims independently corroborated; see evidence audit",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Traces power from utility distribution through a typical building service to branch circuits and return conductors, distinguishing common North American arrangements from other supply systems.",
+  "description": "Traces utility distribution through building services, protective devices, branch circuits, and return conductors. Compares common North American split-phase and other supply architectures, distinguishes neutral from protective earth, and considers additional sources such as solar, batteries, and generators.",
   "tags": [
     "Home Anatomy",
     "from the grid to the premises",
-    "Another common architecture"
+    "Another common architecture",
+    "Utility distribution",
+    "Split-phase supply",
+    "Line-to-neutral supply",
+    "Protective earth",
+    "Neutral conductor",
+    "Branch circuits",
+    "Photovoltaic systems",
+    "Backup power",
+    "Backfeed"
   ],
   "tag_paths": [
     [

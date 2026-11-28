@@ -6,6 +6,13 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+## Audit progress (27 November 2026, batch 113)
+
+- Reviewed all 57 remaining non-deferred never-recorded lectures: 4 complete spoken-manuscript reviews (9,000 words), 53 targeted-passage reviews; selected manuscripts contain 165,276 whitespace-delimited words including headings. topology-geometry: 3 full, 0 targeted, world-reconsidered: 0 full, 9 targeted, trades-electrical: 1 full, 31 targeted, trades-building-science: 0 full, 2 targeted, trades-carpentry: 0 full, 2 targeted, trades-hvac: 0 full, 2 targeted, trades-masonry: 0 full, 3 targeted, trades-metalworking: 0 full, 2 targeted, trades-plumbing: 0 full, 2 targeted. Audited description, title, tags and tag paths; partial receipts record limited depth explicitly.
+- Revised 36 descriptions and retained 21; added 510 topical tags and 18 hierarchical paths, avoiding normalized duplicates against inherited indexing. No title changes. The reviews address surface calculus and intrinsic curvature, interdisciplinary essays, electrical-system models and protective-device distinctions, and consolidated trade topics. No independent factual, source, mathematical proof, safety, or code-compliance verification.
+- Appended 57 scoped receipts and validated all 228 final field fingerprints, unchanged spoken-manuscript fingerprints across the inventory, untouched metadata and prior ledger byte prefixes. Overall description status: **2,260 full (94.2%), 59 partial (53 non-deferred, six deferred), 80 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** Complete the 53 non-deferred partial reviews. All non-deferred lectures have at least a targeted review. Journey to the West and six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 112)
 
 - Upgraded 11 batch 109 targeted reviews to complete spoken-manuscript reviews (39,507 whitespace-delimited spoken-text words including headings): stargate-sg1: 11. Audited description, title, tags and tag paths. No newly selected never-recorded entries.
