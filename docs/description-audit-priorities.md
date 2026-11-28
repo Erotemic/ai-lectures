@@ -6,6 +6,13 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+## Audit progress (27 November 2026, batch 111)
+
+- Upgraded 16 batch 109 targeted reviews to complete spoken-manuscript reviews (69,345 whitespace-delimited spoken-text words including headings): topology-geometry: 11, stargate-sg1: 5. Audited description, title, tags and tag paths. No newly selected never-recorded entries.
+- Revised 6 descriptions and retained 10; added 254 topical tags, avoiding normalized exact duplicates against inherited indexing. No title or hierarchical-path changes. Clarified action filtrations, Fredholm and compactness hypotheses, spin-c gluing and index calculations, equivariant localization, sheaf cohomology, episodic television structure, fictional technological constraints, and production design. No independent factual, source or mathematical proof verification.
+- Appended 16 full scoped receipts and validated all 64 final field fingerprints, unchanged spoken-manuscript fingerprints across the inventory, untouched metadata and earlier ledger byte prefixes. Overall description status: **2,245 full (93.6%), 17 partial (11 non-deferred, six deferred), 137 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** Complete the 11 remaining batch 109 partials (0 Topology and Geometry and 11 Stargate SG-1) before advancing to never-recorded entries. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 110)
 
 - Upgraded 16 batch 109 targeted reviews to complete spoken-manuscript reviews (38,261 whitespace-delimited spoken-text words including headings): set-theory-model-theory: 4, statistical-decision-theory: 5, topology-geometry: 7. Audited description, title, tags and tag paths. No newly selected never-recorded entries.
