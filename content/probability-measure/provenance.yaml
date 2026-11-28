@@ -15,3 +15,12 @@ transcript:
     - metadata/037000.json
     scope: Author lecture 037000 and its mathematical companion, grounded in the
       supplied shufflemath revision f9c90f1a3988; add source and learning route records.
+  - date: '2026-11-28'
+    models:
+    - GPT-6.2
+    sources:
+    - metadata/037000.json
+    scope: Revise lecture 037000 and companion using the literature crosswalk and
+      proof handoff at shufflemath revision 5852a503f085; preserve the original
+      certificate, credit established mathematics, distinguish candidate protocols
+      from Lean results, and update discovery, claim evidence and reading links.

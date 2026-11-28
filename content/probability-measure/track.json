@@ -665,10 +665,10 @@
       "title": "The Mathematics of Card Shuffling: From Seven Riffles to Mixing a Large Deck",
       "section": "markov-chains",
       "file": "037000-mathematics-of-card-shuffling.md",
-      "spoken_words": 4976,
+      "spoken_words": 6378,
       "draft_status": "substantive",
-      "estimated_minutes_at_145_wpm": 34.3,
-      "description": "Derives the exact Gilbert–Shannon–Reeds riffle law and Eulerian total-variation calculation, explains why seven riffles do not give uniformity, and develops the 99-card Bernoulli–Laplace exchange model through its first eigenfunction, uniform-fiber lifting, terminal-reset identity, finite collision-budget certificates, and matching three-exchange minimum for the fixed uniform 25-position exchange class.",
+      "estimated_minutes_at_145_wpm": 44.0,
+      "description": "Derives the classical Gilbert–Shannon–Reeds riffle law and exact Eulerian total variation, then develops Bernoulli–Laplace exchange, uniform-fiber lifting, and the certified fixed-size three-exchange minimum for 99 cards. Extends the analysis to Fisher–Yates contingency tables, randomized exchange sizes, deterministic block redistribution and sharper exact-local TV budgets, distinguishing established mathematics and Lean certificates from candidate physical-cost protocols.",
       "tags": [
         "Card shuffling",
         "Gilbert–Shannon–Reeds riffle shuffle",
@@ -697,7 +697,17 @@
         "Randomized algorithms",
         "Finite probability",
         "Lean formalization",
-        "Shuffle optimization"
+        "Shuffle optimization",
+        "Strong lumpability",
+        "Contingency tables",
+        "Fisher–Yates distribution",
+        "Double cosets",
+        "Random transpositions",
+        "Randomized exchange size",
+        "Deterministic redistribution",
+        "Likelihood ratios",
+        "Product distributions",
+        "Protocol cost"
       ],
       "tag_paths": [
         [
@@ -727,6 +737,29 @@
           "Mathematics",
           "Probability theory",
           "Total variation distance"
+        ],
+        [
+          "Mathematics",
+          "Probability theory",
+          "Random permutations",
+          "Fisher–Yates distribution"
+        ],
+        [
+          "Mathematics",
+          "Algebra",
+          "Group theory",
+          "Double cosets"
+        ],
+        [
+          "Mathematics",
+          "Statistics",
+          "Contingency tables"
+        ],
+        [
+          "Mathematics",
+          "Probability theory",
+          "Markov chains",
+          "Strong lumpability"
         ]
       ]
     }

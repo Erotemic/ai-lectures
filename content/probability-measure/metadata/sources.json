@@ -349,6 +349,109 @@
       "kind": "research_source_snapshot",
       "access": "supplied_snapshot",
       "notes": "User-supplied shufflemath-source-2026-11-27T234255-5-f9c90f1a3988.tar.gz, full revision f9c90f1a3988f22ae442d7febc3c7d4024f7b601. Includes docs/agent_handoff.md, exact rational reference models, and imported Lean theorem modules. Not a published work or a new independent Lean build."
+    },
+    "pm-shufflemath-5852a50": {
+      "title": "Shufflemath research source snapshot, revision 5852a503f085 (2026-11-28)",
+      "kind": "research_source_snapshot",
+      "access": "supplied_snapshot",
+      "notes": "User-supplied shufflemath-source-2026-11-28T134553-5-5852a503f085.tar.gz, revision 5852a503f085c8eca3c1a98ab148771f1517ed46. Includes literature crosswalk, finite-model derivations, exact Python computations, proof handoff and source declarations through session 144. No independent Lean build."
+    },
+    "pm-griffin-unequal-bl-2023": {
+      "title": "Thomas Griffin et al., Cutoff in the Bernoulli–Laplace Model With Unequal Colors and Urn Sizes (2023 preprint)",
+      "kind": "scholarly_preprint",
+      "url": "https://arxiv.org/abs/2308.08676",
+      "access": "free_no_login",
+      "notes": "Unequal urn sizes and color populations; bibliographic record in supplied research snapshot."
+    },
+    "pm-aldous-diaconis-1986": {
+      "title": "David Aldous and Persi Diaconis, Shuffling Cards and Stopping Times (1986)",
+      "kind": "scholarly_article",
+      "url": "https://doi.org/10.1080/00029890.1986.11971821",
+      "access": "publisher_record",
+      "notes": "Classical collision and stopping-time argument; section 4, theorem 5, per research crosswalk."
+    },
+    "pm-rogers-pitman-1981": {
+      "title": "L. C. G. Rogers and J. W. Pitman, Markov Functions (1981)",
+      "kind": "scholarly_article",
+      "url": "https://doi.org/10.1214/aop/1176994363",
+      "access": "publisher_record",
+      "notes": "Classical Markov-function and intertwining context; bibliographic record in research snapshot."
+    },
+    "pm-diaconis-simper-2022": {
+      "title": "Persi Diaconis and Mackenzie Simper, Statistical Enumeration of Groups by Double Cosets (2022)",
+      "kind": "scholarly_article",
+      "url": "https://doi.org/10.1016/j.jalgebra.2021.05.010",
+      "access": "publisher_or_author",
+      "notes": "Journal of Algebra 607, 214–246; section 5, fixed-margin tables and Fisher–Yates distribution. Publisher abstract and supplied crosswalk consulted."
+    },
+    "pm-simper-2024": {
+      "title": "Mackenzie Simper, Random Transpositions on Contingency Tables (2024)",
+      "kind": "scholarly_article",
+      "url": "https://arxiv.org/abs/2208.10700",
+      "access": "free_no_login",
+      "notes": "Journal of Theoretical Probability 37, 1988–2022, DOI 10.1007/s10959-023-01286-1. Direct precedent for the global histogram transposition chain; abstract and supplied crosswalk consulted."
+    },
+    "pm-diaconis-ram-simper-2023": {
+      "title": "Persi Diaconis, Arun Ram and Mackenzie Simper, Double Coset Markov Chains (2023)",
+      "kind": "scholarly_article",
+      "url": "https://doi.org/10.1017/fms.2022.106",
+      "access": "publisher_or_author",
+      "notes": "Forum of Mathematics, Sigma 11, e2; general double-coset Markov-chain framework."
+    },
+    "pm-wiki-gsr": {
+      "title": "Gilbert–Shannon–Reeds model — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model",
+      "access": "free_no_login",
+      "notes": "Further reading: Riffle model and inverse description. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-wiki-tv": {
+      "title": "Total variation distance of probability measures — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures",
+      "access": "free_no_login",
+      "notes": "Further reading: Definition and properties of TV. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-wiki-hypergeometric": {
+      "title": "Hypergeometric distribution — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hypergeometric_distribution",
+      "access": "free_no_login",
+      "notes": "Further reading: Sampling without replacement. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-wiki-urn": {
+      "title": "Urn problem — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Urn_problem",
+      "access": "free_no_login",
+      "notes": "Further reading: General urn-model context. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-wiki-contingency": {
+      "title": "Contingency table — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Contingency_table",
+      "access": "free_no_login",
+      "notes": "Further reading: Row and column counts. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-wiki-double-coset": {
+      "title": "Double coset — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Double_coset",
+      "access": "free_no_login",
+      "notes": "Further reading: Group-theoretic equivalence classes. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-wiki-fisher-yates": {
+      "title": "Fisher–Yates shuffle — Wikipedia",
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle",
+      "access": "free_no_login",
+      "notes": "Further reading: Uniform permutation algorithm, distinct from Fisher–Yates table law. Article opened 2026-11-28; not primary evidence."
+    },
+    "pm-kemeny-snell-1976": {
+      "title": "John G. Kemeny and J. Laurie Snell, Finite Markov Chains (1976 reprint)",
+      "kind": "scholarly_textbook",
+      "access": "book_reference",
+      "notes": "Chapter VI, especially sections 6.3–6.4, on lumpability; bibliographic record in supplied shufflemath crosswalk."
     }
   }
 }

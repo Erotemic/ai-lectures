@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lecture_id": "037000",
   "transcript": "037000-mathematics-of-card-shuffling.md",
-  "description": "Derives the exact Gilbert–Shannon–Reeds riffle law and Eulerian total-variation calculation, explains why seven riffles do not give uniformity, and develops the 99-card Bernoulli–Laplace exchange model through its first eigenfunction, uniform-fiber lifting, terminal-reset identity, finite collision-budget certificates, and matching three-exchange minimum for the fixed uniform 25-position exchange class.",
+  "description": "Derives the classical Gilbert–Shannon–Reeds riffle law and exact Eulerian total variation, then develops Bernoulli–Laplace exchange, uniform-fiber lifting, and the certified fixed-size three-exchange minimum for 99 cards. Extends the analysis to Fisher–Yates contingency tables, randomized exchange sizes, deterministic block redistribution and sharper exact-local TV budgets, distinguishing established mathematics and Lean certificates from candidate physical-cost protocols.",
   "tags": [
     "Card shuffling",
     "Gilbert–Shannon–Reeds riffle shuffle",
@@ -31,7 +31,17 @@
     "Randomized algorithms",
     "Finite probability",
     "Lean formalization",
-    "Shuffle optimization"
+    "Shuffle optimization",
+    "Strong lumpability",
+    "Contingency tables",
+    "Fisher–Yates distribution",
+    "Double cosets",
+    "Random transpositions",
+    "Randomized exchange size",
+    "Deterministic redistribution",
+    "Likelihood ratios",
+    "Product distributions",
+    "Protocol cost"
   ],
   "tag_paths": [
     [
@@ -61,6 +71,29 @@
       "Mathematics",
       "Probability theory",
       "Total variation distance"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Random permutations",
+      "Fisher–Yates distribution"
+    ],
+    [
+      "Mathematics",
+      "Algebra",
+      "Group theory",
+      "Double cosets"
+    ],
+    [
+      "Mathematics",
+      "Statistics",
+      "Contingency tables"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Markov chains",
+      "Strong lumpability"
     ]
   ],
   "related_resources": [
@@ -74,11 +107,71 @@
     },
     {
       "source_id": "pm-shufflemath-f9c90f1",
-      "reason": "Pinned project-specific proof declarations, reference computations and build-status handoff."
+      "reason": "Historical source snapshot used for the original lecture and existing fixed-exchange certificates; see the newer pinned revision for current status."
     },
     {
       "source_id": "pm-markov-mixing2",
       "reason": "General finite Markov chains, total variation, coupling and mixing."
+    },
+    {
+      "source_id": "pm-shufflemath-5852a50",
+      "reason": "Updated attribution crosswalk, exact checks, landed theorem declarations and open formalization targets."
+    },
+    {
+      "source_id": "pm-griffin-unequal-bl-2023",
+      "reason": "Unequal urn and color model."
+    },
+    {
+      "source_id": "pm-aldous-diaconis-1986",
+      "reason": "Classical collision argument and stopping times."
+    },
+    {
+      "source_id": "pm-rogers-pitman-1981",
+      "reason": "Markov-function and lumping context."
+    },
+    {
+      "source_id": "pm-diaconis-simper-2022",
+      "reason": "Fisher–Yates contingency-table weights and double-coset counting."
+    },
+    {
+      "source_id": "pm-simper-2024",
+      "reason": "Direct precedent for the global random-transposition histogram chain."
+    },
+    {
+      "source_id": "pm-diaconis-ram-simper-2023",
+      "reason": "Reversible double-coset Markov chains."
+    },
+    {
+      "source_id": "pm-wiki-gsr",
+      "reason": "Riffle model and inverse description."
+    },
+    {
+      "source_id": "pm-wiki-tv",
+      "reason": "Definition and properties of TV."
+    },
+    {
+      "source_id": "pm-wiki-hypergeometric",
+      "reason": "Sampling without replacement."
+    },
+    {
+      "source_id": "pm-wiki-urn",
+      "reason": "General urn-model context."
+    },
+    {
+      "source_id": "pm-wiki-contingency",
+      "reason": "Row and column counts."
+    },
+    {
+      "source_id": "pm-wiki-double-coset",
+      "reason": "Group-theoretic equivalence classes."
+    },
+    {
+      "source_id": "pm-wiki-fisher-yates",
+      "reason": "Uniform permutation algorithm, distinct from Fisher–Yates table law."
+    },
+    {
+      "source_id": "pm-kemeny-snell-1976",
+      "reason": "Classical finite Markov-chain lumpability."
     }
   ],
   "historical_claims": [],
@@ -111,7 +204,10 @@
     "readiness_checks": [
       "Derive the GSR probability formula by counting stable-sort label assignments.",
       "Explain why the first exchange can nearly erase the centered count mean but leave total variation high.",
-      "Prove the terminal-reset absorption identity and use contraction to obtain the two-exchange lower bound."
+      "Prove the terminal-reset absorption identity and use contraction to obtain the two-exchange lower bound.",
+      "Derive the exchange-size weights that make allocation uniform in one round, and explain why a random-size cut needs a pre-reset.",
+      "Derive the Fisher–Yates table law by counting allocations and within-destination orders.",
+      "Compare exact local product TV to a collision bound, and distinguish a certified bound from an optimum of actual full-protocol TV."
     ]
   },
   "claim_evidence": [
@@ -120,7 +216,8 @@
       "anchor": "This is the central counting formula in the classical analysis of Dave Bayer and Persi Diaconis, published in 1992.",
       "source_ids": [
         "pm-bayer-diaconis-1992",
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "docs/literature.md; references.bib; visualizations/shuffleviz/model.py; spoken counting derivation",
@@ -131,7 +228,8 @@
       "anchor": "After seven, zero point three three four.",
       "source_ids": [
         "pm-bayer-diaconis-1992",
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "visualizations/shuffleviz/model.py:gsr_tv; visualizations/tests/test_model.py",
@@ -142,7 +240,8 @@
       "anchor": "In the large-deck analysis the transition is near three halves times the base-two logarithm of the deck size, up to the choice of location within the transition window.",
       "source_ids": [
         "pm-bayer-diaconis-1992",
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "docs/literature.md; visualizations/shuffleviz/slides_classical.py",
@@ -153,7 +252,9 @@
       "anchor": "Evita Nestoridi and Graham White studied the connection between shuffling large decks and the Bernoulli–Laplace urn model.",
       "source_ids": [
         "pm-nestoridi-white-2019",
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50",
+        "pm-griffin-unequal-bl-2023"
       ],
       "provenance": "source_backed",
       "source_locator": "references.bib; docs/literature.md",
@@ -163,7 +264,8 @@
       "id": "pr-037000-c005",
       "anchor": "At twenty-five the multiplier is negative one over ninety-eight.",
       "source_ids": [
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "docs/findings.md; Shufflemath/BernoulliLaplaceGeneral.lean; Shufflemath/BernoulliLaplace.lean",
@@ -173,7 +275,8 @@
       "id": "pr-037000-c006",
       "anchor": "After two exchanges it is about zero point zero zero two four eight four.",
       "source_ids": [
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "docs/findings.md; Shufflemath/FiniteDeck/TerminalResetLower.lean:q2; Shufflemath/FiniteDeck/Gate6FiniteGSR.lean:q3",
@@ -183,7 +286,8 @@
       "id": "pr-037000-c007",
       "anchor": "In the project's formal development the fiber cardinalities, uniform disintegration and the physical membership exchange law are substantive theorems, not unproved premises of the final certificate.",
       "source_ids": [
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "Shufflemath/CommanderFullDeckDisintegration.lean:commander_fiber_counts, commander_uniform_disintegration_unconditional, three_physical_perfect_exchanges_uniform_unconditional",
@@ -193,31 +297,123 @@
       "id": "pr-037000-c008",
       "anchor": "The intermediate resets do no useful work in this model.",
       "source_ids": [
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "Shufflemath/FiniteDeck/TerminalReset.lean:comp_H_L_eq_L, apply_run_S_succ_H_eq_run_L",
-      "evidence_detail": "Terminal-reset deletion in execution-order composition, not an assertion about deterministic cuts."
+      "evidence_detail": "Terminal-reset deletion in execution-order composition, not an assertion about deterministic cuts. Only for uniform subset selection, not deterministic position cuts."
     },
     {
       "id": "pr-037000-c009",
       "anchor": "That is less than zero point zero zero zero eight seven nine, and in particular strictly less than one thousandth.",
       "source_ids": [
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
-      "source_locator": "Shufflemath/FiniteDeck/TerminalReset.lean:terminal_22_21_anyDeck, terminal_22_22_anyDeck; docs/agent_handoff.md session 110",
+      "source_locator": "Shufflemath/FiniteDeck/TerminalReset.lean:terminal_22_21_anyDeck, terminal_22_22_anyDeck; docs/agent_handoff.md session 110; Gate6Corrected.lean:rhoRoundFiniteCorrectedU_eq_perPilePowConv; CostCertificate.lean:terminalBudget_feasible_iff",
       "evidence_detail": "Finite corrected label-kernel certificate; exact arithmetic re-evaluated; reported green build, not rebuilt locally."
     },
     {
       "id": "pr-037000-c010",
       "anchor": "Hence no schedule in this class using at most two exchanges can achieve the one-thousandth full-deck target from a deterministic start.",
       "source_ids": [
-        "pm-shufflemath-f9c90f1"
+        "pm-shufflemath-f9c90f1",
+        "pm-shufflemath-5852a50"
       ],
       "provenance": "source_backed",
       "source_locator": "Shufflemath/FiniteDeck/TerminalResetLower.lean:general_schedule_tv_gt_thousandth, zero_exchange_schedule_tv_gt_thousandth",
-      "evidence_detail": "Restricted to fixed 50/49 piles, uniform 25-position exchanges and membership-preserving steps; no total-cost optimality."
+      "evidence_detail": "Restricted to fixed 50/49 piles, uniform 25-position exchanges and membership-preserving steps; no total-cost optimality. Randomized-size mixtures are a distinct admissible class."
+    },
+    {
+      "id": "pr-037000-c011",
+      "anchor": "This is a classical coupling idea associated with the work of David Aldous and Persi Diaconis on shuffling and stopping times.",
+      "source_ids": [
+        "pm-aldous-diaconis-1986",
+        "pm-shufflemath-5852a50"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Aldous–Diaconis section 4; attribution crosswalk",
+      "evidence_detail": "Classical collision coupling; union bound is a conservative TV bound."
+    },
+    {
+      "id": "pr-037000-c012",
+      "anchor": "The left membership is exactly uniform after one such exchange, from any starting membership.",
+      "source_ids": [
+        "pm-shufflemath-5852a50"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "2026-11-28-finite-model-implications.md §1; experiments/literature_model_checks.py:exchange_weights, verify_exchange; companion §4",
+      "evidence_detail": "Elementary counting derivation and finite exact checks; proposed L2 formalization, not a compiled mixed-size theorem."
+    },
+    {
+      "id": "pr-037000-c013",
+      "anchor": "This is the classical Fisher–Yates distribution on contingency tables.",
+      "source_ids": [
+        "pm-diaconis-simper-2022",
+        "pm-simper-2024",
+        "pm-shufflemath-5852a50"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Diaconis–Simper §5; Simper §1.1; HistogramCounts.lean:histogram_stationary_mass",
+      "evidence_detail": "Established factorial law; Lean theorem for a reachable table witness; companion gives independent counting explanation."
+    },
+    {
+      "id": "pr-037000-c014",
+      "anchor": "This is the direct mathematical predecessor of the project's global histogram-swap kernel.",
+      "source_ids": [
+        "pm-simper-2024",
+        "pm-diaconis-ram-simper-2023",
+        "pm-shufflemath-5852a50"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Simper §1.2, §2.1; HistogramKernel.lean:signedHist_strong_lumpable, histStationary_reversible; attribution crosswalk",
+      "evidence_detail": "Same global uniform ordered-pair transposition with holds, not the fixed-k chosen-pair kernel."
+    },
+    {
+      "id": "pr-037000-c015",
+      "anchor": "Mixing those conditional laws with their correct table probabilities gives a uniform deck.",
+      "source_ids": [
+        "pm-shufflemath-5852a50",
+        "pm-diaconis-simper-2022"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "2026-11-28-finite-model-implications.md §1; literature-proof-handoff L2b–L2d; companion §4",
+      "evidence_detail": "Conditional allocation-counting argument, a proposed operational formalization reusing classical table law and landed multiPile_card; not a compiled theorem."
+    },
+    {
+      "id": "pr-037000-c016",
+      "anchor": "It improves the sufficient count of local riffles from forty-three to thirty-two.",
+      "source_ids": [
+        "pm-shufflemath-5852a50",
+        "pm-bayer-diaconis-1992"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "experiments/literature_model_checks.py:product_tv, fixed_exchange_tv; CostCertificate.lean:terminalBudget_feasible_iff; companion §5",
+      "evidence_detail": "Exact local product calculation plus q3 sufficient bound; L3 formalization pending. No actual full-protocol TV or global optimality claim."
+    },
+    {
+      "id": "pr-037000-c017",
+      "anchor": "These are model calculations, not measured human performance or completed formal certificates for the new candidate protocols.",
+      "source_ids": [
+        "pm-shufflemath-5852a50"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "2026-11-28-finite-model-implications.md §1; experiments/literature_model_checks.py:product_tv, single_tv; literature-proof-handoff L1–L4",
+      "evidence_detail": "Ideal independent local laws and exact independently sampled weights; derived/checked candidate schedules, not empirical results."
+    },
+    {
+      "id": "pr-037000-c018",
+      "anchor": "The fact that the count transition does not depend on which particular membership realizes the count is called strong lumpability.",
+      "source_ids": [
+        "pm-kemeny-snell-1976",
+        "pm-rogers-pitman-1981",
+        "pm-shufflemath-5852a50"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Finite Markov Chains, chapter VI §§6.3–6.4; attribution crosswalk; ReversibleQuotient.lean",
+      "evidence_detail": "Classical lumpability: the count projection is itself Markov because transition probabilities to observation fibers are constant within each input fiber."
     }
   ]
 }
