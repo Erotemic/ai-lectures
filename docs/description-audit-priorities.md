@@ -4,6 +4,14 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+
+## Audit progress (27 November 2026, batch 108)
+
+- Upgraded 16 batch 105 targeted reviews to complete spoken-manuscript reviews (80,854 whitespace-delimited words including headings): practical-contractors-estimates: 2, practical-food-science: 3, practical-gardening: 3, practical-networking-controls: 3, practical-sewing-textiles: 3, practical-tools-and-measurement: 2. Audited description, title, tags and tag paths; prior receipts remain append-only. No new never-recorded entries selected.
+- Revised 0 descriptions and retained 16; added 385 topical tags, avoiding exact normalized duplicates with inherited flat indexing. No title or hierarchical-path changes. No independent factual, source, mathematical proof, safety or professional verification.
+- Appended 16 full scoped receipts and validated all 64 scoped fingerprints, preservation of earlier ledger bytes, unchanged manuscript fingerprints across the inventory, and unchanged out-of-scope metadata hashes. Overall description status: **2,192 full (91.4%), 6 partial (0 non-deferred, six deferred), 201 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** Complete the remaining 0 non-deferred partials before advancing to never-recorded entries. Journey to the West and six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 107)
 
 - Upgraded 14 batch 105 targeted reviews to complete spoken-manuscript reviews (57,756 whitespace-delimited words including headings): practical-household-maintenance: 3, practical-mechanics: 4, practical-navigation-outdoors: 2, practical-vehicle-maintenance: 5. Audited description, title, tags and tag paths; prior receipts remain append-only. No new never-recorded entries selected.
