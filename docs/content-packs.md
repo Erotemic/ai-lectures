@@ -329,11 +329,14 @@ prerequisites, proof dependencies, and historical influence.
 
 ### Main routes and deep dives
 
-An optional `navigation.json` beside `track.json` defines additional listening
-routes. Packs remain the units of authoring and installation; routes reuse the
-same lecture IDs and recordings. The original `namespace:main` collection keeps
-its complete original order and existing bookmarks. Once navigation is present,
-it appears as an archive linked from the chosen default route.
+The sequence in `track.json` already serves as a listening route. Add an
+optional `navigation.json` when listeners need a shorter selection, a different
+order, or a route through several packs. To keep a series together in category
+browsing, nest alternate routes under its main entry. Routes
+reuse the same lecture IDs and recordings. The original `namespace:main`
+collection keeps its complete original order and existing bookmarks. When
+navigation is present, it appears as an archive linked from the chosen default
+route.
 
 ```json
 {
