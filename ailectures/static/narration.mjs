@@ -291,8 +291,8 @@ function openBulkAudio(lectures, scope, canStop) {
   const controls = el("div");
   const queueLine = el("p", { role: "status", class: "muted" });
   const status = el("p", { role: "status" });
-  const voiceOnly = el("input", { type: "checkbox" });
-  const mode = el("label", { class: "check", hidden: true }, voiceOnly, "Fill gaps in this voice");
+  const anyVoice = el("input", { type: "checkbox" });
+  const mode = el("label", { class: "check", hidden: true }, anyVoice, "Count audio in any voice");
   const submit = el("button", { type: "button", class: "primary", disabled: true, text: "Queue missing audio" });
   const stop = el("button", { type: "button", hidden: true, text: "Stop generation for this voice" });
   const close = el("button", { type: "button", text: "Close", onclick: () => dialog.close() });
@@ -308,31 +308,31 @@ function openBulkAudio(lectures, scope, canStop) {
   const jobsURL = "/api/library/production/jobs?active=1";
   function render() {
     const rows = lectures();
-    const all = audioPreparationCoverage(rows, jobs);
-    coverageLine.textContent = [
-      all.ready.toLocaleString() + " of " + all.total.toLocaleString() + " complete",
-      all.partial.toLocaleString() + " partial",
-      (all.total - all.ready - all.partial).toLocaleString() + " without current audio",
-    ].join(" · ");
     const settings = narrator?.settings();
     const selected = settings ? audioPreparationCoverage(rows, jobs, settings) : null;
-    const target = voiceOnly.checked ? selected : all;
-    if (queueLoaded && target) {
+    const coverage = selected && !anyVoice.checked ? "voice" : "any";
+    const target = coverage === "voice" ? selected : audioPreparationCoverage(rows, jobs);
+    const coverageLabel = coverage === "voice" ? "in this voice" : "in any voice";
+    coverageLine.textContent = [
+      `${target.ready.toLocaleString()} of ${target.total.toLocaleString()} complete ${coverageLabel}`,
+      target.partial.toLocaleString() + " partial",
+      (target.total - target.ready - target.partial).toLocaleString() + " without current audio",
+    ].join(" · ");
+    if (queueLoaded) {
       queueLine.textContent = [
-        ...(voiceOnly.checked ? [target.ready.toLocaleString() + " complete in this voice"] : []),
         target.generating.toLocaleString() + " queued or running",
         target.missing.length.toLocaleString() + " to queue",
       ].join(" · ");
     }
-    submit.disabled = busy || !available || !queueLoaded || !settings?.profile || !target?.missing.length;
-    const toQueue = target?.missing.length || 0;
+    const toQueue = target.missing.length;
+    submit.disabled = busy || !available || !queueLoaded || !settings?.profile || !toQueue;
     submit.textContent = toQueue && queueLoaded
       ? "Queue " + toQueue.toLocaleString() + (toQueue === 1 ? " lecture" : " lectures")
       : "Queue missing audio";
     stop.hidden = !canStop || !selected?.active.length;
     stop.disabled = busy;
     mode.hidden = !available;
-    return { target, selected, settings };
+    return { target, selected, settings, coverage };
   }
   async function poll() {
     if (polling || busy || !dialog.open) return;
@@ -353,9 +353,9 @@ function openBulkAudio(lectures, scope, canStop) {
       polling = false;
     }
   }
-  voiceOnly.onchange = () => render();
+  anyVoice.onchange = () => render();
   submit.onclick = async () => {
-    const { target, settings } = render();
+    const { target, settings, coverage } = render();
     if (submit.disabled) return;
     const voiceLabel = narrator.selectedProfile().label;
     queueVersion++;
@@ -367,7 +367,7 @@ function openBulkAudio(lectures, scope, canStop) {
         method: "POST",
         body: JSON.stringify({
           ...settings,
-          coverage: voiceOnly.checked ? "voice" : "any",
+          coverage,
           lecture_ids: target.missing,
         }),
       });

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { ProductionPanel } from '../ailectures/static/production.mjs';
+import { bulkAudioControl } from '../ailectures/static/narration.mjs';
 
 const control = {dataset:{cancelJob:'job'},disabled:false,textContent:'Cancel'};
 const bulk = {disabled:false};
@@ -62,3 +63,90 @@ assert.equal(bulk.disabled, false);
 assert.match(status.textContent, /27/);
 assert.equal(refreshes, 3);
 console.log('Cancellation feedback, duplicate-click handling, and visible request errors passed');
+
+class Element {
+  constructor(tag) {
+    this.tag = tag;
+    this.children = [];
+    this.listeners = {};
+    this.disabled = this.checked = false;
+  }
+  setAttribute(key, value) { this[key] = value; }
+  addEventListener(event, handler) { this.listeners[event] = handler; }
+  append(...children) { this.children.push(...children); }
+  showModal() { this.open = true; }
+  close() {
+    this.open = false;
+    this.listeners.close();
+  }
+  remove() {}
+}
+
+const body = new Element('body');
+globalThis.document = { body, createElement: tag => new Element(tag) };
+globalThis.localStorage = { getItem: () => null, setItem() {} };
+const profiles = [
+  { id: 'voice-a', revision: 'revision-a', label: 'Voice A', available: true },
+  { id: 'voice-b', revision: 'revision-b', label: 'Voice B', available: true },
+];
+const [a, b] = profiles;
+const recording = profile => ({
+  complete: true, generator: { profile: profile.id, profile_revision: profile.revision },
+});
+const audioRows = [
+  { id: 'sample:001000', recordings: [recording(a), recording(b)] },
+  { id: 'sample:002000', recordings: [recording(a)] },
+  { id: 'sample:003000', recordings: [recording(a)] },
+].map(row => ({ ...row, kind: 'audio', spoken_sha256: row.id }));
+const queued = [{
+  id: 'already-queued',
+  lecture_id: audioRows[2].id,
+  spoken_sha256: audioRows[2].spoken_sha256,
+  profile: b.id,
+  profile_revision: b.revision,
+  state: 'queued',
+  requested_blocks: null,
+}];
+const submissions = [];
+globalThis.fetch = async (url, options) => {
+  let data;
+  if (url.endsWith('?probe=0')) {
+    data = { schema: 'voice-profiles-v1', profiles, default_profile: a.id, tools_available: true };
+  } else if (url.endsWith('?active=1')) {
+    data = { jobs: queued };
+  } else {
+    assert.ok(url.endsWith('/prepare'));
+    submissions.push(JSON.parse(options.body));
+    data = { jobs: [] };
+  }
+  return { ok: true, json: async () => data };
+};
+const descendants = node => node.children.filter(child => child instanceof Element)
+  .flatMap(child => [child, ...descendants(child)]);
+
+bulkAudioControl(audioRows, 'Test scope').listeners.click();
+const dialog = body.children[0];
+try {
+  await new Promise(resolve => setImmediate(resolve));
+  const select = descendants(dialog).find(node => node.tag === 'select');
+  const submit = descendants(dialog).find(node => node.tag === 'button' && node.className === 'primary');
+  const anyVoice = descendants(dialog).find(node => node.type === 'checkbox');
+  assert.equal(select.value, a.id);
+  assert.equal(submit.disabled, true);
+
+  select.value = b.id;
+  select.onchange();
+  assert.equal(submit.disabled, false);
+  anyVoice.checked = true;
+  anyVoice.onchange();
+  assert.equal(submit.disabled, true);
+  anyVoice.checked = false;
+  anyVoice.onchange();
+  assert.equal(submit.disabled, false);
+  await submit.onclick();
+  assert.deepEqual(submissions, [{
+    profile: b.id, profile_revision: b.revision, coverage: 'voice', lecture_ids: [audioRows[1].id],
+  }]);
+} finally {
+  dialog.close();
+}

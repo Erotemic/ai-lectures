@@ -803,10 +803,10 @@ cancellation and retry controls.
 
 **Generate all audio** is available alongside the whole library, categories,
 collections, sections, sessions, packs, and filtered lecture lists. Its preview
-counts current complete and partial recordings before you queue anything. By
-default a complete recording in any voice covers the lecture. **Fill gaps in
-this voice** checks the selected profile instead. Preview is available on
-playback-only servers.
+shows complete, partial, and unrecorded lectures for the selected voice profile
+before you queue anything. **Count audio in any voice** counts a complete
+recording in any profile as covered. Playback-only servers show overall
+coverage.
 
 Queued and running preparations appear first, followed by requests needing
 attention. Completed and cancelled requests remain in collapsed finished history,
