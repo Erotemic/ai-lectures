@@ -304,26 +304,37 @@
     "claim_level_corroboration": "Partial; individual claim entries identify evidence and gaps",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Reconstructs how an electrical contact exposes the body to current, distinguishing circuit models from actual injury mechanisms and explaining why simple body-resistance estimates are insufficient.",
+  "description": "Reconstructs electrical contact as a current path through the body, distinguishing touch and step voltage, body impedance, shock, burns, and secondary injury. Explains layered protection, its limits, and scene safety in an electrical emergency.",
   "tags": [
     "Safe Work",
     "Electric circuits",
     "Electrical safety",
-    "Reconstruct the contact path",
-    "Shock, burns and secondary injuries",
     "Contact path",
     "Body impedance",
     "Electrical shock",
     "Electrical burns",
     "Secondary injury",
     "Electrical isolation",
-    "Emergency scene safety"
+    "Emergency scene safety",
+    "Touch voltage",
+    "Step voltage",
+    "Current path through the body",
+    "Cardiac and muscular effects",
+    "Residual-current protection",
+    "Protective bonding",
+    "Double insulation"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Safe Work"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Safe Work",
+      "Electrical shock and contact hazards"
     ]
   ]
 }

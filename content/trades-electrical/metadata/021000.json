@@ -298,27 +298,36 @@
     "Qualified electrical/safety review remains pending for applications involving exposed electrical systems",
     "Full IEC normative clauses and jurisdiction-specific installation requirements not reviewed in this batch"
   ],
-  "description": "Frames electrical diagnosis as evidence gathering, separating observed symptoms from hypotheses and choosing the next informative measurement.",
+  "description": "Frames electrical diagnosis as evidence gathering: define the symptom, map shared system paths, build and challenge a fault tree, and choose observations that discriminate between competing hypotheses. Uses timing, logs, instrument limits, uncertainty, and repair acceptance to separate a plausible cause from a confirmed diagnosis.",
   "tags": [
     "Electrical Measurement",
-    "Separate the report from the interpretation",
-    "Build the map before the tree",
-    "Construct a fault tree, then challenge it",
-    "Evidence should discriminate",
     "Fault-tree analysis",
     "Competing hypotheses",
     "Diagnostic evidence",
     "Shared electrical paths",
     "Intermittent faults",
     "Causal analysis",
-    "Chronology",
-    "System boundaries"
+    "System boundaries",
+    "Diagnostic problem statements",
+    "Diagnostic event chronology",
+    "Bayesian reasoning",
+    "Discriminating tests",
+    "Event logs",
+    "Root-cause analysis",
+    "Evidence preservation",
+    "Repair acceptance criteria"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Measurement"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Measurement",
+      "Electrical troubleshooting and diagnosis"
     ]
   ]
 }

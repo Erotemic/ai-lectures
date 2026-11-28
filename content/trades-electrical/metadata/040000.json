@@ -240,13 +240,10 @@
       "professional_review": "pending_for_application_specific_or_normative_conclusions"
     }
   ],
-  "description": "Integrates load behavior, source and return paths, conductor thermal limits, voltage drop, protective functions, and environmental conditions in a hypothetical circuit design review. Includes future managed loads, equipment documentation and inspection questions rather than a prescriptive material list.",
+  "description": "Integrates load behavior, source and return paths, conductor thermal limits, voltage drop, protective functions, and installation environment in a hypothetical appliance-circuit design review. Uses failure-mode analysis, coordination, managed capacity, alternate sources, and linked drawings to define the evidence needed before equipment selection.",
   "tags": [
     "Electrical Protection",
     "Electric circuits",
-    "Define the load as a behavior",
-    "Work from thermal constraints and voltage behavior",
-    "Make failure modes visible on the drawing",
     "Circuit design",
     "Load characterization",
     "Conductor ampacity",
@@ -254,13 +251,28 @@
     "Fault protection",
     "Managed capacity",
     "Environmental exposure",
-    "Inspection evidence"
+    "Normal and fault current paths",
+    "Earthing and bonding",
+    "Maximum and minimum fault current",
+    "Short-circuit current rating",
+    "Selective coordination",
+    "Failure-mode analysis",
+    "Energy management systems",
+    "Load shedding",
+    "Electrical isolation boundaries",
+    "Circuit schedules"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Protection"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Protection",
+      "Integrated circuit design"
     ]
   ]
 }

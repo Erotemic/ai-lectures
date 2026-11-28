@@ -255,7 +255,6 @@
   "description": "Explains energy storage in capacitors and inductors, RC and RL time constants, frequency-dependent impedance, and resonance. Connects ideal transient models to the persistence of stored energy after disconnection.",
   "tags": [
     "Fundamental Physics",
-    "Inductors store energy in magnetic fields",
     "Capacitance",
     "Inductance",
     "RC time constant",
@@ -263,13 +262,29 @@
     "Reactance",
     "Resonance",
     "Stored energy",
-    "Electrical isolation"
+    "Electrical isolation",
+    "Electric field energy",
+    "Magnetic field energy",
+    "Exponential response",
+    "RC circuits",
+    "RL circuits",
+    "Impedance",
+    "Transient response",
+    "Switching transients",
+    "Damping",
+    "Resonant component voltage"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Fundamental Physics"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Fundamental Physics",
+      "Reactive circuits and transients"
     ]
   ]
 }

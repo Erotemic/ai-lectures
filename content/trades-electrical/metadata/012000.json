@@ -290,7 +290,7 @@
     "claim_level_corroboration": "Partial; individual claim entries identify evidence and gaps",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Distinguishes earthing from protective bonding and the neutral from protective conductors, explaining how correctly designed fault paths allow protective devices to operate.",
+  "description": "Distinguishes earthing, protective bonding, neutral conductors, and grounding electrodes. Compares TN, TT, and IT fault-clearing arrangements and explains how protective continuity, loop impedance, and suitable disconnection devices control hazards on accessible metal.",
   "tags": [
     "Safe Work",
     "Protective bonding",
@@ -300,13 +300,27 @@
     "TN earthing",
     "TT earthing",
     "IT earthing",
-    "Protective continuity"
+    "Protective continuity",
+    "Neutral conductor",
+    "PEN conductor",
+    "Touch voltage",
+    "Automatic disconnection",
+    "Residual-current protection",
+    "Insulation monitoring",
+    "Neutral-to-protective bonding",
+    "Earth-return impedance"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Safe Work"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Safe Work",
+      "Earthing and bonding"
     ]
   ]
 }

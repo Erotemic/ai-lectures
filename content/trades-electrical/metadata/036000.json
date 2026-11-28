@@ -200,11 +200,9 @@
       "professional_review": "editorial_source_review_only"
     }
   ],
-  "description": "Introduces induction motors through torque, slip, starting current, and changing mechanical load, explaining why startup can stress a supply differently from steady running.",
+  "description": "Introduces motor torque, speed, power, efficiency and slip, explaining why startup current and acceleration time differ from steady running. Compares across-the-line starting, soft starters, and variable-frequency drives, and distinguishes motor overload protection from short-circuit and ground-fault protection.",
   "tags": [
     "Electrical Loads",
-    "Mechanical work has its own vocabulary",
-    "Three ways to start a motor",
     "Induction motors",
     "Torque",
     "Angular speed",
@@ -214,13 +212,29 @@
     "Motor overload protection",
     "Soft starters",
     "Variable-frequency drives",
-    "Motor nameplate"
+    "Motor nameplate",
+    "Synchronous speed",
+    "Rotating magnetic fields",
+    "Motor efficiency",
+    "Power factor",
+    "Single-phase motor starting",
+    "Direct-on-line starters",
+    "Locked-rotor current",
+    "Motor acceleration",
+    "Motor duty",
+    "Motor fault diagnosis"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Loads"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Loads",
+      "Motor starting and protection"
     ]
   ]
 }

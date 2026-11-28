@@ -311,20 +311,33 @@
   "description": "Develops electrical isolation as a condition requiring evidence rather than a switch position. Accounts for multiple sources, backfeed, stored energy, lockout, verification, unexpected conductor potentials, and controlled restoration, with attention to the limits of task qualification.",
   "tags": [
     "Safe Work",
-    "Stored energy survives disconnection",
     "Hazardous energy isolation",
     "Backfeed",
     "Lockout",
     "Stored energy",
     "Open neutral",
     "Verification of absence of voltage",
-    "Restoration of service"
+    "Restoration of service",
+    "Operational stop versus isolation",
+    "Lockout/tagout",
+    "Induced voltage",
+    "Adjacent live parts",
+    "Multiple electrical sources",
+    "Re-accumulating energy",
+    "Qualified electrical verification",
+    "Controlled re-energization"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Safe Work"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Safe Work",
+      "Hazardous energy isolation"
     ]
   ]
 }

@@ -234,13 +234,10 @@
     "claim_level_corroboration": "Incomplete for some narrow claims; see per-claim source and limitations fields and dedicated review note",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Explains sinusoidal alternating current, frequency, phase, and RMS measurements, showing how alternating voltage can transfer power even when its time average is zero.",
+  "description": "Explains periodic alternating voltage and current, frequency, phase, peak and RMS values, and real versus apparent power. Connects RMS heating and sinusoidal power-factor calculations to distorted waveforms, generators, and inverter outputs.",
   "tags": [
     "Fundamental Physics",
     "Electric circuits",
-    "Phase is about comparing timing",
-    "from voltage and current to power",
-    "Where does this waveform come from?",
     "Alternating current",
     "Sinusoidal waveforms",
     "Frequency",
@@ -248,13 +245,26 @@
     "Root mean square",
     "Instantaneous power",
     "Magnetic induction",
-    "Resistive heating"
+    "Resistive heating",
+    "Waveform period",
+    "Peak voltage",
+    "Waveform distortion",
+    "Real power",
+    "Apparent power",
+    "Power factor",
+    "Inverters"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Fundamental Physics"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Fundamental Physics",
+      "AC waveforms and RMS"
     ]
   ]
 }

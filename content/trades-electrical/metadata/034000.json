@@ -185,12 +185,9 @@
       "professional_review": "editorial_source_review_only"
     }
   ],
-  "description": "Analyzes water and weather exposure in electrical installations, including damp/wet classifications, enclosure ratings, condensation, corrosion, and unsuitable assumptions about protection.",
+  "description": "Examines moisture, weather, and underground exposure in electrical installations, including leakage, condensation, corrosion, damp/wet classifications, NEMA enclosure types and IEC IP codes. Explains why entry fittings, covers in use, cable ratings, thermal conditions, and electrical protection must be evaluated together.",
   "tags": [
     "Electrical Protection",
-    "Water changes more than conductivity",
-    "Enclosure ratings have a grammar",
-    "Underground is its own environment",
     "Wet locations",
     "Damp locations",
     "NEMA enclosure types",
@@ -198,13 +195,28 @@
     "Underground raceways",
     "Condensation",
     "Corrosion",
-    "Residual-current protection"
+    "Residual-current protection",
+    "Surface leakage current",
+    "Capillary moisture transport",
+    "IEC 60529",
+    "IP codes",
+    "Weather-resistant receptacles",
+    "In-use covers",
+    "Cable entry fittings",
+    "Direct-burial cable",
+    "Underground cable thermal conditions"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Protection"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Protection",
+      "Weather and moisture protection"
     ]
   ]
 }

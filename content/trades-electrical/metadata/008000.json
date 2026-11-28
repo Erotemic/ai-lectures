@@ -294,12 +294,10 @@
     "claim_level_corroboration": "Incomplete for some narrow claims; see per-claim source and limitations fields and dedicated review note",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Separates real, reactive, and apparent power, then explains how phase displacement and distorted current create poor power factor, harmonics, and power-quality problems.",
+  "description": "Separates real, reactive, and apparent power from conversion efficiency, then distinguishes displacement power factor from waveform distortion. Uses a harmonic-current example to explain RMS burden, neutral currents, resonance risks, and limits of power-quality measurements and correction.",
   "tags": [
     "Fundamental Physics",
     "Electric circuits",
-    "Displacement",
-    "Distortion",
     "Real power",
     "Reactive power",
     "Apparent power",
@@ -308,13 +306,27 @@
     "Current harmonics",
     "RMS current",
     "Power quality",
-    "Voltage sag"
+    "Voltage sag",
+    "Fourier analysis",
+    "Nonlinear loads",
+    "Harmonic distortion",
+    "Triplen harmonics",
+    "Neutral current",
+    "Power factor correction",
+    "Resonance",
+    "Power-quality measurement"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Fundamental Physics"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Fundamental Physics",
+      "Power factor and harmonics"
     ]
   ]
 }

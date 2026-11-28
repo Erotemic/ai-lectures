@@ -308,12 +308,10 @@
     "Qualified electrical/safety review remains pending for applications involving exposed electrical systems",
     "Full IEC normative clauses and jurisdiction-specific installation requirements not reviewed in this batch"
   ],
-  "description": "Shows how measurement input impedance, capacitive coupling, transient ratings, and ghost voltage can mislead a technician, and why meter suitability goes beyond the displayed voltage.",
+  "description": "Explains how finite input impedance, capacitive coupling, and measurement loading can produce unexpected or ghost-voltage readings. Distinguishes nominal voltage from measurement-category and transient ratings, and examines instrument configuration, leads, true-RMS bandwidth, crest factor, and uncertainty.",
   "tags": [
     "Electrical Measurement",
     "Electric circuits",
-    "Frequency, crest factor, and a true-RMS label",
-    "Resolution is not authority",
     "Meter loading",
     "Capacitive coupling",
     "Ghost voltage",
@@ -321,13 +319,28 @@
     "Transient overvoltage",
     "True RMS",
     "Crest factor",
-    "Measurement accuracy"
+    "Measurement accuracy",
+    "Thevenin equivalent circuit",
+    "Low-impedance voltage measurement",
+    "Meter input capacitance",
+    "IEC 61010-2-030",
+    "Measurement lead ratings",
+    "Noncontact voltage detectors",
+    "Frequency response",
+    "Sampling and logging",
+    "Measurement uncertainty"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Measurement"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Measurement",
+      "Electrical measurement limits"
     ]
   ]
 }

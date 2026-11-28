@@ -276,7 +276,7 @@
       "professional_review": "editorial_source_review_only"
     }
   ],
-  "description": "Uses time–current curves and available fault current to explain breaker coordination, selective tripping, and the distinction between interrupting ratings and operating thresholds.",
+  "description": "Explains protection coordination using time-current curves, maximum and minimum prospective fault current, interrupting versus assembly ratings, and total versus partial selectivity. Examines clearing-time and let-through-energy tradeoffs and the effects of grid, generator, and inverter source behavior.",
   "tags": [
     "Electrical Protection",
     "Electric circuits",
@@ -287,13 +287,29 @@
     "Fault clearing time",
     "Fault energy",
     "Inverter fault current",
-    "Protection coordination"
+    "Protection coordination",
+    "Minimum fault current",
+    "Maximum fault current",
+    "Short-circuit current rating",
+    "Total selectivity",
+    "Partial selectivity",
+    "I-squared-t",
+    "Current-limiting protection",
+    "Series-rated combinations",
+    "Generator fault current",
+    "Trip tolerances"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Protection"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Protection",
+      "Protection coordination"
     ]
   ]
 }

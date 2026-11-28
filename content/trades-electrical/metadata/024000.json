@@ -372,7 +372,7 @@
       "professional_review": "editorial_source_review_only"
     }
   ],
-  "description": "Explains the separate normal and fault duties of neutral and protective-earth conductors, including where source reference and conductor bonding belong in system design.",
+  "description": "Distinguishes normal neutral current, protective-earth fault paths, and combined PEN conductors. Compares TN, TT, and IT arrangements, neutral-to-protective bonding and separation, open-neutral and open-PEN hazards, and the limits of residual-current protection when sources change.",
   "tags": [
     "Electrical Distribution",
     "Neutral conductor",
@@ -381,13 +381,31 @@
     "Source reference",
     "TN earthing",
     "Residual-current protection",
-    "Protective bonding"
+    "Protective bonding",
+    "Neutral voltage drop",
+    "Open neutral",
+    "Open PEN",
+    "Fault-loop impedance",
+    "Grounding electrodes",
+    "TT earthing",
+    "IT earthing",
+    "TN-C",
+    "TN-S",
+    "TN-C-S",
+    "Multiwire branch circuits",
+    "Insulation monitoring"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Distribution"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Distribution",
+      "Earthing and conductor architecture"
     ]
   ]
 }

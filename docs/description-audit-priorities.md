@@ -6,6 +6,13 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+## Audit progress (27 November 2026, batch 114)
+
+- Completed the 31 outstanding targeted-passage reviews in `trades-electrical` as full spoken-manuscript reviews (55,529 whitespace-delimited words including headings). All 37 indexed electrical lectures now have current full receipts for description, title, tags and tag paths.
+- Revised 23 descriptions and retained 8; added 284 topical tags, removed 48 non-topical or misleading heading-derived tags, and added 31 specific hierarchical paths. No title changes. The corrections focus on circuit models, electrical protection and fault paths, drawing and measurement interpretation, distribution/load models, physical wiring environments, motors, heating, and requirements reasoning.
+- Appended 31 scoped receipts and checked all 124 final field fingerprints, unchanged spoken-manuscript hashes across the inventory, untouched non-scope metadata, and the prior ledger byte prefix. Overall description status: **2,291 full (95.5%), 28 partial (22 non-deferred, 6 deferred), 80 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts, or executable code changed. This is not professional electrical review, source verification, or code-compliance certification; existing evidence-review qualifications remain unchanged.
+- **Queue:** Electrical metadata audits are complete for these four scopes; 22 non-deferred partial reviews remain outside this track. Journey to the West and six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 113)
 
 - Reviewed all 57 remaining non-deferred never-recorded lectures: 4 complete spoken-manuscript reviews (9,000 words), 53 targeted-passage reviews; selected manuscripts contain 165,276 whitespace-delimited words including headings. topology-geometry: 3 full, 0 targeted, world-reconsidered: 0 full, 9 targeted, trades-electrical: 1 full, 31 targeted, trades-building-science: 0 full, 2 targeted, trades-carpentry: 0 full, 2 targeted, trades-hvac: 0 full, 2 targeted, trades-masonry: 0 full, 3 targeted, trades-metalworking: 0 full, 2 targeted, trades-plumbing: 0 full, 2 targeted. Audited description, title, tags and tag paths; partial receipts record limited depth explicitly.

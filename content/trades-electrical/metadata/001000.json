@@ -191,7 +191,7 @@
     "claim_level_corroboration": "Not all technical/safety claims independently corroborated; see evidence audit",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Introduces electrical circuits as complete energy-transfer systems, distinguishing voltage, current, resistance, and power and explaining why both the supply and return path are essential.",
+  "description": "Introduces electrical circuits as complete energy-transfer systems, distinguishing voltage, current, resistance, power, and energy. Uses DC and AC examples to explain return paths, resistive heating, load and fault behavior, and conversion losses.",
   "tags": [
     "Fundamental Physics",
     "Electric circuits",
@@ -201,13 +201,27 @@
     "Voltage drop",
     "Resistive losses",
     "Alternating current",
-    "Energy conversion efficiency"
+    "Energy conversion efficiency",
+    "Ohm’s law",
+    "Electrical energy",
+    "Duty cycle",
+    "Conventional current",
+    "Joule heating",
+    "Fault current",
+    "Root mean square",
+    "Power factor"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Fundamental Physics"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Fundamental Physics",
+      "Circuit fundamentals"
     ]
   ]
 }

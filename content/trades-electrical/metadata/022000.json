@@ -317,23 +317,38 @@
       "professional_review": "editorial_source_review_only"
     }
   ],
-  "description": "Follows electrical distribution from the utility network into a premises service, distinguishing connection points, metering, isolation, and the responsibilities of different system parts.",
+  "description": "Follows utility distribution to premises service equipment, feeders, and branch circuits. Distinguishes the service point from the property line and metering location, explains ownership and isolation boundaries, and separates service rating, demand, and available fault current.",
   "tags": [
     "Electrical Distribution",
-    "Trace the network in both directions",
     "Utility service point",
     "Premises wiring",
     "Electricity metering",
     "Service disconnect",
     "Service rating",
     "Utility requirements",
-    "Distribution transformer"
+    "Distribution transformer",
+    "Service drop",
+    "Service lateral",
+    "Meter socket",
+    "Utility ownership boundaries",
+    "Feeders",
+    "Branch circuits",
+    "Apparent power",
+    "Available fault current",
+    "Service upgrade",
+    "Alternate electrical sources"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Distribution"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Distribution",
+      "Electrical services and utility interfaces"
     ]
   ]
 }

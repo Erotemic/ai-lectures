@@ -346,14 +346,28 @@
     "Neutral current",
     "Phasor cancellation",
     "Load imbalance",
-    "Balanced three-phase power"
+    "Balanced three-phase power",
+    "Three-phase delta",
+    "High-leg delta",
+    "Line-to-neutral voltage",
+    "Open neutral",
+    "Voltage-dependent resistive power",
+    "Triplen harmonics",
+    "Neutral load balancing",
+    "IEC 60038"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Distribution"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Distribution",
+      "AC distribution topologies"
     ]
   ],
-  "description": "Compares center-tapped split-phase and three-phase supplies through line-to-line and line-to-neutral voltages, phase relationships, neutral currents, and balanced power. Distinguishes ideal cancellation from the behavior of unbalanced and nonsinusoidal loads."
+  "description": "Compares center-tapped split-phase, three-phase wye, and delta supplies through line-to-line and line-to-neutral voltages, phase relationships, neutral currents, and balanced power. Explains open-neutral voltage shifts, 208 versus 240 volt equipment behavior, and harmonic limits of ideal cancellation."
 }

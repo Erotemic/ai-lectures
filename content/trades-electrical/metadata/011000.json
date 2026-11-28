@@ -291,25 +291,37 @@
     "claim_level_corroboration": "Partial; individual claim entries identify evidence and gaps",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Distinguishes electrical overloads from short circuits and explains the ratings and interrupting duties of protective devices.",
+  "description": "Distinguishes overloads, short circuits, arcing faults, and legitimate inrush. Explains time-current characteristics, available fault current, interrupting and assembly short-circuit ratings, let-through energy, and why ordinary overcurrent protection cannot address every hazard.",
   "tags": [
     "Safe Work",
     "Electric circuits",
-    "Two meanings of excessive current",
-    "Selection, replacement and fault investigation",
     "Overload",
     "Short circuit",
     "Prospective fault current",
     "Fault clearing time",
     "Interrupting rating",
     "Thermal protection",
-    "Overcurrent protection"
+    "Overcurrent protection",
+    "Time–current curves",
+    "Thermal-magnetic circuit breakers",
+    "Inrush current",
+    "Short-circuit current rating",
+    "I-squared-t",
+    "Current-limiting protection",
+    "Selective coordination",
+    "Protective fault paths"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Safe Work"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Safe Work",
+      "Overcurrent protection"
     ]
   ]
 }

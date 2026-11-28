@@ -303,23 +303,33 @@
   "description": "Compares one-line diagrams, behavioral schematics, wiring diagrams, and electrical floor plans, distinguishing their purposes and limitations. Uses symbol conventions, junctions, and a fictional circuit to translate drawings into questions about actual connectivity and operating logic.",
   "tags": [
     "Electrical Drawings",
-    "First kind",
-    "Second kind",
-    "Third kind",
-    "Fourth kind",
     "Single-line diagrams",
     "Circuit schematics",
     "Wiring diagrams",
     "Electrical floor plans",
     "IEC 60617",
     "Graphical symbols",
-    "Electrical connectivity"
+    "Electrical connectivity",
+    "Drawing legends",
+    "Drawing revisions",
+    "As-built drawings",
+    "Control schematics",
+    "Relay contacts",
+    "IEC 61082-1",
+    "Conductor identification",
+    "Isolation boundaries"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Drawings"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Drawings",
+      "Electrical diagram interpretation"
     ]
   ]
 }

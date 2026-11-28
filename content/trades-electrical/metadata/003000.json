@@ -241,11 +241,9 @@
     "claim_level_corroboration": "Not all technical/safety claims independently corroborated; see evidence audit",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Traces utility distribution through building services, protective devices, branch circuits, and return conductors. Compares common North American split-phase and other supply architectures, distinguishes neutral from protective earth, and considers additional sources such as solar, batteries, and generators.",
+  "description": "Traces utility distribution through service equipment, feeders, branch circuits, and loads. Compares North American split-phase and other supply architectures, distinguishes neutral from protective earth, and explains protective-device functions, circuit documentation, and alternate sources including solar, batteries, and generators.",
   "tags": [
     "Home Anatomy",
-    "from the grid to the premises",
-    "Another common architecture",
     "Utility distribution",
     "Split-phase supply",
     "Line-to-neutral supply",
@@ -254,13 +252,30 @@
     "Branch circuits",
     "Photovoltaic systems",
     "Backup power",
-    "Backfeed"
+    "Backfeed",
+    "Service equipment",
+    "Feeders",
+    "Distribution panels",
+    "Three-phase supply",
+    "Open neutral",
+    "Protective bonding",
+    "Overcurrent protection",
+    "Residual-current protection",
+    "Arc-fault protection",
+    "Single-line diagrams",
+    "Circuit identification"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Home Anatomy"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Home Anatomy",
+      "Residential distribution architecture"
     ]
   ]
 }

@@ -292,11 +292,10 @@
     "claim_level_corroboration": "Partial; individual claim entries identify evidence and gaps",
     "publication_status": "source_audited_draft_not_professionally_approved"
   },
-  "description": "Compares fuses, circuit breakers, residual-current protection, arc-fault devices, and surge protection by the different hazards each detects or limits.",
+  "description": "Compares fuses and breakers, GFCIs and other residual-current devices, arc-fault protection, and surge protection by their detection mechanisms, operating limits, and certification scopes. Explains why protective devices are complementary and why a trip or test button is not a complete diagnosis.",
   "tags": [
     "Safe Work",
     "Electric circuits",
-    "Begin with an ordinary fuse or circuit breaker",
     "Residual-current devices",
     "Ground-fault circuit interrupters",
     "Arc-fault circuit interrupters",
@@ -304,13 +303,31 @@
     "Current imbalance",
     "Transient overvoltage",
     "Device standards",
-    "Nuisance tripping"
+    "Nuisance tripping",
+    "Overcurrent protection",
+    "RCCB",
+    "RCBO",
+    "AFDD",
+    "Glowing connections",
+    "Protective bonding",
+    "Protective-device compatibility",
+    "Protective-device test buttons",
+    "UL 943",
+    "UL 1699",
+    "IEC 61008-1",
+    "UL 1449"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Safe Work"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Safe Work",
+      "Protective-device functions"
     ]
   ]
 }

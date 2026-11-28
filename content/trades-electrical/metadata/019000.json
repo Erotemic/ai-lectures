@@ -285,12 +285,10 @@
     "Qualified electrical/safety review remains pending for applications involving exposed electrical systems",
     "Full IEC normative clauses and jurisdiction-specific installation requirements not reviewed in this batch"
   ],
-  "description": "Distinguishes voltage, current, resistance, and continuity measurements through instrument models, including clamp meters and internally generated resistance-test signals. Explains why resolution, repeatability, accuracy, and measurement context matter when interpreting a reading.",
+  "description": "Distinguishes voltage, current, resistance, and continuity through instrument models, including voltmeter loading, ammeter burden, clamp sensing, and resistance-test excitation. Explains true-RMS limits, continuity-test limits, resolution, repeatability, accuracy, uncertainty, and the context needed to interpret a reading.",
   "tags": [
     "Electrical Measurement",
     "Electric circuits",
-    "Voltage is between two points",
-    "Current is through a path",
     "Voltmeter input impedance",
     "Ammeter burden",
     "Clamp meter",
@@ -298,13 +296,29 @@
     "Continuity testing",
     "Measurement resolution",
     "Measurement accuracy",
-    "Repeatability"
+    "Repeatability",
+    "Measurement loading",
+    "Measurement uncertainty",
+    "Measurand",
+    "Voltage divider",
+    "Current shunt",
+    "Hall-effect sensing",
+    "True RMS",
+    "Current cancellation",
+    "Calibration",
+    "Parallel test paths"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Measurement"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Measurement",
+      "Electrical instrument models"
     ]
   ]
 }

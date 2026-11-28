@@ -190,10 +190,9 @@
       "professional_review": "editorial_source_review_only"
     }
   ],
-  "description": "Explains receptacles and common lighting-switch arrangements, then compares incandescent and LED load behavior, real power and circuit current, and sensor-based lighting controls. Separates power delivery from control logic when reading a lighting-system drawing.",
+  "description": "Explains receptacles, single- and multi-location switching, and the distinction between power delivery and control logic. Compares incandescent and LED load behavior, dimmer-driver compatibility, driver inrush and power factor, and occupancy- or daylight-responsive lighting controls.",
   "tags": [
     "Electrical Loads",
-    "Sensors make a lighting system a feedback system",
     "Receptacles",
     "Lighting circuits",
     "Multi-location switching",
@@ -201,13 +200,29 @@
     "Lighting control",
     "Photosensors",
     "Motion sensors",
-    "Power factor"
+    "Power factor",
+    "Single-pole switches",
+    "Three-way switches",
+    "Four-way switches",
+    "Mechanical Boolean logic",
+    "Phase-cut dimming",
+    "Dimmer compatibility",
+    "LED inrush current",
+    "Occupancy sensing",
+    "Daylight-responsive control",
+    "Smart lighting controls"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Electrical trades",
       "Electrical Loads"
+    ],
+    [
+      "Practical skills",
+      "Electrical trades",
+      "Electrical Loads",
+      "Lighting and receptacle controls"
     ]
   ]
 }
