@@ -90,6 +90,98 @@ copying or extending them in multiple instruction files. Technical mechanics
 belong in [the authoring guide](dkvis/learning/README.md) and
 [the implementation notes](briefs/slide-authoring.md).
 
+## Metadata, references, and discovery (including stories)
+
+New stories and lectures are not complete when only the narration has been
+written. Maintain the manuscript, its `track.json` entry, the per-lecture
+`metadata/<ID>.json` sidecar, and the pack-local `metadata/sources.json`
+together. Read the [content pack guide](docs/content-packs.md#author-an-independent-source-pack)
+and its [discovery metadata instructions](docs/content-packs.md#subjects-topic-tags-and-learning-paths)
+before authoring. Follow the existing pack's schema and conventions rather
+than inventing new fields or changing stable IDs.
+
+### Metadata for every new or substantially revised item
+
+- Write a specific, accurate title and short `description` that tell a reader
+  what actually happens or is taught. For a story, describe the episode's
+  situation and central event, not a generic moral, learning claim, or teaser.
+  Keep duplicated title, synopsis/description, and other manifest/sidecar
+  fields consistent with the finished manuscript.
+- Supply meaningful topical `tags` and coarse-to-fine `tag_paths` for the
+  actual subjects, mechanisms, themes, and concepts the work develops. Reuse
+  existing human-readable labels where appropriate. Do not merely copy section
+  headings, story-form identifiers, or incidental names into topic tags. Use
+  specific tags as well as useful broad paths; broad tags alone are insufficient.
+- Record source-supported `creators` of works discussed, `places`, `periods`,
+  and `chronology` where applicable. Distinguish real history, publication,
+  composition, fictional setting, and attribution uncertainty. Do not invent
+  dates or map imaginary places into real geography. Original fiction's
+  authorship and model provenance are separate from creators of cited works.
+- For episodic stories, read the pack's world bible, atlas, parent guide,
+  and preceding episodes as applicable. Maintain audience/age information,
+  series/season/episode order, continuity, and fiction status using the pack's
+  established fields. Update existing routes or sections when needed; don't
+  add every specialist item to a starter route. Preserve intentional short
+  children's episodes. Do not claim an educational or therapeutic benefit
+  merely because a story was written for children.
+
+### References and Wikipedia links are expected
+
+- Add useful, relevant reading references for substantive real-world topics,
+  even when they are embedded in fictional adventures or plot retellings.
+  Use primary texts/editions, authoritative technical documentation, research,
+  and reliable scholarship for factual claims. For retellings or adaptations,
+  identify the actual work and edition/adaptation used; distinguish its plot
+  from historical or scientific claims and your own interpretation.
+- **Include direct Wikipedia article links** for central real-world concepts,
+  people, places, works, organisms, machines, or events with appropriate articles.
+  These are convenient further-reading entry points, not replacements for
+  stronger claim evidence. E.g. a story about an excavator should offer a
+  relevant excavator article as well as appropriate equipment documentation.
+  Link the specific article, not a search result, generic homepage, or unrelated
+  disambiguation page. Do not force links for incidental mentions, invented
+  characters, or wholly imaginary settings. There is no reference-count quota.
+- Keep links and bibliographic notes outside the spoken region. Register
+  useful Wikipedia and other reading links in `metadata/sources.json` under
+  stable pack-local source IDs, with title, publisher/author when known, URL,
+  and an honest scope note; link them from the sidecar's `related_resources`
+  using `source_id` and a specific `reason`. Reuse existing source records.
+  Include relevant links in the non-spoken further-reading/companion section
+  as appropriate so manuscript readers can find them too. Do not use a new
+  `wiki_links` field that the reader does not consume.
+- Check the actual article and source, including relevance, canonical URL or
+  redirect, and claim support. Never invent article titles, URLs, quotations,
+  publication details, or source-check status. If network access is absent,
+  reuse suitable established records and explicitly report remaining unverified
+  candidates or evidence gaps; do not describe guessed links as verified.
+  The existing [wiki review workflow](reviews/README.md#bulk-wiki-pre-pass)
+  and `tools/verify_wiki_candidates.py` support later verification of registered
+  wiki findings; article existence alone does not establish factual accuracy.
+- Use the pack's evidence fields (e.g. `historical_claims` or story
+  `rationale_citations`) for substantive claims, with accurate text anchors,
+  resolvable `source_ids`, locators when useful, and explicit evidence scope.
+  Distinguish sourced physical facts, textual facts, original fictional events,
+  and editorial applications of caregiver guidance. An invented plot does not
+  need a citation for every event; a source on reading practices does not
+  demonstrate learning, developmental, or sleep outcomes from our story.
+
+### Author's final check
+
+Read the complete finished narration and compare the metadata and references
+against it before delivery. Verify one valid spoken marker pair, stable IDs,
+manifest membership/order, matching sidecar paths, extracted word counts,
+source-ID resolution (including nested evidence), and appropriate route and
+series continuity. `python tools/sync_spoken_metadata.py --tracks PACK`
+previews count corrections; add `--write` for the assigned pack if needed.
+Use focused checks and report any unresolved issues; do not gate playback on
+incomplete editorial diagnostics or run unrelated builds for routine content.
+A manuscript-to-metadata check is not independent source verification. When
+explicitly recording audit receipts in an authorized audit pass, use
+`tools/description_audit.py record` with the actual reviewer, scope, depth, and
+final revision; do not label a spot check as a full review. Independent
+pack-only handoffs must not edit the shared audit registries; report the
+review performed and outstanding gaps in the handoff instead.
+
 ## Lecture model provenance
 
 Maintain the lecture's `provenance.yaml` when changing content, following the
