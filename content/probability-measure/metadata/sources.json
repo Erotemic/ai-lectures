@@ -329,6 +329,26 @@
       "url": "https://link.springer.com/book/10.1007/978-3-642-14394-6",
       "access": "publisher_book_record",
       "notes": "Ito integrals, chain rule, and stochastic differential equation theory; no claim of a new historical primary discovery."
+    },
+    "pm-bayer-diaconis-1992": {
+      "title": "Dave Bayer and Persi Diaconis, Trailing the Dovetail Shuffle to its Lair (1992)",
+      "kind": "scholarly_article",
+      "url": "https://doi.org/10.1214/aoap/1177005705",
+      "access": "publisher_or_author",
+      "notes": "Annals of Applied Probability 2(2), 294–313. Classical GSR riffle model, exact rising-sequence probabilities and cutoff. Bibliographic record and mathematical exposition supplied in shufflemath."
+    },
+    "pm-nestoridi-white-2019": {
+      "title": "Evita Nestoridi and Graham White, Shuffling Large Decks of Cards and the Bernoulli–Laplace Urn Model (2019)",
+      "kind": "scholarly_article",
+      "url": "https://arxiv.org/abs/1606.01437",
+      "access": "free_no_login",
+      "notes": "Journal of Theoretical Probability 32, 417–446; DOI 10.1007/s10959-018-0807-3. Prior literature on large decks and idealized local shuffling; citation supplied by the research snapshot."
+    },
+    "pm-shufflemath-f9c90f1": {
+      "title": "Shufflemath research source snapshot, revision f9c90f1a3988 (2026-11-27)",
+      "kind": "research_source_snapshot",
+      "access": "supplied_snapshot",
+      "notes": "User-supplied shufflemath-source-2026-11-27T234255-5-f9c90f1a3988.tar.gz, full revision f9c90f1a3988f22ae442d7febc3c7d4024f7b601. Includes docs/agent_handoff.md, exact rational reference models, and imported Lean theorem modules. Not a published work or a new independent Lean build."
     }
   }
 }

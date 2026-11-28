@@ -659,6 +659,76 @@
           "Conditional expectation"
         ]
       ]
+    },
+    {
+      "id": "037000",
+      "title": "The Mathematics of Card Shuffling: From Seven Riffles to Mixing a Large Deck",
+      "section": "markov-chains",
+      "file": "037000-mathematics-of-card-shuffling.md",
+      "spoken_words": 4976,
+      "draft_status": "substantive",
+      "estimated_minutes_at_145_wpm": 34.3,
+      "description": "Derives the exact Gilbert–Shannon–Reeds riffle law and Eulerian total-variation calculation, explains why seven riffles do not give uniformity, and develops the 99-card Bernoulli–Laplace exchange model through its first eigenfunction, uniform-fiber lifting, terminal-reset identity, finite collision-budget certificates, and matching three-exchange minimum for the fixed uniform 25-position exchange class.",
+      "tags": [
+        "Card shuffling",
+        "Gilbert–Shannon–Reeds riffle shuffle",
+        "Inverse riffle shuffle",
+        "Stable sorting",
+        "Total variation distance",
+        "Markov chains",
+        "Mixing times",
+        "Mixing cutoff",
+        "Permutations",
+        "Rising sequences",
+        "Eulerian numbers",
+        "Coupling",
+        "Collision bounds",
+        "Bernoulli–Laplace urn model",
+        "Hypergeometric distribution",
+        "Stationarity",
+        "Detailed balance",
+        "Eigenfunctions",
+        "Lumping",
+        "Uniform fibers",
+        "Conditional distributions",
+        "Markov kernel composition",
+        "Terminal reset",
+        "Perturbation bounds",
+        "Randomized algorithms",
+        "Finite probability",
+        "Lean formalization",
+        "Shuffle optimization"
+      ],
+      "tag_paths": [
+        [
+          "Mathematics",
+          "Probability theory",
+          "Markov chains",
+          "Mixing times"
+        ],
+        [
+          "Mathematics",
+          "Probability theory",
+          "Random permutations",
+          "Riffle shuffles"
+        ],
+        [
+          "Mathematics",
+          "Probability theory",
+          "Bernoulli–Laplace urn model"
+        ],
+        [
+          "Mathematics",
+          "Combinatorics",
+          "Enumerative combinatorics",
+          "Eulerian numbers"
+        ],
+        [
+          "Mathematics",
+          "Probability theory",
+          "Total variation distance"
+        ]
+      ]
     }
   ],
   "tags": [

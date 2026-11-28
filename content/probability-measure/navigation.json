@@ -28,7 +28,8 @@
         "Statistics"
       ],
       "related_collections": [
-        "prediction-as-projection"
+        "prediction-as-projection",
+        "card-shuffling-and-mixing"
       ]
     },
     {
@@ -235,6 +236,31 @@
       ],
       "assumed_background": [
         "Random variables and expectation, variance, algebraic regression and basic dot products."
+      ]
+    },
+    {
+      "id": "card-shuffling-and-mixing",
+      "title": "Probability · Card Shuffling and Quantitative Mixing",
+      "role": "deep_dive",
+      "parent": "established-course",
+      "summary": "Work from finite Markov chains to exact riffle-shuffle probabilities and the certified fixed-pile exchange protocol for 99 cards.",
+      "lectures": [
+        "002000",
+        "009000",
+        "037000"
+      ],
+      "assumed_background": [
+        "Elementary counting, conditional probability and basic algebra; the Markov-chain lecture supplies the mixing background."
+      ],
+      "related_collections": [
+        "random-walks-diffusion"
+      ],
+      "tags": [
+        "Probability",
+        "Card shuffling",
+        "Markov chains",
+        "Mixing times",
+        "Combinatorics"
       ]
     }
   ]

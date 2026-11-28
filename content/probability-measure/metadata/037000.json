@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "lecture_id": "037000",
+  "transcript": "037000-mathematics-of-card-shuffling.md",
+  "description": "Derives the exact Gilbert–Shannon–Reeds riffle law and Eulerian total-variation calculation, explains why seven riffles do not give uniformity, and develops the 99-card Bernoulli–Laplace exchange model through its first eigenfunction, uniform-fiber lifting, terminal-reset identity, finite collision-budget certificates, and matching three-exchange minimum for the fixed uniform 25-position exchange class.",
+  "tags": [
+    "Card shuffling",
+    "Gilbert–Shannon–Reeds riffle shuffle",
+    "Inverse riffle shuffle",
+    "Stable sorting",
+    "Total variation distance",
+    "Markov chains",
+    "Mixing times",
+    "Mixing cutoff",
+    "Permutations",
+    "Rising sequences",
+    "Eulerian numbers",
+    "Coupling",
+    "Collision bounds",
+    "Bernoulli–Laplace urn model",
+    "Hypergeometric distribution",
+    "Stationarity",
+    "Detailed balance",
+    "Eigenfunctions",
+    "Lumping",
+    "Uniform fibers",
+    "Conditional distributions",
+    "Markov kernel composition",
+    "Terminal reset",
+    "Perturbation bounds",
+    "Randomized algorithms",
+    "Finite probability",
+    "Lean formalization",
+    "Shuffle optimization"
+  ],
+  "tag_paths": [
+    [
+      "Mathematics",
+      "Probability theory",
+      "Markov chains",
+      "Mixing times"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Random permutations",
+      "Riffle shuffles"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Bernoulli–Laplace urn model"
+    ],
+    [
+      "Mathematics",
+      "Combinatorics",
+      "Enumerative combinatorics",
+      "Eulerian numbers"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Total variation distance"
+    ]
+  ],
+  "related_resources": [
+    {
+      "source_id": "pm-bayer-diaconis-1992",
+      "reason": "Classical exact riffle probabilities, Eulerian counting and cutoff."
+    },
+    {
+      "source_id": "pm-nestoridi-white-2019",
+      "reason": "Large-deck shuffling and Bernoulli–Laplace context."
+    },
+    {
+      "source_id": "pm-shufflemath-f9c90f1",
+      "reason": "Pinned project-specific proof declarations, reference computations and build-status handoff."
+    },
+    {
+      "source_id": "pm-markov-mixing2",
+      "reason": "General finite Markov chains, total variation, coupling and mixing."
+    }
+  ],
+  "historical_claims": [],
+  "authorship": {
+    "model": "GPT-6.2",
+    "date": "2026-11-27",
+    "scope": "Original narrated mathematical lecture, worked companion, source-aligned proof-status notes, metadata and route."
+  },
+  "learning": {
+    "reviewed": true,
+    "prerequisites": [
+      {
+        "lecture_id": "probability-measure:002000",
+        "reason": "Counting, independence, conditional probabilities and sampling without replacement."
+      },
+      {
+        "lecture_id": "probability-measure:009000",
+        "reason": "Finite Markov chains, stationarity, coupling and total variation."
+      }
+    ],
+    "recommended": [
+      {
+        "lecture_id": "probability-measure:003000",
+        "reason": "Expectation and distributions, used in the centered exchange eigenfunction."
+      }
+    ],
+    "background": [
+      "Elementary combinatorics, finite probability, factorials and binomial coefficients; familiarity with Markov chains and basic eigenvalues is helpful."
+    ],
+    "readiness_checks": [
+      "Derive the GSR probability formula by counting stable-sort label assignments.",
+      "Explain why the first exchange can nearly erase the centered count mean but leave total variation high.",
+      "Prove the terminal-reset absorption identity and use contraction to obtain the two-exchange lower bound."
+    ]
+  },
+  "claim_evidence": [
+    {
+      "id": "pr-037000-c001",
+      "anchor": "This is the central counting formula in the classical analysis of Dave Bayer and Persi Diaconis, published in 1992.",
+      "source_ids": [
+        "pm-bayer-diaconis-1992",
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "docs/literature.md; references.bib; visualizations/shuffleviz/model.py; spoken counting derivation",
+      "evidence_detail": "Formula derived in the narration; historical citation from supplied bibliography."
+    },
+    {
+      "id": "pr-037000-c002",
+      "anchor": "After seven, zero point three three four.",
+      "source_ids": [
+        "pm-bayer-diaconis-1992",
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "visualizations/shuffleviz/model.py:gsr_tv; visualizations/tests/test_model.py",
+      "evidence_detail": "Exact rational Eulerian calculation evaluated for 52 cards; rounded for speech."
+    },
+    {
+      "id": "pr-037000-c003",
+      "anchor": "In the large-deck analysis the transition is near three halves times the base-two logarithm of the deck size, up to the choice of location within the transition window.",
+      "source_ids": [
+        "pm-bayer-diaconis-1992",
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "docs/literature.md; visualizations/shuffleviz/slides_classical.py",
+      "evidence_detail": "Classical asymptotic cutoff, not a discontinuity for fixed n."
+    },
+    {
+      "id": "pr-037000-c004",
+      "anchor": "Evita Nestoridi and Graham White studied the connection between shuffling large decks and the Bernoulli–Laplace urn model.",
+      "source_ids": [
+        "pm-nestoridi-white-2019",
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "references.bib; docs/literature.md",
+      "evidence_detail": "Prior work distinguishes ideal local resets from the specified uniform subset-exchange primitive."
+    },
+    {
+      "id": "pr-037000-c005",
+      "anchor": "At twenty-five the multiplier is negative one over ninety-eight.",
+      "source_ids": [
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "docs/findings.md; Shufflemath/BernoulliLaplaceGeneral.lean; Shufflemath/BernoulliLaplace.lean",
+      "evidence_detail": "Centered first eigenfunction; not full-TV optimality."
+    },
+    {
+      "id": "pr-037000-c006",
+      "anchor": "After two exchanges it is about zero point zero zero two four eight four.",
+      "source_ids": [
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "docs/findings.md; Shufflemath/FiniteDeck/TerminalResetLower.lean:q2; Shufflemath/FiniteDeck/Gate6FiniteGSR.lean:q3",
+      "evidence_detail": "Exact rational macrostate distances; the full-deck upgrade is established separately."
+    },
+    {
+      "id": "pr-037000-c007",
+      "anchor": "In the project's formal development the fiber cardinalities, uniform disintegration and the physical membership exchange law are substantive theorems, not unproved premises of the final certificate.",
+      "source_ids": [
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Shufflemath/CommanderFullDeckDisintegration.lean:commander_fiber_counts, commander_uniform_disintegration_unconditional, three_physical_perfect_exchanges_uniform_unconditional",
+      "evidence_detail": "Unconditional declarations checked in the supplied source; earlier README status is stale."
+    },
+    {
+      "id": "pr-037000-c008",
+      "anchor": "The intermediate resets do no useful work in this model.",
+      "source_ids": [
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Shufflemath/FiniteDeck/TerminalReset.lean:comp_H_L_eq_L, apply_run_S_succ_H_eq_run_L",
+      "evidence_detail": "Terminal-reset deletion in execution-order composition, not an assertion about deterministic cuts."
+    },
+    {
+      "id": "pr-037000-c009",
+      "anchor": "That is less than zero point zero zero zero eight seven nine, and in particular strictly less than one thousandth.",
+      "source_ids": [
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Shufflemath/FiniteDeck/TerminalReset.lean:terminal_22_21_anyDeck, terminal_22_22_anyDeck; docs/agent_handoff.md session 110",
+      "evidence_detail": "Finite corrected label-kernel certificate; exact arithmetic re-evaluated; reported green build, not rebuilt locally."
+    },
+    {
+      "id": "pr-037000-c010",
+      "anchor": "Hence no schedule in this class using at most two exchanges can achieve the one-thousandth full-deck target from a deterministic start.",
+      "source_ids": [
+        "pm-shufflemath-f9c90f1"
+      ],
+      "provenance": "source_backed",
+      "source_locator": "Shufflemath/FiniteDeck/TerminalResetLower.lean:general_schedule_tv_gt_thousandth, zero_exchange_schedule_tv_gt_thousandth",
+      "evidence_detail": "Restricted to fixed 50/49 piles, uniform 25-position exchanges and membership-preserving steps; no total-cost optimality."
+    }
+  ]
+}

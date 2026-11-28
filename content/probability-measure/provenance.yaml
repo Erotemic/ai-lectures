@@ -8,3 +8,10 @@ transcript:
     scope: Recover supplied mathematical connection lecture and original authorship
       record from sidecar; preserve spoken prose, merge navigation and source evidence.
       This records integration, not original authorship of inherited lectures.
+  - date: '2026-11-27'
+    models:
+    - GPT-6.2
+    sources:
+    - metadata/037000.json
+    scope: Author lecture 037000 and its mathematical companion, grounded in the
+      supplied shufflemath revision f9c90f1a3988; add source and learning route records.
