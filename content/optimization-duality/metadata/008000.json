@@ -247,7 +247,7 @@
       }
     ]
   },
-  "description": "Compares discrete optimization relaxations, integrality gaps, and branch-and-bound certificates. Studies submodular minimization and maximization, including the different guarantees and limitations of greedy methods under cardinality, matroid, and intersecting-matroid constraints.",
+  "description": "Compares discrete optimization relaxations, integrality gaps, cutting planes, branch-and-bound certificates, and rounding for vertex cover. Connects submodular minimization to the Lovász extension and studies the different maximization guarantees for monotone and nonmonotone objectives under cardinality, matroid, and intersecting-matroid constraints.",
   "tag_paths": [
     [
       "Mathematics",
@@ -282,6 +282,18 @@
     "Submodular function",
     "Matroid intersection",
     "Nonmonotone submodular maximization",
-    "Value oracle"
+    "Value oracle",
+    "Total unimodularity",
+    "König theorem",
+    "Cutting plane",
+    "LP rounding",
+    "Lovász extension",
+    "Multilinear extension",
+    "Double-greedy algorithm",
+    "Continuous greedy",
+    "Partition matroid",
+    "k-extendible system",
+    "Bipartite matching",
+    "Cardinality constraint"
   ]
 }

@@ -73,7 +73,7 @@
       }
     ]
   },
-  "description": "Explains how smoothness and conditioning govern gradient-descent convergence, then introduces proximal methods for nonsmooth convex objectives and constraints.",
+  "description": "Derives the smooth gradient-descent decrease inequality and convergence bounds, distinguishing convex objective gaps, nonconvex stationarity, and conditioning of quadratic problems. Develops proximal gradient through soft thresholding and convex projection, including the step-size and optimality conditions for composite objectives.",
   "tag_paths": [
     [
       "Mathematics",
@@ -103,6 +103,16 @@
     "Proximal operator",
     "Soft thresholding",
     "Convergence rate",
-    "Convex constraints"
+    "Convex constraints",
+    "Lipschitz smoothness",
+    "Strong convexity",
+    "Condition number",
+    "Telescoping sum",
+    "Stationarity",
+    "Preconditioning",
+    "Subdifferential",
+    "Indicator function",
+    "Proximal gradient",
+    "Sparsity"
   ]
 }

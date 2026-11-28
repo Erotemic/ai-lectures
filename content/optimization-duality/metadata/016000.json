@@ -118,7 +118,7 @@
       }
     ]
   },
-  "description": "Connects self-dual embeddings and conic infeasibility certificates with facial reduction and exact arithmetic, using small semidefinite examples to expose hidden geometry.",
+  "description": "Explains homogeneous self-dual embeddings for optimality and infeasibility, distinguishing their degenerate cases from verified witnesses. Uses small semidefinite problems to show facial reduction, failure of strict feasibility, square-root boundary sensitivity, weak infeasibility, and exact arithmetic certification.",
   "tag_paths": [
     [
       "Mathematics",
@@ -148,6 +148,17 @@
     "Exposing vector",
     "Positive semidefinite cone",
     "Exact principal minors",
-    "Conic complementarity"
+    "Conic complementarity",
+    "SCS solver",
+    "Skew-symmetric embedding",
+    "Strict feasibility",
+    "Minimal face",
+    "Singularity degree",
+    "Square-root sensitivity",
+    "Dual nonattainment",
+    "Nonclosed cone image",
+    "Farkas lemma",
+    "Rational reconstruction",
+    "Exact factorization"
   ]
 }

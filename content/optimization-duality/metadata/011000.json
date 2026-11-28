@@ -210,7 +210,7 @@
       }
     ]
   },
-  "description": "Explores optimization sensitivity through perturbation bounds and local shadow prices, then contrasts robust uncertainty sets with ambiguity sets over probability laws. Worked coefficient perturbations illustrate norm-dependent penalties; the risk sections compare entropic risk, conditional value at risk, and transport- or divergence-based ambiguity.",
+  "description": "Relates dual multipliers to supporting perturbation bounds and local shadow prices, then derives robust constraints from uncertainty-set support functions. Compares Wasserstein and other distributional ambiguity sets, CVaR and entropic risk, including growth and support assumptions that govern finite worst-case expectations and minimax reformulations.",
   "tag_paths": [
     [
       "Mathematics",
@@ -243,6 +243,19 @@
     "Wasserstein ambiguity set",
     "Entropic risk",
     "Conditional value at risk",
-    "Divergence ball"
+    "Divergence ball",
+    "Perturbation value function",
+    "Active set",
+    "Support function",
+    "Second-order cone constraint",
+    "Chance constraint",
+    "Stochastic programming",
+    "Empirical distribution",
+    "Wasserstein-1 distance",
+    "Lipschitz loss",
+    "Tail risk",
+    "Exponential moment",
+    "Minimax interchange",
+    "Statistical coverage"
   ]
 }

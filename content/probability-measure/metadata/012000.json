@@ -63,7 +63,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Introduces concentration through bounded differences of independent inputs, martingale differences and exponential tail bounds. Discusses variance-aware bounds, Markov dependence, union bounds and adaptive observation, distinguishing control of a measured quantity from guarantees about other outcomes.",
+  "description": "Introduces concentration through bounded differences of independent inputs, Doob martingales and exponential tail bounds, including Azuma–Hoeffding and variance-aware Freedman bounds. Discusses Markov dependence, finite-class union bounds and adaptive observation, distinguishing time-uniform from fixed-sample guarantees, sensitivity of a measured quantity from other outcomes, and concentration from expected performance.",
   "tag_paths": [
     [
       "Mathematics",
@@ -94,6 +94,23 @@
     "Effective sample size",
     "Union bound",
     "Pairwise independence",
-    "Adaptive observation"
+    "Adaptive observation",
+    "Doob martingale",
+    "McDiarmid inequality",
+    "Hoeffding lemma",
+    "Azuma–Hoeffding inequality",
+    "Freedman inequality",
+    "Predictable conditional variance",
+    "Exponential Markov inequality",
+    "Mixing time",
+    "Spectral gap",
+    "Autocovariance",
+    "Mutual independence",
+    "Finite hypothesis class",
+    "Adaptive data analysis",
+    "Holdout data",
+    "Nonnegative supermartingale",
+    "Time-uniform concentration",
+    "Global sensitivity"
   ]
 }

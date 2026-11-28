@@ -53,7 +53,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains Markov chains through transition laws, stationary distributions, coupling and mixing, including obstructions such as disconnected classes. Distinguishes reversibility, stationarity and independent samples, and discusses burn-in, hitting and return times in randomized computation.",
+  "description": "Explains Markov chains through transition laws, stationary distributions, coupling and total variation distance. Examines reducibility, periodicity and slow mixing through bottlenecks; distinguishes reversibility, stationarity and independent samples, and discusses burn-in, hitting and return times, and time averages in randomized computation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -85,6 +85,22 @@
     "Detailed balance",
     "Burn-in",
     "Hitting time",
-    "Return time"
+    "Return time",
+    "Time-homogeneous Markov chain",
+    "Total variation distance",
+    "Coupling inequality",
+    "Irreducibility",
+    "Periodicity",
+    "Aperiodicity",
+    "Reducibility",
+    "Lazy random walk",
+    "Conductance",
+    "Spectral gap",
+    "Metropolis algorithm",
+    "Markov chain Monte Carlo",
+    "Geometric waiting time",
+    "Ergodic theorem",
+    "Renewal argument",
+    "Positive recurrence"
   ]
 }

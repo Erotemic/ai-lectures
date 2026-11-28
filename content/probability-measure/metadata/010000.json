@@ -53,7 +53,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Develops product measures and Fubini–Tonelli integration for combined experiments, clarifying the hypotheses needed to exchange integrals and construct conditional distributions.",
+  "description": "Develops product measures and joint distributions from measurable rectangles, distinguishing independence from coupled distributions with the same marginals. Uses nonnegative Tonelli integration and absolutely integrable Fubini integration to explain when integral order can be exchanged, including a signed-series counterexample. Covers conditional probability kernels, conditional simulation and infinite expected retry counts.",
   "tag_paths": [
     [
       "Mathematics",
@@ -79,6 +79,19 @@
     "Conditional density",
     "Tower property",
     "Conditional factorization",
-    "Nonnegative integral"
+    "Nonnegative integral",
+    "Product sigma algebra",
+    "Measurable rectangle",
+    "Sigma finiteness",
+    "Monotone convergence theorem",
+    "Conditional convergence",
+    "Joint distribution",
+    "Marginal distribution",
+    "Regular conditional distribution",
+    "Standard Borel space",
+    "Probability kernel",
+    "Conditional simulation",
+    "Tail sum formula",
+    "Infinite expectation"
   ]
 }

@@ -52,7 +52,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Introduces optimization through a worked production-planning problem, using nonnegative constraint multipliers to certify a global optimum. Connects feasible polygons and resource prices to linear-programming duality, convex supporting inequalities, and constrained optimality.",
+  "description": "Introduces optimization through a worked production-planning problem, using nonnegative constraint multipliers to certify a global optimum. Connects linear-programming duality to convex supporting inequalities and constrained Lagrangian optimality, contrasting global certificates with stationarity, integer relaxations, and numerical tolerances.",
   "tag_paths": [
     [
       "Mathematics",
@@ -104,6 +104,15 @@
     "George Dantzig",
     "Simplex method",
     "Complementary slackness",
-    "Lagrange multiplier"
+    "Lagrange multiplier",
+    "Weak duality",
+    "Strong duality",
+    "Primal-dual gap",
+    "Karush–Kuhn–Tucker conditions",
+    "Constraint qualification",
+    "Integer programming",
+    "Convex relaxation",
+    "Maximum-flow minimum-cut theorem",
+    "Interval arithmetic"
   ]
 }

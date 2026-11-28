@@ -46,7 +46,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Separates laws of large numbers, concentration bounds, and normal approximation, distinguishing almost-sure, probabilistic, finite-sample, and distributional statements about averages.",
+  "description": "Distinguishes weak and strong laws of large numbers, finite-sample concentration, and the central limit theorem. Derives a weak law via Chebyshev, uses Hoeffding for sample-size planning, and examines when normal approximations, independent replication, and finite-moment assumptions fail for clustered observations or heavy-tailed distributions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -72,6 +72,16 @@
     "Standard error",
     "Concentration inequality",
     "Dependence",
-    "Heavy tails"
+    "Heavy tails",
+    "Bernoulli trial",
+    "Markov inequality",
+    "Hoeffding inequality",
+    "Borel–Cantelli lemma",
+    "Berry–Esseen inequality",
+    "Effective sample size",
+    "Cauchy distribution",
+    "Experimental unit",
+    "Finite absolute moment",
+    "Finite variance"
   ]
 }

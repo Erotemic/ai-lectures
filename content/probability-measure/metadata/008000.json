@@ -53,7 +53,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Introduces Bayesian inference with a Beta-Bernoulli update, predictive distributions and the distinction between credible and confidence intervals. Examines identifiability, calibration across populations, prediction scores and posterior predictive checking without treating calibration as proof of a model.",
+  "description": "Introduces Bayesian inference with a Beta-Bernoulli update, posterior predictive distributions and the distinction between credible and confidence intervals. Explains shared parameter uncertainty, nonidentifiability, and model dependence, then examines calibration and resolution, the Brier score, subgroup calibration and posterior predictive checking without treating calibration as proof of a model.",
   "tag_paths": [
     [
       "Mathematics",
@@ -81,6 +81,16 @@
     "Posterior predictive distribution",
     "Credible interval",
     "Confidence interval",
-    "Posterior predictive check"
+    "Posterior predictive check",
+    "Conjugate prior",
+    "Beta-Bernoulli model",
+    "Beta-binomial distribution",
+    "Parameter uncertainty",
+    "Conditional independence",
+    "Confounding",
+    "Resolution",
+    "Brier score",
+    "Strictly proper scoring rule",
+    "Distribution shift"
   ]
 }

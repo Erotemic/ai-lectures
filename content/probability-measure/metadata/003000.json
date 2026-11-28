@@ -32,7 +32,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Defines random variables as measurable functions and develops distributions, cumulative distributions, expectation and variance. Distinguishes linearity of expectation from independence, probability densities from point probabilities, and averages from tail bounds and quantiles.",
+  "description": "Defines random variables through measurable functions, pushforward distributions, mass functions and cumulative distributions. Develops expectation, variance, nonlinear transformations and Jensen's inequality, then derives Markov and Chebyshev bounds while distinguishing densities from probabilities, covariance from independence, and tail bounds from actual tail risk.",
   "tag_paths": [
     [
       "Mathematics",
@@ -64,6 +64,16 @@
     "Linearity of expectation",
     "Markov inequality",
     "Chebyshev inequality",
-    "Quantile"
+    "Quantile",
+    "Probability mass function",
+    "Mixed distribution",
+    "Law of the unconscious statistician",
+    "Jensen inequality",
+    "Covariance",
+    "Indicator variable",
+    "Change of variables",
+    "Heavy-tailed distribution",
+    "Integrability",
+    "Latency distribution"
   ]
 }
