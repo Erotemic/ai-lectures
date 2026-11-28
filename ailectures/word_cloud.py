@@ -8,7 +8,9 @@ SVG rendering functions.
 from __future__ import annotations
 
 from collections import Counter
+from functools import cache
 from html import escape
+from importlib.resources import files
 import math
 import re
 from typing import Iterable, Mapping
@@ -35,6 +37,7 @@ you're i'll we've i've you're i'm i'd wasn't what's who's there's
 """.split())
 
 COLORS = ("#1b6258", "#355d77", "#684b7a", "#865237", "#406b43", "#303f58")
+STOPWORD_MODES = ("basic", "iso-en", "none")
 
 
 def segments(text: str):
@@ -48,15 +51,24 @@ def tokens(text: str):
     return WORD.findall(text.casefold().replace("\u2019", "'"))
 
 
-def _gram_tokens(words, n, include_common):
+@cache
+def _iso_english():
+    # Normalize entries the same way as the corpus. Multi-token entries do
+    # not make their individual tokens stopwords.
+    source = files("ailectures").joinpath("data", "stopwords-en.txt")
+    words = (tokens(line) for line in source.read_text(encoding="utf-8").splitlines())
+    return frozenset(parts[0] for parts in words if len(parts) == 1)
+
+
+def _gram_tokens(words, n, stopwords):
     if len(words) < n:
         return
     # Sliding count avoids a membership-test generator for every word window.
-    if include_common:
+    if not stopwords:
         for i in range(len(words) - n + 1):
             yield " ".join(words[i : i + n])
     else:
-        noncommon = [word not in STOPWORDS for word in words]
+        noncommon = [word not in stopwords for word in words]
         active = sum(noncommon[:n])
         for i in range(len(words) - n + 1):
             if active:
@@ -65,9 +77,9 @@ def _gram_tokens(words, n, include_common):
                 active += noncommon[i + n] - noncommon[i]
 
 
-def _grams(text: str, n: int, include_common: bool):
+def _grams(text: str, n: int, stopwords: frozenset[str]):
     for segment in segments(text):
-        yield from _gram_tokens(tokens(segment), n, include_common)
+        yield from _gram_tokens(tokens(segment), n, stopwords)
 
 
 def _selected(rows: Iterable[Mapping], pack: str | None = None, lecture: str | None = None):
@@ -82,16 +94,16 @@ def _selected(rows: Iterable[Mapping], pack: str | None = None, lecture: str | N
     return result
 
 
-def _coverage(rows, candidates, n, include_common):
+def _coverage(rows, candidates, n, stopwords):
     counts = Counter()
     for row in rows:
-        counts.update(set(_grams(row["transcript"], n, include_common)) & candidates)
+        counts.update(set(_grams(row["transcript"], n, stopwords)) & candidates)
     return counts
 
 
 def cloud_data(
     lectures: Iterable[Mapping], *, n=1, top=60, pack=None, lecture=None,
-    rank="count", min_lectures=2, include_common=False,
+    rank="count", min_lectures=2, include_common=False, stopwords=None,
 ):
     """Exact top-k counts and per-lecture coverage for narrated text.
 
@@ -104,6 +116,10 @@ def cloud_data(
         raise ValueError("n must be 1-4, top 1-150, and min_lectures positive")
     if rank not in {"count", "lectures"}:
         raise ValueError("rank must be count or lectures")
+    mode = stopwords if stopwords is not None else ("none" if include_common else "basic")
+    if mode not in STOPWORD_MODES:
+        raise ValueError("stopwords must be basic, iso-en, or none")
+    excluded = _iso_english() if mode == "iso-en" else STOPWORDS if mode == "basic" else frozenset()
     rows = _selected(lectures, pack, lecture)
     if (pack or lecture) and not rows:
         raise ValueError("No narrated lectures match the selected scope")
@@ -113,12 +129,12 @@ def cloud_data(
         for segment in segments(row["transcript"]):
             local_tokens = tokens(segment)
             words += len(local_tokens)
-            counts.update(_gram_tokens(local_tokens, n, include_common))
+            counts.update(_gram_tokens(local_tokens, n, excluded))
     size = min(len(counts), max(500, top * 12))
     best = []
     while size:
         candidates = counts.most_common(size)
-        docs = _coverage(rows, {term for term, _ in candidates}, n, include_common)
+        docs = _coverage(rows, {term for term, _ in candidates}, n, excluded)
         eligible = [
             (term, count, docs[term])
             for term, count in candidates if docs[term] >= min_lectures
@@ -141,7 +157,7 @@ def cloud_data(
     ]
     result = {
         "n": n, "top": top, "rank": rank, "pack": pack, "lecture": lecture,
-        "min_lectures": min_lectures, "include_common": include_common,
+        "min_lectures": min_lectures, "include_common": mode == "none", "stopwords": mode,
         "words": words, "lectures": len(rows), "distinct_phrases": len(counts),
         "items": items,
     }

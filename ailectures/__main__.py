@@ -144,6 +144,8 @@ def main(argv=None):
     cloud = commands.add_parser(
         "word-cloud", help="Inspect repeated words and n-grams in spoken lectures"
     )
+    from .word_cloud import STOPWORD_MODES
+
     cloud.add_argument("--repository", type=Path, help="authored repository (defaults to current checkout)")
     cloud.add_argument("--pack", help="restrict to one content pack ID")
     cloud.add_argument("--lecture", help="restrict to one qualified lecture ID")
@@ -151,7 +153,8 @@ def main(argv=None):
     cloud.add_argument("--top", type=int, default=40, help="number of phrases (1-150)")
     cloud.add_argument("--rank", choices=("count", "lectures"), default="lectures")
     cloud.add_argument("--min-lectures", type=int, default=2)
-    cloud.add_argument("--include-common", action="store_true", help="include function-only phrases")
+    cloud.add_argument("--stopwords", choices=STOPWORD_MODES, help="stopword list (default: basic)")
+    cloud.add_argument("--include-common", action="store_true", help="legacy shorthand for --stopwords none")
     cloud.add_argument("--find", help="show exact matches and example lectures for a phrase")
     cloud.add_argument("--find-only", action="store_true", help="skip cloud generation; quickly search exact phrase uses")
     cloud.add_argument("--svg", type=Path, help="save the cloud as a standalone SVG image")
@@ -189,7 +192,7 @@ def main(argv=None):
             data = None if args.find_only else cloud_data(
                 rows, n=args.n, top=args.top, pack=args.pack, lecture=args.lecture,
                 rank=args.rank, min_lectures=args.min_lectures,
-                include_common=args.include_common,
+                include_common=args.include_common, stopwords=args.stopwords,
             )
             found = phrase_data(rows, args.find, pack=args.pack, lecture=args.lecture) if args.find else None
             if args.svg:

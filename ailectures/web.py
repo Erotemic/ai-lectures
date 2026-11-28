@@ -318,7 +318,7 @@ def create_app(
         options = dict(
             n=int(params.get("n", 2)), rank=params.get("rank", "lectures"),
             min_lectures=int(params.get("min_lectures", 2)),
-            include_common=params.get("include_common", "0") == "1",
+            stopwords=params.get("stopwords", "none" if params.get("include_common") == "1" else "basic"),
             pack=params.get("pack") or None,
         )
         snapshot = library.snapshot(copy=False)

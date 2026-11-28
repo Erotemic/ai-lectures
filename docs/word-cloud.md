@@ -11,8 +11,9 @@ services. It is also linked from the Stats page.
   a phrase. The latter helps find phrases that recur across many manuscripts,
   rather than repetitions within one lecture.
 - Raise the minimum lecture count to exclude phrases isolated to individual
-  talks. Common function-only expressions are hidden by default, but multiword
-  phrases containing substantive words (such as *this matters because*) remain.
+  talks. **Stopword filter** offers **Basic function words**, **Stopwords ISO
+  (English)**, and **Off**. Basic is the default. A multiword phrase stays
+  eligible if at least one word falls outside the selected list.
 - Click terms in the cloud or count table, or search for an arbitrary phrase, to
   inspect its total frequency, rate per 10,000 spoken words, and excerpts from
   the lectures in which it occurs most often. The excerpt links lead directly
@@ -23,14 +24,17 @@ The command line uses the **same** normalization, counting, and SVG layout:
 
 ```bash
 python -m ailectures word-cloud --repository . --n 3 --top 60 --rank lectures
+python -m ailectures word-cloud --repository . --n 1 --stopwords iso-en
 python -m ailectures word-cloud --repository . --pack world-history --n 2 --find "matters"
 python -m ailectures word-cloud --repository . --find-only --find "what matters is"
 python -m ailectures word-cloud --repository . --n 4 \
   --svg "$HOME/Downloads/lecture-fourgrams.svg"
 ```
 
-The CLI also supports `--lecture namespace:ID`, `--rank count`, `--min-lectures`,
-`--include-common`, `--find-only`, and `--json`. From an installed reader without a source
+Use `--stopwords basic`, `--stopwords iso-en`, or `--stopwords none`.
+`--include-common` is shorthand for `--stopwords none`. Other options include
+`--lecture namespace:ID`, `--rank count`, `--min-lectures`, `--find-only`, and
+`--json`. From an installed reader without a source
 repository, omit `--repository` and pass `--library` before `word-cloud` to
 analyze installed transcripts.
 
@@ -40,6 +44,11 @@ Only the **spoken transcript** is counted. Editorial notes, citations, metadata,
 source catalogs, and TTS artifacts are excluded. Unicode letters, case, and
 apostrophe variants are normalized; digits and notation identifiers are
 excluded. Phrase windows do not span sentence or paragraph boundaries.
+
+The stopword filter keeps the original word windows and spoken-word
+denominator. Exact phrase lookup searches the full transcript. The English
+list is bundled with the reader for offline use, with its MIT license.
+[Pinned Stopwords ISO dataset](https://github.com/stopwords-iso/stopwords-en/blob/ccc8898188850d8fb019d5f69c14a6635c3bd115/stopwords-en.txt)
 
 Counts are absolute, not adjusted for authorship, genre, period, or vocabulary.
 Common technical terms can be frequent for good reasons. A word cloud is a

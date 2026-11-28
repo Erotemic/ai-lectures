@@ -68,6 +68,23 @@ def test_phrase_inspection_and_bounds():
         cloud_data(rows(), pack="unknown")
 
 
+def test_iso_stopwords_preserve_word_windows_and_denominator():
+    sample = [{"id": "sample:001000", "title": "Sample",
+               "transcript": "However the quasar shines. We’ll look again."}]
+    options = {"min_lectures": 1}
+    basic = cloud_data(sample, **options)
+    iso = cloud_data(sample, **options, stopwords="iso-en")
+    assert "however" in {item["phrase"] for item in basic["items"]}
+    assert {item["phrase"] for item in iso["items"]}.isdisjoint({"however", "we'll"})
+    assert iso["words"] == basic["words"]
+    quasar = next(item for item in iso["items"] if item["phrase"] == "quasar")
+    assert quasar == next(item for item in basic["items"] if item["phrase"] == "quasar")
+    phrases = {item["phrase"] for item in cloud_data(sample, **options, n=2, stopwords="iso-en")["items"]}
+    assert "the quasar" in phrases
+    assert phrases.isdisjoint({"however the", "however quasar"})
+    assert phrase_data(sample, "however the")["count"] == 1
+
+
 def test_cloud_source_is_spoken_region_and_is_available_via_web_and_cli(tmp_path, monkeypatch):
     folder = tmp_path / "source" / "content" / "stories"
     folder.mkdir(parents=True)
@@ -75,7 +92,7 @@ def test_cloud_source_is_spoken_region_and_is_available_via_web_and_cli(tmp_path
     manuscript.write_text(
         "# A story\nEditorial notes: hiddenword.\n"
         "<!-- BEGIN SPOKEN LECTURE -->\n"
-        "What matters is the music. Music matters, and music matters.\n"
+        "What matters is the music. Music matters, and music matters. However music changes.\n"
         "<!-- END SPOKEN LECTURE -->\n## Sources\nhiddenword in sources.\n"
     )
     (folder / "track.json").write_text(json.dumps({
@@ -90,12 +107,20 @@ def test_cloud_source_is_spoken_region_and_is_available_via_web_and_cli(tmp_path
         payload = result.json()
         terms = {item["phrase"]: item["count"] for item in payload["items"]}
         assert terms["matters"] == 3
+        assert "however" in terms
         assert "hiddenword" not in terms
         assert "<svg" in payload["svg"]
         inspected = client.get("/api/library/word-cloud/find?phrase=matters").json()
         assert inspected["count"] == 3
         assert len(inspected["examples"]) == 1
         assert client.get("/api/library/word-cloud?n=7").status_code == 400
+        assert client.get("/api/library/word-cloud?stopwords=unknown").status_code == 400
+        iso = client.get("/api/library/word-cloud?n=1&top=20&min_lectures=1&stopwords=iso-en").json()
+        assert iso["stopwords"] == "iso-en"
+        assert "however" not in {item["phrase"] for item in iso["items"]}
+        unfiltered = client.get("/api/library/word-cloud?n=1&min_lectures=1&include_common=1").json()
+        assert unfiltered["include_common"] and unfiltered["stopwords"] == "none"
+        assert "the" in {item["phrase"] for item in unfiltered["items"]}
         # Changing top-k reuses the current corpus calculation, not another scan.
         import ailectures.word_cloud as engine
         original = engine.cloud_data
@@ -109,11 +134,15 @@ def test_cloud_source_is_spoken_region_and_is_available_via_web_and_cli(tmp_path
         assert next(item for item in fresh["items"] if item["phrase"] == "matters")["count"] == 2
     output = tmp_path / "result.svg"
     cmd = [sys.executable, "-m", "ailectures", "word-cloud", "--repository", str(repo),
-           "--n", "1", "--top", "20", "--min-lectures", "1", "--find", "matters",
+           "--n", "1", "--top", "20", "--min-lectures", "1", "--stopwords", "iso-en",
+           "--find", "matters", "--json",
            "--svg", str(output)]
     completed = subprocess.run(cmd, check=True, capture_output=True, text=True,
                                cwd=Path(__file__).resolve().parents[1])
-    assert "matters" in completed.stdout
+    cli_result = json.loads(completed.stdout)
+    assert cli_result["stopwords"] == "iso-en"
+    assert "however" not in {item["phrase"] for item in cli_result["items"]}
+    assert cli_result["lookup"]["count"] == 2
     ElementTree.parse(output)
     lookup_only = subprocess.run(
         [sys.executable, "-m", "ailectures", "word-cloud", "--repository", str(repo),

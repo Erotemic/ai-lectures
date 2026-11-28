@@ -23,7 +23,9 @@ export function renderWordCloud(main, catalog, { link }) {
   const top = choice([[25, "25"], [40, "40"], [60, "60"], [100, "100"], [150, "150"]], search.get("top") || "60");
   const rank = choice([["lectures", "Lectures using phrase"], ["count", "Total occurrences"]], search.get("rank") || "lectures");
   const minDocs = choice([[1, "1"], [2, "2"], [5, "5"], [10, "10"], [25, "25"], [50, "50"], [100, "100"], [250, "250"], [500, "500"], [1000, "1000"]], search.get("min_lectures") || "2");
-  const common = el("input", { type: "checkbox", checked: search.get("include_common") === "1" });
+  const stopwords = choice([
+    ["basic", "Basic function words"], ["iso-en", "Stopwords ISO (English)"], ["none", "Off"],
+  ], search.get("stopwords") || (search.get("include_common") === "1" ? "none" : "basic"));
   const generate = el("button", { type: "submit", class: "primary", text: "Generate cloud" });
   const svgDownload = el("button", { type: "button", text: "Download SVG", disabled: true });
   const csvDownload = el("button", { type: "button", text: "Download CSV", disabled: true });
@@ -36,14 +38,14 @@ export function renderWordCloud(main, catalog, { link }) {
   const controls = el("form", { class: "word-cloud-controls" },
     field("Content pack", pack), field("Phrase length", n), field("Show top", top),
     field("Rank by", rank), field("Used in at least this many lectures", minDocs),
-    el("label", { class: "check" }, common, "Include common function-word phrases"),
+    field("Stopword filter", stopwords),
     el("div", { class: "word-cloud-actions" }, generate, svgDownload, csvDownload));
   const findForm = el("form", { class: "word-cloud-find" },
     field("Inspect exact spoken phrase", phrase), inspect);
   main.replaceChildren(
     el("h1", { text: "Word and phrase cloud" }),
     el("p", { class: "intro", text: "Explore repeated language in spoken lectures. Compare raw occurrences with the number of lectures using a phrase, then inspect excerpts to decide what actually needs editing." }),
-    el("p", { class: "muted" }, "Only spoken transcript text is counted, not citations, sidecars, or editorial notes. Phrases do not cross sentence boundaries. Ranking by lecture coverage is useful for spotting repeated habits; a frequent technical term is not automatically a writing problem."),
+    el("p", { class: "muted" }, "The cloud counts spoken transcript text. Phrases stay within sentence boundaries. The stopword filter hides phrases made entirely of words on the selected list."),
     controls, status, visualization,
     el("h2", { text: "Top phrases" }),
     el("p", { class: "muted", text: "Select any phrase in the cloud or table to see its uses. Frequency is reported per 10,000 spoken words for comparison between packs." }),
@@ -52,7 +54,7 @@ export function renderWordCloud(main, catalog, { link }) {
   let latest = null, cloudRequest = 0, findRequest = 0;
   const params = () => new URLSearchParams({
     n: n.value, top: top.value, rank: rank.value,
-    min_lectures: minDocs.value, include_common: common.checked ? "1" : "0",
+    min_lectures: minDocs.value, stopwords: stopwords.value,
     ...(pack.value ? { pack: pack.value } : {}),
   });
 
@@ -122,14 +124,15 @@ export function renderWordCloud(main, catalog, { link }) {
   }
   controls.addEventListener("submit", event => { event.preventDefault(); update(); });
   findForm.addEventListener("submit", event => { event.preventDefault(); lookup(); });
+  const downloadName = () => `word-cloud-${latest.pack || "library"}-${latest.n}gram${latest.stopwords === "iso-en" ? "-iso-en" : ""}`;
   svgDownload.addEventListener("click", () => {
-    if (latest) download(latest.svg, `word-cloud-${pack.value || "library"}-${n.value}gram.svg`, "image/svg+xml");
+    if (latest) download(latest.svg, downloadName() + ".svg", "image/svg+xml");
   });
   csvDownload.addEventListener("click", () => {
     if (!latest) return;
     const csv = ["phrase,occurrences,lectures,per_10000_words", ...latest.items.map(row =>
       `"${row.phrase.replaceAll('"', '""')}",${row.count},${row.lectures},${row.per_10k}`)].join("\n") + "\n";
-    download(csv, `word-cloud-${pack.value || "library"}-${n.value}gram.csv`, "text/csv;charset=utf-8");
+    download(csv, downloadName() + ".csv", "text/csv;charset=utf-8");
   });
   update();
 }
