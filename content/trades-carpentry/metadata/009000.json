@@ -864,11 +864,9 @@
       ]
     }
   ],
-  "description": "Examines decks and porches through exterior load paths, structural wood decay, anchorage and long-term inspection. Connects repair choices to concealed connection damage, water entry, footings and post bases rather than cosmetic signs of soundness.",
+  "description": "Examines decks and porches through gravity, lateral and uplift load paths, concealed wood decay, ledgers, guard and stair connections, and footings and post bases. Connects repair and anchorage choices to water entry, temporary support, and inspection of actual structural connections rather than cosmetic signs of soundness.",
   "tags": [
     "Load Paths",
-    "Decks, Porches, and Exterior Load Paths",
-    "Deck Anchorage and Long-Term Inspection",
     "Decks and porches",
     "Wood decay",
     "Deck anchorage",
@@ -877,13 +875,42 @@
     "Post bases",
     "Footings",
     "Structural inspection",
-    "Connection repair"
+    "Connection repair",
+    "Gravity loads",
+    "Lateral loads",
+    "Uplift",
+    "Ledger flashing",
+    "Guardrail connections",
+    "Fastener corrosion",
+    "Sistering",
+    "Shoring",
+    "Joist hangers",
+    "Stair stringers",
+    "Differential settlement",
+    "Frost heave",
+    "Bearing",
+    "Standoff post bases",
+    "Rated connectors",
+    "Structural assessment",
+    "Inspection hold points"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Carpentry",
       "Load Paths"
+    ],
+    [
+      "Practical skills",
+      "Carpentry",
+      "Load Paths",
+      "Deck and porch structures"
+    ],
+    [
+      "Practical skills",
+      "Carpentry",
+      "Load Paths",
+      "Structural repair and inspection"
     ]
   ]
 }

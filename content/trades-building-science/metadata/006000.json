@@ -687,10 +687,9 @@
       ]
     }
   ],
-  "description": "Connects attic and roof insulation choices to window thermal performance and solar gain. Examines shading and thermal mass as overheating controls, and uses solar and room-temperature logs to test proposed explanations of summer discomfort.",
+  "description": "Distinguishes vented and unvented attic boundaries, whole-window U-factor, solar heat gain and air leakage. Examines exterior shading, thermal storage and heat rejection, then uses room-temperature logs and controlled shading changes to distinguish solar overheating from air-delivery and other causes.",
   "tags": [
     "Enclosure Physics",
-    "Attics, Roofs, and Insulation Choices",
     "Attic insulation",
     "Roof assemblies",
     "Window thermal performance",
@@ -698,13 +697,45 @@
     "Thermal mass",
     "Shading",
     "Summer overheating",
-    "Temperature logging"
+    "Temperature logging",
+    "Vented attics",
+    "Unvented roof assemblies",
+    "Air-barrier continuity",
+    "Ice dams",
+    "Roof-deck condensation",
+    "U-factor",
+    "Solar heat gain coefficient",
+    "Low-emissivity glazing",
+    "Mean radiant temperature",
+    "Exterior shading",
+    "Night ventilation",
+    "Heat storage",
+    "Comparative room logging",
+    "Infrared thermometry"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Building science",
       "Enclosure Physics"
+    ],
+    [
+      "Practical skills",
+      "Building science",
+      "Enclosure Physics",
+      "Attic and roof assemblies"
+    ],
+    [
+      "Practical skills",
+      "Building science",
+      "Enclosure Physics",
+      "Fenestration and solar gain"
+    ],
+    [
+      "Practical skills",
+      "Building science",
+      "Enclosure Physics",
+      "Overheating diagnosis"
     ]
   ]
 }

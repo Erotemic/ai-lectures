@@ -873,13 +873,48 @@
     "Duct static pressure",
     "Room air delivery",
     "Shared capacity",
-    "Zone controls"
+    "Zone controls",
+    "Heat recovery ventilators",
+    "Energy recovery ventilators",
+    "Sensible heat recovery",
+    "Moisture transfer",
+    "Temperature effectiveness",
+    "Fan curves",
+    "Filter pressure drop",
+    "Defrost",
+    "Supply and exhaust flow measurement",
+    "Flow hood",
+    "Total external static pressure",
+    "Return-air paths",
+    "Load diversity",
+    "VRF heat pump and heat recovery",
+    "Part-load modulation",
+    "Supervisory controls",
+    "Address mapping"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "HVAC",
       "Energy And Airflow"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Balanced ventilation"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Duct airflow diagnostics"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Variable refrigerant flow"
     ]
   ]
 }

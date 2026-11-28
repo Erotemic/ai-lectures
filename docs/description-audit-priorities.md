@@ -6,6 +6,13 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+## Audit progress (27 November 2026, batch 115)
+
+- Completed all 22 remaining non-deferred targeted-passage reviews as full spoken-manuscript reviews (100,747 whitespace-delimited words including headings): world-reconsidered: 9, trades-building-science: 2, trades-carpentry: 2, trades-hvac: 2, trades-masonry: 3, trades-metalworking: 2, trades-plumbing: 2. Audited description, title, tags and tag paths; no deferred lectures selected.
+- Revised 7 descriptions and retained 15; added 422 topical tags, removed 31 heading-derived tags, and added 55 hierarchical paths. No title changes. The changes improve indexing of interdisciplinary evidence, inference, ethics and institutional reasoning, and of trade-specific control boundaries, load paths, measurements, materials, water and airflow, and inspection. No independent historical, factual, source, proof, safety, code-compliance or professional verification.
+- Appended 22 full scoped receipts and validated all 88 field fingerprints, unchanged spoken-manuscript fingerprints throughout the inventory, unchanged out-of-scope metadata and earlier ledger byte prefixes. The focused description and metadata audit suites passed (20 tests). Overall description status: **2,313 full (96.4%), 6 partial (all deferred), 80 never recorded (all deferred) of 2,399**. All 2,313 non-deferred descriptions have a current full-manuscript receipt. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** The non-deferred description-audit queue is complete. Journey to the West (80 never recorded) and six World History partials remain deferred. This does not imply every legacy receipt asserts all four scopes: among the 2,313 non-deferred descriptions, 3 title, 70 tags and 122 tag-path scopes lack current full receipts. These are separate legacy scoped-coverage gaps, not remaining description-queue entries; do not manufacture receipts to close them.
+
 ## Audit progress (27 November 2026, batch 114)
 
 - Completed the 31 outstanding targeted-passage reviews in `trades-electrical` as full spoken-manuscript reviews (55,529 whitespace-delimited words including headings). All 37 indexed electrical lectures now have current full receipts for description, title, tags and tag paths.

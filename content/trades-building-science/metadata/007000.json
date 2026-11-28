@@ -896,11 +896,9 @@
       ]
     }
   ],
-  "description": "Connects foundation and wall boundaries through groundwater control, radon and soil-gas pathways, concealed rim-joist and cantilever air boundaries, and continuity of foundation-to-wall air barriers. Uses window-well and below-grade water-entry cases to examine drainage diagnosis.",
+  "description": "Distinguishes surface runoff, groundwater, capillary moisture, and condensation in below-grade assemblies. Connects radon testing and mitigation to foundation-to-wall air boundaries, rim joists and cantilevers, and uses window-well cases to examine drainage and water-entry diagnosis.",
   "tags": [
     "Enclosure Physics",
-    "Basements, Foundations, and Groundwater",
-    "Radon, Soil Gas, and Foundation Air Boundaries",
     "Groundwater",
     "Foundation drainage",
     "Radon",
@@ -909,13 +907,46 @@
     "Air-barrier continuity",
     "Cantilevers",
     "Window wells",
-    "Below-grade water entry"
+    "Below-grade water entry",
+    "Surface runoff",
+    "Hydrostatic pressure",
+    "Capillary suction",
+    "Footing drains",
+    "Sump pumps",
+    "Radon testing",
+    "Sub-slab depressurization",
+    "Stack effect",
+    "Sill plates",
+    "Thermal bridging",
+    "Blower-door testing",
+    "Capillary breaks",
+    "Drying paths",
+    "Window-well drainage",
+    "Egress"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Building science",
       "Enclosure Physics"
+    ],
+    [
+      "Practical skills",
+      "Building science",
+      "Enclosure Physics",
+      "Foundation water control"
+    ],
+    [
+      "Practical skills",
+      "Building science",
+      "Enclosure Physics",
+      "Soil gas and radon"
+    ],
+    [
+      "Practical skills",
+      "Building science",
+      "Enclosure Physics",
+      "Concealed air boundaries"
     ]
   ]
 }

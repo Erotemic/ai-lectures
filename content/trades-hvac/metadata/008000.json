@@ -864,10 +864,9 @@
       ]
     }
   ],
-  "description": "Shows how to verify HVAC and hydronic performance through equipment sizing, temperatures, flows, controls and documented commissioning. Includes combustion and flue safety, hydronic loop balancing, and the boundaries of refrigerant-system diagnosis.",
+  "description": "Shows how to verify HVAC and hydronic performance through equipment sizing, paired temperature and flow measurements, controls, and documented commissioning. Includes combustion and flue safety, hydronic loop balancing, and the roles and limits of superheat, subcooling, and qualified refrigerant-system diagnosis.",
   "tags": [
     "Energy and Airflow",
-    "Combustion, Flues, and Carbon Monoxide",
     "Hydronic Heating",
     "Heating System Commissioning",
     "HVAC commissioning",
@@ -878,13 +877,60 @@
     "Pump loops",
     "Radiator balancing",
     "Refrigerant diagnostics",
-    "Control sequences"
+    "Control sequences",
+    "Manual J",
+    "Sensible and latent loads",
+    "Heat pump capacity",
+    "External static pressure",
+    "Fan curves",
+    "Airflow",
+    "Combustion air",
+    "Heat exchanger integrity",
+    "Draft",
+    "Flame proving",
+    "Safety limits",
+    "Hydronic circulation",
+    "Pump curves",
+    "Expansion tanks",
+    "Zone valves",
+    "Hydraulic separation",
+    "Radiant floor heating",
+    "Outdoor reset",
+    "Superheat",
+    "Subcooling",
+    "Refrigerant saturation",
+    "Section 608",
+    "Commissioning baseline"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "HVAC",
       "Energy And Airflow"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Heating commissioning"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Combustion safety"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Hydronic systems"
+    ],
+    [
+      "Practical skills",
+      "HVAC",
+      "Energy And Airflow",
+      "Refrigerant diagnostics"
     ]
   ]
 }
