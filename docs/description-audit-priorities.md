@@ -3,6 +3,14 @@
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
 
+
+## Audit progress (27 November 2026, batch 107)
+
+- Upgraded 14 batch 105 targeted reviews to complete spoken-manuscript reviews (57,756 whitespace-delimited words including headings): practical-household-maintenance: 3, practical-mechanics: 4, practical-navigation-outdoors: 2, practical-vehicle-maintenance: 5. Audited description, title, tags and tag paths; prior receipts remain append-only. No new never-recorded entries selected.
+- Revised 10 descriptions and retained 4; added 199 topical tags, avoiding exact normalized duplicates with inherited flat indexing. No title or hierarchical-path changes. No independent factual, source, mathematical proof, safety or professional verification.
+- Appended 14 full scoped receipts and validated all 56 scoped fingerprints, preservation of earlier ledger bytes, unchanged manuscript fingerprints across the inventory, and unchanged out-of-scope metadata hashes. Overall description status: **2,176 full (90.7%), 22 partial (16 non-deferred, six deferred), 201 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** Complete the remaining 16 non-deferred partials before advancing to never-recorded entries. Journey to the West and six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 106)
 
 - Upgraded 21 batch 105 targeted reviews to complete spoken-manuscript reviews (73,593 whitespace-delimited words including headings): optimization-duality: 9, probability-measure: 12. Audited description, title, tags and tag paths; prior receipts remain append-only. No new never-recorded entries selected.

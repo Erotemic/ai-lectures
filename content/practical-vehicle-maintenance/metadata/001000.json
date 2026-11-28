@@ -702,7 +702,7 @@
       ]
     }
   ],
-  "description": "Connects acceleration, braking, steering and load transfer to tire pressure and traction, engine or motor gearing, hydraulic brakes and suspension alignment. Uses energy and thermal accounting to explain efficiency boundaries, brake fade and diagnostic evidence from tire condition.",
+  "description": "Connects acceleration, braking, steering and load transfer to tire pressure, temperature and traction, engine and motor gearing, hydraulic brakes and suspension geometry. Uses torque, shaft power, energy accounting and the combined tire-force budget to explain efficiency boundaries and brake fade; distinguishes pressure and wear clues, alignment measurements and mechanical condition from a confirmed diagnosis.",
   "tags": [
     "Vehicle Energy and Forces",
     "Tire Pressure, Temperature, Load, and Traction",
@@ -716,7 +716,23 @@
     "Brake fade",
     "Regenerative braking",
     "Drivetrain efficiency",
-    "Wheel alignment"
+    "Wheel alignment",
+    "Absolute pressure",
+    "Gauge pressure",
+    "Ideal gas approximation",
+    "Tire load rating",
+    "Friction circle",
+    "Tire-pressure monitoring system",
+    "Shaft power",
+    "Gear reduction",
+    "Rolling resistance",
+    "Aerodynamic drag",
+    "Anti-lock braking system",
+    "Camber",
+    "Toe",
+    "Caster",
+    "Suspension compliance",
+    "Electronic stability control"
   ],
   "tag_paths": [
     [
