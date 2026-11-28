@@ -8,7 +8,18 @@
     "Heat equation",
     "Random walks",
     "Graph Laplacian",
-    "Partial differential equations"
+    "Partial differential equations",
+    "Diffusive scaling",
+    "Discrete second differences",
+    "Diffusion coefficient",
+    "Continuous-time random walks",
+    "Laplacian eigenmodes",
+    "Master equation",
+    "Gaussian heat kernel",
+    "Fick's law",
+    "Reflecting boundaries",
+    "Absorbing boundaries",
+    "Stationary distributions"
   ],
   "tag_paths": [
     [
@@ -86,5 +97,5 @@
       "evidence_detail": "The author independently derives the claim in narration and companion using the cited standard mathematical framework; numerical examples are original."
     }
   ],
-  "description": "Connects microscopic random walks to macroscopic diffusion through rescaling, discrete updates, the heat equation, and the limits of the approximation."
+  "description": "Derives the heat equation from a discrete random-walk update under diffusive scaling, linking conservation, displacement variance, and the diffusion coefficient. Extends the model to a finite graph Laplacian and its equilibrium and decaying spectral modes."
 }

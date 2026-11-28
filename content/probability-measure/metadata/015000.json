@@ -7,7 +7,13 @@
     "Random walks",
     "Brownian motion",
     "Functional central limit theorem",
-    "Stochastic processes"
+    "Stochastic processes",
+    "Diffusive scaling",
+    "Wiener process",
+    "Independent increments",
+    "Quadratic variation",
+    "Path-space convergence",
+    "Brownian covariance"
   ],
   "tag_paths": [
     [
@@ -89,5 +95,5 @@
       "evidence_detail": "The author independently derives the claim in narration and companion using the cited standard mathematical framework; numerical examples are original."
     }
   ],
-  "description": "Motivates Brownian motion through rescaled random walks, distinguishing Gaussian convergence at fixed times from convergence of whole paths in the functional central limit theorem."
+  "description": "Develops Brownian motion from diffusively rescaled random walks, distinguishing fixed-time Gaussian limits from convergence of entire paths. Explains increment covariance, almost-sure nondifferentiability, quadratic variation, and the connection to Ito calculus and diffusion."
 }

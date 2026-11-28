@@ -152,7 +152,7 @@
       }
     ]
   },
-  "description": "Builds Čech-style sheaf cohomology from local sections and overlaps, then interprets derived cohomology as an obstruction to solving local-to-global gluing problems.",
+  "description": "Develops sheaves, germs, Cech cohomology and derived global sections through a circle gluing obstruction and the exponential sequence. Calculates holomorphic line-bundle cohomology on the projective line and explains how fine de Rham and Dolbeault resolutions compute derived cohomology.",
   "tag_paths": [
     [
       "Mathematics",
@@ -169,5 +169,15 @@
       "Topology and geometry",
       "Sheaf cohomology"
     ]
+  ],
+  "tags": [
+    "Presheaves",
+    "Germs",
+    "Cech cohomology",
+    "Exponential sequence",
+    "Derived functors",
+    "Fine sheaves",
+    "Dolbeault resolution",
+    "Riemann-Roch"
   ]
 }

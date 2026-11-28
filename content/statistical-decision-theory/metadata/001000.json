@@ -2,14 +2,19 @@
   "schema_version": 1,
   "lecture_id": "001000",
   "transcript": "001000-a-probability-is-not-yet-a-decision.md",
-  "description": "Derives posterior expected loss, cost-sensitive thresholds and the expected value of a diagnostic test, distinguishing observational forecasts from intervention decisions.",
+  "description": "Derives posterior expected loss, cost-sensitive thresholds, and the expected value of a diagnostic test. Distinguishes proper probability forecasts from optimal actions and explains why the value-of-information argument depends on being able to ignore information and on the intervention model.",
   "tags": [
     "Statistical decision theory",
     "Bayes actions",
     "Posterior expected loss",
     "Loss functions",
     "Value of information",
-    "Decision thresholds"
+    "Decision thresholds",
+    "Proper scoring rules",
+    "Cost-sensitive classification",
+    "Diagnostic sensitivity",
+    "Diagnostic specificity",
+    "Information acquisition"
   ],
   "tag_paths": [
     [

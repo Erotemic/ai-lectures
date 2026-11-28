@@ -5,6 +5,14 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+
+## Audit progress (27 November 2026, batch 109)
+
+- Reviewed 64 previously never-recorded lectures: 21 complete spoken-manuscript reviews (34,544 words), 43 targeted-passage reviews; selected manuscripts contain 181,657 whitespace-delimited words including headings. probability-measure: 21 full, 0 targeted, set-theory-model-theory: 0 full, 4 targeted, stargate-sg1: 0 full, 16 targeted, statistical-decision-theory: 0 full, 5 targeted, topology-geometry: 0 full, 18 targeted. Audited description, title, tags and tag paths; partial receipts explicitly record limited review depth.
+- Revised 24 descriptions and retained 40; added 466 topical tags, avoiding normalized duplicates against inherited flat tags. No title or hierarchical-path changes. Descriptions clarify Brownian scaling, likelihood support, graph diffusion, stochastic integration, consolidated topology topics and selected television essays. No independent factual, source or mathematical proof verification.
+- Validated all 256 final scoped fingerprints, preservation of earlier ledger bytes, unchanged manuscript fingerprints across the inventory, and unchanged out-of-scope metadata hashes. Overall description status: **2,213 full (92.2%), 49 partial (43 non-deferred, six deferred), 137 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipts or executable code changed.
+- **Queue:** Complete the 43 new partials before advancing further through never-recorded entries. Journey to the West and six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 108)
 
 - Upgraded 16 batch 105 targeted reviews to complete spoken-manuscript reviews (80,854 whitespace-delimited words including headings): practical-contractors-estimates: 2, practical-food-science: 3, practical-gardening: 3, practical-networking-controls: 3, practical-sewing-textiles: 3, practical-tools-and-measurement: 2. Audited description, title, tags and tag paths; prior receipts remain append-only. No new never-recorded entries selected.

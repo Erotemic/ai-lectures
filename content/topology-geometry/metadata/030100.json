@@ -176,7 +176,7 @@
       }
     ]
   },
-  "description": "Constructs spinor and Dirac-operator ingredients for an explicit spin-c index calculation, connecting geometry and topology through analysis.",
+  "description": "Constructs Clifford algebra, spin and spin-c structures, spinor bundles and Dirac operators. Uses the Weitzenbock formula to explain curvature-dependent vanishing and computes a twisted spin-c index on a four-manifold, distinguishing the index from individual kernel dimensions.",
   "tag_paths": [
     [
       "Mathematics",
@@ -193,5 +193,14 @@
       "Topology and geometry",
       "Spin geometry"
     ]
+  ],
+  "tags": [
+    "Spin-c structures",
+    "Determinant line",
+    "Chirality",
+    "Weitzenbock formula",
+    "Vanishing theorems",
+    "Complex projective plane",
+    "Elliptic index"
   ]
 }

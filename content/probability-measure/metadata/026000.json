@@ -49,7 +49,7 @@
       "Separate numerical least squares from its statistical error assumptions."
     ]
   },
-  "description": "Derives ordinary least squares for a single regression line, interpreting normal equations, residuals, fitted values, and the meaning of a slope estimate.",
+  "description": "Derives ordinary least squares for a single regression line using a worked dataset, interpreting normal equations, residuals, fitted values, and R-squared. Separates the algebraic fit from a statistical model and introduces weighted least squares for unequal measurement reliability.",
   "tag_paths": [
     [
       "Mathematics",
@@ -65,5 +65,16 @@
       "Probability theory",
       "Simple linear regression"
     ]
+  ],
+  "tags": [
+    "Weighted least squares",
+    "Heteroscedasticity",
+    "Projection geometry",
+    "In-sample fit",
+    "Residual orthogonality",
+    "Conditional mean-zero errors",
+    "Design matrix rank",
+    "Inverse-variance weighting",
+    "Student t intervals"
   ]
 }

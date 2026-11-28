@@ -7,7 +7,19 @@
     "Logistic regression",
     "Generalized linear models",
     "Maximum likelihood",
-    "Probabilistic calibration"
+    "Probabilistic calibration",
+    "Bernoulli likelihood",
+    "Log odds",
+    "Odds ratios",
+    "Likelihood score",
+    "Perfect separation",
+    "Likelihood concavity",
+    "Cross-entropy",
+    "Logistic loss",
+    "Brier score",
+    "Risk ratios",
+    "Poisson regression",
+    "Penalized likelihood"
   ],
   "tag_paths": [
     [
@@ -89,5 +101,5 @@
       "evidence_detail": "The author independently derives the claim in narration and companion using the cited standard mathematical framework; numerical examples are original."
     }
   ],
-  "description": "Builds binary-response models from Bernoulli likelihood and the logistic link, deriving gradients and distinguishing fitted probabilities from linear-regression predictions."
+  "description": "Builds binary-response models from Bernoulli likelihood and the logistic link, deriving the score and interpreting fitted odds and probabilities. Explains perfect separation, the geometry of the likelihood, and the distinction between fitting and calibrated prediction."
 }

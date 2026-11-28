@@ -49,7 +49,7 @@
       "Explain how a Gaussian error model leads to least squares and what happens at parameter boundaries."
     ]
   },
-  "description": "Introduces likelihood and maximum-likelihood fitting for parametric statistical models, explaining what observed data say about unknown parameters and what they do not.",
+  "description": "Derives maximum-likelihood estimates for Bernoulli rates, Poisson counts with exposure, and Gaussian location and variance. Distinguishes likelihood ratios from probabilities of parameters and examines boundary maxima and parameter-dependent support.",
   "tag_paths": [
     [
       "Mathematics",
@@ -65,5 +65,19 @@
       "Probability theory",
       "Likelihood"
     ]
+  ],
+  "tags": [
+    "Likelihood ratios",
+    "Log likelihood",
+    "Poisson exposure",
+    "Boundary maxima",
+    "Parameter-dependent support",
+    "Gaussian variance estimation",
+    "Score equations",
+    "Laplace errors",
+    "Absolute deviations",
+    "Sample maximum",
+    "Likelihood supremum",
+    "Density support"
   ]
 }

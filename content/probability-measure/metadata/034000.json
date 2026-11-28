@@ -7,7 +7,19 @@
     "Ito calculus",
     "Stochastic differential equations",
     "Fokker-Planck equation",
-    "Brownian motion"
+    "Brownian motion",
+    "Ito integral",
+    "Adapted processes",
+    "Quadratic variation",
+    "Geometric Brownian motion",
+    "Stochastic simulation",
+    "Time-discretization bias",
+    "Euler-Maruyama method",
+    "Strong convergence",
+    "Weak convergence",
+    "Ito-Stratonovich conversion",
+    "Existence and uniqueness",
+    "Forward Kolmogorov equation"
   ],
   "tag_paths": [
     [
@@ -85,5 +97,5 @@
       "evidence_detail": "The author independently derives the claim in narration and companion using the cited standard mathematical framework; numerical examples are original."
     }
   ],
-  "description": "Introduces stochastic differential equations with drift and Brownian noise, contrasting ordinary and Itô chain rules and deriving the Itô correction."
+  "description": "Introduces stochastic differential equations as integral equations with drift and Brownian noise. Develops the adapted Ito integral and the quadratic-variation correction, works through multiplicative noise, and distinguishes individual trajectories, density evolution, and numerical simulation error."
 }
