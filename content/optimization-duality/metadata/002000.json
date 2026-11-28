@@ -38,7 +38,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains convex sets, supporting hyperplanes, first-order inequalities, and separation, using geometric bounds as certificates of global optimality.",
+  "description": "Explains convex sets and functions, supporting hyperplanes, subgradients, and separation through the nearest-point inequality. Uses constrained first-order conditions and convex-hull relaxations to show how geometry can certify global optimality.",
   "tag_paths": [
     [
       "Mathematics",
@@ -54,6 +54,25 @@
       "Mathematics",
       "Optimization",
       "Duality"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Subgradients"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Convex hulls"
     ]
+  ],
+  "tags": [
+    "Convex set",
+    "Convex function",
+    "Subgradient",
+    "Subdifferential",
+    "Metric projection",
+    "Convex hull",
+    "First-order optimality"
   ]
 }

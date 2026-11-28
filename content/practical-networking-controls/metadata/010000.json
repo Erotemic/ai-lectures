@@ -824,19 +824,37 @@
       ]
     }
   ],
-  "description": "Explains how logging, monitoring, and recovery drills reveal weaknesses in a networked control system before an actual outage.",
+  "description": "Explains observability and recovery through logs, time synchronization, correlation identifiers, dependency graphs, power and UPS planning, backups and configuration restoration. Uses recovery drills and incident inventory to test service dependencies and security boundaries.",
   "tags": [
     "Packet and Power Paths",
     "Logs, Time Synchronization, and Reliable Alerts",
     "Power Failures, UPS Design, and Recovery Testing",
     "Backups, Updates, and Configuration Recovery",
-    "Home Automation Recovery Drills and Observability"
+    "Home Automation Recovery Drills and Observability",
+    "Observability",
+    "Correlation identifier",
+    "Clock synchronization",
+    "Dependency graph",
+    "UPS",
+    "Configuration backup",
+    "Recovery drill",
+    "Incident response"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Networking and controls",
       "Packet And Power Paths"
+    ],
+    [
+      "Practical skills",
+      "Networking and controls",
+      "Observability"
+    ],
+    [
+      "Practical skills",
+      "Networking and controls",
+      "Recovery"
     ]
   ]
 }

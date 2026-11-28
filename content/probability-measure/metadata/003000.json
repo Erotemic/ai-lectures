@@ -32,7 +32,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Defines random variables as measurable functions and derives distributions, expectations, variances, and elementary probability bounds from that viewpoint.",
+  "description": "Defines random variables as measurable functions and develops distributions, cumulative distributions, expectation and variance. Distinguishes linearity of expectation from independence, probability densities from point probabilities, and averages from tail bounds and quantiles.",
   "tag_paths": [
     [
       "Mathematics",
@@ -48,6 +48,22 @@
       "Mathematics",
       "Probability theory",
       "Expectation"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Probability inequalities"
     ]
+  ],
+  "tags": [
+    "Random variable",
+    "Pushforward distribution",
+    "Cumulative distribution function",
+    "Probability density",
+    "Variance",
+    "Linearity of expectation",
+    "Markov inequality",
+    "Chebyshev inequality",
+    "Quantile"
   ]
 }

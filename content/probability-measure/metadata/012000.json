@@ -63,7 +63,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Introduces concentration inequalities for dependent variables through bounded differences and martingale techniques, showing how structural controls can replace full independence.",
+  "description": "Introduces concentration through bounded differences of independent inputs, martingale differences and exponential tail bounds. Discusses variance-aware bounds, Markov dependence, union bounds and adaptive observation, distinguishing control of a measured quantity from guarantees about other outcomes.",
   "tag_paths": [
     [
       "Mathematics",
@@ -79,6 +79,21 @@
       "Mathematics",
       "Probability theory",
       "Dependent random variables"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Martingale inequalities"
     ]
+  ],
+  "tags": [
+    "Bounded differences",
+    "Martingale difference",
+    "Exponential moment",
+    "Concentration inequality",
+    "Effective sample size",
+    "Union bound",
+    "Pairwise independence",
+    "Adaptive observation"
   ]
 }

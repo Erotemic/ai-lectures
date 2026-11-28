@@ -856,16 +856,35 @@
       "reframed_repeated_opening": true
     }
   ],
-  "description": "Models local automation in terms of sensed state, control decisions, failure modes, and recoverable behavior.",
+  "description": "Models local automation through sensors, actuators, state machines, hysteresis, interlocks and fail-safe states. Covers debouncing, command retries, event delivery, timekeeping and offline recovery testing, distinguishing intended state from observed state and stale data.",
   "tags": [
     "Packet and Power Paths",
-    "Sensors, Actuators, State, and Hysteresis"
+    "Sensors, Actuators, State, and Hysteresis",
+    "State machine",
+    "Hysteresis",
+    "Idempotent command",
+    "Interlock",
+    "Debouncing",
+    "Fail-safe state",
+    "Event delivery",
+    "Stale sensor data",
+    "Offline automation"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Networking and controls",
       "Packet And Power Paths"
+    ],
+    [
+      "Practical skills",
+      "Networking and controls",
+      "Automation"
+    ],
+    [
+      "Practical skills",
+      "Networking and controls",
+      "State machines"
     ]
   ]
 }

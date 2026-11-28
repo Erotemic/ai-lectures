@@ -750,18 +750,36 @@
       ]
     }
   ],
-  "description": "Explains heat management, lubrication, emissions, and maintenance intervals as interacting requirements for reliable vehicle operation.",
+  "description": "Explains fluids, cooling, lubrication and emissions as interacting vehicle systems. Covers thermostats and cooling pressure, catalytic converters and diagnostic readiness monitors, with inspection and maintenance intervals tied to vehicle-specific requirements and evidence rather than code clearing.",
   "tags": [
     "Vehicle Energy and Forces",
     "Fluids, Heat Management, and Lubrication",
     "Cooling Systems, Radiators, and Thermostats",
-    "Exhaust, Emissions, and Catalytic Converters"
+    "Exhaust, Emissions, and Catalytic Converters",
+    "Coolant pressure",
+    "Thermostat",
+    "Lubrication",
+    "Catalytic converter",
+    "Oxygen sensor",
+    "OBD readiness monitor",
+    "Diagnostic trouble code",
+    "Maintenance schedule"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Vehicle maintenance",
       "Vehicle Energy And Forces"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Cooling systems"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Emissions"
     ]
   ]
 }

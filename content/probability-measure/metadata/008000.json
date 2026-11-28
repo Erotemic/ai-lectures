@@ -53,7 +53,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Introduces Bayesian updating and model-based inference, emphasizing identifiability, prior assumptions, and calibration tests for probabilistic predictions.",
+  "description": "Introduces Bayesian inference with a Beta-Bernoulli update, predictive distributions and the distinction between credible and confidence intervals. Examines identifiability, calibration across populations, prediction scores and posterior predictive checking without treating calibration as proof of a model.",
   "tag_paths": [
     [
       "Mathematics",
@@ -68,6 +68,19 @@
       "Mathematics",
       "Probability theory",
       "Identifiability"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Predictive calibration"
     ]
+  ],
+  "tags": [
+    "Likelihood",
+    "Beta distribution",
+    "Posterior predictive distribution",
+    "Credible interval",
+    "Confidence interval",
+    "Posterior predictive check"
   ]
 }

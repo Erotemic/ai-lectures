@@ -32,7 +32,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Introduces sigma-algebras, countably additive measures, and Lebesgue integration, explaining the role of null sets and convergence in rigorous probability.",
+  "description": "Introduces sigma-algebras, countably additive measures and Lebesgue integration, including continuity of measures, null sets and measurability. Uses monotone convergence and a rare-large-value example to distinguish almost-sure, probability and mean convergence of random variables.",
   "tag_paths": [
     [
       "Mathematics",
@@ -48,6 +48,22 @@
       "Mathematics",
       "Probability theory",
       "Probability measures"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Convergence"
     ]
+  ],
+  "tags": [
+    "Sigma algebra",
+    "Countable additivity",
+    "Null set",
+    "Measurability",
+    "Lebesgue integral",
+    "Monotone convergence",
+    "Almost sure convergence",
+    "Convergence in probability",
+    "Convergence in mean"
   ]
 }

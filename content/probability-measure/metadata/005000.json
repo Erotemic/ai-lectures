@@ -44,7 +44,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Defines conditional expectation relative to available information, showing why it is the best squared-error predictor and how it acts as an orthogonal projection.",
+  "description": "Defines conditional expectation relative to an information sigma-algebra through matching integrals, finite conditioning and density examples. Explains the tower property and the squared-error projection for square-integrable variables, distinguishing conditional mean from independence.",
   "tag_paths": [
     [
       "Mathematics",
@@ -59,6 +59,19 @@
       "Mathematics",
       "Probability theory",
       "Conditional expectation"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Orthogonal projection"
     ]
+  ],
+  "tags": [
+    "Information sigma algebra",
+    "Tower property",
+    "Orthogonal projection",
+    "Squared-error prediction",
+    "Conditional density",
+    "Conditional independence"
   ]
 }

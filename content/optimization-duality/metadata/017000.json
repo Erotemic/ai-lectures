@@ -9,7 +9,12 @@
     "Condition number",
     "Preconditioning",
     "Ridge regression",
-    "Optimization certificates"
+    "Optimization certificates",
+    "Hessian spectrum",
+    "Gradient norm certificate",
+    "Positive definite quadratic",
+    "Minimax step size",
+    "Regularization bias"
   ],
   "tag_paths": [
     [
@@ -26,6 +31,16 @@
       "Mathematics",
       "Optimization",
       "Gradient descent"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Preconditioning"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Regularization"
     ]
   ],
   "related_resources": [
@@ -121,5 +136,5 @@
     "integration_model": "GPT-6 (Codex; weights/config variant unknown)",
     "scope": "Recover supplied source and metadata; preserve spoken prose. Remap colliding playback IDs and citation records without replacing existing lectures."
   },
-  "description": "Relates Hessian curvature and condition numbers to gradient-descent convergence rates, then explains how regularization can trade bias for improved numerical stability."
+  "description": "Relates Hessian curvature and condition numbers to gradient-descent rates and gradient-based error certificates. Distinguishes preconditioning, which changes the step geometry, from regularization, which changes the objective and can trade bias for improved conditioning."
 }

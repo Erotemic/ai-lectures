@@ -247,7 +247,7 @@
       }
     ]
   },
-  "description": "Compares combinatorial optimization relaxations, integrality gaps, and dual certificates, then studies submodular and matroid constraints where greedy or rounding methods can approximate discrete solutions.",
+  "description": "Compares discrete optimization relaxations, integrality gaps, and branch-and-bound certificates. Studies submodular minimization and maximization, including the different guarantees and limitations of greedy methods under cardinality, matroid, and intersecting-matroid constraints.",
   "tag_paths": [
     [
       "Mathematics",
@@ -262,6 +262,26 @@
       "Mathematics",
       "Optimization",
       "Approximation algorithms"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Integer programming"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Matroids"
     ]
+  ],
+  "tags": [
+    "Branch and bound",
+    "Vertex cover",
+    "Integrality gap",
+    "Diminishing returns",
+    "Submodular function",
+    "Matroid intersection",
+    "Nonmonotone submodular maximization",
+    "Value oracle"
   ]
 }

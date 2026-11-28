@@ -980,16 +980,35 @@
       ]
     }
   ],
-  "description": "Explains secure device commissioning through asset-based threat models, authenticated remote access, repeatable provisioning, and verification of network-connected control equipment.",
+  "description": "Explains secure local-device commissioning through threat models, authenticated remote access, unique credentials, segmentation and controlled discovery. Covers configuration as code, commissioning tests, device certificates, trust anchors, revocation and credential recovery.",
   "tags": [
     "Packet and Power Paths",
-    "Threat Models and Secure Remote Access"
+    "Threat Models and Secure Remote Access",
+    "Threat modeling",
+    "Device identity",
+    "Credential provisioning",
+    "Network segmentation",
+    "VLAN",
+    "Access control",
+    "Configuration as code",
+    "Trust anchor",
+    "Credential revocation"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Networking and controls",
       "Packet And Power Paths"
+    ],
+    [
+      "Practical skills",
+      "Networking and controls",
+      "Network security"
+    ],
+    [
+      "Practical skills",
+      "Networking and controls",
+      "Commissioning"
     ]
   ]
 }

@@ -702,19 +702,37 @@
       ]
     }
   ],
-  "description": "Connects vehicle acceleration, braking, steering, and load transfer to the mechanical condition of tires, suspension, and brakes.",
+  "description": "Connects acceleration, braking, steering and load transfer to tire pressure and traction, engine or motor gearing, hydraulic brakes and suspension alignment. Uses energy and thermal accounting to explain efficiency boundaries, brake fade and diagnostic evidence from tire condition.",
   "tags": [
     "Vehicle Energy and Forces",
     "Tire Pressure, Temperature, Load, and Traction",
     "Engines, Motors, Gearing, and Efficiency",
     "Hydraulic Brakes and Energy Dissipation",
-    "Suspension, Steering, and Alignment"
+    "Suspension, Steering, and Alignment",
+    "Load transfer",
+    "Tire pressure",
+    "Traction",
+    "Hydraulic brake",
+    "Brake fade",
+    "Regenerative braking",
+    "Drivetrain efficiency",
+    "Wheel alignment"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Vehicle maintenance",
       "Vehicle Energy And Forces"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Braking"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Tires"
     ]
   ]
 }

@@ -42,7 +42,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Uses counting and conditional probability to analyze changing evidence, revealing how independence depends on the sampling mechanism and the information already observed.",
+  "description": "Uses counting and conditional probability to analyze sampling and observation mechanisms, including two-child and game-show examples. Explains how conditioning can create dependence, and uses birthday and diagnostic-testing calculations to distinguish unconditional, conditional and base-rate probabilities.",
   "tag_paths": [
     [
       "Mathematics",
@@ -57,6 +57,21 @@
       "Mathematics",
       "Probability theory",
       "Independence"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Sampling"
     ]
+  ],
+  "tags": [
+    "Conditional independence",
+    "Selection mechanism",
+    "Two-child problem",
+    "Monty Hall problem",
+    "Birthday problem",
+    "Base rate",
+    "Positive predictive value",
+    "Complement rule"
   ]
 }

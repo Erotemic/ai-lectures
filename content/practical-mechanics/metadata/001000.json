@@ -700,18 +700,36 @@
       ]
     }
   ],
-  "description": "Explains power transmission through shafts, gears, bearings, and belts, keeping loads, friction, and losses in the mechanical model.",
+  "description": "Explains mechanical power transmission through torque, gears, shafts, bearings and belts, including friction and lubrication losses. Connects bearings, seals and alignment to fits, clearances and thermal expansion, emphasizing failure diagnosis along the energy and load path.",
   "tags": [
     "Mechanical Principles",
     "Machines Trade Force for Motion",
     "Gear Ratios and Transmission Layouts",
-    "Friction, Lubrication, and Heat"
+    "Friction, Lubrication, and Heat",
+    "Torque",
+    "Gear ratio",
+    "Bearing fit",
+    "Mechanical seal",
+    "Lubrication",
+    "Thermal expansion",
+    "Mechanical clearance",
+    "Energy loss"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Mechanics",
       "Mechanical Principles"
+    ],
+    [
+      "Practical skills",
+      "Mechanics",
+      "Power transmission"
+    ],
+    [
+      "Practical skills",
+      "Mechanics",
+      "Bearings"
     ]
   ]
 }

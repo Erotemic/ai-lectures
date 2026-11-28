@@ -2,6 +2,13 @@
 
 The metadata-audit ledger is separate from the repository's factual review records. An audit receipt describes **which metadata fields were evaluated**, **how much of the manuscript was read**, **by which reviewer/model**, and **when**. A full-manuscript *metadata* audit is not a verification of historical claims, mathematical proofs, citations, or outside sources.
 
+## Audit progress (27 November 2026, batch 105)
+
+- Selected 64 previously unaudited entries (optimization-duality: 1 full, 9 targeted; physical-world: 12 full, 0 targeted; practical-contractors-estimates: 0 full, 2 targeted; practical-food-science: 0 full, 3 targeted; practical-gardening: 0 full, 3 targeted; practical-household-maintenance: 0 full, 3 targeted; practical-mechanics: 0 full, 4 targeted; practical-navigation-outdoors: 0 full, 2 targeted; practical-networking-controls: 0 full, 3 targeted; practical-sewing-textiles: 0 full, 3 targeted; practical-tools-and-measurement: 0 full, 2 targeted; practical-vehicle-maintenance: 0 full, 5 targeted; probability-measure: 0 full, 12 targeted). Completed 13 full spoken-manuscript reviews (31,025 whitespace-delimited words including headings) and 51 targeted passage reviews. Physical World is fully reviewed. The selected manuscripts contain 243,228 words; this is not a claim of complete reading. Audited description, title, tags and tag paths only.
+- Revised 60 descriptions and retained 4; added 568 topical tags and 106 hierarchical paths, avoiding exact normalized duplicates with inherited flat indexing. No title changes. Clarified optimization certificates, physics model boundaries, practical-skills consolidated coverage, and probability theorem hypotheses. No independent factual, source, proof, safety, code-compliance or professional verification.
+- Appended 64 scoped receipts and validated all 256 scoped fingerprints, prior ledger bytes, manuscript fingerprints and untouched scope hashes. Overall description status: **2,141 full (89.2%), 57 partial (51 new non-deferred, six deferred), 201 never recorded of 2,399**. No manuscripts, chronology, geography, source registry, prior receipt or executable code changed.
+- **Queue:** Complete the 51 new non-deferred partials before advancing to new entries. Journey to the West and the six World History partials remain deferred.
+
 ## Audit progress (27 November 2026, batch 104)
 
 - Upgraded 18 batch 102 targeted reviews to complete spoken-manuscript reviews (57,762 whitespace-delimited words including headings): nx-common-subtree-papers-formalization: 18. Audited description, title, tags and tag paths; prior targeted receipts remain in the append-only ledgers. No new never-recorded entries were selected.

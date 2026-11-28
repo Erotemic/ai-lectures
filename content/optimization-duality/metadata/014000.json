@@ -155,7 +155,7 @@
       }
     ]
   },
-  "description": "Develops monotone-operator resolvents and splitting algorithms, extending the analysis to inexact subproblems and stochastic game or equilibrium settings.",
+  "description": "Develops monotone-operator resolvents and splitting algorithms, including inexact proximal steps and accuracy schedules. Uses rotating bilinear games to explain extragradient and Mirror-Prox corrections, Bregman geometry, and the deterministic and stochastic assumptions behind gap bounds.",
   "tag_paths": [
     [
       "Mathematics",
@@ -170,6 +170,28 @@
       "Mathematics",
       "Optimization",
       "Proximal methods"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Variational inequalities"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Stochastic optimization"
     ]
+  ],
+  "tags": [
+    "Monotone operator",
+    "Resolvent",
+    "Proximal-gradient mapping",
+    "Summable errors",
+    "Extragradient method",
+    "Mirror-Prox",
+    "Bregman divergence",
+    "Variational inequality",
+    "Stochastic oracle",
+    "Ergodic convergence"
   ]
 }

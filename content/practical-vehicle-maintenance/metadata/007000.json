@@ -680,18 +680,31 @@
       "reframed_repeated_opening": true
     }
   ],
-  "description": "Shows how to turn a vehicle symptom into testable diagnostic hypotheses before committing to a parts replacement.",
+  "description": "Shows how vehicle diagnostic codes and measurements become testable hypotheses before replacing parts. Uses misfire and mixture-fault cases to distinguish ignition, fuel, compression, air leaks and fuel-trim evidence, with safety priorities and post-repair verification.",
   "tags": [
     "Vehicle Energy and Forces",
     "Sensor Codes, Measurements, and Diagnosing Faults",
     "Diagnostic Test Plans Before Parts Replacement",
-    "Engine Misfire Diagnosis"
+    "Engine Misfire Diagnosis",
+    "Diagnostic trouble code",
+    "Freeze-frame evidence",
+    "Engine misfire",
+    "Fuel trim",
+    "Air leak",
+    "Compression",
+    "Fault hypothesis",
+    "Repair verification"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Vehicle maintenance",
       "Vehicle Energy And Forces"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Diagnostics"
     ]
   ]
 }

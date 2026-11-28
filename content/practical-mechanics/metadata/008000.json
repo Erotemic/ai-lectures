@@ -712,17 +712,35 @@
       "reframed_repeated_opening": true
     }
   ],
-  "description": "Explains pump operating conditions through inlet pressure, system resistance, flow, and seal behavior instead of treating pump capacity as a single number.",
+  "description": "Explains pump and fan operating points through performance and system curves, inlet conditions, flow, efficiency and energy cost. Distinguishes cavitation from air ingestion and relates rotating-shaft sealing and leakage patterns to diagnosis.",
   "tags": [
     "Mechanical Principles",
     "Pumps, Fans, and Performance Curves",
-    "Mechanical Seals and Leaks at Rotating Shafts"
+    "Mechanical Seals and Leaks at Rotating Shafts",
+    "Pump curve",
+    "System curve",
+    "Hydraulic power",
+    "Pump efficiency",
+    "Cavitation",
+    "Air ingestion",
+    "Mechanical seal",
+    "Impeller wear"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Mechanics",
       "Mechanical Principles"
+    ],
+    [
+      "Practical skills",
+      "Mechanics",
+      "Pumps"
+    ],
+    [
+      "Practical skills",
+      "Mechanics",
+      "Seals"
     ]
   ]
 }

@@ -58,7 +58,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Distinguishes convergence in distribution from convergence of individual outcomes, explaining why weak convergence does not automatically control unbounded expectations.",
+  "description": "Distinguishes weak convergence from convergence of individual outcomes using distribution functions and bounded continuous test functions. Covers the central limit theorem, uniform integrability, characteristic functions and continuity-set conditions for interpreting probabilities and quantiles near limiting atoms.",
   "tag_paths": [
     [
       "Mathematics",
@@ -73,6 +73,20 @@
       "Mathematics",
       "Probability theory",
       "Distributions"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Limit theorems"
     ]
+  ],
+  "tags": [
+    "Bounded continuous test function",
+    "Continuous mapping",
+    "Central limit theorem",
+    "Uniform integrability",
+    "Characteristic function",
+    "Portmanteau theorem",
+    "Continuity set"
   ]
 }

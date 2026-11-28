@@ -651,19 +651,37 @@
       ]
     }
   ],
-  "description": "Organizes household-service warnings as diagnostic evidence and explains how to decide which observations and professional checks come next.",
+  "description": "Organizes building-service warnings as diagnostic evidence, including protective-device failures, uneven heating, noisy pumps and circuit overloads. Distinguishes observable function from protection, delivery from heat loss, and pump noise from useful flow; emphasizes safe escalation and verification.",
   "tags": [
     "Systems Thinking",
     "Construction",
     "Protective Devices and Quiet Failure Modes",
     "Uneven Heating Case Study",
-    "Noisy Pump Case Study"
+    "Noisy Pump Case Study",
+    "Ground-fault protection",
+    "Arc-fault protection",
+    "Heat distribution",
+    "Thermostat control",
+    "Pump operating point",
+    "Cavitation",
+    "Electrical overload",
+    "Fault isolation"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Household maintenance",
       "Systems Thinking"
+    ],
+    [
+      "Practical skills",
+      "Household maintenance",
+      "Building services"
+    ],
+    [
+      "Practical skills",
+      "Household maintenance",
+      "Fault diagnosis"
     ]
   ]
 }

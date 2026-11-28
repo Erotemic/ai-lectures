@@ -131,7 +131,7 @@
       }
     ]
   },
-  "description": "Develops conic constraints and semidefinite matrix inequalities, connecting barrier methods to dual witnesses that certify optimality.",
+  "description": "Develops semidefinite and conic optimization through positive-matrix witnesses, cone duality and complementary slackness. Explains logarithmic barriers, primal-dual central paths and Newton steps, then distinguishes exact certificates from numerical residuals, including infeasibility and boundary semidefiniteness.",
   "tag_paths": [
     [
       "Mathematics",
@@ -146,6 +146,27 @@
       "Mathematics",
       "Optimization",
       "Semidefinite programming"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Interior-point methods"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Certificates"
     ]
+  ],
+  "tags": [
+    "Positive semidefinite cone",
+    "Dual cone",
+    "Slater condition",
+    "Central path",
+    "Logarithmic barrier",
+    "Self-concordance",
+    "KKT conditions",
+    "Exact arithmetic",
+    "Weak infeasibility"
   ]
 }

@@ -622,17 +622,35 @@
       ]
     }
   ],
-  "description": "Distinguishes roadside tasks from work requiring specialist equipment, including high-voltage boundaries in electric drivetrains.",
+  "description": "Distinguishes safe roadside triage and documentation from specialist vehicle service, including high-voltage boundaries in hybrid and electric drivetrains. Explains battery temperature, cooling loops, thermal management and power derating without treating every reduction in performance as a fault.",
   "tags": [
     "Vehicle Energy and Forces",
     "Roadside Fault Triage and Service Documentation",
-    "Hybrid and Electric Vehicle Systems"
+    "Hybrid and Electric Vehicle Systems",
+    "Roadside triage",
+    "Hybrid drivetrain",
+    "Electric vehicle",
+    "High-voltage safety",
+    "Battery thermal management",
+    "Cooling loop",
+    "Power derating",
+    "Preconditioning"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Vehicle maintenance",
       "Vehicle Energy And Forces"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Electric vehicles"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Roadside safety"
     ]
   ]
 }

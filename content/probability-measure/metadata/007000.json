@@ -44,7 +44,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Develops martingales as fair-increment processes adapted to a growing information history, then examines stopping times and the conditions behind optional stopping results.",
+  "description": "Develops martingales, filtrations and stopping times, proving bounded optional stopping from conditional increments. A fair random walk hitting a positive level illustrates why almost-sure finite stopping does not imply finite expected stopping time or preservation of expectation without further hypotheses.",
   "tag_paths": [
     [
       "Mathematics",
@@ -60,6 +60,21 @@
       "Mathematics",
       "Probability theory",
       "Stopping times"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Optional stopping"
     ]
+  ],
+  "tags": [
+    "Filtration",
+    "Adapted process",
+    "Martingale",
+    "Submartingale",
+    "Supermartingale",
+    "Optional stopping",
+    "Hitting time",
+    "Random walk"
   ]
 }

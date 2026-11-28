@@ -649,17 +649,34 @@
       ]
     }
   ],
-  "description": "Follows electrical power and control paths through starting and charging systems to diagnose intermittent faults systematically.",
+  "description": "Follows starting and charging power and control paths through batteries, loaded voltage-drop measurements, intermittent faults and parasitic draw. Compares hot and cold starting conditions, battery health and changing charging behavior, emphasizing verification under the original failure conditions.",
   "tags": [
     "Vehicle Energy and Forces",
     "Batteries, Charging, and Electrical Diagnosis",
-    "Diagnosing Intermittent Electrical Faults"
+    "Diagnosing Intermittent Electrical Faults",
+    "Voltage drop",
+    "Starting circuit",
+    "Charging system",
+    "Parasitic draw",
+    "Battery health",
+    "Intermittent electrical fault",
+    "Load test"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Vehicle maintenance",
       "Vehicle Energy And Forces"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Electrical systems"
+    ],
+    [
+      "Practical skills",
+      "Vehicle maintenance",
+      "Diagnostics"
     ]
   ]
 }

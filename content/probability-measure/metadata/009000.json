@@ -53,7 +53,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Explains Markov chains through transition kernels, stationary distributions, and mixing, showing how a process may forget its starting point while retaining dependence across time.",
+  "description": "Explains Markov chains through transition laws, stationary distributions, coupling and mixing, including obstructions such as disconnected classes. Distinguishes reversibility, stationarity and independent samples, and discusses burn-in, hitting and return times in randomized computation.",
   "tag_paths": [
     [
       "Mathematics",
@@ -69,6 +69,22 @@
       "Mathematics",
       "Probability theory",
       "Stationary distributions"
+    ],
+    [
+      "Mathematics",
+      "Probability theory",
+      "Mixing times"
     ]
+  ],
+  "tags": [
+    "Transition kernel",
+    "Stationary distribution",
+    "Mixing",
+    "Coupling",
+    "Reversibility",
+    "Detailed balance",
+    "Burn-in",
+    "Hitting time",
+    "Return time"
   ]
 }

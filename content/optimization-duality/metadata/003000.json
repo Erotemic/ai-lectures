@@ -42,7 +42,7 @@
       "audit_status": "reference_recorded"
     }
   ],
-  "description": "Develops linear-programming duality through primal and dual resource constraints, weak and strong duality, complementary slackness, and interpretable shadow prices.",
+  "description": "Develops linear-programming duality through a worked resource-allocation problem, weak and strong duality, complementary slackness, shadow-price sensitivity, and Farkas-type infeasibility certificates. Distinguishes finding a candidate from verifying primal-dual bounds.",
   "tag_paths": [
     [
       "Mathematics",
@@ -58,6 +58,20 @@
       "Mathematics",
       "Optimization",
       "Certificates"
+    ],
+    [
+      "Mathematics",
+      "Optimization",
+      "Infeasibility certificates"
     ]
+  ],
+  "tags": [
+    "Primal-dual gap",
+    "Farkas lemma",
+    "Sensitivity analysis",
+    "Basic feasible solution",
+    "Simplex method",
+    "Shadow price",
+    "Complementary slackness"
   ]
 }

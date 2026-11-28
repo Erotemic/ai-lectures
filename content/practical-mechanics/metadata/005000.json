@@ -774,19 +774,37 @@
       ]
     }
   ],
-  "description": "Uses vibration, sound, and motion measurements to infer mechanical condition while distinguishing evidence from a firm diagnosis.",
+  "description": "Uses vibration, sound, heat and motion to investigate mechanical condition through spring energy, damping, motors, drives, balancing and condition monitoring. Distinguishes sources of excitation from structural response and emphasizes speed references and measurement limitations.",
   "tags": [
     "Mechanical Principles",
     "Springs, Stored Energy, and Damping",
     "Failure Diagnosis from Sound, Heat, and Motion",
     "Motors, Drives, and Mechanical Fault Isolation",
-    "Balancing, Vibration, and Resonance"
+    "Balancing, Vibration, and Resonance",
+    "Mechanical damping",
+    "Resonance",
+    "Emissivity",
+    "Rotational frequency",
+    "Balancing",
+    "Condition monitoring",
+    "Harmonics",
+    "Fault isolation"
   ],
   "tag_paths": [
     [
       "Practical skills",
       "Mechanics",
       "Mechanical Principles"
+    ],
+    [
+      "Practical skills",
+      "Mechanics",
+      "Vibration"
+    ],
+    [
+      "Practical skills",
+      "Mechanics",
+      "Condition monitoring"
     ]
   ]
 }
