@@ -1,12 +1,13 @@
-# Mathematics · Find a Path
+# Mathematics · Subject Guide
 
 Choose a subject or begin with a question. The mathematics library has useful
 introductory courses, long specialist studies, and several treatments of the
 same idea for different purposes. This guide connects them without asking a
 listener to take every course in source-directory order.
 
-The starting hub groups the subjects into six families. Four original learning paths
-provide a smaller set of choices:
+The Library guide groups home collections into six subject families. Use
+Study plan for a personal order across them. The following four original
+paths remain in the source navigation as editorial sequences:
 
 | Path | What it develops | Background |
 | --- | --- | --- |
@@ -15,12 +16,10 @@ provide a smaller set of choices:
 | Proofs, Programs, and Mathematical Structure | Proof objects, equality, trusted checking, algorithmic reasoning, and universal properties | Sets, functions, logic, and short proofs |
 | Reliable Answers | Conditioning, backward error, residuals, stopping rules, and convex optimality certificates | Linear algebra and elementary calculus |
 
-Each path is divided into stages. Chapter links lead to the corresponding
-subject course, where the listener can continue into its deeper branches.
-The operator family gives direct access to G2 topic studies, the G3 paper
-course, Davis–Kahan theorem families, matching, statistical applications, and
-the visual presentation lectures. These remain substantial specialist studies;
-the introductory paths do not certify their background as mastered.
+Each authored path has stages and links to subject collections. Old path
+bookmarks in the reader lead to those subject collections. The operator family
+includes the G2 operator theory collection, the G3 paper course, and the visual
+presentation lectures.
 
 This pack owns navigation, not lecture manuscripts. `track.json` intentionally
 has an empty lecture inventory. `navigation.json` selects existing qualified

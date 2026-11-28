@@ -1,4 +1,4 @@
-import { followingLecture, listeningCourse } from "./playback-route.mjs";
+import { followingLecture } from "./playback-route.mjs";
 
 // Progress retains the latest checkpoint per lecture, including completed items.
 export function recentListening(progress) {
@@ -8,10 +8,7 @@ export function recentListening(progress) {
 }
 
 export function historyRoute(position, courses) {
-  // A saved route must not silently become a different sequence after removal.
-  const course = position.course_id
-    ? courses.find((candidate) => candidate.id === position.course_id
-      && candidate.lectures.includes(position.lecture_id))
-    : listeningCourse(courses, position.lecture_id);
+  // Checkpoints keep their lecture identity across changes to collection order.
+  const course = courses.find(candidate => candidate.lectures.includes(position.lecture_id));
   return followingLecture(courses, course?.id, position.lecture_id);
 }

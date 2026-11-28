@@ -89,9 +89,51 @@ def test_ordered_routes_reuse_content_and_round_trip_without_the_repository(tmp_
     app.state.library.store.install(tmp_path / "release")
     with TestClient(app) as client:
         catalog = client.get("/api/library/catalog").json()
-        assert {c["id"] for c in catalog["courses"]} == set(pack["courses"])
+        assert [c["id"] for c in catalog["courses"]] == ["sample:main"]
+        assert catalog["courses"][0]["lectures"] == original["courses"]["sample:main"]["lectures"]
+        assert catalog["collection_bookmarks"] == {
+            "sample:study": ["sample:main"], "sample:survey": ["sample:main"],
+        }
+        assert {row["collection_id"] for row in catalog["lectures"]} == {"sample:main"}
         assert client.get("/collections/sample:survey").status_code == 200
         assert client.get("/courses/sample:main").status_code == 200
+
+
+def test_public_collection_order_and_membership_survive_cross_pack_routes(tmp_path):
+    folder = source(tmp_path)
+    plan = navigation()
+    plan["collections"][0]["chapters"].append(dict(title="Last", lectures=["000003"]))
+    plan["collections"].append(dict(
+        id="across-packs", title="Across packs", lectures=["optional:001000", "000001"],
+    ))
+    (folder / "navigation.json").write_text(json.dumps(plan))
+    (folder / "000004-draft.md").write_text(
+        "# Draft\n<!-- BEGIN SPOKEN LECTURE -->\nAn unindexed draft.\n<!-- END SPOKEN LECTURE -->"
+    )
+    (folder / "metadata").mkdir()
+    (folder / "metadata" / "000001.json").write_text(
+        json.dumps({"consolidation": {"sources": [{"id": "000002"}]}}),
+    )
+    optional = source_pack("optional")
+    export_release(optional, tmp_path / "optional")
+    app = create_app(tmp_path / "reader", repository=tmp_path)
+    app.state.library.store.install(tmp_path / "optional")
+    with TestClient(app) as client:
+        catalog = client.get("/api/library/catalog").json()
+        courses = {course["id"]: course for course in catalog["courses"]}
+        expected = ["sample:000002", "sample:000001", "sample:000003"]
+        assert set(courses) == {"sample:main", "optional:main"}
+        assert courses["sample:main"]["lectures"] == expected
+        assert "collection" not in courses["sample:main"]["chapters"][0]
+        assert courses["optional:main"]["lectures"] == ["optional:001000"]
+        assert catalog["collection_bookmarks"]["sample:across-packs"] == ["optional:main", "sample:main"]
+        assert client.get("/api/library/lectures/sample:000004").json()["collection_id"] is None
+        graph = client.get("/api/library/learning-map").json()
+        assert graph["nodes"]["sample:000001"]["collections"] == ["sample:main"]
+        assert graph["nodes"]["sample:000002"]["collections"] == ["sample:main"]
+        assert "sample:000002" not in graph["component_lectures"]
+        assert graph["nodes"]["optional:001000"]["collections"] == ["optional:main"]
+        assert {(edge["from"], edge["to"]) for edge in graph["relationships"] if edge["type"] == "listening_next"} == set(zip(expected, expected[1:]))
 
 
 @pytest.mark.parametrize(

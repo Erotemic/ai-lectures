@@ -13,15 +13,15 @@ global lecture list, or navigation edit is required.
 
 ## Browse collections
 
-The Library uses **Collections** for groups of lectures or stories and for
-guides that link to those groups. An ordered collection is a **listening route**.
-It determines which lecture comes next in playback. A **content pack** is a
-bundle of source material and any included recordings. One pack can define
-several routes, and a route can draw from several packs. **Content packs** in
-the app lists each pack's inventory and provides install and export controls.
+Each indexed lecture or story appears in one Library collection. That home
+collection determines what plays next. Search and subject guides link to the
+same lecture and collection pages. **Content packs** lists the installable
+bundles and provides inventory, import, and export controls.
 
-The existing `courses` API records, collection IDs, progress context, and
-`/courses/...` bookmarks stay compatible. New links use `/collections/...`.
+The catalog API's `courses` array contains the public collections, and each
+lecture's `collection_id` identifies its home. Older collection bookmarks
+open the corresponding home collection or a list of collections for a former
+cross-pack route. Both `/collections/...` and `/courses/...` links are accepted.
 
 Library starts with broad category cards. Mathematics contains its individual
 collections; Children's Stories groups standalone stories and episodic series.
@@ -57,19 +57,14 @@ continues. It does not require moving manuscripts or changing pack ownership.
 
 ### Subjects, topic tags, and learning paths
 
-**Mathematics** opens a subject guide with suggested cross-subject paths and
-families of related courses. The guide lives in
-[`content/mathematics-guide/`](../content/mathematics-guide/), alongside the
-author-owned packs it references. Paths reuse existing lecture IDs and audio.
-They describe a useful teaching sequence; they do not create prerequisite edges.
-Each path states its assumed background and offers **Adapt this route to what I
-know** to open Study plan. An empty subject hub asks you to choose a route rather
-than presenting an empty plan as mastered material.
+**Mathematics** opens a subject guide with families of related collections.
+The guide lives in [`content/mathematics-guide/`](../content/mathematics-guide/).
+Each collection offers **Plan a learning order** to open Study plan, which
+uses explicit prerequisite evidence and the listener's background.
 
 Subject families can expand independently, and **Jump to a subject** opens the
 chosen family directly. Expansion choices are remembered for the selected
-listener on the device. Number theory also offers a short survey and focused
-arithmetic branches; its complete original sequence remains an archive.
+listener on the device.
 
 Topic tags describe subject matter independently of order. Click a tag on a
 lecture or collection to find related material across subjects. **Tag** in
@@ -329,14 +324,15 @@ prerequisites, proof dependencies, and historical influence.
 
 ### Main routes and deep dives
 
-The sequence in `track.json` already serves as a listening route. Add an
-optional `navigation.json` when listeners need a shorter selection, a different
-order, or a route through several packs. To keep a series together in category
-browsing, nest alternate routes under its main entry. Routes
-reuse the same lecture IDs and recordings. The original `namespace:main`
-collection keeps its complete original order and existing bookmarks. When
-navigation is present, it appears as an archive linked from the chosen default
-route.
+Use `track.json` to set the public listening order. The reader uses the
+`namespace:main` collection ID and can take its order and chapters from the
+default sequence in `navigation.json` when that sequence covers every
+indexed item in the pack exactly once. For a new ordering, update the
+manifest directly or supply a complete local default sequence.
+
+Existing `navigation.json` files can describe surveys, focused reading orders,
+and cross-pack paths for editorial use and portable release records. The reader
+links old route bookmarks to the relevant home collections.
 
 ```json
 {
@@ -373,18 +369,16 @@ session has its own `title` and `lectures` list; the reader displays its estimat
 listening time and keeps the containing route's playback order. Session grouping
 does not split manuscripts, change recording identities, or impose duration
 requirements. Complete existing recordings are the smallest units of grouping.
-Local references use the pack namespace; qualified references can reuse another
-pack's lectures or link its collections. An unavailable optional pack is shown
-as not installed. Exported runtime packs include the expanded routes, so this
-organization also works on a standalone reader.
+Local references use the pack namespace; qualified references can point across
+packs. Exported packs carry the expanded navigation records. A standalone
+reader applies the same home-collection rule.
 
 Collection roles are `main`, `deep_dive`, or `hub`. A `hub` may have no lectures
 and simply introduce child routes. `parent` must identify a collection in the
 same pack; parents cannot cycle. Related links may cross packs. Collections
 inherit categories, audiences, and background, with optional `categories`,
-`audiences`, and `assumed_background` overrides. The reader shows top-level
-routes in category browsing, children on their parent's page, and all matching
-routes in search. Playback keeps the selected route's order and return link.
+`audiences`, and `assumed_background` overrides. A hub with `guide_for` and
+`browse_sections` can serve as a subject directory linking to home collections.
 
 `preparation_collections` supplies optional links to background courses. These
 are learner suggestions, not formal proof dependencies or access gates.
@@ -399,10 +393,8 @@ Exported packs store the resulting ordered members for independent playback.
 
 Navigation updates reload with source discovery. Invalid navigation retains the
 previous usable routes, or the original collection on first discovery, and
-reports a diagnostic without disabling manuscripts. Newly authored lectures
-remain in the original full collection until explicitly placed in a curated
-route, or are included automatically by its section selector. Do not rename IDs,
-copy transcripts, or regenerate audio to change order.
+reports a diagnostic without disabling manuscripts. Newly indexed lectures
+join their home collection. Ordering edits reuse the lecture IDs and audio.
 
 The current editorial choices and remaining overview work are recorded in
 [the reorganization notes](planning/listening-routes-reorganization.md).
@@ -911,21 +903,17 @@ Keep learning-map provenance separate from narration and slide authorship.
 
 ## Listeners and feedback
 
-The persistent player shows the playing track and upcoming lecture. **Next**
-and **Automatically play the next lecture** follow that track's declared order,
-including a selected deep dive rather than a parent survey. Browsing another
-collection or filtering a list does not change the playing order. **More →
-Playing track** selects another containing route and leaves queue playback.
-The automatic-continuation choice is remembered per device. Direct lecture
-links use saved valid context or a containing curated route before the archive.
-Track endings and unavailable next entries stop without wrapping or skipping.
+The persistent player shows the lecture's collection and what comes next.
+**Next** and **Automatically play the next lecture** follow the collection order
+or the active personal queue. The automatic-continuation choice is remembered
+per device. Playback stops at the end of the collection or queue.
 Automatic transitions use prepared audio; missing speech requires a deliberate
 play/generation action. A completed or repeated queue occurrence starts again
 from the beginning rather than resuming its final block.
 
 Phones use a compact Menu and player with touch-sized controls, safe-area
 padding and height-aware page spacing. The player's **More** controls retain
-native audio/volume controls, speed and route selection. **Audio blocks &
+native audio/volume controls and speed. **Audio blocks &
 generation** on a lecture retains voice preparation, passage selection,
 continuation/lookahead, cancellation and speech speed. Complete prepared
 recordings play through their passages by default; an explicit single-block

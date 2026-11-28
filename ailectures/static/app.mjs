@@ -17,7 +17,7 @@ import { transcriptBlocks, recordingTranscriptParts, words } from "./transcript.
 import { visualFigure } from "./visuals.mjs";
 import { CatalogBrowser, revealAnchor } from "./browse.mjs";
 import { collectionReturnPath, lecturePackId } from "./browse-model.mjs";
-import { listeningCourse, followingLecture, precedingLecture } from "./playback-route.mjs";
+import { followingLecture, precedingLecture } from "./playback-route.mjs";
 import { migrateLearningState } from "./learning-state.mjs";
 import { dateAxes, chronologyLine } from "./chronology.mjs";
 import { recentListening } from "./listening-history.mjs";
@@ -43,7 +43,6 @@ const routeModules = new Map([
 let catalog = { lectures: [], courses: [], packs: [] },
   profile = getStored("listener", ""),
   progress = {},
-  currentCourse = null,
   pendingConflict = null;
 let reactions = new ReactionState(profile);
 let playingQueueEntry = null;
@@ -104,10 +103,10 @@ const badge = (row) => el("span", { class: "badge", text: badgeText(row) });
 const courseLink = (course) => "/collections/" + encodeURIComponent(course.id);
 const lectureLink = (id, course = null) => {
   if (byId(id)?.kind === "presentation") return "/presentations?deck=" + encodeURIComponent(byId(id).deck);
-  const params = new URLSearchParams(course ? { course } : {});
+  const params = new URLSearchParams();
   const current = new URLSearchParams(location.search);
   const returnTo = collectionReturnPath(current.get("return"), course, location.origin);
-  if (returnTo && location.pathname.startsWith("/lectures/") && current.get("course") === course)
+  if (course && returnTo && location.pathname.startsWith("/lectures/") && course === byId(id)?.collection_id)
     params.set("return", returnTo);
   return lectureURL(id) + (params.size ? "?" + params : "");
 };
@@ -216,8 +215,8 @@ const player = new Player({
       return listeningQueue.advance(id, automatic).then(updatePlaybackRoute);
     }
     if (!player.row) return;
-    const { course, next } = followingLecture(catalog.courses, player.course, player.row.id);
-    if (!course) return message("Choose a listening route in the player’s More controls.");
+    const { course, next } = followingLecture(catalog.courses, byId(player.row.id)?.collection_id, player.row.id);
+    if (!course) return;
     if (next && byId(next)) {
       if (byId(next).kind === "presentation") {
         if (automatic) return message("The next step is a presentation. Choose Next to open it.");
@@ -237,11 +236,11 @@ const listeningQueue = new ListeningQueue({
   onChange: () => updatePlaybackRoute(),
   play: (entry, automatic = false) => {
     if (byId(entry.lecture_id)?.kind === "presentation") {
-      location.assign(lectureLink(entry.lecture_id, entry.course_id));
+      location.assign(lectureLink(entry.lecture_id));
       return;
     }
     playingQueueEntry = entry;
-    return navigate(lectureLink(entry.lecture_id, entry.course_id), automatic ? "prepared" : true);
+    return navigate(lectureLink(entry.lecture_id, byId(entry.lecture_id)?.collection_id), automatic ? "prepared" : true);
   },
 });
 async function enqueueEntries(entries, { play = false } = {}) {
@@ -262,7 +261,7 @@ $("previous-lecture").onclick = async () => {
       return;
     }
     if (!player.row) return;
-    const { course, previous } = precedingLecture(catalog.courses, player.course, player.row.id);
+    const { course, previous } = precedingLecture(catalog.courses, byId(player.row.id)?.collection_id, player.row.id);
     if (!previous || !byId(previous)) return;
     if (byId(previous).kind === "presentation") location.assign(lectureLink(previous, course.id));
     else await navigate(lectureLink(previous, course.id), true);
@@ -271,33 +270,16 @@ $("previous-lecture").onclick = async () => {
 $("next-lecture").onclick = () => Promise.resolve(player.next()).catch((error) => message(error.message));
 $("skip-back").onclick = () => player.seekBy(-15);
 $("skip-forward").onclick = () => player.seekBy(15);
-$("playing-course").onchange = () => {
-  player.save();
-  player.course = $("playing-course").value || null;
-  if (lectureAudio?.row.id === player.row?.id) lectureAudio.course = player.course;
-  playingQueueEntry = null;
-  player.save();
-  updatePlaybackRoute();
-};
 let playbackRouteToken = 0;
 async function updatePlaybackRoute() {
   const token = ++playbackRouteToken;
   const row = player.row;
   if (!row) return;
-  const { course, index, next } = followingLecture(catalog.courses, player.course, row.id);
-  const selector = $("playing-course");
-  const routes = catalog.courses.filter((candidate) => candidate.lectures.includes(row.id));
-  const signature = JSON.stringify([course?.id, routes.map((candidate) => [candidate.id, candidate.title])]);
-  if (selector.dataset.routes !== signature) {
-    selector.replaceChildren(el("option", { value: "", text: "Choose a route" }),
-      ...routes.map((candidate) => el("option", { value: candidate.id, text: candidate.title })));
-    selector.value = course?.id || "";
-    selector.dataset.routes = signature;
-  }
   const current = byId(row.id);
+  const { course, index, next } = followingLecture(catalog.courses, current?.collection_id, row.id);
   const olderText = current && current.spoken_sha256 !== row.spoken_sha256;
-  const returnHref = olderText ? recordingLink(row.id, player.course, row.origin.release)
-    : lectureLink(row.id, player.course);
+  const returnHref = olderText ? recordingLink(row.id, course?.id, row.origin.release)
+    : lectureLink(row.id, course?.id);
   $("playing-title").href = returnHref;
   $("playing-title").textContent = olderText ? "Earlier transcript · " + row.title : row.title;
   $("playing-title").title = "Open lecture: " + row.title;
@@ -312,7 +294,7 @@ async function updatePlaybackRoute() {
   track.hidden = !course;
   track.textContent = course ? `${course.title} · ${index + 1} / ${course.lectures.length}` : "";
   track.href = course ? courseLink(course) : "/";
-  let previousId = precedingLecture(catalog.courses, player.course, row.id).previous;
+  let previousId = precedingLecture(catalog.courses, course?.id, row.id).previous;
   let nextId = next;
   let nextCourse = course?.id;
   let queued = false;
@@ -321,7 +303,7 @@ async function updatePlaybackRoute() {
     if (token !== playbackRouteToken) return;
     const queueIndex = entries.findIndex((entry) => entry.id === playingQueueEntry?.id);
     nextId = queueIndex >= 0 ? entries[queueIndex + 1]?.lecture_id : null;
-    nextCourse = entries[queueIndex + 1]?.course_id;
+    nextCourse = byId(nextId)?.collection_id;
     previousId = listeningQueue.previousEntry(entries, playingQueueEntry.id)?.lecture_id;
     queued = true;
     track.hidden = false;
@@ -339,7 +321,7 @@ async function updatePlaybackRoute() {
   upNext.replaceChildren(nextRow
     ? link(`Next${queued ? " in queue" : ""}: ${nextRow.title}`, lectureLink(nextRow.id, nextCourse))
     : document.createTextNode(nextId ? "Next lecture is not installed on this server"
-      : queued ? "End of listening queue" : course ? "Last lecture in this route" : "Choose a listening route in More"));
+      : queued ? "End of listening queue" : course ? "Last lecture in this collection" : "Standalone lecture"));
   $("next-lecture").setAttribute("aria-label", nextRow ? "Play next: " + nextRow.title : "No next installed lecture");
   upNext.title = upNext.textContent;
 }
@@ -464,6 +446,13 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     loadPageModule(() => import("./lecture-audio.mjs"), token),
   ]);
   if (!view || token !== renderToken) return;
+  const pageURL = new URL(location.href);
+  if (id !== requested.id || pageURL.searchParams.has("course")) {
+    pageURL.pathname = lectureURL(requested.id);
+    pageURL.searchParams.delete("course");
+    history.replaceState(history.state, "", pageURL);
+  }
+  id = requested.id;
   const row = !release && player.row?.id === id
     && player.row.revision === requested.revision && !player.audio.paused
     ? player.row : requested;
@@ -471,8 +460,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     location.href = "/presentations?deck=" + encodeURIComponent(row.deck);
     return;
   }
-  currentCourse = listeningCourse(catalog.courses, id,
-    new URLSearchParams(location.search).get("course"), progress[id]?.course_id, currentCourse)?.id || null;
+  const currentCourse = requested.collection_id;
   const position = player.row?.id === id && player.row.spoken_sha256 === row.spoken_sha256
     ? player.position() : null;
   if (lectureAudio && lectureAudio !== player.lectureController) lectureAudio.dispose();
@@ -506,7 +494,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
   const returnTo = collectionReturnPath(new URLSearchParams(location.search).get("return"), course?.id, location.origin)
     || (course ? courseLink(course) : "/");
   const details = el("div", {},
-    course ? el("p", { class: "muted" }, "Listening route · ",
+    course ? el("p", { class: "muted" }, "Collection · ",
       link(course.series_title || course.title, courseLink(course))) : null,
     el("p", { class: "muted" }, "Content pack · ",
       link(pack?.title || packId, "/lectures?" + new URLSearchParams({ pack: packId }))),
@@ -534,28 +522,6 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     }
     details.append(dates);
   }
-  const otherRoutes = catalog.courses.filter(
-    (candidate) =>
-      candidate.role &&
-      candidate.role !== "archive" &&
-      candidate.id !== currentCourse &&
-      candidate.lectures.includes(id),
-  );
-  if (otherRoutes.length)
-    details.append(
-      el(
-        "details",
-        { class: "section" },
-        el("summary", { text: "Other listening routes" }),
-        el(
-          "div",
-          { class: "actions" },
-          ...otherRoutes.map((candidate) =>
-            link(candidate.title, courseLink(candidate)),
-          ),
-        ),
-      ),
-    );
   top.append(el("div", { id: "transcript-update", class: "notice", role: "status", hidden: !release },
     release ? "You are viewing a saved revision. " : "A revised transcript is available. ",
     link("Open current transcript", lectureLink(id, currentCourse)),
@@ -982,7 +948,7 @@ function listeningPage() {
     );
   const values = recentListening(progress);
   const params = new URLSearchParams(location.search);
-  const search = el("input", { type: "search", "aria-label": "Search listening history", placeholder: "Find a lecture or route", value: params.get("q") || "", class: "library-search" });
+  const search = el("input", { type: "search", "aria-label": "Search listening history", placeholder: "Find a lecture or collection", value: params.get("q") || "", class: "library-search" });
   const status = el("select", { "aria-label": "Listening status" },
     el("option", { value: "", text: "All listening" }),
     el("option", { value: "in-progress", text: "In progress" }),
@@ -998,7 +964,7 @@ function listeningPage() {
     const q = search.value.trim().toLocaleLowerCase();
     const shown = values.filter((p) => {
       const row = byId(p.lecture_id);
-      const course = catalog.courses.find((candidate) => candidate.id === p.course_id);
+      const course = catalog.courses.find((candidate) => candidate.id === row?.collection_id);
       return (!status.value || Boolean(p.completed) === (status.value === "completed"))
         && (!q || `${p.lecture_id} ${row?.title || ""} ${course?.title || ""} ${course?.series_title || ""}`.toLocaleLowerCase().includes(q));
     });
@@ -1100,7 +1066,7 @@ function packsPage(deploymentControls, showStorage) {
   main.replaceChildren(
     title("Content packs"),
     el("p", { class: "intro" }, "Manage bundles of transcripts, metadata, and any included recordings. ",
-      link("Browse collections in the Library", "/#library-categories"), " to choose a listening route."),
+      link("Browse collections in the Library", "/#library-categories"), " to find something to listen to."),
   );
   main.append(
     el(

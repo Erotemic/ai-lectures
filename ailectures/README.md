@@ -19,10 +19,9 @@ Changes to server code require restarting the process.
 Library is the starting point for browsing collections by category. Lectures
 lists individual items, and History keeps recent listening and the queue.
 Collections provide title/ID search, section and session jumps, and expandable
-contents. Search changes the view; playback still follows the full collection's
-original order. Breadcrumbs show the collection hierarchy, while return links
-preserve the route and search used to open a lecture. References, related routes,
-and complete original sequences remain under Resources & connections.
+contents. Each indexed lecture has one home collection and playback order.
+Return links preserve the search used to open a lecture. Resources & connections
+provides references and links to related collections.
 **Generate all audio** appears under **Resources & connections** when generation
 is available. **Cache whole lecture** is under **Audio blocks & generation**.
 Older recordings remain playable. Select a current profile to generate new
@@ -99,9 +98,8 @@ Their `g1:` IDs and slide links remain stable; authored scene narration is adapt
 to the shared transcript format without speaking editorial Why/Recall notes.
 Content discovery and playback need no deck or Manim imports. The old production
 parser delegates to the shared parser in `ailectures/manuscripts.py`.
-**About this lecture** links to the content pack's inventory and the listening
-route used on the page, when available. Expanded inventory rows link to the
-pack inventory too.
+**About this lecture** links to the home collection and the content pack's
+inventory. Expanded inventory rows link to the pack inventory too.
 “Not generated” means a usable transcript exists and audio can be queued.
 
 Named references to lectures, tracks, collections, and content packs should link
@@ -142,14 +140,14 @@ dates remain distinct from publication, composition, and nonfictional historical
 environments. Stats links to both dated and undated groups for each date meaning.
 
 Press `/` to search the current collection, or Ctrl/Cmd+K to search the library.
-Browsing options include category, audience, audio availability, every nested
-collection, and sorting by title or duration. Exact lecture IDs work in both
+Browsing options include category, audience, audio availability, and sorting
+by title or duration. Exact lecture IDs work in both
 searches. Browser asset changes require a server restart, just like server code.
 
 Stats (`/stats`) summarizes the live catalog: unique lectures, collections,
 packs, transcript words, estimated listening time, complete and partial audio,
 and current companion files. Subject, audience, collection, and pack tables
-show coverage; collection search links directly to the listening routes.
+show coverage; collection search links directly to the collection pages.
 The primary coverage explorer starts with broad geographic branches and supports
 topics, authors, and each date meaning. Parent totals include descendants and
 count each lecture once. Expand branches to compare narrower tags and see the
@@ -171,8 +169,7 @@ Americas and Central America beneath North America. Oceans, polar areas, and
 regions spanning continents appear separately. Historical names retain their
 identity; context-specific paths resolve ambiguous place names only in the
 lectures that supply that context.
-Library totals count each lecture once across overlapping routes. Listening
-estimates use 145 words per minute. The former Presentations navigation tab
+Listening estimates use 145 words per minute. The former Presentations navigation tab
 has been removed; existing presentation bookmarks still work.
 
 Lecture items now show compact descriptions and work creator credits. Search
@@ -232,14 +229,13 @@ Pending audio blocks use an orange fill and solid border, with a deeper orange
 for the block currently rendering. Numbers and state labels remain available.
 
 On phones, Menu opens all navigation and listener controls. The compact fixed
-player keeps the lecture, playing track, timeline, 15-second skips, Next and
+player keeps the lecture, collection, timeline, 15-second skips, Next and
 upcoming lecture visible. More retains native audio controls, playback speed,
-track selection and automatic continuation. Page spacing follows the player's
+automatic continuation. Page spacing follows the player's
 actual height, including expanded controls and device safe areas.
 
-Automatic next-lecture playback follows the selected track's complete order,
-independently of browsing or search filters. More → Playing track can change that
-route; starting a listening queue follows the queue instead. The continuation
+Automatic next-lecture playback follows the home collection or the active
+personal queue. The continuation
 preference is remembered on the device. Complete prepared recordings continue
 through their blocks by default, respecting an explicitly saved single-block
 preference. Audio blocks & generation retains all preparation, block-selection,

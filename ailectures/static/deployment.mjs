@@ -7,7 +7,7 @@ export function deploymentControls(catalog) {
   const inputs={};
   const options={packs:catalog.packs.filter(p=>!p.id.startsWith("audio-")).map(p=>[p.id,p.title]),
     categories:[...new Set(catalog.lectures.flatMap(r=>r.categories||[]))].sort().map(v=>[v,v]),
-    collections:catalog.courses.map(c=>[c.id,c.title])};
+    collections:catalog.courses.filter(c=>c.lectures.length).map(c=>[c.id,c.title])};
   const filters=el("div",{class:"grid"});
   for(const [field,rows] of Object.entries(options)) {
     const select=el("select",{multiple:true,size:6,"aria-label":"Export "+field},...rows.map(([value,text])=>el("option",{value,text})));

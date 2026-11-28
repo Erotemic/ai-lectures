@@ -28,6 +28,9 @@ export async function renderLearningPlan(main, context = {}) {
     include_proof: false, include_soft: false, assume_uncertain: false, ...getStored(preferenceKey, {}) };
   if (params.has("goal")) { settings.goal = data.component_lectures[params.get("goal")] || params.get("goal"); settings.mode = "goal"; }
   if (params.has("collection")) { settings.collection = params.get("collection"); if (!params.has("goal")) settings.mode = "collection"; }
+  const previous = data.collection_bookmarks?.[settings.collection];
+  if (previous?.length === 1) settings.collection = previous[0];
+  else if (previous?.length > 1) settings.collection = data.nodes[settings.goal]?.collections?.[0] || "";
   if (params.has("mode") && ["goal", "collection", "ready"].includes(params.get("mode"))) settings.mode = params.get("mode");
   if (params.has("start")) settings.start = params.get("start");
   for (const key of ["include_proof", "include_soft", "assume_uncertain"]) if (params.has(key)) settings[key] = params.get(key) === "1";
@@ -72,7 +75,7 @@ export async function renderLearningPlan(main, context = {}) {
   const savedStatus = el("p", { class: "muted", role: "status" });
   const assessCollection = action("Apply to this collection", async () => {
     const selected = data.collections.find(row => row.id === bulkCourse.value);
-    if (!hasLectures(selected)) { savedStatus.textContent = "Choose a background lecture route first."; return; }
+    if (!hasLectures(selected)) { savedStatus.textContent = "Choose a background collection first."; return; }
     assessCollection.disabled = true;
     savedStatus.textContent = `Saving ${selected.lectures.length} familiarity choices…`;
     try { await updateKnowledge(selected.lectures, bulkStatus.value); }
@@ -115,7 +118,7 @@ export async function renderLearningPlan(main, context = {}) {
     if (current && !courseRows().some(row => row.id === current)) {
       const selected = data.collections.find(row => row.id === current);
       const retained = option(current, selected && !hasLectures(selected)
-        ? selected.title + " · choose a route" : current + " · not in this subject");
+        ? selected.title + " · choose a collection" : current + " · not in this subject");
       retained.disabled = Boolean(selected && !hasLectures(selected));
       collection.append(retained);
     }
@@ -210,11 +213,11 @@ export async function renderLearningPlan(main, context = {}) {
     if (settings.collection && !hasLectures(selectedCollection)) {
       result.replaceChildren();
       if (selectedCollection) {
-        status.textContent = "Choose a lecture route within this guide before building a study plan.";
-        result.append(el("p", { class: "notice", text: "This guide links to several routes. Choose one of those routes or another collection to plan its lectures." }),
-          link("Choose a route in " + selectedCollection.title,
+        status.textContent = "Choose a collection before building a study plan.";
+        result.append(el("p", { class: "notice", text: "This guide links to collections you can use in a study plan." }),
+          link("Browse " + selectedCollection.title,
             selectedCollection.url || "/collections/" + encodeURIComponent(selectedCollection.id)));
-      } else status.textContent = "This collection is unavailable. Choose an installed lecture route.";
+      } else status.textContent = "This collection is unavailable. Choose an installed collection.";
       return;
     }
     if (settings.mode === "goal" && !settings.goal) { result.replaceChildren(); status.textContent = "Choose a lecture to reach."; return; }

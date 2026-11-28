@@ -7,6 +7,7 @@ import threading
 
 from .catalog import RepositoryCatalog
 from .core import digest
+from .listening_catalog import listening_catalog, listening_organization
 from .packs import PackStore
 from .source_snapshots import save_snapshot, historical_lecture
 
@@ -205,6 +206,19 @@ class Library:
             for row in result["lectures"].values()
             for alias in row.get("aliases", [])
         }
+        courses, homes, bookmarks = listening_catalog(result)
+        organization = listening_organization(result)
+        for course in courses.values():
+            course["categories"] = list(dict.fromkeys([
+                *course.get("categories", []),
+                *(category for item in course["lectures"] for category in organization[item]["categories"]),
+            ]))
+        result.update(
+            listening_courses=courses,
+            lecture_homes=homes,
+            collection_bookmarks=bookmarks,
+            listening_organization=organization,
+        )
         result["errors"] = self.store.errors + (
             self.repository.errors if self.repository else []
         )

@@ -19,24 +19,22 @@ test("recent listening includes completed and unavailable lectures without chang
 
 const courses = [
   { id: "sample:main", role: "main", lectures: ["sample:first", "sample:second", "sample:third"] },
-  { id: "sample:alternate", lectures: ["sample:first", "sample:third", "uninstalled:next", "sample:second"] },
 ];
 
-test("next lecture follows the saved track rather than catalog order or completion status", () => {
+test("saved lecture checkpoints resume in the home collection", () => {
   for (const completed of [false, true]) {
     const route = historyRoute({ lecture_id: "sample:first", course_id: "sample:alternate", completed }, courses);
-    assert.equal(route.course.id, "sample:alternate");
+    assert.equal(route.course.id, "sample:main");
     assert.equal(route.index, 0);
-    assert.equal(route.next, "sample:third");
+    assert.equal(route.next, "sample:second");
   }
   assert.equal(historyRoute({ lecture_id: "sample:first" }, courses).course.id, "sample:main");
-  assert.equal(historyRoute({ lecture_id: "sample:third", course_id: "sample:alternate" }, courses).next, "uninstalled:next");
-  assert.equal(historyRoute({ lecture_id: "sample:second", course_id: "sample:alternate" }, courses).next, null);
+  assert.equal(historyRoute({ lecture_id: "sample:third", course_id: "sample:alternate" }, courses).next, null);
 });
 
-test("missing routes and removed membership never invent a different playback order", () => {
+test("standalone and removed lectures have no next item", () => {
   for (const position of [
-    { lecture_id: "sample:first", course_id: "removed:track" },
+    { lecture_id: "sample:standalone", course_id: "removed:track" },
     { lecture_id: "removed:lecture", course_id: "sample:main" },
     { lecture_id: "removed:lecture" },
   ]) assert.deepEqual(historyRoute(position, courses), { course: null, index: -1, next: null });

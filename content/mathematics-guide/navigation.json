@@ -4,38 +4,13 @@
   "collections": [
     {
       "id": "start",
-      "title": "Mathematics · Find a Path",
+      "title": "Mathematics · Subject Guide",
       "role": "hub",
-      "summary": "Choose a learning path or a subject. Foundation lectures and specialist studies sit alongside one another; you can start from what you know and return for background when you need it.",
+      "summary": "Browse mathematics collections by subject, from proof and linear algebra through specialist studies. Use Study plan to choose a starting point from what you already know.",
       "guide_for": [
         "Mathematics"
       ],
       "browse_sections": [
-        {
-          "title": "Suggested learning paths",
-          "summary": "Begin with a goal. Each path has stages and links to a fuller subject course; skip material you already understand.",
-          "collections": [
-            "functions-first",
-            "foundations",
-            "information-coding-and-inference",
-            "calculus-and-change",
-            "proofs-programs-structure",
-            "reliable-computation",
-            "graph-algorithms-and-complexity",
-            "uncertainty-and-statistical-geometry",
-            "random-walks-to-diffusion",
-            "fourier-connections",
-            "from-model-to-verified-prediction",
-            "from-derivatives-to-optimization",
-            "least-squares-to-conditional-prediction",
-            "from-measurement-to-uncertainty",
-            "infinity-and-logic",
-            "symmetry-to-representations",
-            "graph-matching-to-transport",
-            "probability-to-decisions",
-            "graph-subtrees-and-formalization"
-          ]
-        },
         {
           "title": "Proof and linear foundations",
           "summary": "Read arguments, work with sets and functions, and move between equations, vectors, linear maps, and spectral directions.",

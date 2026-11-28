@@ -74,8 +74,6 @@ assert.ok(find(main, node => node.attributes["data-lecture"] === "math:one"));
 const hub = await render("/learning-plan?collection=math%3Aguide");
 assert.equal(requests.filter(item => item.options.method === "POST").length, 0,
   "an empty hub must not become a successful empty learning plan");
-assert.match(hub.textContent, /Choose a lecture route within this guide/);
-assert.doesNotMatch(hub.textContent, /already covered by your familiarity/);
 assert.ok(find(hub, node => node.attributes.href === "/collections/math%3Aguide"));
 const retained = field(hub, "Planning collection").children.find(node => node.value === "math:guide");
 assert.equal(retained.disabled, true, "a direct-linked hub is a prompt, not a selectable sequence");

@@ -12,6 +12,7 @@ from urllib.parse import quote
 from .core import qualified, text_digest
 from .organization import collection_metadata, item_organization
 from .descriptions import description_fields
+from .discovery import discovery_fields
 
 
 RELATION_TYPES = {
@@ -45,7 +46,7 @@ def _lecture_url(key):
     return "/lectures/" + "/".join(quote(part, safe="") for part in key.split(":"))
 
 
-def build_learning_map(snapshot):
+def build_learning_map(snapshot, *, listening=False):
     """Return a JSON-safe, deterministic graph from live or installed-pack data.
 
     No repository paths or optional dkvis/NetworkX modules are consulted. Older
@@ -53,8 +54,11 @@ def build_learning_map(snapshot):
     with packs; evidence retains its original endpoints and explanations.
     """
     lectures = _rows(snapshot.get("lectures", {}))
-    courses = _rows(snapshot.get("courses", {}))
-    aliases = dict(snapshot.get("aliases", {}))
+    courses = _rows(snapshot.get("listening_courses" if listening else "courses", {}))
+    aliases = {
+        old: current for old, current in snapshot.get("aliases", {}).items()
+        if not listening or old not in lectures
+    }
     diagnostics = []
 
     def alias(old, current):
@@ -62,6 +66,8 @@ def build_learning_map(snapshot):
             return
         if ":" not in old:
             old = current.split(":", 1)[0] + ":" + old
+        if listening and old in lectures:
+            return
         if old in aliases and aliases[old] != current:
             diagnostics.append(f"Conflicting component identity: {old}")
         else:
@@ -101,6 +107,10 @@ def build_learning_map(snapshot):
     nodes = {}
     organized_courses = [dict(course, **collection_metadata(course, key.split(":", 1)[0])) for key, course in courses.items()]
     for key, row in lectures.items():
+        organization = (
+            dict(discovery_fields(row), **snapshot["listening_organization"][key])
+            if listening else item_organization(row, organized_courses)
+        )
         node = {
             "id": key, "kind": "lecture", "title": row.get("title", key),
             "available": True, "namespace": row.get("namespace", key.split(":", 1)[0]),
@@ -109,7 +119,7 @@ def build_learning_map(snapshot):
             "revision": row.get("revision"),
             "knowledge_revision": text_digest(row.get("source") or row.get("transcript", "")),
             "estimated_minutes": round(len(row.get("transcript", "").split()) / 145, 1),
-            **item_organization(row, organized_courses),
+            **organization,
             **description_fields(row),
         }
         metadata = row.get("metadata", {})
@@ -198,6 +208,8 @@ def build_learning_map(snapshot):
         if not isinstance(edge, dict):
             diagnostics.append("Ignored a malformed relationship.")
             continue
+        if listening and edge.get("type") == "listening_next":
+            continue
         evidence = edge.get("component_relations")
         if isinstance(evidence, list) and evidence:
             for claim in evidence:
@@ -268,6 +280,7 @@ def build_learning_map(snapshot):
         "nodes": nodes, "collections": collections, "relationships": list(relations.values()),
         "relation_types": type_records,
         "component_lectures": {key: resolve(key) for key in aliases if key != resolve(key)},
+        **({"collection_bookmarks": snapshot["collection_bookmarks"]} if listening else {}),
         "counts": {"lectures": len(lectures), "collections": len(collections),
                    "relationships": len(relations), "internal_relationships": sum(row["internal"] for row in relations.values()),
                    "unavailable_nodes": sum(not row["available"] for row in nodes.values())},

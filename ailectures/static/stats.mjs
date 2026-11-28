@@ -34,7 +34,7 @@ export function renderStats(main, catalog, { link, refresh }) {
   main.replaceChildren(
     el("div", { class: "stats-heading" }, el("div", {}, el("p", { class: "eyebrow", text: "Across the library" }),
       el("h1", { text: "Content stats" })), reload),
-    el("p", { class: "intro", text: "An overview of all currently available content. Each lecture counts once in the library totals, even when it appears in several listening routes." }),
+    el("p", { class: "intro", text: "An overview of all currently available content." }),
     el("p", {}, link("Explore topic graph", "/topic-graph"), " · ", link("Review metadata coverage", "/metadata-audit"), " · ", link("Explore prose word cloud", "/word-cloud")),
     el("dl", { class: "stats-metrics" }, ...metrics.map(([label, value, href]) => el("div", {},
       el("dt", { text: label }), el("dd", {}, href ? link(value, href) : value)))),
@@ -102,8 +102,8 @@ export function renderStats(main, catalog, { link, refresh }) {
     const query = search.value.trim().toLocaleLowerCase();
     const rows = data.collectionRows.filter(row => `${row.title} ${row.id}`.toLocaleLowerCase().includes(query));
     count.textContent = `${number(rows.length)} of ${number(data.collections)} collections`;
-    results.replaceChildren(rows.length ? totalsTable(rows, "Content by collection", row => el("span", {},
-      link(row.title, "/collections/" + encodeURIComponent(row.id)), row.role === "archive" ? " · archive" : "")) : el("p", { text: "No matching collections." }));
+    results.replaceChildren(rows.length ? totalsTable(rows, "Content by collection", row =>
+      link(row.title, "/collections/" + encodeURIComponent(row.id))) : el("p", { text: "No matching collections." }));
   }
   search.oninput = () => {
     const params = new URLSearchParams(location.search);
@@ -112,8 +112,7 @@ export function renderStats(main, catalog, { link, refresh }) {
     filter();
   };
   filter();
-  main.append(statsSection("collections", "By collection", search, count, results,
-    el("p", { class: "muted", text: "Collections count unique available members, including nested listening routes. The same lecture can belong to multiple collections; archived collections are marked." })),
+  main.append(statsSection("collections", "By collection", search, count, results),
     statsSection("packs", "By content pack", totalsTable(data.packRows, "Content by pack", row => row.id === "unassigned" ? row.title : link(row.title, "/lectures?" + new URLSearchParams({ pack: row.id }))),
       el("p", {}, link("Manage content packs and storage", "/packs"))));
   if (search.value) main.querySelector("#stats-section-collections").open = true;

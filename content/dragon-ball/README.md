@@ -80,8 +80,9 @@ All three are complete spoiler-rich manuscripts with exact spoken-region markers
 
 ## Listening routes
 
-Open **Dragon Ball · From the Beginning** in Literature and arts. The alternate
-starting points and themed routes are under **Explore further** on that page.
+Open the Dragon Ball collection in Literature and arts. It uses the complete
+**From the Beginning** order. Use the section selector to jump to a saga or
+subject. The lists below describe the authored route records.
 
 - **From the Beginning** (default) — all thirty-six essays in sequence, ending with the historical capstone. The central plot of *Dragon Ball* begins at `003000`, but the series deliberately opens with the artist and *Dr. Slump*.
 - **Before Goku** — two substantive, independently listenable essays on Toriyama and *Dr. Slump*.

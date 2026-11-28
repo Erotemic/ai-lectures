@@ -27,11 +27,13 @@ def select_content(snapshot, selection):
         criteria[field] = set(values)
     if not any(criteria.values()):
         raise ValueError('Select at least one content group')
-    rows, courses = snapshot['lectures'], snapshot['courses']
+    rows, authored = snapshot['lectures'], snapshot['courses']
+    courses = {**authored, **snapshot.get('listening_courses', {})}
+    organization = list(authored.values())
     known = dict(packs={p['id'] for p in snapshot['packs']}, collections=set(courses), lectures=set(rows), categories=set(), tags=set())
     facets = {}
     for key, row in rows.items():
-        fields = item_organization(row, list(courses.values()))
+        fields = item_organization(row, organization)
         tags = set(fields['tags']) | {label for path in fields['tag_paths'] for label in path}
         facets[key] = set(fields['categories']), tags
         known['categories'].update(fields['categories']); known['tags'].update(tags)

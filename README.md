@@ -42,7 +42,7 @@ restart after changing server code and reload after changing browser code.
 
 | Page | What it does |
 | --- | --- |
-| Library and Collections | Browse subjects, search lectures, sort by subject dates, and choose guided routes or extended studies |
+| Library and Collections | Browse subjects, find lectures in their home collections, and sort by subject dates |
 | Study plan | Build a prerequisite order for a goal or starting point, with known and uncertain background |
 | Lecture | Read the transcript, play or prepare audio, follow the text, and open references or companions |
 | Listening | Resume saved positions and manage a listening queue |
@@ -70,18 +70,15 @@ library for the current inventory and audio availability.
 | Children's stories | [Standalone bedtime stories](content/bedtime-stories/), [episodic stories](content/childrens-bedtime-stories-episodic-ages-3-4/), and [Brook Road Builders](content/brook-road-builders-ages-3-4/) |
 
 A **content pack** bundles manuscripts, metadata, and any included recordings
-for installation or transfer. A **collection** is a Library page grouping
-lectures or stories, or a guide that links to other collections. A **listening
-route** is a collection with a playback order. Routes can draw from several
-packs, and a lecture can appear in several routes using the same transcript
-and recording.
+for installation or transfer. Each indexed lecture or story has one **home
+collection** in the Library, based on its source pack. The collection supplies
+the playback order. Subject guides and search lead to those same collections
+and lectures.
 
-Mathematics opens a [subject guide](content/mathematics-guide/) with four suggested
-learning paths and six subject families. Click topic tags to follow concepts
-across courses, or adapt a path in Study plan using your known and uncertain
-background. [Subject organization and tags](docs/content-packs.md#subjects-topic-tags-and-learning-paths)
-are source-owned metadata; advanced courses and individual lectures remain
-directly accessible.
+Mathematics opens a [subject guide](content/mathematics-guide/) with six subject
+families. Use topic tags to explore across collections or build a personal order
+in Study plan using your background. [Subject organization and tags](docs/content-packs.md#subjects-topic-tags-and-learning-paths)
+come from source metadata.
 
 Collections can also display oldest or newest first using work dates, periods
 covered, story settings, lifespans, or textual witnesses. Date ranges and

@@ -30,7 +30,7 @@ from starlette.routing import Mount, Route
 from .core import Conflict, checksum, finite, qualified, digest
 from .library import Library
 from .state import ListenerState, utcnow
-from .organization import collection_metadata, item_organization
+from .organization import collection_metadata
 from .companions import available_companions
 from .assets import LibraryAssets
 from .slide_companions import SlideCompanionsUnavailable
@@ -57,6 +57,12 @@ def accepts_gzip(header):
                     quality = 0
         encodings[name.strip()] = 0 < quality <= 1
     return encodings.get("gzip", encodings.get("*", False))
+
+
+def collection_members(snapshot, course_id):
+    key = qualified(course_id)
+    collection = snapshot["listening_courses"].get(key) or snapshot["courses"][key]
+    return collection["lectures"]
 
 
 class LazyLegacy:
@@ -202,8 +208,6 @@ def create_app(
         course = f"{track}:main"
         if lecture_id and f"{track}:{lecture_id}" in snapshot["lectures"]:
             path = f"/lectures/{quote(track, safe='')}/{quote(lecture_id, safe='')}"
-            if course in snapshot["courses"]:
-                path += "?course=" + quote(course, safe="")
             return RedirectResponse(path)
         if course in snapshot["courses"]:
             return RedirectResponse("/collections/" + quote(course, safe=""))
@@ -350,7 +354,7 @@ def create_app(
 
     def catalog_response(snapshot, headers, visual_generation):
         collections = []
-        for course in snapshot["courses"].values():
+        for course in snapshot["listening_courses"].values():
             organization = collection_metadata(course, course["id"].split(":")[0])
             collection = dict(course, **organization)
             if "section_visuals" in collection:
@@ -368,16 +372,12 @@ def create_app(
             if chronology:
                 collection["chronology"] = chronology
         items = []
-        memberships, namespaces = {}, {}
-        for collection in collections:
-            namespaces.setdefault(collection["id"].split(":")[0], []).append(collection)
-            for key in collection["lectures"]:
-                memberships.setdefault(key, []).append(collection)
         for row in snapshot["lectures"].values():
             summary = annotate(row, summary=True)
             if earlier := snapshot["earlier_audio"].get(row["id"]):
                 summary["earlier_audio_release"] = earlier
-            summary.update(item_organization(row, collections, memberships=memberships, namespaces=namespaces, include_discovery=False))
+            summary.update(snapshot["listening_organization"][row["id"]])
+            summary["collection_id"] = snapshot["lecture_homes"].get(row["id"])
             if row.get("metadata", {}).get("short_format_reason"):
                 summary["short_format_reason"] = row["metadata"]["short_format_reason"]
             items.append(summary)
@@ -387,6 +387,7 @@ def create_app(
                 "visual_generation": visual_generation,
                 "lectures": items,
                 "courses": collections,
+                "collection_bookmarks": snapshot["collection_bookmarks"],
                 "packs": snapshot["packs"],
                 "errors": snapshot["errors"],
                 "legacy": bool(legacy),
@@ -406,7 +407,7 @@ def create_app(
     def learning_map(request):
         from .graph import learning_map as build_map
 
-        return JSONResponse(build_map(library.snapshot(copy=False)), headers={"Cache-Control": "no-cache"})
+        return JSONResponse(build_map(library.snapshot(copy=False), listening=True), headers={"Cache-Control": "no-cache"})
 
     async def learning_plan(request):
         from .graph import build_learning_map
@@ -417,7 +418,7 @@ def create_app(
         if expected_generation is not None and not isinstance(expected_generation, str):
             raise ValueError("generation must identify a learning-map snapshot")
         def compute():
-            graph = build_learning_map(library.snapshot(copy=False))
+            graph = build_learning_map(library.snapshot(copy=False), listening=True)
             if expected_generation is not None and expected_generation != graph["generation"]:
                 raise Conflict("The lecture library changed. Refresh the learning map and rebuild the plan.")
             return build_learning_plan(graph, payload)
@@ -546,9 +547,7 @@ def create_app(
         elif request.query_params.get("course_id"):
             selected = [
                 rows[key]
-                for key in snapshot["courses"][
-                    qualified(request.query_params["course_id"])
-                ]["lectures"]
+                for key in collection_members(snapshot, request.query_params["course_id"])
                 if key in rows
             ]
         else:
@@ -570,7 +569,8 @@ def create_app(
     def lecture(request):
         key = qualified(request.path_params["lecture_id"])
         snapshot = library.snapshot(copy=False)
-        key = snapshot.get("aliases", {}).get(key, key)
+        if key not in snapshot["lectures"]:
+            key = snapshot.get("aliases", {}).get(key, key)
         release = request.query_params.get("release")
         if release:
             row = library.historical(release, key)
@@ -578,6 +578,7 @@ def create_app(
         else:
             row = snapshot["lectures"][key]
         payload = annotate(row, summary=request.query_params.get("summary") == "1")
+        payload["collection_id"] = snapshot["lecture_homes"].get(key)
         if not release and (earlier := snapshot["earlier_audio"].get(key)):
             payload["earlier_audio_release"] = earlier
         return JSONResponse(payload, headers={"Cache-Control": "no-store"})
@@ -1237,10 +1238,8 @@ def create_app(
                 snapshot = library.snapshot(copy=False)
                 selection = [
                     key
-                    for key in snapshot["courses"][qualified(payload["course_id"])][
-                        "lectures"
-                    ]
-                    if snapshot["lectures"][key].get("kind") == "audio"
+                    for key in collection_members(snapshot, payload["course_id"])
+                    if key in snapshot["lectures"] and snapshot["lectures"][key].get("kind") == "audio"
                 ]
             single = selection is None
             if single:
@@ -1270,9 +1269,7 @@ def create_app(
             selection = payload.get("lecture_ids", [])
             if payload.get("course_id"):
                 snapshot = library.snapshot(copy=False)
-                selection = snapshot["courses"][qualified(payload["course_id"])][
-                    "lectures"
-                ]
+                selection = collection_members(snapshot, payload["course_id"])
                 selection = [
                     key
                     for key in selection

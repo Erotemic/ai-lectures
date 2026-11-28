@@ -3,7 +3,7 @@ from copy import deepcopy
 from starlette.testclient import TestClient
 
 from ailectures.core import lecture_revision
-from ailectures.packs import export_release
+from ailectures.packs import export_release, load_release
 from ailectures.web import create_app
 from test_content_packs import source_pack
 
@@ -24,6 +24,8 @@ def test_dates_transfer_without_changing_speech_and_collections_require_full_cov
     pack["courses"]["dated:complete"] = {"id": "dated:complete", "title": "Partly dated course", "lectures": [row["id"], other["id"]]}
     pack["courses"]["dated:explicit"] = {"id": "dated:explicit", "title": "Declared covered period", "lectures": [row["id"], other["id"]], "chronology": {"period": {"start": 1600, "end": 1900}}}
     export_release(pack, tmp_path / "pack")
+    authored_courses = load_release(tmp_path / "pack")["catalog"]["courses"]
+    assert authored_courses["dated:explicit"]["chronology"]["period"]["start"] == 1600
     app = create_app(tmp_path / "reader")
     app.state.library.store.install(tmp_path / "pack")
     with TestClient(app) as client:
@@ -34,9 +36,9 @@ def test_dates_transfer_without_changing_speech_and_collections_require_full_cov
         assert lecture["chronology"]["work"]["approximate"] is True
         assert lecture["chronology"]["setting"]["start"] == 1700
         courses = {item["id"]: item for item in catalog["courses"]}
-        assert courses["dated:main"]["chronology"]["work"] == lecture["chronology"]["work"]
-        assert "chronology" not in courses["dated:complete"]
-        assert courses["dated:explicit"]["chronology"]["period"]["start"] == 1600
+        assert set(courses) == {"dated:main"}
+        assert courses["dated:main"]["lectures"] == [row["id"], other["id"]]
+        assert "chronology" not in courses["dated:main"]
         assert client.get("/api/library/lectures/dated:001000").json()["chronology"] == lecture["chronology"]
 
 
