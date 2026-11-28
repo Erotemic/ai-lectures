@@ -6,6 +6,13 @@ The metadata-audit ledger is separate from the repository's factual review recor
 
 
 
+## Audit progress (27 November 2026, batch 116)
+
+- Completed the six previously deferred partial World History reviews: the older Journey to the West survey installments 048000, 050000–053000, and historical companion 054000 (27,173 whitespace-delimited spoken-manuscript words including headings). Part II (049000) already had a full receipt. Reviewed title, description, tags, hierarchical tag paths, chronology and geography. This is distinct from the expanded pre-1900-literature Journey to the West series, which remains deferred.
+- Revised all six descriptions, added 97 topical tags, removed two misleading `Political history` labels from fictional narrative analyses, and added 14 hierarchical paths. Added Central Asia and Nalanda, India, to 054000's historical geography; did not map fictional kingdoms or supernatural places. Retained all titles and chronology fields, including the distinction between Xuanzang's historical journey and the 1592 surviving printed witness. The edits index the full narrative arcs, ethical and political literary themes, and the historical companion's evidence and textual-history methods.
+- Appended six full scoped receipts and verified all 36 final field fingerprints, unchanged spoken-manuscript fingerprints across the inventory, unchanged out-of-scope metadata and earlier ledger bytes. The focused description-audit, metadata-audit and World History overlay-merge tests passed (27 tests). Overall description status: **2,319 full (96.7%), zero partial, 80 never recorded of 2,399**; all 111 World History lectures have current full description receipts. No manuscript, source registry, chronology, track catalog, prior receipt or executable code changed. The reviews assert manuscript alignment only, not independent source or historical-fact verification.
+- **Queue:** The only remaining description-audit entries are the 80 deferred expanded Journey to the West lectures. The legacy scoped-coverage gaps documented in batch 115 remain separate.
+
 ## Audit progress (27 November 2026, batch 115)
 
 - Completed all 22 remaining non-deferred targeted-passage reviews as full spoken-manuscript reviews (100,747 whitespace-delimited words including headings): world-reconsidered: 9, trades-building-science: 2, trades-carpentry: 2, trades-hvac: 2, trades-masonry: 3, trades-metalworking: 2, trades-plumbing: 2. Audited description, title, tags and tag paths; no deferred lectures selected.
