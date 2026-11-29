@@ -77,6 +77,7 @@ The single transfer ZIP contains:
 | `content.zip` | A fresh library containing only the selected runtime packs and published media |
 | `wheelhouse/` | Matching standalone reader wheel and pinned dependency wheels for offline installation |
 | `reader-source/` | Matching standalone server source distribution, including browser assets |
+| `Dockerfile`, `compose.yaml`, `.dockerignore`, `bootstrap.py` | Optional Docker playback service with one-time restore into a persistent named volume |
 | `verify_export.py` | Checksum verification using only the Python standard library |
 | `export_curated.py` | The producer script used for this release |
 
@@ -146,6 +147,13 @@ against its receipt and manifest rather than comparing freshly rebuilt ZIP bytes
 The builder never overwrites an existing output or receipt.
 
 ## Transfer and acceptance test
+
+On a Docker host, unzip a current export into its own directory and use
+`docker compose up --build -d`. This uses the bundled wheels and restores the
+library on first start. The [Docker reader guide](docker-reader.md) covers
+persistent volumes, port selection, and checkout deployments.
+
+### Direct host installation
 
 On the recipient's Mac, install Python 3.11 or newer, unzip the release and open
 Terminal in that directory. First verify it:

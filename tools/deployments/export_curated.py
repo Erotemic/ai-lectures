@@ -22,8 +22,30 @@ from ailectures.visuals import BUNDLED_VISUALS
 
 RUN_INSTRUCTIONS = '''# Curated lecture library
 
-Install Python 3.11 or newer first. Unzip this folder and open Terminal here.
-Verify the transfer before installing:
+Unzip the release into its own directory and open a terminal there.
+
+## Run with Docker Compose
+
+On a Docker host with Compose, run:
+
+    docker compose up --build -d
+    docker compose logs -f reader
+
+The first start verifies and restores content.zip into a named volume. The
+library and listening progress persist across container recreation. Keep
+content.zip alongside compose.yaml for the mount. Use a new Compose project
+name with `docker compose -p NAME up --build -d` for a different export.
+
+Open http://localhost:18701/ on the Docker host. Set AILECTURES_PORT for a
+different host port or AILECTURES_BIND to publish on another host address.
+The initial image build needs access to the Python base image unless it is
+already cached. The reader dependencies come from the included wheelhouse.
+
+Use `docker compose down` to stop the service and retain the library volume.
+
+## Run directly on the host
+
+Install Python 3.11 or newer and verify the transfer before installing:
 
     python3 verify_export.py .
 
@@ -57,6 +79,7 @@ def copy_reader(repository, destination):
     files = sorted(source.glob('*.py')) + [source / 'pyproject.toml', source / 'README.md']
     files += sorted(p for p in (source / 'static').iterdir()
                     if p.suffix in {'.py', '.mjs', '.css', '.html', '.svg'})
+    files += sorted((source / 'data').glob('stopwords-en.*'))
     hashes = {}
     for path in files:
         if path.is_symlink() or not path.is_file():
@@ -142,12 +165,15 @@ def build_handoff(library, repository, selection, output, *, export_id, allow_in
         write_json(stage / 'selection.lock.json', lock)
         (stage / 'README.md').write_text(RUN_INSTRUCTIONS, encoding='utf-8')
         shutil.copyfile(Path(__file__).with_name('verify_export.py'), stage / 'verify_export.py')
+        docker = Path(__file__).with_name('docker')
+        for filename in ('.dockerignore', 'Dockerfile', 'compose.yaml', 'bootstrap.py'):
+            shutil.copyfile(docker / filename, stage / filename)
         # Include the producer so the procedure is versioned with the artifact.
         shutil.copyfile(__file__, stage / 'export_curated.py')
         versions = []
         for wheel in sorted((stage / 'wheelhouse').glob('*.whl')):
             if not wheel.name.endswith('-none-any.whl'):
-                raise ValueError('A standalone Mac handoff requires portable pure-Python wheels')
+                raise ValueError('A standalone handoff requires portable pure-Python wheels')
             with ZipFile(wheel) as zipped:
                 metadata, = (p for p in zipped.namelist() if p.endswith('.dist-info/METADATA'))
                 package = BytesParser().parsebytes(zipped.read(metadata))

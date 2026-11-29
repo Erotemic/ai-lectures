@@ -12,6 +12,7 @@ from ailectures.library import Library
 from ailectures.packs import export_release
 from ailectures.storage import restore_library
 from ailectures.web import create_app
+from tools.deployments.docker.bootstrap import initialize_library
 from tools.deployments import export_curated as exporter
 from tools.deployments.verify_export import verify
 from test_deployment_and_gc import install
@@ -53,6 +54,7 @@ def test_code_content_lock_and_restored_playback_are_independent_of_original(tmp
     assert json.loads(output.with_suffix('.receipt.json').read_text()) == result
     manifest = verify(output)
     assert manifest['status'] == 'audio-complete'
+    assert {'.dockerignore', 'Dockerfile', 'compose.yaml', 'bootstrap.py'} <= manifest['files'].keys()
     assert 'reference.wav' not in manifest['reader_source']['files']
     with ZipFile(output) as zipped:
         lock = json.loads(zipped.read('selection.lock.json'))
@@ -102,6 +104,36 @@ def test_missing_audio_stops_before_code_build(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match='audio'):
         exporter.build_handoff(library, tmp_path, {'packs': ['music']}, output, export_id='fixture-v1')
     assert not output.exists()
+
+
+def test_docker_bootstrap_checks_seed_and_preserves_the_existing_library(tmp_path):
+    from ailectures.deployment import export_deployment
+
+    production = Library(tmp_path / 'original')
+    install(production, tmp_path)
+    archive = tmp_path / 'content.zip'
+    export_deployment(production, {'packs': ['music']}, archive)
+    volume = tmp_path / 'volume'
+    volume.mkdir()
+    expected = file_digest(archive)
+
+    with pytest.raises(ValueError, match='Checksum mismatch'):
+        initialize_library(volume, archive, '0' * 64)
+    assert not (volume / 'library').exists()
+
+    staging = volume / '.restore-staging'
+    staging.mkdir()
+    (staging / 'interrupted').touch()
+    restored = initialize_library(volume, archive, expected)
+    assert not staging.exists()
+    assert 'music:001000' in Library(restored, discover=False).snapshot()['lectures']
+    checkpoint = restored / 'state' / 'checkpoint'
+    checkpoint.write_text('progress saved')
+    archive.unlink()
+    assert initialize_library(volume, archive, expected) == restored
+    with pytest.raises(ValueError, match='different export'):
+        initialize_library(volume, archive, '0' * 64)
+    assert checkpoint.read_text() == 'progress saved'
 
 
 def test_drafts_are_explicit_and_selected_membership_is_frozen(tmp_path, monkeypatch):

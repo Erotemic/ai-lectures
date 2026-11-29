@@ -40,6 +40,9 @@ Manim, VTK, or LaTeX. Generating new audio additionally needs a configured TTS
 service and FFmpeg/ffprobe. Source content updates appear without restarting;
 restart after changing server code and reload after changing browser code.
 
+For an installed playback library, [Docker Compose](docs/docker-reader.md)
+is available from the checkout and from new curated exports.
+
 | Page | What it does |
 | --- | --- |
 | Library and Collections | Browse subjects, find lectures in their home collections, and sort by subject dates |

@@ -4,6 +4,10 @@ One local server browses independently installed lecture packs, plays prepared
 audio, and optionally uses the repository's existing TTS clients. Listener
 profiles are optional names for shared progress. Content never requires login.
 
+Run the installed playback library directly or use the optional
+[Docker Compose service](../docs/docker-reader.md). Curated exports include
+both workflows.
+
 From a source checkout:
 
 ```bash

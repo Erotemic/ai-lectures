@@ -1,0 +1,19 @@
+services:
+  reader:
+    build: .
+    user: "${AILECTURES_UID:-1000}:${AILECTURES_GID:-1000}"
+    restart: unless-stopped
+    ports:
+      - "${AILECTURES_BIND:-127.0.0.1}:${AILECTURES_PORT:-18701}:18701"
+    volumes:
+      - type: bind
+        source: ${AILECTURES_LIBRARY:-./library-data}
+        target: /library
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${AILECTURES_VISUALS:-./generated-assets/accepted}
+        target: /opt/reader/generated-assets/accepted
+        read_only: true
+        bind:
+          create_host_path: false

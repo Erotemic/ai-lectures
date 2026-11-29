@@ -1,0 +1,17 @@
+services:
+  reader:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${AILECTURES_BIND:-127.0.0.1}:${AILECTURES_PORT:-18701}:18701"
+    volumes:
+      - library:/data
+      - type: bind
+        source: ./content.zip
+        target: /seed/content.zip
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  library:
