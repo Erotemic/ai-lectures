@@ -43,6 +43,7 @@ export class CatalogBrowser {
     Object.assign(this, context);
   }
   audioControl(rows, scope, canStop = false) {
+    if (this.catalog().capabilities?.fixed_catalog) return null;
     return bulkAudioControl(rows, scope, { byId: this.byId, canStop });
   }
   item(row, collection = null, dateAxis = null) {
@@ -383,6 +384,14 @@ export class CatalogBrowser {
         };
         const continuation = this.continuation(allowed);
         if (continuation) results.append(continuation);
+        if (data.capabilities?.fixed_catalog && groups.length === 1) {
+          const group = groups[0];
+          results.append(el("section", { class: "section" },
+            el("h2", { text: group.title }),
+            el("div", { class: "grid" }, ...group.collections.map(collection => this.card(collection))),
+          ));
+          return;
+        }
         results.append(
           el(
             "section",

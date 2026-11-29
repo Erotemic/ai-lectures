@@ -1371,7 +1371,7 @@ async function refresh(force = false) {
   const response = await fetch(
     "/api/library/catalog" + (force ? "?refresh=1" : ""),
     {
-      cache: force || catalogTag ? "no-store" : "no-cache",
+      cache: force || catalogTag ? "no-store" : "default",
       headers: !force && catalogTag ? { "If-None-Match": catalogTag } : {},
     },
   );
@@ -1459,7 +1459,10 @@ async function init() {
       }
     } catch {} finally { polling = false; }
   }
-  setInterval(poll, 4000);
+  if (catalog.capabilities?.fixed_catalog) {
+    setInterval(() => { if (profile) poll(); }, 60000);
+  } else setInterval(poll, 4000);
   document.addEventListener("visibilitychange", poll);
+  window.addEventListener("online", poll);
 }
 init();

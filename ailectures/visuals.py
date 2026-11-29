@@ -16,6 +16,8 @@ from .core import contained, file_digest, name, read_json, relative
 DISPLAY_SIZES = (480, 960)
 MEDIA_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
 BUNDLED_VISUALS = "visuals"
+BUNDLED_RENDITIONS = "visual-renditions"
+VISUAL_DIRECTORIES = {BUNDLED_VISUALS, BUNDLED_RENDITIONS}
 MATHML = "http://www.w3.org/1998/Math/MathML"
 MATH_TAGS = {
     "math", "mrow", "mi", "mn", "mo", "mtext", "msub", "msup", "msubsup",
@@ -231,9 +233,10 @@ class ImageAsset:
 
 
 class VisualStore:
-    def __init__(self, roots, cache):
+    def __init__(self, roots, cache, bundled):
         self.roots = roots
         self.cache = Path(cache)
+        self.bundled = bundled
         self._lock = threading.Lock()
         self._generation = None
         self._paths = set()
@@ -250,7 +253,7 @@ class VisualStore:
             roots = (library.repository.root / accepted, bundled)
         else:
             roots = (bundled, Path.cwd() / accepted)
-        return cls(roots, root / "build-cache" / "visuals")
+        return cls(roots, root / "build-cache" / "visuals", root / BUNDLED_RENDITIONS)
 
     def refresh(self, snapshot):
         """Only stat declared files. Image changes have their own catalog stamp."""
@@ -264,7 +267,7 @@ class VisualStore:
                 if asset:
                     assets[relative_path] = asset
             self._by_digest.update((asset.digest, asset) for asset in assets.values())
-            return tuple((key, item.digest, item.optimized) for key, item in assets.items())
+            return tuple((key, item.digest, self.display_sizes(item)) for key, item in assets.items())
 
     def asset(self, relative_path):
         for root in self.roots:
@@ -299,16 +302,42 @@ class VisualStore:
             "src": base + "original",
             "original": base + "original",
         }
-        if asset.optimized:
+        if sizes := self.display_sizes(asset):
+            result["src"] = base + str(sizes[0])
+        if sizes and width and height:
             widths = {
                 max(1, round(width * min(1, size / max(width, height)))): size
-                for size in reversed(DISPLAY_SIZES)
+                for size in reversed(sizes)
             }
-            result["src"] = base + str(DISPLAY_SIZES[0])
             result["srcset"] = ", ".join(
                 f"{base}{size} {actual}w" for actual, size in sorted(widths.items())
             )
         return result
+
+    def display_sizes(self, asset):
+        if asset.optimized:
+            return DISPLAY_SIZES
+        return tuple(size for size in DISPLAY_SIZES if self.bundled_file(asset.digest, size))
+
+    def bundled_file(self, digest, size):
+        try:
+            path = contained(self.bundled, f"{digest}-{size}.webp")
+            return path if path.is_file() else None
+        except (OSError, ValueError):
+            return None
+
+    def export_renditions(self, asset, destination):
+        for size in self.display_sizes(asset):
+            path = destination / f"{asset.digest}-{size}.webp"
+            if path.is_file():
+                continue
+            if bundled := self.bundled_file(asset.digest, size):
+                import shutil
+
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bundled, path)
+            else:
+                self._render(asset.path, asset.stamp, size, path)
 
     def media(self, digest, size):
         if size not in {"original", *map(str, DISPLAY_SIZES)}:
@@ -320,6 +349,8 @@ class VisualStore:
             raise KeyError("Visual has changed")
         if size == "original":
             return asset.path, asset.media_type
+        if bundled := self.bundled_file(digest, size):
+            return bundled, "image/webp"
         if not asset.optimized:
             raise KeyError("Display renditions are unavailable")
         target = self.cache / f"{digest}-{size}.webp"
@@ -330,8 +361,8 @@ class VisualStore:
     def _render(self, path, stamp, size, target):
         Image, ImageOps, _ = image_libraries()
 
-        self.cache.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=self.cache) as directory:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target.parent) as directory:
             temporary = Path(directory) / "rendition.webp"
             with Image.open(path) as original:
                 image = ImageOps.exif_transpose(original)

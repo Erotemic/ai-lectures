@@ -14,7 +14,8 @@ from .discovery import discovery_fields
 from .organization import item_organization
 from .packs import PackStore, export_release
 from .visuals import (
-    BUNDLED_VISUALS, VisualStore, declared_figures, figure_path, section_figures,
+    BUNDLED_RENDITIONS, BUNDLED_VISUALS, VISUAL_DIRECTORIES, VisualStore,
+    declared_figures, figure_path, section_figures,
 )
 
 FIELDS = ('packs', 'collections', 'categories', 'tags', 'lectures')
@@ -100,11 +101,12 @@ def copy_illustrations(library, visual_root, rows, courses, destination):
         if asset is None:
             missing.append(path)
             continue
-        target = contained(destination, path)
+        target = contained(destination / BUNDLED_VISUALS, path)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(asset.path, target)
         if file_digest(target) != asset.digest:
             raise ValueError(f'Illustration changed while exporting: {path}')
+        store.export_renditions(asset, destination / BUNDLED_RENDITIONS)
     return dict(illustrations=len(paths) - len(missing), missing_illustrations=missing)
 
 
@@ -135,7 +137,7 @@ def export_deployment(library, selection, output, *, title='Selected lecture lib
         stage = Path(temporary)
         target = PackStore(stage/'library')
         illustrations = copy_illustrations(
-            library, visual_root, selected_rows, courses, target.root / BUNDLED_VISUALS
+            library, visual_root, selected_rows, courses, target.root
         )
         for namespace in namespaces:
             rows = {key:deepcopy(row) for key,row in selected_rows.items() if key.split(':')[0] == namespace}
@@ -180,7 +182,7 @@ def export_deployment(library, selection, output, *, title='Selected lecture lib
         with ZipFile(archive,'x',compression=ZIP_DEFLATED,allowZip64=True) as zipped:
             for path in sorted(target.root.rglob('*')):
                 relative = path.relative_to(target.root)
-                if path.is_file() and (relative.parts[0] in {'packs', 'state', BUNDLED_VISUALS} or relative.as_posix() == 'backup.json'):
+                if path.is_file() and (relative.parts[0] in {'packs', 'state', *VISUAL_DIRECTORIES} or relative.as_posix() == 'backup.json'):
                     zipped.write(path, relative.as_posix())
         os.rename(archive,output)
     return dict(**plan,**illustrations,path=str(output),bytes=output.stat().st_size,title=title)

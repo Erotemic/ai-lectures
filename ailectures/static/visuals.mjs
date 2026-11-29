@@ -10,6 +10,7 @@ export function visualFigure(visual, sizes = "(max-width: 520px) calc(100vw - 2r
   }
   const image = el("img", {
     loading: "lazy",
+    fetchpriority: "low",
     decoding: "async",
     alt: visual.alt,
     width: visual.width,
@@ -25,6 +26,6 @@ export function visualFigure(visual, sizes = "(max-width: 520px) calc(100vw - 2r
     caption,
   );
   image.onerror = () => { figure.hidden = true; };
-  image.src = visual.original;
+  image.src = visual.src || visual.original;
   return figure;
 }

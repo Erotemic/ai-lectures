@@ -32,7 +32,7 @@ from .library import Library
 from .state import ListenerState, utcnow
 from .organization import collection_metadata
 from .companions import available_companions
-from .assets import LibraryAssets
+from .assets import LibraryAssets, accepts_gzip
 from .slide_companions import SlideCompanionsUnavailable
 from .visuals import VisualStore, lecture_figures, section_figures
 from .chronology import chronology_for, collection_chronology
@@ -41,22 +41,6 @@ from .descriptions import description_fields
 
 STATIC = Path(__file__).with_name("static")
 logger = logging.getLogger(__name__)
-
-
-def accepts_gzip(header):
-    encodings = {}
-    for entry in header.lower().split(","):
-        name, *parameters = entry.split(";")
-        quality = 1.0
-        for parameter in parameters:
-            key, _, value = parameter.strip().partition("=")
-            if key == "q":
-                try:
-                    quality = float(value)
-                except ValueError:
-                    quality = 0
-        encodings[name.strip()] = 0 < quality <= 1
-    return encodings.get("gzip", encodings.get("*", False))
 
 
 def collection_members(snapshot, course_id):
@@ -118,6 +102,8 @@ def create_app(
     pins=None,
     excluded=(),
 ):
+    fixed_catalog = playback_only and not (repository or discovery_roots or pins or excluded)
+    fixed_visuals = fixed_catalog and visual_root is None
     library = Library(
         root,
         repository=repository,
@@ -125,6 +111,7 @@ def create_app(
         interval=interval,
         pins=pins,
         excluded=excluded,
+        discover=not fixed_catalog,
     )
     from .settings import ServerSettings, voice_identity
 
@@ -212,6 +199,7 @@ def create_app(
 
     def annotate(row, *, summary=False):
         words = len(row["transcript"].split())
+        recordings = row.get("recordings", [])
         chronology = chronology_for(row)
         discovery = {**discovery_fields(row), **description_fields(row)}
         # Catalog cards do not need a copy of every source record and claim.
@@ -219,7 +207,7 @@ def create_app(
             {
                 k: v
                 for k, v in row.items()
-                if k not in {"source", "transcript", "metadata", "sources", "visuals"}
+                if k not in {"source", "transcript", "metadata", "sources", "visuals", "recordings"}
             }
             if summary
             else row
@@ -259,37 +247,44 @@ def create_app(
                 item.get("input_spoken_sha256", row["spoken_sha256"])
                 != row["spoken_sha256"]
             )
-        for rec in row.get("recordings", []):
-            release = rec.pop("_release", row["origin"]["release"])
-            for segment in rec["segments"]:
-                segment["url"] = (
-                    f"/api/library/media/{segment.pop('_release')}/{segment.pop('_recording')}/{segment['index']}"
-                    if segment.get("_release")
-                    else (
-                        f"/api/library/production/jobs/{rec['_job']}/media/{segment['index']}/{segment['sha256']}"
-                        if rec.get("_job")
-                        else f"/api/library/media/{release}/{rec['id']}/{segment['index']}"
+        if summary:
+            row["recordings"] = [
+                dict({k: v for k, v in recording.items() if k not in {"pages", "segments", "_release"}},
+                     page_count=len(recording["pages"]))
+                for recording in recordings
+            ]
+        else:
+            for rec in row.get("recordings", []):
+                release = rec.pop("_release", origin["release"])
+                for segment in rec["segments"]:
+                    segment["url"] = (
+                        f"/api/library/media/{segment.pop('_release')}/{segment.pop('_recording')}/{segment['index']}"
+                        if segment.get("_release")
+                        else (
+                            f"/api/library/production/jobs/{rec['_job']}/media/{segment['index']}/{segment['sha256']}"
+                            if rec.get("_job")
+                            else f"/api/library/media/{release}/{rec['id']}/{segment['index']}"
+                        )
                     )
-                )
         row["words"] = words
         row["estimated_minutes"] = round(row["words"] / 145, 1)
-        if summary:
-            for recording in row.get("recordings", []):
-                recording["page_count"] = len(recording.pop("pages", []))
-                recording.pop("segments", None)
         return row
 
     def catalog(request):
-        snapshot = library.snapshot(
-            refresh=request.query_params.get("refresh") == "1", copy=False
-        )
-        visual_generation = digest(visuals.refresh(snapshot))
-        key = (snapshot["generation"], tuple(snapshot["errors"]), assets.version, visual_generation)
-        etag = 'W/"' + digest(key) + '"'
-        headers = {"Cache-Control": "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
-        if request.headers.get("if-none-match") == etag:
-            return Response(status_code=304, headers=headers)
+        refresh = request.query_params.get("refresh") == "1"
+        snapshot = library.snapshot(refresh=refresh, copy=False)
         with catalog_lock:
+            identity = (snapshot["generation"], tuple(snapshot["errors"]), assets.version)
+            previous = catalog_cache.get("key")
+            if fixed_visuals and not refresh and previous and previous[:-1] == identity:
+                visual_generation = previous[-1]
+            else:
+                visual_generation = digest(visuals.refresh(snapshot))
+            key = (*identity, visual_generation)
+            etag = 'W/"' + digest(key) + '"'
+            headers = {"Cache-Control": "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
+            if request.headers.get("if-none-match") == etag:
+                return Response(status_code=304, headers=headers)
             if catalog_cache.get("key") != key:
                 catalog_cache["response"] = catalog_response(snapshot, headers, visual_generation)
                 catalog_cache.pop("gzip", None)
@@ -389,6 +384,7 @@ def create_app(
                 "errors": snapshot["errors"],
                 "legacy": bool(legacy),
                 "capabilities": {"learning_map": True, "learning_plan": True, "pack_export": True,
+                                 "fixed_catalog": fixed_catalog,
                                  "slide_companions": library.repository is not None or slide_companion_service is not None},
             },
             headers=headers,
@@ -578,11 +574,20 @@ def create_app(
             row.setdefault("origin", {"release": release})
         else:
             row = snapshot["lectures"][key]
-        payload = annotate(row, summary=request.query_params.get("summary") == "1")
+        summary = request.query_params.get("summary") == "1"
+        payload = annotate(row, summary=summary)
+        if fixed_catalog and not summary:
+            policy = preferences.read()
+            payload["prepared_narrators"] = [prepared_preferences(rec, policy) for rec in row["recordings"]]
         payload["collection_id"] = snapshot["lecture_homes"].get(key)
         if not release and (earlier := snapshot["earlier_audio"].get(key)):
             payload["earlier_audio_release"] = earlier
-        return JSONResponse(payload, headers={"Cache-Control": "no-store"})
+        headers = {"Cache-Control": "no-store", "Vary": "Accept-Encoding"}
+        response = JSONResponse(payload, headers=headers)
+        if len(response.body) >= 1024 and accepts_gzip(request.headers.get("accept-encoding", "")):
+            return Response(gzip.compress(response.body, compresslevel=3, mtime=0),
+                            media_type="application/json", headers={**headers, "Content-Encoding": "gzip"})
+        return response
 
     def transcript(request):
         key = qualified(request.path_params["lecture_id"])
@@ -1440,15 +1445,16 @@ def create_app(
 
                 if JobStore.has_pending(library.store.state):
                     production()
-            task = asyncio.create_task(reconcile())
+            task = None if fixed_catalog else asyncio.create_task(reconcile())
             try:
                 yield
             finally:
-                task.cancel()
-                try:
-                    await task
-                except asyncio.CancelledError:
-                    pass
+                if task:
+                    task.cancel()
+                    try:
+                        await task
+                    except asyncio.CancelledError:
+                        pass
                 if cleanup_task is not None:
                     await cleanup_task
                 if producer is not None:

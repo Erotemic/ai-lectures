@@ -216,5 +216,8 @@ def test_handoff_bundles_only_selected_illustrations_and_locks_their_bytes(tmp_p
         assert placement['after_word'] == 2
         for figure, source in [(season, cover), (placement['figure'], inline)]:
             response = client.get(figure['src'])
+            assert response.headers['content-type'] == 'image/webp'
+            assert response.content.startswith(b'RIFF')
+            response = client.get(figure['original'])
             assert response.headers['content-type'] == 'image/png'
             assert response.content == images[source['path']]

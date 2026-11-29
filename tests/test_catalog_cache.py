@@ -119,6 +119,26 @@ def test_catalog_negotiates_and_revalidates_compressed_data(tmp_path, monkeypatc
         assert calls == [len(identity.content)]
 
 
+def test_installed_playback_reads_activations_without_polling_the_media_tree(tmp_path, monkeypatch):
+    app = create_app(tmp_path / "reader", playback_only=True)
+    store = app.state.library.store
+    export_release(source_pack(), tmp_path / "release")
+    reconciled = []
+    monkeypatch.setattr(store, "reconcile", lambda *, force=False: reconciled.append(force))
+    with TestClient(app) as client:
+        url = "/api/library/catalog"
+        first = client.get(url)
+        assert first.json()["capabilities"]["fixed_catalog"]
+        assert first.json()["lectures"] == []
+        PackStore(store.root).install(tmp_path / "release")
+        row, = client.get(url).json()["lectures"]
+        assert row["id"] == "music:001000"
+        assert client.get("/api/library/lectures/" + row["id"]).json()["prepared_narrators"] == []
+        assert reconciled == []
+        assert client.get(url + "?refresh=1").status_code == 200
+        assert reconciled == [True]
+
+
 def observe_parsing(monkeypatch):
     import ailectures.catalog as module
 

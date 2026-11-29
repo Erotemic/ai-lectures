@@ -39,6 +39,21 @@ def test_restart_reuses_validation_but_rechecks_modified_media(tmp_path, monkeyp
     assert calls and restarted.errors
 
 
+def test_range_lookups_reuse_an_immutable_release_index(tmp_path, monkeypatch):
+    pack = source_pack()
+    media = media_for(pack, tmp_path)
+    exported = export_release(pack, tmp_path / "release", media=[media])
+    store = PackStore(tmp_path / "library")
+    store.install(tmp_path / "release")
+    key = (exported["release"], media[1]["id"], 0)
+    original, segment = store.media_file(*key)
+    monkeypatch.setattr(store, "_lookup_release", lambda *_: (_ for _ in ()).throw(AssertionError("audio request reread the release catalog")))
+    segment["path"] = "changed.mpeg"
+    assert store.media_file(*key)[0] == original
+    original.write_bytes(original.read_bytes() + b"changed")
+    assert store.media_file(*key, allow_changed=True)[1]["playback_warning"]
+
+
 def test_historical_rows_are_shared_across_snapshots_and_legacy_history_survives(tmp_path):
     library = Library(tmp_path / "library")
     rows = {f"sample:{i}": dict(id=f"sample:{i}", transcript="Long standalone lecture. " * 3000) for i in range(5)}

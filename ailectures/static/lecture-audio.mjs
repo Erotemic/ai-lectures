@@ -325,19 +325,20 @@ export class LectureAudio {
   preparedOptions() {
     this.data = { tools_available: false };
     this.pages = this.row.recordings[0]?.pages || [this.row.transcript];
-    this.choices = this.row.recordings.map((r) => ({ key: "recording:" + r.variant,
-      label: r.label || r.variant, recording_id: r.id, recording_complete: r.complete, pages: r.pages }));
+    this.choices = this.row.recordings.map((r, index) => ({ key: "recording:" + r.variant,
+      label: r.label || r.variant, recording_id: r.id, recording_complete: r.complete, pages: r.pages,
+      ...this.row.prepared_narrators?.[index] }));
     this.select.replaceChildren(...this.choices.map((c) => el("option", { value: c.key })));
   }
   initialize() {
-    if (this.archived || this.row?.recordings?.some((recording) => recording.segments.length)) {
+    if (this.archived || this.row?.prepared_narrators || this.row?.recordings?.some((recording) => recording.segments.length)) {
       this.preparedOptions();
       this.select.value = preferredNarrator(this.choices, this.data, {
         remembered: getStored("narrator-choice"), recordingId: this.progress?.recording_id,
       })?.key || "";
       this.choose(false);
       // Prepared playback must not wait for profile or generation discovery.
-      if (!this.archived) {
+      if (!this.archived && !this.row?.prepared_narrators) {
         this.optionsReady = this.initializeOptions();
         this.optionsReady.catch((error) => this.showError(error));
       }

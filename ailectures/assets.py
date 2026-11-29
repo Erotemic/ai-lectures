@@ -1,5 +1,6 @@
 """Serve a consistent browser build, including its relative module imports."""
 
+from gzip import compress
 from hashlib import sha256
 from pathlib import Path
 
@@ -8,6 +9,22 @@ from starlette.responses import HTMLResponse, Response
 from starlette.staticfiles import StaticFiles
 
 from .core import digest
+
+
+def accepts_gzip(header):
+    encodings = {}
+    for entry in header.lower().split(","):
+        name, *parameters = entry.split(";")
+        quality = 1.0
+        for parameter in parameters:
+            key, _, value = parameter.strip().partition("=")
+            if key == "q":
+                try:
+                    quality = float(value)
+                except ValueError:
+                    quality = 0
+        encodings[name.strip()] = 0 < quality <= 1
+    return encodings.get("gzip", encodings.get("*", False))
 
 
 class LibraryAssets(StaticFiles):
@@ -22,6 +39,10 @@ class LibraryAssets(StaticFiles):
             name: sha256(data).hexdigest() for name, data in self.files.items()
         }
         self.version = digest(self.hashes)[:16]
+        self.compressed = {
+            name: compress(data, compresslevel=3, mtime=0)
+            for name, data in self.files.items() if len(data) >= 1024
+        }
 
     def document(self):
         html = (
@@ -43,11 +64,18 @@ class LibraryAssets(StaticFiles):
             "Cache-Control": "public, max-age=31536000, immutable"
             if versioned
             else "no-cache",
-            "ETag": '"' + self.hashes[name] + '"',
+            "ETag": 'W/"' + self.hashes[name] + '"',
         }
-        if Headers(scope=scope).get("if-none-match") == headers["ETag"]:
+        request = Headers(scope=scope)
+        content = self.files[name]
+        if name in self.compressed:
+            headers["Vary"] = "Accept-Encoding"
+            if accepts_gzip(request.get("accept-encoding", "")):
+                content = self.compressed[name]
+                headers["Content-Encoding"] = "gzip"
+        if request.get("if-none-match") == headers["ETag"]:
             return Response(status_code=304, headers=headers)
-        headers["Content-Length"] = str(len(self.files[name]))
+        headers["Content-Length"] = str(len(content))
         media_type = (
             "text/css"
             if name.endswith(".css")
@@ -58,7 +86,7 @@ class LibraryAssets(StaticFiles):
             else "text/javascript"
         )
         return Response(
-            self.files[name] if scope["method"] == "GET" else b"",
+            content if scope["method"] == "GET" else b"",
             media_type=media_type,
             headers=headers,
         )

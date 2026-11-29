@@ -304,7 +304,7 @@ def unpack_archive(archive_path, destination, *, max_bytes=100 * 1024**3):
 
 class PackStore:
     def __init__(
-        self, root, *, discovery_roots=(), interval=2.0, pins=None, excluded=()
+        self, root, *, discovery_roots=(), interval=2.0, pins=None, excluded=(), discover=True
     ):
         self.root = Path(root).resolve()
         self.packs = self.root / "packs"
@@ -317,11 +317,13 @@ class PackStore:
             *(Path(p).resolve() for p in discovery_roots),
         ]
         self.interval = interval
+        self.discover = discover
         self.pins = {name(k): checksum(v) for k, v in (pins or {}).items()}
         self.excluded = {name(k) for k in excluded}
         self._last_scan = -float("inf")
         self._lock = threading.RLock()
         self._validated = {}
+        self._media_segments = lru_cache(maxsize=8)(self._load_media_segments)
         self.errors = []
         with self.connect() as db:
             db.executescript("""
@@ -386,7 +388,6 @@ class PackStore:
                     raise Conflict(f"Missing required pack release: {key}:{expected}")
             result["packs"].append(manifest)
             for key, lecture in catalog["lectures"].items():
-                lecture = deepcopy(lecture)
                 lecture["origin"] = {"pack": row["pack_id"], "release": row["release"]}
                 for rec in lecture.get("recordings", []):
                     rec["_release"] = row["release"]
@@ -642,7 +643,8 @@ class PackStore:
 
     def snapshot(self, *, copy=True):
         with self._lock:
-            self.reconcile()
+            if self.discover:
+                self.reconcile()
             with self.connect() as db:
                 key = tuple(tuple(row) for row in db.execute("SELECT pack_id,release FROM selections WHERE enabled=1 ORDER BY pack_id"))
             if key != getattr(self, "_snapshot_key", None):
@@ -675,18 +677,35 @@ class PackStore:
     def media_file(self, release_id, recording_id, index, *, allow_changed=False):
         checksum(release_id)
         checksum(recording_id)
+        # Resolve aliases and removals on each request. The release identity
+        # makes the decoded index reusable while it stays registered.
+        with self.connect() as db:
+            row = db.execute("SELECT release,pack_id FROM releases WHERE release=?", (release_id,)).fetchone()
+            if row is None:
+                row = db.execute("""SELECT r.release,r.pack_id FROM release_aliases a
+                    JOIN releases r ON r.release=a.replacement WHERE a.original=?""", (release_id,)).fetchone()
+        if row is None:
+            raise KeyError("Unknown release")
+        row = self.release_row(row)
+        segment = self._media_segments(row["release"]).get((recording_id, index))
+        if segment is None:
+            raise KeyError("Unknown recording or block")
+        path = contained(row["directory"], segment["path"])
+        stamp = path.stat()
+        actual = media_digest(str(path), stamp.st_mtime_ns, stamp.st_ctime_ns, stamp.st_size, stamp.st_ino)
+        segment = deepcopy(segment)
+        if actual != segment["sha256"]:
+            if not allow_changed:
+                raise ValueError("Published recording bytes changed; refusing an obsolete immutable URL")
+            segment.update(sha256=actual, playback_warning="Stored audio differs from its published checksum. Playback is continuing with the available file.")
+        return path, segment
+
+    def _load_media_segments(self, release_id):
         row = self._lookup_release(release_id)
         catalog = json.loads(row["catalog"])
-        for lecture in catalog["lectures"].values():
-            for rec in lecture.get("recordings", []):
-                if rec["id"] == recording_id:
-                    segment = next(s for s in rec["segments"] if s["index"] == index)
-                    path = contained(row["directory"], segment["path"])
-                    stamp = path.stat()
-                    actual = media_digest(str(path), stamp.st_mtime_ns, stamp.st_ctime_ns, stamp.st_size, stamp.st_ino)
-                    if actual != segment["sha256"]:
-                        if not allow_changed:
-                            raise ValueError("Published recording bytes changed; refusing an obsolete immutable URL")
-                        segment = dict(segment, sha256=actual, playback_warning="Stored audio differs from its published checksum. Playback is continuing with the available file.")
-                    return path, segment
-        raise KeyError("Unknown recording")
+        return {
+            (recording["id"], segment["index"]): segment
+            for lecture in catalog["lectures"].values()
+            for recording in lecture.get("recordings", [])
+            for segment in recording["segments"]
+        }

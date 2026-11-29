@@ -48,3 +48,15 @@ def test_updated_browser_build_has_distinct_urls_for_the_entire_module_graph(
     assert after.get("/library-assets/api.mjs").headers["cache-control"] == "no-cache"
     before.close()
     after.close()
+
+
+def test_static_assets_negotiate_precompressed_bytes(tmp_path):
+    with TestClient(create_app(tmp_path / "library")) as client:
+        url = "/library-assets/style.css"
+        compressed = client.get(url, headers={"Accept-Encoding": "gzip"})
+        original = client.get(url, headers={"Accept-Encoding": "gzip;q=0"})
+        assert compressed.content == original.content
+        assert compressed.headers["content-encoding"] == "gzip"
+        assert compressed.headers["vary"] == original.headers["vary"] == "Accept-Encoding"
+        assert int(compressed.headers["content-length"]) < len(original.content)
+        assert client.head(url, headers={"Accept-Encoding": "gzip"}).headers["content-length"] == compressed.headers["content-length"]

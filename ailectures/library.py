@@ -22,6 +22,7 @@ class Library:
         interval=2,
         pins=None,
         excluded=(),
+        discover=True,
     ):
         self.store = PackStore(
             root,
@@ -29,6 +30,7 @@ class Library:
             interval=interval,
             pins=pins,
             excluded=excluded,
+            discover=discover,
         )
         self.repository = RepositoryCatalog(repository) if repository else None
         self._lock = threading.RLock()
@@ -80,7 +82,15 @@ class Library:
             return deepcopy(self._snapshot_cache) if copy else self._snapshot_cache
 
     def _compose(self, installed, sources, cleared=()):
-        result = deepcopy(installed)
+        # Copy the containers this composition edits. Nested source text,
+        # timings and metadata are shared by read-only snapshots.
+        result = dict(installed)
+        result["lectures"] = {key: dict(row) for key, row in installed["lectures"].items()}
+        result["media_revisions"] = {
+            key: [dict(row) for row in rows] for key, rows in installed["media_revisions"].items()
+        }
+        result["courses"] = dict(installed["courses"])
+        result["relationships"] = list(installed["relationships"])
         earlier_audio = result["earlier_audio"] = {}
         hidden = set(cleared)
         for row in [
