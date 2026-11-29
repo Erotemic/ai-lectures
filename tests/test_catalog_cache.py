@@ -7,7 +7,7 @@ from pathlib import Path
 from starlette.testclient import TestClient
 
 from ailectures.catalog import RepositoryCatalog
-from ailectures.core import digest
+from ailectures.core import digest, lecture_revision
 from ailectures.library import Library
 from ailectures.packs import PackStore, export_release
 from ailectures.web import create_app
@@ -66,7 +66,7 @@ def test_catalog_revalidation_and_one_snapshot_per_lecture_request(
     tmp_path, monkeypatch
 ):
     repo, manuscript = repository(tmp_path)
-    app = create_app(tmp_path / "reader", repository=repo)
+    app = create_app(tmp_path / "reader", repository=repo, interval=0)
     with TestClient(app) as client:
         response = client.get("/api/library/catalog")
         tag = response.headers["etag"]
@@ -137,6 +137,66 @@ def test_installed_playback_reads_activations_without_polling_the_media_tree(tmp
         assert reconciled == []
         assert client.get(url + "?refresh=1").status_code == 200
         assert reconciled == [True]
+
+
+def test_navigation_and_scoped_catalog_preserve_playback_and_full_search(tmp_path):
+    root = tmp_path / "reader"
+    store = PackStore(root)
+    for namespace, category, description in [
+        ("music", "Music", "A hidden overtone"), ("history", "History", "A quiet marketplace")
+    ]:
+        pack = source_pack(namespace)
+        row = pack["lectures"][f"{namespace}:001000"]
+        row["description"] = description
+        row["metadata"] = {"category": category}
+        row["revision"] = lecture_revision(row)
+        pack["courses"][f"{namespace}:main"]["categories"] = [category]
+        export_release(pack, tmp_path / namespace)
+        store.install(tmp_path / namespace)
+
+    with TestClient(create_app(root, playback_only=True)) as client:
+        url = "/api/library/catalog"
+        full = client.get(url)
+        navigation = client.get(url, params={"view": "navigation"})
+        rows = navigation.json()["lectures"]
+        assert {row["id"] for row in rows} == {row["id"] for row in full.json()["lectures"]}
+        assert all(row["collection_id"] and row["spoken_sha256"] and "description" not in row for row in rows)
+        assert client.get(url, params={"view": "navigation"}, headers={"If-None-Match": navigation.headers["etag"]}).status_code == 304
+
+        collection = client.get(url, params={"view": "collection", "id": "music:main"},
+                                headers={"If-None-Match": navigation.headers["etag"]})
+        assert collection.status_code == 200
+        assert [row["description"] for row in collection.json()["lectures"]] == ["A hidden overtone"]
+        category = client.get(url, params={"view": "category", "id": "History"}).json()
+        assert [row["id"] for row in category["lectures"]] == ["history:001000"]
+
+        matches = client.get(url, params={"view": "search", "id": " HIDDEN OVERTONE "}).json()
+        assert matches["search_total"] == 1
+        assert matches["lectures"][0]["id"] == "music:001000"
+        assert set(matches["lectures"][0]) == set(next(row for row in full.json()["lectures"] if row["id"] == "music:001000"))
+
+
+def test_live_server_reuses_a_source_scan_until_recheck_or_explicit_refresh(tmp_path, monkeypatch):
+    repo, manuscript = repository(tmp_path)
+    app = create_app(tmp_path / "reader", repository=repo, interval=60)
+    source = app.state.library.repository
+    original = source.snapshot
+    calls = []
+
+    def counted(**flags):
+        calls.append(flags)
+        return original(**flags)
+
+    monkeypatch.setattr(source, "snapshot", counted)
+    with TestClient(app) as client:
+        url = "/api/library/catalog?view=navigation"
+        old = client.get(url).json()["generation"]
+        manuscript.write_text(manuscript.read_text().replace("octave", "fifth"))
+        assert client.get(url).json()["generation"] == old
+        assert client.get("/api/library/lectures/music:001000").status_code == 200
+        assert len(calls) == 1
+        assert client.get(url + "&refresh=1").json()["generation"] != old
+        assert len(calls) == 2
 
 
 def observe_parsing(monkeypatch):

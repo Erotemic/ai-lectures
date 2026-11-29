@@ -366,7 +366,7 @@ class PackStore:
         row["directory"] = str(self.packs / row["pack_id"] / row["release"])
         return row
 
-    def compose(self, rows):
+    def compose(self, rows, *, read_catalog=None):
         result = dict(
             lectures={},
             courses={},
@@ -381,7 +381,8 @@ class PackStore:
         for row in sorted(
             rows, key=lambda r: json.loads(r["manifest"]).get("kind") == "media"
         ):
-            manifest, catalog = json.loads(row["manifest"]), json.loads(row["catalog"])
+            manifest = json.loads(row["manifest"])
+            catalog = json.loads(read_catalog(row["release"]) if read_catalog else row["catalog"])
             is_media = manifest.get("kind") == "media"
             for key, expected in manifest.get("dependencies", {}).items():
                 if active_releases.get(key) != expected:
@@ -648,8 +649,18 @@ class PackStore:
             with self.connect() as db:
                 key = tuple(tuple(row) for row in db.execute("SELECT pack_id,release FROM selections WHERE enabled=1 ORDER BY pack_id"))
             if key != getattr(self, "_snapshot_key", None):
-                self._snapshot_cache = self.compose(self.active())
-                self._snapshot_key = key
+                with self.connect() as db:
+                    # Hold one read snapshot across the manifest and catalog
+                    # queries while other processes can publish new releases.
+                    db.execute("BEGIN")
+                    rows = list(db.execute("""SELECT r.release,r.pack_id,r.manifest FROM releases r
+                        JOIN selections s ON r.release=s.release WHERE s.enabled=1 ORDER BY r.pack_id"""))
+
+                    def read_catalog(release):
+                        return db.execute("SELECT catalog FROM releases WHERE release=?", (release,)).fetchone()[0]
+
+                    self._snapshot_cache = self.compose(rows, read_catalog=read_catalog)
+                    self._snapshot_key = tuple((row["pack_id"], row["release"]) for row in rows)
             return deepcopy(self._snapshot_cache) if copy else self._snapshot_cache
 
     def _lookup_release(self, release_id):

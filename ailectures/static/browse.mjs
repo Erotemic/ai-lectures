@@ -43,7 +43,7 @@ export class CatalogBrowser {
     Object.assign(this, context);
   }
   audioControl(rows, scope, canStop = false) {
-    if (this.catalog().capabilities?.fixed_catalog) return null;
+    if (this.catalog().capabilities?.playback_only) return null;
     return bulkAudioControl(rows, scope, { byId: this.byId, canStop });
   }
   item(row, collection = null, dateAxis = null) {
@@ -280,7 +280,7 @@ export class CatalogBrowser {
       el("section", { class: "browse-header" }, heading, search, filters, guideToTerms),
       results,
     );
-    const update = () => {
+    const update = (control) => {
       const state = {
         category: categories.value,
         audience: audiences.value,
@@ -298,6 +298,7 @@ export class CatalogBrowser {
         "",
         base + (params.size ? "?" + params : "") + location.hash,
       );
+      if (control && this.updateCatalog?.(control)) return;
       heading.textContent = state.category || "Browse the library";
       document.title = heading.textContent + " · AI Lectures";
       const available = (row) =>
@@ -328,7 +329,7 @@ export class CatalogBrowser {
       const rows = data.lectures.filter(
         (row) =>
           allowed.has(row.id) &&
-          matchesLecture(row.id, this.byId, q),
+          (data.search ? data.search.matches.has(row.id) : matchesLecture(row.id, this.byId, q)),
       );
       if (state.sort) {
         const chronological = dateOrder(state.sort);
@@ -346,7 +347,7 @@ export class CatalogBrowser {
       const scope = state.category
         ? (filteredAudio ? "Matching lectures in " : "") + state.category
         : filteredAudio ? "Matching lectures" : "Whole library";
-      const bulkAudio = this.audioControl(rows, scope);
+      const bulkAudio = data.search?.total > rows.length ? null : this.audioControl(rows, scope);
       if (bulkAudio) results.append(el("div", { class: "browse-bulk-audio" }, bulkAudio));
       if (dateOrder(state.sort)) results.append(el("p", { class: "muted chronology-hint", text: "Ranges sort by their starting year. Approximate or overlapping ranges do not imply a precise sequence. Undated items stay last; authored playback orders remain available." }));
       if (state.category || state.audience || state.audio || q || state.tag || state.view || state.sort)
@@ -357,7 +358,7 @@ export class CatalogBrowser {
             fullGrid = false;
             limit = 24;
             collectionLimit = 12;
-            update();
+            update(categories);
           }),
         ));
       const guide = !q && !state.tag && !state.view && !state.sort && !state.audience && !state.audio && state.category
@@ -436,10 +437,11 @@ export class CatalogBrowser {
         }
         if (!q) results.append(collectionResults);
         if (rows.length || !q) {
+          const total = data.search?.total ?? rows.length;
           const section = el(
             "section",
             { class: "section" },
-            el("h2", { text: `${rows.length} ${rows.length === 1 ? "lecture" : "lectures"}` }),
+            el("h2", { text: `${total} ${total === 1 ? "lecture" : "lectures"}` }),
             el(
               "ul",
               { class: "list" },
@@ -453,6 +455,8 @@ export class CatalogBrowser {
                 update();
               }),
             );
+          else if (total > rows.length)
+            section.append(this.link("Show all matching lectures", base + "?" + new URLSearchParams({ q: state.q, view: "all" })));
           results.append(section);
         }
         if (q && collections.length) results.append(collectionResults);
@@ -474,7 +478,7 @@ export class CatalogBrowser {
         if (input === categories) fullGrid = false;
         limit = 24;
         collectionLimit = 12;
-        update();
+        update(input);
       });
     update();
   }

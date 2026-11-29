@@ -47,6 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:18701", help="Reader origin")
     parser.add_argument("--lecture-id", required=True, help="Qualified ID with complete published audio")
+    parser.add_argument("--catalog-view", choices=("full", "navigation"), default="full")
     parser.add_argument("--requests", type=int, default=32, help="Sample count per endpoint")
     parser.add_argument("--pid", type=int, help="On Linux, measure idle CPU and memory of this server process")
     parser.add_argument("--idle-seconds", type=float, default=30)
@@ -60,6 +61,8 @@ def main():
     connect = HTTPSConnection if url.scheme == "https" else HTTPConnection
     connection = connect(url.hostname, url.port, timeout=30)
     catalog = "/api/library/catalog"
+    if args.catalog_view == "navigation":
+        catalog += "?view=navigation"
     story = "/api/library/lectures/" + quote(args.lecture_id, safe=":")
     compression = {"Accept-Encoding": "gzip"}
     try:

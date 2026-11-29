@@ -9,6 +9,7 @@ import logging
 import re
 import sqlite3
 import threading
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 from copy import deepcopy
 from pathlib import Path
@@ -30,7 +31,7 @@ from starlette.routing import Mount, Route
 from .core import Conflict, checksum, finite, qualified, digest
 from .library import Library
 from .state import ListenerState, utcnow
-from .organization import collection_metadata
+from .organization import categories as category_labels, collection_metadata
 from .companions import available_companions
 from .assets import LibraryAssets, accepts_gzip
 from .slide_companions import SlideCompanionsUnavailable
@@ -112,6 +113,7 @@ def create_app(
         pins=pins,
         excluded=excluded,
         discover=not fixed_catalog,
+        source_interval=interval,
     )
     from .settings import ServerSettings, voice_identity
 
@@ -132,6 +134,7 @@ def create_app(
     assets = LibraryAssets(directory=STATIC)
     visuals = VisualStore.for_library(library, visual_root)
     catalog_cache = {}
+    catalog_scopes = OrderedDict()
     catalog_lock = threading.Lock()
     cloud_cache = {}
     cloud_lock = threading.Lock()
@@ -272,6 +275,24 @@ def create_app(
 
     def catalog(request):
         refresh = request.query_params.get("refresh") == "1"
+        view = request.query_params.get("view", "full")
+        if view == "collection":
+            selector = qualified(request.query_params.get("id"))
+        elif view == "category":
+            label = request.query_params.get("id", "")
+            normalized = category_labels(label)
+            if not normalized or len(label) > 200:
+                raise ValueError("Expected a category label")
+            selector = normalized[0]
+        elif view == "search":
+            selector = request.query_params.get("id", "").strip().lower()
+            if not selector or len(selector) > 200:
+                raise ValueError("Expected a search term of up to 200 characters")
+        elif view in {"navigation", "full"}:
+            selector = None
+        else:
+            raise ValueError("Unknown catalog view")
+        scope = (view, selector)
         snapshot = library.snapshot(refresh=refresh, copy=False)
         with catalog_lock:
             identity = (snapshot["generation"], tuple(snapshot["errors"]), assets.version)
@@ -281,24 +302,33 @@ def create_app(
             else:
                 visual_generation = digest(visuals.refresh(snapshot))
             key = (*identity, visual_generation)
-            etag = 'W/"' + digest(key) + '"'
+            if previous != key:
+                catalog_cache["key"] = key
+                catalog_cache.pop("search", None)
+                catalog_scopes.clear()
+            etag = 'W/"' + digest([key, scope]) + '"'
             headers = {"Cache-Control": "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
             if request.headers.get("if-none-match") == etag:
                 return Response(status_code=304, headers=headers)
-            if catalog_cache.get("key") != key:
-                catalog_cache["response"] = catalog_response(snapshot, headers, visual_generation)
-                catalog_cache.pop("gzip", None)
-                catalog_cache["key"] = key
-            response = catalog_cache["response"]
+            if scope not in catalog_scopes:
+                # Retain the shared navigation and full views plus a few recently
+                # visited collections. Arbitrary scope keys cannot grow the cache.
+                if len(catalog_scopes) >= 8:
+                    victim = next(key for key in catalog_scopes if key[0] not in {"navigation", "full"})
+                    del catalog_scopes[victim]
+                catalog_scopes[scope] = {"response": catalog_response(snapshot, headers, visual_generation, *scope)}
+            entry = catalog_scopes[scope]
+            catalog_scopes.move_to_end(scope)
+            response = entry["response"]
             if len(response.body) < 1024 or not accepts_gzip(request.headers.get("accept-encoding", "")):
                 return response
-            if "gzip" not in catalog_cache:
-                catalog_cache["gzip"] = Response(
+            if "gzip" not in entry:
+                entry["gzip"] = Response(
                     gzip.compress(response.body, compresslevel=3, mtime=0),
                     media_type="application/json",
                     headers={**headers, "Content-Encoding": "gzip"},
                 )
-            return catalog_cache["gzip"]
+            return entry["gzip"]
 
     async def word_cloud(request):
         from .word_cloud import cloud_data, render_svg
@@ -344,10 +374,45 @@ def create_app(
         )
         return JSONResponse(result)
 
-    def catalog_response(snapshot, headers, visual_generation):
+    def catalog_search(snapshot, term):
+        if "search" not in catalog_cache:
+            index = {}
+            for key, row in snapshot["lectures"].items():
+                discovery = discovery_fields(row)
+                tags = dict.fromkeys(discovery["tags"] + [tag for path in discovery["tag_paths"] for tag in path])
+                description = description_fields(row).get("description") or ""
+                outline = row.get("outline")
+                index[key] = " ".join((
+                    row["title"], key, key.rsplit(":", 1)[-1], " ".join(tags), description,
+                    " ".join(str(line) for line in outline) if isinstance(outline, list) else "",
+                    " ".join(credit["name"] for credit in discovery["creators"]),
+                )).lower()
+            catalog_cache["search"] = index
+        return [key for key, text in catalog_cache["search"].items() if term in text]
+
+    def catalog_response(snapshot, headers, visual_generation, view, selector):
+        courses = snapshot["listening_courses"]
+        lectures = snapshot["lectures"]
+        grouping = snapshot["listening_organization"]
+        if view == "collection":
+            keys = [selector] if selector in courses else snapshot["collection_bookmarks"].get(selector, [])
+            courses = {key: courses[key] for key in keys if key in courses}
+            members = dict.fromkeys(key for course in courses.values() for key in course["lectures"])
+            lectures = {key: lectures[key] for key in members if key in lectures}
+        elif view == "category":
+            courses = {key: course for key, course in courses.items() if selector in course.get("categories", [])}
+            lectures = {key: row for key, row in lectures.items() if selector in grouping[key]["categories"]}
+        elif view == "search":
+            matches = catalog_search(snapshot, selector)
+            courses = {}
+            lectures = {key: lectures[key] for key in matches[:120]}
         collections = []
-        for course in snapshot["listening_courses"].values():
+        for course in courses.values():
             organization = collection_metadata(course, course["id"].split(":")[0])
+            if view == "navigation":
+                fields = ("id", "title", "summary", "lectures", "parent_id", "role")
+                collections.append({**{key: course[key] for key in fields if key in course}, **organization})
+                continue
             collection = dict(course, **organization)
             if "section_visuals" in collection:
                 collection["section_visuals"] = {
@@ -357,38 +422,57 @@ def create_app(
             for field in ("browse_sections", "guide_for"):
                 if field not in organization:
                     collection.pop(field, None)
-            collections.append(collection)
-        for collection in collections:
             chronology = collection_chronology(collection, snapshot["lectures"])
             collection.pop("chronology", None)
             if chronology:
                 collection["chronology"] = chronology
+            collections.append(collection)
         items = []
-        for row in snapshot["lectures"].values():
-            summary = annotate(row, summary=True)
+        for row in lectures.values():
+            if view == "navigation":
+                fields = ("id", "title", "kind", "deck", "spoken_sha256", "section")
+                summary = {key: row[key] for key in fields if key in row}
+                summary["estimated_minutes"] = round(len(row["transcript"].split()) / 145, 1)
+                recordings = row["recordings"]
+                if playback_only:
+                    summary["recordings"] = [{"complete": any(rec["complete"] for rec in recordings)}] if recordings else []
+                else:
+                    summary["recordings"] = [
+                        {key: rec[key] for key in ("complete", "generator") if key in rec}
+                        for rec in recordings
+                    ]
+            else:
+                summary = annotate(row, summary=True)
+                if reason := row.get("metadata", {}).get("short_format_reason"):
+                    summary["short_format_reason"] = reason
             if earlier := snapshot["earlier_audio"].get(row["id"]):
                 summary["earlier_audio_release"] = earlier
-            summary.update(snapshot["listening_organization"][row["id"]])
+            summary.update(grouping[row["id"]])
             summary["collection_id"] = snapshot["lecture_homes"].get(row["id"])
-            if row.get("metadata", {}).get("short_format_reason"):
-                summary["short_format_reason"] = row["metadata"]["short_format_reason"]
             items.append(summary)
-        return JSONResponse(
-            {
-                "generation": snapshot["generation"],
-                "visual_generation": visual_generation,
-                "lectures": items,
-                "courses": collections,
+        document = {
+            "generation": snapshot["generation"],
+            "visual_generation": visual_generation,
+            "lectures": items,
+            "courses": collections,
+        }
+        if view == "search":
+            document["search_total"] = len(matches)
+        if view in {"full", "navigation"}:
+            document.update({
                 "collection_bookmarks": snapshot["collection_bookmarks"],
-                "packs": snapshot["packs"],
+                "packs": snapshot["packs"] if view == "full" else [
+                    {key: pack[key] for key in ("id", "title", "source") if key in pack}
+                    for pack in snapshot["packs"]
+                ],
                 "errors": snapshot["errors"],
                 "legacy": bool(legacy),
                 "capabilities": {"learning_map": True, "learning_plan": True, "pack_export": True,
+                                 "playback_only": playback_only,
                                  "fixed_catalog": fixed_catalog,
                                  "slide_companions": library.repository is not None or slide_companion_service is not None},
-            },
-            headers=headers,
-        )
+            })
+        return JSONResponse(document, headers=headers)
 
     def storage(request):
         from .storage import storage_summary
@@ -576,7 +660,7 @@ def create_app(
             row = snapshot["lectures"][key]
         summary = request.query_params.get("summary") == "1"
         payload = annotate(row, summary=summary)
-        if fixed_catalog and not summary:
+        if playback_only and not summary:
             policy = preferences.read()
             payload["prepared_narrators"] = [prepared_preferences(rec, policy) for rec in row["recordings"]]
         payload["collection_id"] = snapshot["lecture_homes"].get(key)

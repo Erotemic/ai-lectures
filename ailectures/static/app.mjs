@@ -17,6 +17,7 @@ import { transcriptBlocks, recordingTranscriptParts, words } from "./transcript.
 import { visualFigure } from "./visuals.mjs";
 import { CatalogBrowser, revealAnchor } from "./browse.mjs";
 import { collectionReturnPath, lecturePackId } from "./browse-model.mjs";
+import { catalogView, sameCatalog, mergeCatalog, navigationView, fullView } from "./catalog-view.mjs";
 import { followingLecture, precedingLecture } from "./playback-route.mjs";
 import { migrateLearningState } from "./learning-state.mjs";
 import { dateAxes, chronologyLine } from "./chronology.mjs";
@@ -53,6 +54,10 @@ let lectureAudio = null;
 let renderedLectureURL = null;
 let lectureIndex = new Map(),
   catalogTag = null;
+let navigationCatalog;
+let currentCatalogView = navigationView;
+const catalogDetails = new Map();
+let searchLoad;
 const device = getStored("device") || randomId();
 store("device", device);
 let sequence = getStored("sequence", 0),
@@ -433,6 +438,24 @@ const browser = new CatalogBrowser({
   lectureLink,
   play: (href) => navigate(href, true),
   enqueue: enqueueEntries,
+  updateCatalog: (control) => {
+    clearTimeout(searchLoad);
+    const wanted = catalogView(location.pathname, location.search);
+    if (currentCatalogView === fullView || wanted === currentCatalogView) return false;
+    const label = control?.getAttribute("aria-label");
+    const selection = control?.matches("input[type=search]") ? [control.selectionStart, control.selectionEnd] : null;
+    const update = () => render().then(() => {
+      if (!label || control.isConnected || document.activeElement !== document.body) return;
+      const replacement = document.querySelector(`main [aria-label="${CSS.escape(label)}"]`);
+      replacement?.focus({ preventScroll: true });
+      if (replacement && selection) replacement.setSelectionRange(...selection);
+    });
+    if (wanted.startsWith("?view=search&")) {
+      const destination = location.href;
+      searchLoad = setTimeout(() => { if (location.href === destination) update(); }, 220);
+    } else update();
+    return true;
+  },
 });
 const browse = () => browser.browse($("main"));
 const coursePage = (id) => browser.collection($("main"), id);
@@ -1317,8 +1340,13 @@ async function render(autoplay = false) {
   }
   try {
     const load = routeModules.get(path);
-    const view = load && await loadPageModule(load, token);
-    if (token !== renderToken || (load && !view)) return;
+    const requested = catalogView(path, location.search);
+    const needed = catalogDetails.has(fullView) ? fullView : requested;
+    if (needed !== navigationView && !catalogDetails.has(needed)) message("Loading library details…");
+    const [view, next] = await Promise.all([load && loadPageModule(load, token), loadCatalog(needed)]);
+    if (token !== renderToken || requested !== catalogView(location.pathname, location.search) || (load && !view)) return;
+    useCatalog(next, needed);
+    message("");
     if (path === "/lectures") view.renderAllLectures($("main"), catalog, { item: (row, axis) => browser.item(row, null, axis), link, reactions, byId });
     else if (path.startsWith("/courses/") || path.startsWith("/collections/"))
       coursePage(
@@ -1367,9 +1395,37 @@ async function render(autoplay = false) {
     if (token === renderToken) message(e.message);
   }
 }
+function useCatalog(next, view) {
+  if (!next || next === catalog) return;
+  catalog = next;
+  currentCatalogView = view;
+  lectureIndex = new Map(next.lectures.map((row) => [row.id, row]));
+}
+
+async function loadCatalog(view) {
+  if (view === navigationView) return navigationCatalog;
+  if (!catalogDetails.has(view)) {
+    const pending = (async () => {
+      const details = await api("/api/library/catalog" + view, { cache: "default" });
+      if (!sameCatalog(navigationCatalog, details)) await refresh();
+      if (!sameCatalog(navigationCatalog, details)) throw Error("The library changed while loading. Open this page again to retry.");
+      return details;
+    })();
+    catalogDetails.set(view, pending);
+    if (catalogDetails.size > 8) {
+      const oldest = [...catalogDetails.keys()].find(key => key !== fullView);
+      catalogDetails.delete(oldest);
+    }
+    pending.catch(() => { if (catalogDetails.get(view) === pending) catalogDetails.delete(view); });
+  }
+  const details = await catalogDetails.get(view);
+  if (!sameCatalog(navigationCatalog, details)) throw Error("The library changed while loading. Open this page again to retry.");
+  return view === fullView ? details : mergeCatalog(navigationCatalog, details);
+}
+
 async function refresh(force = false) {
   const response = await fetch(
-    "/api/library/catalog" + (force ? "?refresh=1" : ""),
+    "/api/library/catalog" + navigationView + (force ? "&refresh=1" : ""),
     {
       cache: force || catalogTag ? "no-store" : "default",
       headers: !force && catalogTag ? { "If-None-Match": catalogTag } : {},
@@ -1382,10 +1438,14 @@ async function refresh(force = false) {
       next.error || `Catalog request failed (${response.status})`,
     );
   catalogTag = response.headers.get("ETag");
-  const changed = next.generation !== catalog.generation || next.visual_generation !== catalog.visual_generation;
-  catalog = next;
-  lectureIndex = new Map(next.lectures.map((row) => [row.id, row]));
-  updatePlaybackRoute();
+  const changed = !sameCatalog(navigationCatalog, next)
+    || JSON.stringify(navigationCatalog?.errors) !== JSON.stringify(next.errors);
+  navigationCatalog = next;
+  if (changed) {
+    catalogDetails.clear();
+    useCatalog(next, navigationView);
+    updatePlaybackRoute();
+  }
   return changed;
 }
 async function init() {
@@ -1404,7 +1464,7 @@ async function init() {
       if (changed && path === "/packs") refreshBulkAudioCounts($("main"));
       if (
         changed &&
-        (["/", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||
+        (["/", "/collections", "/courses", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||
           /^\/(collections|courses)(\/|$)/.test(path))
       ) {
         const token = navigationToken;
@@ -1461,7 +1521,7 @@ async function init() {
   }
   if (catalog.capabilities?.fixed_catalog) {
     setInterval(() => { if (profile) poll(); }, 60000);
-  } else setInterval(poll, 4000);
+  } else setInterval(poll, catalog.capabilities?.playback_only ? 15000 : 4000);
   document.addEventListener("visibilitychange", poll);
   window.addEventListener("online", poll);
 }

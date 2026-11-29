@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import threading
+import time
 
 from .catalog import RepositoryCatalog
 from .core import digest
@@ -23,6 +24,7 @@ class Library:
         pins=None,
         excluded=(),
         discover=True,
+        source_interval=0,
     ):
         self.store = PackStore(
             root,
@@ -33,6 +35,10 @@ class Library:
             discover=discover,
         )
         self.repository = RepositoryCatalog(repository) if repository else None
+        self._source_interval = source_interval
+        self._source_checked = -float("inf")
+        self._source_token = None
+        self._sources = {}
         self._lock = threading.RLock()
         self._snapshot_key = None
         with self.store.connect() as db:
@@ -61,7 +67,13 @@ class Library:
             if refresh:
                 self.store.reconcile(force=True)
             installed = self.store.snapshot(copy=False)
-            sources = self.repository.snapshot(copy=False) if self.repository else {}
+            if self.repository and (
+                refresh or self.repository.change_token != self._source_token
+                or time.monotonic() - self._source_checked >= self._source_interval
+            ):
+                self._sources = self.repository.snapshot(copy=False)
+                self._source_token = self.repository.change_token
+                self._source_checked = time.monotonic()
             with self.store.connect() as db:
                 cleared = tuple(
                     tuple(row)
@@ -72,12 +84,12 @@ class Library:
             key = (
                 cleared,
                 installed["generation"],
-                self.repository.change_token if self.repository else None,
+                self._source_token,
                 tuple(self.store.errors),
                 tuple(self.repository.errors) if self.repository else (),
             )
             if key != self._snapshot_key:
-                self._snapshot_cache = self._compose(installed, sources, cleared)
+                self._snapshot_cache = self._compose(installed, self._sources, cleared)
                 self._snapshot_key = key
             return deepcopy(self._snapshot_cache) if copy else self._snapshot_cache
 
@@ -92,6 +104,7 @@ class Library:
         result["courses"] = dict(installed["courses"])
         result["relationships"] = list(installed["relationships"])
         earlier_audio = result["earlier_audio"] = {}
+        pending_snapshots = {}
         hidden = set(cleared)
         for row in [
             *result["lectures"].values(),
@@ -161,9 +174,7 @@ class Library:
             result["courses"].update(pack["courses"])
             result["relationships"].extend(pack.get("relationships", []))
             if source_release not in self._saved_snapshots:
-                with self.store.connect() as db:
-                    save_snapshot(db, source_release, source_rows)
-                self._saved_snapshots.add(source_release)
+                pending_snapshots[source_release] = source_rows
             result["packs"] = [p for p in result["packs"] if p["id"] != pack_id]
             result["packs"].append(
                 {
@@ -208,9 +219,12 @@ class Library:
                     row["origin"], release=view, pack_release=pack_release
                 )
             if view not in self._saved_snapshots:
-                with self.store.connect() as db:
-                    save_snapshot(db, view, rows)
-                self._saved_snapshots.add(view)
+                pending_snapshots[view] = rows
+        if pending_snapshots:
+            with self.store.connect() as db:
+                for release, rows in pending_snapshots.items():
+                    save_snapshot(db, release, rows)
+            self._saved_snapshots.update(pending_snapshots)
         result["aliases"] = {
             alias: row["id"]
             for row in result["lectures"].values()

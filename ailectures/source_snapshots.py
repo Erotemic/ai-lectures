@@ -10,8 +10,9 @@ def save_snapshot(db, release, rows):
     references = {}
     for key, row in rows.items():
         document = {field: value for field, value in row.items() if field != "origin"}
-        identity = digest(document)
-        db.execute("INSERT OR IGNORE INTO source_snapshot_rows VALUES (?,?)", (identity, canonical(document).decode()))
+        encoded = canonical(document)
+        identity = digest(encoded)
+        db.execute("INSERT OR IGNORE INTO source_snapshot_rows VALUES (?,?)", (identity, encoded.decode()))
         references[key] = dict(row=identity, origin=row.get("origin"))
     db.execute("INSERT OR IGNORE INTO source_snapshots VALUES (?,?)",
                (release, canonical(dict(_schema=SCHEMA, lectures=references)).decode()))

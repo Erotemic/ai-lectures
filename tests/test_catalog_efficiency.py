@@ -14,7 +14,7 @@ def test_unchanged_selection_does_not_reload_active_catalog_json(tmp_path, monke
     export_release(source_pack(), tmp_path / "release")
     store.install(tmp_path / "release")
     first = store.snapshot(copy=False)
-    monkeypatch.setattr(store, "active", lambda *args: (_ for _ in ()).throw(AssertionError("unchanged snapshot reread catalog blobs")))
+    monkeypatch.setattr(store, "compose", lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("unchanged snapshot recomposed the catalog")))
     assert store.snapshot(copy=False) is first
 
 
