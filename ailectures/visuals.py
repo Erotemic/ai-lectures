@@ -15,6 +15,7 @@ from .core import contained, file_digest, name, read_json, relative
 
 DISPLAY_SIZES = (480, 960)
 MEDIA_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
+BUNDLED_VISUALS = "visuals"
 MATHML = "http://www.w3.org/1998/Math/MathML"
 MATH_TAGS = {
     "math", "mrow", "mi", "mn", "mo", "mtext", "msub", "msup", "msubsup",
@@ -230,13 +231,26 @@ class ImageAsset:
 
 
 class VisualStore:
-    def __init__(self, root, cache):
-        self.root = Path(root)
+    def __init__(self, roots, cache):
+        self.roots = roots
         self.cache = Path(cache)
         self._lock = threading.Lock()
         self._generation = None
         self._paths = set()
         self._by_digest = {}
+
+    @classmethod
+    def for_library(cls, library, visual_root=None):
+        root = library.store.root
+        bundled = root / BUNDLED_VISUALS
+        accepted = Path("generated-assets") / "accepted"
+        if visual_root is not None:
+            roots = (Path(visual_root), bundled)
+        elif library.repository:
+            roots = (library.repository.root / accepted, bundled)
+        else:
+            roots = (bundled, Path.cwd() / accepted)
+        return cls(roots, root / "build-cache" / "visuals")
 
     def refresh(self, snapshot):
         """Only stat declared files. Image changes have their own catalog stamp."""
@@ -246,24 +260,22 @@ class VisualStore:
                 self._generation = snapshot["generation"]
             assets = {}
             for relative_path in sorted(self._paths):
-                asset = self._asset(relative_path)
+                asset = self.asset(relative_path)
                 if asset:
                     assets[relative_path] = asset
             self._by_digest.update((asset.digest, asset) for asset in assets.values())
             return tuple((key, item.digest, item.optimized) for key, item in assets.items())
 
-    def _asset(self, relative_path):
-        try:
-            path = contained(self.root, relative_path)
-            if not path.is_file():
-                return None
-        except (OSError, ValueError):
-            return None
-        try:
-            stamp = image_stamp(path)
-            return ImageAsset(path, stamp, *inspect_image(path, stamp))
-        except (OSError, KeyError, ValueError):
-            return None
+    def asset(self, relative_path):
+        for root in self.roots:
+            try:
+                path = contained(root, relative_path)
+                if path.is_file():
+                    stamp = image_stamp(path)
+                    return ImageAsset(path, stamp, *inspect_image(path, stamp))
+            except (OSError, KeyError, ValueError):
+                continue
+        return None
 
     def describe(self, figure):
         if isinstance(figure, dict) and "mathml" in figure:
@@ -272,7 +284,7 @@ class VisualStore:
             except ValueError:
                 return None
         relative_path = figure_path(figure)
-        asset = self._asset(relative_path) if relative_path else None
+        asset = self.asset(relative_path) if relative_path else None
         if not asset:
             return None
         width, height = asset.width, asset.height

@@ -105,9 +105,10 @@ def main(argv=None):
     validate.add_argument("path", type=Path)
     commands.add_parser("list")
     commands.add_parser("storage")
-    bundle = commands.add_parser("bundle", help="Export selected content and published audio for a new server")
+    bundle = commands.add_parser("bundle", help="Export selected content, illustrations and published audio for a new server")
     bundle.add_argument("--installed-only", action="store_true")
     bundle.add_argument("--repository", type=Path)
+    bundle.add_argument("--visual-root", type=Path, help="Directory containing separately stored illustrations")
     bundle.add_argument("--pack", action="append", default=[])
     bundle.add_argument("--collection", action="append", default=[])
     bundle.add_argument("--category", action="append", default=[])
@@ -391,7 +392,7 @@ def main(argv=None):
                     result = deployment_plan(library,selection)
                 else:
                     if not args.output: raise ValueError("Specify --output BUNDLE.zip, or use --preview")
-                    result = export_deployment(library,selection,args.output,require_complete=args.require_complete)
+                    result = export_deployment(library,selection,args.output,require_complete=args.require_complete,visual_root=args.visual_root)
             print(json.dumps(result,indent=2))
         elif args.command == "gc-recover":
             from .garbage import recover_garbage

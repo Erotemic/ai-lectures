@@ -4,6 +4,7 @@ from copy import deepcopy
 from zipfile import ZipFile, ZIP_DEFLATED
 
 import pytest
+from PIL import Image
 from starlette.testclient import TestClient
 
 from ailectures.core import file_digest, lecture_revision
@@ -154,3 +155,66 @@ def test_mixed_pack_and_item_declarations_export_only_the_declared_union(tmp_pat
     # The undeclared second story has no audio: it must not enter through pack
     # membership or prevent this complete mixed selection from being exported.
     assert 'stories:002000' not in lock['lectures']
+
+
+def test_handoff_bundles_only_selected_illustrations_and_locks_their_bytes(tmp_path, monkeypatch):
+    repository = reader_repository(tmp_path)
+    library = Library(tmp_path / 'original')
+    previous, pack = install(library, tmp_path, 'stories')
+    cover = {'path': 'season/Cover.png', 'alt': 'A tree'}
+    inline = {'path': 'scene.png', 'alt': 'A bird'}
+    missing = {'path': 'missing.png', 'alt': 'A nest'}
+    omitted = {'path': 'omitted.png', 'alt': 'A river'}
+    first = pack['lectures']['stories:001000']
+    second = deepcopy(first)
+    second.update(id='stories:002000', section='river')
+    first.update(section='tree', visuals={'cover': cover, 'inline': [
+        {'after_word': 2, 'figure': inline}, {'after_word': 3, 'figure': missing},
+    ]})
+    for row in (first, second):
+        row['revision'] = lecture_revision(row)
+    pack['lectures'][second['id']] = second
+    course = pack['courses']['stories:main']
+    course['lectures'].append(second['id'])
+    course['section_visuals'] = {'tree': cover, 'river': omitted}
+    release = tmp_path / 'illustrated'
+    export_release(pack, release, media=[media_for(pack, tmp_path)])
+    library.store.install(release, expected=previous['release'])
+
+    originals = tmp_path / 'original-art'
+    (originals / 'season').mkdir(parents=True)
+    for figure in (cover, inline, omitted):
+        Image.new('RGB', (20, 10)).save(originals / figure['path'])
+    monkeypatch.setattr(exporter, 'build_reader', fake_build)
+    output = tmp_path / 'handoff.zip'
+    receipt = exporter.build_handoff(library, repository, {'lectures': [first['id']]}, output,
+                                     export_id='stories', visual_root=originals)
+    assert receipt['illustrations'] == 2
+    assert receipt['missing_illustrations'] == [missing['path']]
+    images = {figure['path']: (originals / figure['path']).read_bytes() for figure in (cover, inline)}
+    with ZipFile(output) as zipped:
+        lock = json.loads(zipped.read('selection.lock.json'))
+        assert lock['illustrations'] == {path: file_digest(originals / path) for path in images}
+        content = tmp_path / 'content.zip'
+        content.write_bytes(zipped.read('content.zip'))
+
+    Image.new('RGB', (20, 10), 'red').save(originals / cover['path'])
+    with pytest.raises(ValueError, match='illustrations differ'):
+        exporter.build_handoff(library, repository, {}, tmp_path / 'replay.zip', export_id='replay',
+                               locked_selection=lock, visual_root=originals)
+    originals.rename(tmp_path / 'retired-art')
+    destination = restore_library(content, tmp_path / 'restored')
+    assert {p.relative_to(destination / 'visuals').as_posix() for p in (destination / 'visuals').rglob('*.png')} == set(images)
+    monkeypatch.setattr('ailectures.visuals.image_libraries', lambda: None)
+    with TestClient(create_app(destination, playback_only=True)) as client:
+        catalog = client.get('/api/library/catalog').json()
+        course, = catalog['courses']
+        season, = course['section_visuals'].values()
+        row = client.get('/api/library/lectures/' + first['id']).json()
+        assert row['visuals']['cover'] == season
+        placement, = row['visuals']['inline']
+        assert placement['after_word'] == 2
+        for figure, source in [(season, cover), (placement['figure'], inline)]:
+            response = client.get(figure['src'])
+            assert response.headers['content-type'] == 'image/png'
+            assert response.content == images[source['path']]

@@ -143,10 +143,7 @@ def create_app(
     producer_lock = threading.Lock()
     slide_service = slide_companion_service
     assets = LibraryAssets(directory=STATIC)
-    visuals = VisualStore(
-        visual_root if visual_root is not None else Path(repository or Path.cwd()) / "generated-assets" / "accepted",
-        library.store.root / "build-cache" / "visuals",
-    )
+    visuals = VisualStore.for_library(library, visual_root)
     catalog_cache = {}
     catalog_lock = threading.Lock()
     cloud_cache = {}
@@ -463,8 +460,12 @@ def create_app(
         payload = await body(request)
         def perform():
             with media_lock(library.store.root):
-                return (deployment_plan(library,payload["selection"]) if payload.get("preview",False)
-                        else browser_deployment(library,payload["selection"],title=payload.get("title","Selected lecture library")))
+                if payload.get("preview", False):
+                    return deployment_plan(library, payload["selection"])
+                return browser_deployment(
+                    library, payload["selection"], title=payload.get("title", "Selected lecture library"),
+                    visual_root=visual_root,
+                )
         result = await run_in_threadpool(perform)
         if result.get("id"): result["url"] = "/api/library/exports/"+result["id"]
         return JSONResponse(result,headers={"Cache-Control":"no-store"})

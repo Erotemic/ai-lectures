@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 from email.parser import BytesParser
+from hashlib import file_digest as stream_digest
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ sys.path.insert(0, str(REPOSITORY))
 from ailectures.core import digest, file_digest, name, read_json, write_json
 from ailectures.deployment import deployment_plan, export_deployment
 from ailectures.library import Library
+from ailectures.visuals import BUNDLED_VISUALS
 
 
 RUN_INSTRUCTIONS = '''# Curated lecture library
@@ -38,13 +40,13 @@ no TTS service, GPU, FFmpeg, internet access or production checkout is required.
 
 manifest.json records this export's code, dependencies, checksums and audio
 readiness. selection.json records the curator's intent. selection.lock.json
-records the exact lecture IDs, text revisions and recordings actually shipped.
+records the exact lecture IDs, text revisions, recordings and illustrations shipped.
 A draft export can have missing audio; inspect the manifest before handing it on.
 
 reader-source/ contains the corresponding standalone server source distribution.
 content.zip contains the chosen runtime packs: full source text, metadata,
-reading-source records, filtered listening routes, supported companions and
-published recordings. It is not an overlay of the original authoring checkout.
+reading-source records, filtered listening routes, supported companions,
+illustrations and published recordings. It is not an overlay of the original authoring checkout.
 The original checkout revision is recorded in the manifest when available.
 '''
 
@@ -81,10 +83,14 @@ def build_reader(source, stage):
 
 
 def content_lock(archive, expected_ids):
-    lectures, releases = {}, {}
+    lectures, releases, illustrations = {}, {}, {}
     with ZipFile(archive) as zipped:
         for path in zipped.namelist():
             parts = path.split('/')
+            if parts[0] == BUNDLED_VISUALS and len(parts) > 1:
+                with zipped.open(path) as stream:
+                    illustrations['/'.join(parts[1:])] = stream_digest(stream, 'sha256').hexdigest()
+                continue
             if len(parts) != 4 or parts[0] != 'packs' or parts[-1] != 'catalog.json':
                 continue
             catalog = json.loads(zipped.read(path))
@@ -98,10 +104,11 @@ def content_lock(archive, expected_ids):
                         for r in row['recordings']])
     if set(lectures) != set(expected_ids):
         raise ValueError('Selected lecture membership changed while exporting; retry')
-    return dict(schema_version=1, selection=dict(lectures=sorted(lectures)), lectures=lectures, releases=releases)
+    return dict(schema_version=1, selection=dict(lectures=sorted(lectures)), lectures=lectures,
+                releases=releases, illustrations=illustrations)
 
 
-def build_handoff(library, repository, selection, output, *, export_id, allow_incomplete=False, locked_selection=None):
+def build_handoff(library, repository, selection, output, *, export_id, allow_incomplete=False, locked_selection=None, visual_root=None):
     name(export_id)
     repository, output = Path(repository).resolve(), Path(output).resolve()
     receipt_path = output.with_suffix('.receipt.json')
@@ -125,10 +132,12 @@ def build_handoff(library, repository, selection, output, *, export_id, allow_in
         # Resolve selectors once. New lectures added during packaging cannot
         # silently enter this release through a growing pack or collection.
         frozen = dict(lectures=plan['lecture_ids'])
-        receipt = export_deployment(library, frozen, stage / 'content.zip', require_complete=not allow_incomplete)
+        receipt = export_deployment(library, frozen, stage / 'content.zip',
+                                    require_complete=not allow_incomplete, visual_root=visual_root)
         lock = content_lock(stage / 'content.zip', plan['lecture_ids'])
-        if locked_selection is not None and lock['lectures'] != locked_selection['lectures']:
-            raise ValueError('Selected text, metadata or recordings differ from the lock; retain the earlier export or create a new curation revision')
+        if locked_selection is not None and (lock['lectures'] != locked_selection['lectures']
+                                             or lock['illustrations'] != locked_selection.get('illustrations', {})):
+            raise ValueError('Selected text, metadata, recordings or illustrations differ from the lock; retain the earlier export or create a new curation revision')
         write_json(stage / 'selection.json', selection)
         write_json(stage / 'selection.lock.json', lock)
         (stage / 'README.md').write_text(RUN_INSTRUCTIONS, encoding='utf-8')
@@ -150,7 +159,8 @@ def build_handoff(library, repository, selection, output, *, export_id, allow_in
             source_commit=git.stdout.strip() if git.returncode == 0 else None,
             reader_source=dict(sha256=digest(source_hashes), files=source_hashes),
             python_minimum='3.11', packages=versions,
-            content={key:receipt[key] for key in ('lectures', 'complete', 'partial', 'missing', 'recordings', 'namespaces')},
+            content={key:receipt[key] for key in ('lectures', 'complete', 'partial', 'missing', 'recordings',
+                                                 'namespaces', 'illustrations', 'missing_illustrations')},
             files={p.relative_to(stage).as_posix():dict(sha256=file_digest(p), bytes=p.stat().st_size)
                    for p in sorted(stage.rglob('*')) if p.is_file()})
         write_json(stage / 'manifest.json', manifest)
@@ -173,6 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', type=Path, default=REPOSITORY)
     parser.add_argument('--library', type=Path, default=Path('library-data'))
+    parser.add_argument('--visual-root', type=Path, help='Directory containing separately stored illustrations')
     selectors = parser.add_mutually_exclusive_group(required=True)
     selectors.add_argument('--selection', type=Path)
     selectors.add_argument('--locked-selection', type=Path, help='Replay exact content identities from an earlier selection.lock.json')
@@ -185,7 +196,8 @@ def main():
         result = build_handoff(Library(args.library, repository=args.repository), args.repository,
                                read_json(args.selection) if args.selection else lock['selection'],
                                args.output, export_id=args.export_id,
-                               allow_incomplete=args.allow_incomplete, locked_selection=lock)
+                               allow_incomplete=args.allow_incomplete, locked_selection=lock,
+                               visual_root=args.visual_root)
         print(json.dumps(result, indent=2))
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         parser.exit(1, str(error) + '\n')

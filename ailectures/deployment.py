@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import os
+import shutil
 import tempfile
 from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -12,6 +13,9 @@ from .core import contained, file_digest, write_json
 from .discovery import discovery_fields
 from .organization import item_organization
 from .packs import PackStore, export_release
+from .visuals import (
+    BUNDLED_VISUALS, VisualStore, declared_figures, figure_path, section_figures,
+)
 
 FIELDS = ('packs', 'collections', 'categories', 'tags', 'lectures')
 
@@ -86,8 +90,26 @@ def trim_course(course, selected, course_ids):
     return result
 
 
+def copy_illustrations(library, visual_root, rows, courses, destination):
+    store = VisualStore.for_library(library, visual_root)
+    figures = declared_figures(dict(lectures=rows, courses=courses))
+    paths = {path for figure in figures if (path := figure_path(figure))}
+    missing = []
+    for path in sorted(paths):
+        asset = store.asset(path)
+        if asset is None:
+            missing.append(path)
+            continue
+        target = contained(destination, path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(asset.path, target)
+        if file_digest(target) != asset.digest:
+            raise ValueError(f'Illustration changed while exporting: {path}')
+    return dict(illustrations=len(paths) - len(missing), missing_illustrations=missing)
+
+
 @media_operation
-def export_deployment(library, selection, output, *, title='Selected lecture library', require_complete=False):
+def export_deployment(library, selection, output, *, title='Selected lecture library', require_complete=False, visual_root=None):
     output = Path(output).resolve()
     if output.exists(): raise FileExistsError(output)
     if output.is_relative_to(library.store.packs) or output.is_relative_to(library.store.state):
@@ -97,16 +119,26 @@ def export_deployment(library, selection, output, *, title='Selected lecture lib
     if require_complete and plan['complete'] != plan['lectures']:
         raise ValueError(f"Complete published audio is required: {plan['partial']} partial and {plan['missing']} missing lectures; run bundle --preview for this selection")
     selected = set(plan['lecture_ids'])
+    selected_rows = {key: snapshot['lectures'][key] for key in plan['lecture_ids']}
     course_ids = {key for key, course in snapshot['courses'].items() if selected.intersection(course['lectures'])}
     courses = {key:trim_course(snapshot['courses'][key], selected, course_ids) for key in course_ids}
+    for course in courses.values():
+        if 'section_visuals' in course:
+            sections = {selected_rows[key].get('section') for key in course['lectures']}
+            course['section_visuals'] = {
+                key: figure for key, figure in section_figures(course).items() if key in sections
+            }
     namespaces = sorted(set(plan['namespaces']) | {key.split(':')[0] for key in courses})
     authored = library.repository.snapshot(copy=False) if library.repository else {}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.deployment-', dir=output.parent) as temporary:
         stage = Path(temporary)
         target = PackStore(stage/'library')
+        illustrations = copy_illustrations(
+            library, visual_root, selected_rows, courses, target.root / BUNDLED_VISUALS
+        )
         for namespace in namespaces:
-            rows = {key:deepcopy(snapshot['lectures'][key]) for key in selected if key.split(':')[0] == namespace}
+            rows = {key:deepcopy(row) for key,row in selected_rows.items() if key.split(':')[0] == namespace}
             media, extras = [], {}
             for key, row in rows.items():
                 for rec in row['recordings']:
@@ -141,22 +173,25 @@ def export_deployment(library, selection, output, *, title='Selected lecture lib
                     if file_digest(contained(release,companion['path'])) != companion['sha256']:
                         raise ValueError('Companion changed while exporting; retry the selection')
             target.install(release)
-        write_json(target.root/'backup.json',dict(schema_version=1,warnings=[],deployment=dict(title=title,**plan)))
+        warnings = [f'Illustration missing or unreadable: {path}' for path in illustrations['missing_illustrations']]
+        write_json(target.root/'backup.json', dict(schema_version=1, warnings=warnings,
+                   deployment=dict(title=title, **plan, **illustrations)))
         archive = stage/'deployment.zip'
         with ZipFile(archive,'x',compression=ZIP_DEFLATED,allowZip64=True) as zipped:
             for path in sorted(target.root.rglob('*')):
-                if path.is_file() and (path.relative_to(target.root).parts[0] in {'packs','state'} or path.name=='backup.json'):
-                    zipped.write(path,path.relative_to(target.root).as_posix())
+                relative = path.relative_to(target.root)
+                if path.is_file() and (relative.parts[0] in {'packs', 'state', BUNDLED_VISUALS} or relative.as_posix() == 'backup.json'):
+                    zipped.write(path, relative.as_posix())
         os.rename(archive,output)
-    return dict(**plan,path=str(output),bytes=output.stat().st_size,title=title)
+    return dict(**plan,**illustrations,path=str(output),bytes=output.stat().st_size,title=title)
 
 
-def browser_deployment(library, selection, *, title='Selected lecture library'):
+def browser_deployment(library, selection, *, title='Selected lecture library', visual_root=None):
     ticket = uuid4().hex
     root = library.store.root/'exports'/ticket
     root.mkdir(parents=True)
     try:
-        receipt = export_deployment(library,selection,root/'pack.zip',title=title)
+        receipt = export_deployment(library,selection,root/'pack.zip',title=title,visual_root=visual_root)
         receipt.update(id=ticket,filename='lecture-library-'+ticket[:12]+'.zip')
         write_json(root/'receipt.json',receipt)
         return receipt

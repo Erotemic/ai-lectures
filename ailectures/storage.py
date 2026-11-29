@@ -13,6 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from .maintenance import media_operation
 from .core import contained, read_json, relative, write_json
+from .visuals import BUNDLED_VISUALS
 
 
 def tree_bytes(root):
@@ -128,6 +129,11 @@ def backup_library(store, output):
                 )
             else:
                 warnings.append(f"Missing retained release: {pack_id}:{release}")
+        visuals = store.root / BUNDLED_VISUALS
+        if visuals.is_symlink():
+            warnings.append(f"Link omitted: {BUNDLED_VISUALS}")
+        elif visuals.is_dir():
+            shutil.copytree(visuals, stage / BUNDLED_VISUALS, symlinks=True)
         for path in stage.rglob("*"):
             if path.is_symlink():
                 warnings.append(f"Link omitted: {path.relative_to(stage)}")
@@ -171,6 +177,7 @@ def restore_library(archive, destination):
                 if path != "backup.json" and path.split("/")[0] not in {
                     "packs",
                     "state",
+                    BUNDLED_VISUALS,
                 }:
                     raise ValueError("Unexpected backup path")
                 target = contained(stage, path)

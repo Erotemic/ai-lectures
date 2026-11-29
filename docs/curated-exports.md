@@ -37,12 +37,13 @@ desired content; the generated lock records exactly what one run exported.
 | Curation | Purpose and selection | State |
 | --- | --- | --- |
 | `family-mac-v1` | [Broad classics, science fiction, fan essays, American history, soapboxes and children's stories](../tools/deployments/curated-mac-library.json) | Preparing audio; initial inventory 445 entries, 97 complete, 348 missing |
+| `mac-children-v1` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | Includes available Willow Bend and Brook Road Builders illustrations |
 | `mac-smoke-v1` | [First three Brook Road Builders stories](../tools/deployments/mac-smoke-v1.json) | Small audio-complete transfer test; Linux validation recorded below; recipient Mac validation pending |
 
 The [family selection notes](../tools/deployments/README.md) explain the included
 works, exclusions, optional additions and generation commands. Counts there are a
-23 November 2026 observation; the current preview is authoritative. Neither
-curation automatically starts TTS. Journey to the West and the mathematical
+23 November 2026 observation; the current preview is authoritative. Building a
+curation uses published audio. Journey to the West and the mathematical
 curricula remain outside the family selection.
 
 ## What a release contains
@@ -53,9 +54,9 @@ wheel and content ZIP:
 ```bash
 python tools/deployments/export_curated.py \
   --repository . --library library-data \
-  --selection tools/deployments/mac-smoke-v1.json \
-  --export-id mac-smoke-v1-2026-11-23 \
-  --output library-data/exports/curated/mac-smoke-v1-2026-11-23.zip
+  --selection tools/deployments/curated-mac-children.json \
+  --export-id mac-children-v1 \
+  --output library-data/exports/curated/mac-children-v1.zip
 ```
 
 The production machine needs `uv`, pip, the existing library and network/cache
@@ -71,7 +72,7 @@ The single transfer ZIP contains:
 | `README.md` | Recipient installation and launch commands |
 | `manifest.json` | Export ID, timestamp, code revision, exact reader source hashes, dependency versions, file checksums and audio counts |
 | `selection.json` | The curator's original selectors |
-| `selection.lock.json` | Exact exported lecture IDs, document/text revisions, recordings, audio hashes and pack release IDs |
+| `selection.lock.json` | Exact exported lecture IDs, document/text revisions, recordings, audio and illustration hashes and pack release IDs |
 | `content.zip` | A fresh library containing only the selected runtime packs and published media |
 | `wheelhouse/` | Matching standalone reader wheel and pinned dependency wheels for offline installation |
 | `reader-source/` | Matching standalone server source distribution, including browser assets |
@@ -83,6 +84,11 @@ identity and content readiness. Keep it with the artifact. ZIPs and local receip
 belong in ignored export storage; commit the curation and test notes, not raw
 media or private voice material. The Git commit is context; the per-file reader
 hashes identify the actual code even when the working tree had edits.
+
+The builder copies originals referenced by selected items and retained sections
+from `generated-assets/accepted`. Use `--visual-root` for a separate illustration
+directory. The restored reader serves the bundled originals offline. The manifest
+and receipt list any declared images the builder could not read.
 
 Runtime pack catalogs include complete selected source text, canonical metadata,
 reading-source records, supported companions, collection order and recordings.
@@ -124,7 +130,7 @@ python tools/deployments/export_curated.py \
   --output library-data/exports/curated/mac-smoke-v1-replay.zip
 ```
 
-A replay refuses changed selected text, metadata or recordings. It does not
+A replay refuses changed selected text, metadata, recordings or illustrations. It does not
 recover deleted historical files; retain the earlier artifact for that exact
 release. Reader code is taken from the specified checkout and recorded again,
 so intentionally testing newer code against locked content is supported. To
