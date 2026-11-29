@@ -2,8 +2,8 @@
 
 The Docker service runs the playback-only reader with one server process.
 Both workflows publish port 18701 on the host's loopback address by default.
-The [official Python base image](https://hub.docker.com/_/python) supplies the
-architecture-specific runtime. Build on the Pi to select its platform.
+Build on the Pi to select its platform from the official Python base image.
+[Docker official Python image](https://hub.docker.com/_/python).
 
 ## From a curated export
 
@@ -20,6 +20,9 @@ the listener. At first start the service checks `content.zip` against the
 export manifest and restores it into its named volume. The image is built
 from the bundled wheels. The build needs the Python base image in the local
 cache or access to its registry.
+
+If your Docker installation lacks Buildx and supports the classic builder,
+use `DOCKER_BUILDKIT=0 docker compose up --build -d`.
 
 Leave `content.zip` beside `compose.yaml` for the read-only mount. Recreating
 the service reuses the restored catalog, illustrations, and listening state.

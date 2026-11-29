@@ -39,6 +39,7 @@ desired content; the generated lock records exactly what one run exported.
 | `family-mac-v1` | [Broad classics, science fiction, fan essays, American history, soapboxes and children's stories](../tools/deployments/curated-mac-library.json) | Preparing audio; initial inventory 445 entries, 97 complete, 348 missing |
 | `mac-children-v1` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | 213 audio-complete stories and 26 illustrations. Offline Linux verification complete. |
 | `mac-children-v2` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | Playback performance update with 52 portable WebP display copies |
+| `pi-children-v3` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | 213 audio-complete stories with Docker Compose and direct host launch options |
 | `mac-smoke-v1` | [First three Brook Road Builders stories](../tools/deployments/mac-smoke-v1.json) | Small audio-complete transfer test; Linux validation recorded below; recipient Mac validation pending |
 
 The [family selection notes](../tools/deployments/README.md) explain the included
@@ -56,8 +57,8 @@ wheel and content ZIP:
 python tools/deployments/export_curated.py \
   --repository . --library library-data \
   --selection tools/deployments/curated-mac-children.json \
-  --export-id mac-children-v2 \
-  --output library-data/exports/curated/mac-children-v2.zip
+  --export-id pi-children-v3 \
+  --output library-data/exports/curated/pi-children-v3.zip
 ```
 
 The production machine needs `uv`, pip, the existing library and network/cache
@@ -243,6 +244,14 @@ restoration on Linux. The restored reader served the exact selection, all 78
 image files, and sample audio ranges from all three packs. The sibling receipt
 records the archive and reader source hashes. The [performance test report](reader-performance.md)
 compares the previous and updated reader using the same restored v1 content.
+
+`pi-children-v3.zip` is 1,520,044,559 bytes and includes 213 stories, 682
+published recordings, and 26 originals with their display renditions. The
+container launched from the extracted export on x86-64 Linux and served the
+exact selection, cover renditions, and audio ranges from all three packs.
+The three-story smoke export also verified direct offline host installation
+and listening progress across Docker container recreation. Raspberry Pi
+hardware testing remains open.
 
 ## Expand a curation
 
