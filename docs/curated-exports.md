@@ -37,7 +37,7 @@ desired content; the generated lock records exactly what one run exported.
 | Curation | Purpose and selection | State |
 | --- | --- | --- |
 | `family-mac-v1` | [Broad classics, science fiction, fan essays, American history, soapboxes and children's stories](../tools/deployments/curated-mac-library.json) | Preparing audio; initial inventory 445 entries, 97 complete, 348 missing |
-| `mac-children-v1` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | Includes available Willow Bend and Brook Road Builders illustrations |
+| `mac-children-v1` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | 213 audio-complete stories and 26 illustrations. Offline Linux verification complete. |
 | `mac-smoke-v1` | [First three Brook Road Builders stories](../tools/deployments/mac-smoke-v1.json) | Small audio-complete transfer test; Linux validation recorded below; recipient Mac validation pending |
 
 The [family selection notes](../tools/deployments/README.md) explain the included
@@ -204,6 +204,23 @@ checksum tampering, draft labeling, a changed replay lock, missing-audio refusal
 source-file exclusions and preserving earlier artifacts. macOS installation,
 recipient browser playback, progress after relaunch, and a larger family-library
 transfer remain open acceptance checks. No TTS was run for this test.
+
+## Test record for the children's Mac release
+
+`mac-children-v1.zip` and its receipt are in `library-data/exports/curated/`.
+The archive is 1,415,942,198 bytes. The receipt records the archive and reader
+source SHA-256 hashes and the build revision.
+
+The release includes 57 standalone bedtime stories, 66 Willow Bend episodes,
+and 90 Brook Road Builders episodes. Every story has a complete published
+recording. The selection lock records all 628 included recordings and 26
+illustration originals. All declared illustrations were available.
+
+On Linux with Python 3.13.2, the bundled verifier passed and the reader installed
+with package indexes disabled. After restore outside the checkout, the reader
+served exactly the selected IDs, all 26 originals matched their locked hashes,
+and sample audio range requests passed in each pack. Recipient macOS browser
+testing and progress across relaunch remain open.
 
 ## Expand a curation
 
