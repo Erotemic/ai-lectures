@@ -92,11 +92,11 @@ stay separate from the placement.
 
 The reader caches small WebP display copies under `library-data/build-cache/visuals`
 when Pillow is available. The repository's `serve` extra includes Pillow.
-The standalone reader displays the originals and can use the optional
-`illustrations` extra for WebP display copies. Click any illustration to open
-its original. Source packs carry placement metadata. Selected-library bundles
-also carry the referenced originals and restore them to the library's `visuals/`
-directory, where the reader can find them automatically.
+The standalone reader serves the originals and can use the optional
+`illustrations` extra to generate WebP display copies. Selected-library bundles
+carry the referenced originals and, when the exporter has WebP support, small
+display copies ready to serve. The restored reader uses these copies without
+Pillow. Click an illustration to open its original.
 
 Narrated source decks use the same audio lecture model as the standalone tracks.
 Their `g1:` IDs and slide links remain stable; authored scene narration is adapted

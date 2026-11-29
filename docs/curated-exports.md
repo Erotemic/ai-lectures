@@ -38,6 +38,7 @@ desired content; the generated lock records exactly what one run exported.
 | --- | --- | --- |
 | `family-mac-v1` | [Broad classics, science fiction, fan essays, American history, soapboxes and children's stories](../tools/deployments/curated-mac-library.json) | Preparing audio; initial inventory 445 entries, 97 complete, 348 missing |
 | `mac-children-v1` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | 213 audio-complete stories and 26 illustrations. Offline Linux verification complete. |
+| `mac-children-v2` | [All three children's story packs](../tools/deployments/curated-mac-children.json) | Playback performance update with 52 portable WebP display copies |
 | `mac-smoke-v1` | [First three Brook Road Builders stories](../tools/deployments/mac-smoke-v1.json) | Small audio-complete transfer test; Linux validation recorded below; recipient Mac validation pending |
 
 The [family selection notes](../tools/deployments/README.md) explain the included
@@ -55,8 +56,8 @@ wheel and content ZIP:
 python tools/deployments/export_curated.py \
   --repository . --library library-data \
   --selection tools/deployments/curated-mac-children.json \
-  --export-id mac-children-v1 \
-  --output library-data/exports/curated/mac-children-v1.zip
+  --export-id mac-children-v2 \
+  --output library-data/exports/curated/mac-children-v2.zip
 ```
 
 The production machine needs `uv`, pip, the existing library and network/cache
@@ -87,8 +88,10 @@ hashes identify the actual code even when the working tree had edits.
 
 The builder copies originals referenced by selected items and retained sections
 from `generated-assets/accepted`. Use `--visual-root` for a separate illustration
-directory. The restored reader serves the bundled originals offline. The manifest
-and receipt list any declared images the builder could not read.
+directory. With Pillow and WebP support on the build machine, the builder also
+ships 480- and 960-pixel display copies. The restored reader serves those copies
+and the originals offline. The manifest and receipt list any declared images the
+builder could not read.
 
 Runtime pack catalogs include complete selected source text, canonical metadata,
 reading-source records, supported companions, collection order and recordings.
@@ -161,6 +164,9 @@ An installation can optionally add HTTPS alongside HTTP using the
 Each installation creates or supplies its own certificate; TLS private keys are
 not transferred in a curated export.
 
+For the children's export on a Raspberry Pi, see the [performance measurements
+and deployment checks](reader-performance.md).
+
 For each release, record:
 
 1. Artifact filename, outer SHA-256 from the sibling receipt, and reader code hash.
@@ -221,6 +227,14 @@ with package indexes disabled. After restore outside the checkout, the reader
 served exactly the selected IDs, all 26 originals matched their locked hashes,
 and sample audio range requests passed in each pack. Recipient macOS browser
 testing and progress across relaunch remain open.
+
+`mac-children-v2` covers the same 213 stories and includes the 656 recordings
+published at build time. Its 26 illustration originals have 52 portable WebP
+display copies. The 1,470,119,309-byte ZIP passed offline installation and
+restoration on Linux. The restored reader served the exact selection, all 78
+image files, and sample audio ranges from all three packs. The sibling receipt
+records the archive and reader source hashes. The [performance test report](reader-performance.md)
+compares the previous and updated reader using the same restored v1 content.
 
 ## Expand a curation
 
