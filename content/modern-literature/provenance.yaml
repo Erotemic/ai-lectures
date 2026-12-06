@@ -4,6 +4,20 @@ transcript:
     models:
     - GPT-6.2
     sources:
+    - lecture: '052857'
+      composition_record: metadata/052857.json
+    scope: Author an argument-first introduction to The Rebel, including philosophical, historical, literary and political interpretation and critical assessment.
+  - date: '2026-12-05'
+    models:
+    - GPT-6.2
+    sources:
+    - lecture: '052700'
+      composition_record: metadata/052700.json
+    scope: Author a standalone story-first introduction to Comet in Moominland, with edition-aware discussion of catastrophe, hospitality, friendship, and historical context.
+  - date: '2026-12-05'
+    models:
+    - GPT-6.2
+    sources:
     - lecture: '052633'
       composition_record: metadata/052633.json
     scope: Author a standalone story-first introduction to The Sirens of Titan, including critical reading, chronology, and source records.

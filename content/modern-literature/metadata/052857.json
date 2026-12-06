@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "lecture_id": "052857",
+  "transcript": "052857-the-rebel-solidarity-and-the-limits-of-revolt.md",
+  "related_resources": [
+    {
+      "source_id": "ml-rebel-edition",
+      "reason": "Publisher bibliographic record and synopsis; not the entire text."
+    },
+    {
+      "source_id": "ml-rebel-contents",
+      "reason": "English edition contents and structure; supplement with 1954 Hamilton edition contents."
+    },
+    {
+      "source_id": "ml-rebel-contents-1954",
+      "reason": "Alternate edition contents corroborate the five-part sequence."
+    },
+    {
+      "source_id": "ml-camus-stanford",
+      "reason": "Sections 3 and 4: absurdity, revolt, solidarity, historical interpretation, violence and limits; also criticism of the historical and philosophical argument."
+    },
+    {
+      "source_id": "ml-rebel-iep",
+      "reason": "Biography, revolt, The Just Assassins, colonialism and Algeria."
+    },
+    {
+      "source_id": "ml-rebel-quarrel",
+      "reason": "Published chapter summary on the 1952 dispute and its context; full chapter not reviewed."
+    },
+    {
+      "source_id": "ml-rebel-wiki",
+      "reason": "Convenient bibliographic orientation and original publication date; not authoritative for philosophical interpretations."
+    },
+    {
+      "source_id": "ml-rebel-camus-wiki",
+      "reason": "Biographical orientation and bibliography."
+    }
+  ],
+  "historical_claims": [
+    {
+      "id": "052857-c01",
+      "anchor": "The familiar English translation is by Anthony Bower.",
+      "kind": "edition",
+      "source_ids": [
+        "ml-rebel-edition",
+        "ml-rebel-contents"
+      ],
+      "source_locator": "Publisher and catalogue.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c02",
+      "anchor": "There are five main parts, following an introduction.",
+      "kind": "work_structure",
+      "source_ids": [
+        "ml-rebel-contents",
+        "ml-rebel-contents-1954"
+      ],
+      "source_locator": "Table of contents in the English editions.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c03",
+      "anchor": "During the Second World War he participated in the French Resistance and worked on the newspaper Combat.",
+      "kind": "biography",
+      "source_ids": [
+        "ml-rebel-iep",
+        "ml-camus-stanford"
+      ],
+      "source_locator": "Biography and political context.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c04",
+      "anchor": "His earlier philosophical essay, The Myth of Sisyphus, appeared in 1942.",
+      "kind": "publication",
+      "source_ids": [
+        "ml-rebel-iep",
+        "ml-camus-stanford"
+      ],
+      "source_locator": "Bibliography and early philosophical work.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c05",
+      "anchor": "The first part culminates in a deliberate echo of the philosopher René Descartes.",
+      "kind": "textual_interpretation",
+      "source_ids": [
+        "ml-camus-stanford",
+        "ml-rebel-contents"
+      ],
+      "source_locator": "Part I; SEP section 4.1.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c06",
+      "anchor": "Camus proceeds through Hegel and Marx to the modern idea that history itself might be understood as a process with a discernible direction.",
+      "kind": "textual_interpretation",
+      "source_ids": [
+        "ml-camus-stanford",
+        "ml-rebel-contents",
+        "ml-rebel-contents-1954"
+      ],
+      "source_locator": "Part III and SEP section 4.2.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c07",
+      "anchor": "He explored related questions dramatically in his play The Just Assassins.",
+      "kind": "literary_context",
+      "source_ids": [
+        "ml-rebel-iep"
+      ],
+      "source_locator": "Drama entry on The Just Assassins.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c08",
+      "anchor": "Camus's final part is called Thought at the Meridian in Bower's translation.",
+      "kind": "work_structure",
+      "source_ids": [
+        "ml-rebel-contents-1954"
+      ],
+      "source_locator": "Part V, 1954 English edition.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c09",
+      "anchor": "In 1952 Francis Jeanson published a critical review of The Rebel in Les Temps Modernes, the journal directed by Jean-Paul Sartre.",
+      "kind": "reception",
+      "source_ids": [
+        "ml-rebel-quarrel",
+        "ml-camus-stanford"
+      ],
+      "source_locator": "1952 quarrel, Cambridge Companion chapter summary and SEP section 4.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052857-c10",
+      "anchor": "He criticized injustices suffered by Algerian Arabs and later advocated a civilian truce during the Algerian War, but did not endorse Algerian independence.",
+      "kind": "biography",
+      "source_ids": [
+        "ml-rebel-iep",
+        "ml-camus-stanford"
+      ],
+      "source_locator": "IEP section 7, Camus, Colonialism, and Algeria.",
+      "audit_status": "reference_recorded"
+    }
+  ],
+  "chronology": {
+    "work": {
+      "start": 1951,
+      "basis": "publication",
+      "approximate": false,
+      "note": "Original French publication as L’Homme révolté.",
+      "source_ids": [
+        "ml-rebel-wiki",
+        "ml-rebel-edition"
+      ]
+    }
+  },
+  "creators": [
+    {
+      "name": "Albert Camus",
+      "role": "author"
+    },
+    {
+      "name": "Anthony Bower",
+      "role": "translator"
+    }
+  ],
+  "places": [
+    "France",
+    "Algeria",
+    "Europe"
+  ],
+  "periods": [
+    "French Revolution",
+    "Twentieth century",
+    "Cold War"
+  ],
+  "tags": [
+    "Literature",
+    "French literature",
+    "Philosophy",
+    "Political philosophy",
+    "Albert Camus",
+    "The Rebel",
+    "Absurdism",
+    "Rebellion",
+    "Solidarity",
+    "Nihilism",
+    "Revolution",
+    "Ethics",
+    "Freedom",
+    "Political violence",
+    "Aesthetics",
+    "Colonialism"
+  ],
+  "description": "An argument-first study of Camus’s five-part essay, explaining absurdity, dignity, metaphysical and historical rebellion, artistic creation, measure, and the quarrel with Sartre, with critical discussion of the limits of the argument.",
+  "tag_paths": [
+    [
+      "Literature",
+      "French literature",
+      "Albert Camus"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Solidarity"
+    ],
+    [
+      "Philosophy",
+      "Political philosophy",
+      "Rebellion"
+    ],
+    [
+      "Philosophy",
+      "Aesthetics"
+    ],
+    [
+      "History",
+      "European history",
+      "Cold War"
+    ]
+  ]
+}

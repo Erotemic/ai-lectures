@@ -126,12 +126,26 @@
           "collection": "ficciones"
         },
         {
+          "title": "1946 · Comet in Moominland",
+          "lectures": [
+            "052700"
+          ],
+          "collection": "comet-in-moominland"
+        },
+        {
           "title": "1949 · Nineteen Eighty-Four",
           "lectures": [
             "021200",
             "022000"
           ],
           "collection": "nineteen-eighty-four"
+        },
+        {
+          "title": "1951 · The Rebel",
+          "lectures": [
+            "052857"
+          ],
+          "collection": "the-rebel"
         },
         {
           "title": "1952 · Invisible Man",
@@ -581,6 +595,16 @@
       "summary": "The complete existing treatment, including the story and all available critical perspectives."
     },
     {
+      "id": "comet-in-moominland",
+      "title": "Comet in Moominland · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052700"
+      ],
+      "summary": "A standalone introduction to the Moomins, the complete central journey and ending, and a critical reading of catastrophe, hospitality, friendship, and the wartime context."
+    },
+    {
       "id": "nineteen-eighty-four",
       "title": "Nineteen Eighty-Four · Full Study",
       "role": "deep_dive",
@@ -590,6 +614,16 @@
         "022000"
       ],
       "summary": "The complete existing treatment, including the story and all available critical perspectives."
+    },
+    {
+      "id": "the-rebel",
+      "title": "The Rebel · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052857"
+      ],
+      "summary": "An argument-first account of Camus’s philosophical essay, from absurdity and solidarity through historical rebellion, art and political limits, with critical evaluation."
     },
     {
       "id": "invisible-man",

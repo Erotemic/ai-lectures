@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "lecture_id": "052700",
+  "transcript": "052700-comet-in-moominland-a-home-under-a-threatening-sky.md",
+  "related_resources": [
+    {
+      "source_id": "ml-moomin-comet-early-edition",
+      "reason": "Publisher record for the translation of the original version, not the complete copyrighted novel."
+    },
+    {
+      "source_id": "ml-moomin-comet-revised-edition",
+      "reason": "Publisher record for the first English translation of the definitive 1968 version."
+    },
+    {
+      "source_id": "ml-moomin-comet-catalogue",
+      "reason": "Library catalogue corroborates 1946 original publication and 1951 English translation."
+    },
+    {
+      "source_id": "ml-moomin-comet-work",
+      "reason": "Work synopsis and publication history, including 1956 and 1968 revisions."
+    },
+    {
+      "source_id": "ml-moomin-comet-history",
+      "reason": "Historical context, friendship, artistic inspiration, major plot events and the comparison of the cave shelter with an air raid."
+    },
+    {
+      "source_id": "ml-moomin-comet-series",
+      "reason": "Bibliography of the nine main Moomin books, their sequence and publication dates."
+    },
+    {
+      "source_id": "ml-moomin-comet-biography",
+      "reason": "Biographical account of wartime Helsinki, illustrations and the Moomin books."
+    },
+    {
+      "source_id": "ml-moomin-comet-supersummary",
+      "reason": "Secondary synopsis of the early English version, including the October deadline and the last evening; not a source of exact dialogue."
+    },
+    {
+      "source_id": "ml-moomin-comet-wiki",
+      "reason": "Additional plot cross-check and comparison of the silk-monkey with the kitten in the final version; publisher and library records take precedence for translator identification."
+    },
+    {
+      "source_id": "ml-moomin-comet-markkanen",
+      "reason": "Published research abstract for the attributed interpretation of the 1946 and 1968 versions. DOI 10.11590/abhps.2016.1.02. The full article was not independently reviewed."
+    },
+    {
+      "source_id": "ml-moomin-comet-hindle-ingram",
+      "reason": "Further reading on emotional responses to the comet and wartime context; abstract consulted."
+    }
+  ],
+  "historical_claims": [
+    {
+      "id": "052700-c01",
+      "anchor": "Jansson, a Swedish-speaking Finnish artist and writer, first published the book in 1946.",
+      "kind": "publication",
+      "source_ids": [
+        "ml-moomin-comet-catalogue",
+        "ml-moomin-comet-work",
+        "ml-moomin-comet-biography"
+      ],
+      "source_locator": "Catalogue and author bibliography.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c02",
+      "anchor": "It followed The Moomins and the Great Flood, published in 1945.",
+      "kind": "publication",
+      "source_ids": [
+        "ml-moomin-comet-series",
+        "ml-moomin-comet-biography"
+      ],
+      "source_locator": "Original publication chronology.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c03",
+      "anchor": "Jansson revised the original Swedish-language book in 1956 and 1968.",
+      "kind": "edition_history",
+      "source_ids": [
+        "ml-moomin-comet-work",
+        "ml-moomin-comet-revised-edition"
+      ],
+      "source_locator": "Author site and anniversary edition record.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c04",
+      "anchor": "Elizabeth Portch's English translation, first published in 1951, represents the early version.",
+      "kind": "edition_history",
+      "source_ids": [
+        "ml-moomin-comet-catalogue",
+        "ml-moomin-comet-early-edition"
+      ],
+      "source_locator": "Catalogue and publisher record.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c05",
+      "anchor": "A new English translation of the 1968 revision appeared for the book's eightieth anniversary in 2026.",
+      "kind": "edition_history",
+      "source_ids": [
+        "ml-moomin-comet-revised-edition",
+        "ml-moomin-comet-early-edition"
+      ],
+      "source_locator": "Publisher anniversary and original edition descriptions.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c06",
+      "anchor": "A small silk-monkey becomes involved in their expedition, Moomintroll finds pearls, and Sniff discovers a cave.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki"
+      ],
+      "source_locator": "Opening excursion.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c07",
+      "anchor": "They escape with the help of a Hemulen and his collecting net.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki",
+        "ml-moomin-comet-history"
+      ],
+      "source_locator": "Underground river rescue.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c08",
+      "anchor": "The professor predicts that it will strike Earth in a few days, even specifying the time.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki",
+        "ml-moomin-comet-work"
+      ],
+      "source_locator": "Observatory; October in the early version.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c09",
+      "anchor": "The Maiden is caught by a dangerous plant, and Moomintroll frees her.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki",
+        "ml-moomin-comet-history"
+      ],
+      "source_locator": "Return journey; Angostura.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c10",
+      "anchor": "It is now the Snork Maiden who saves Moomintroll, using her little mirror to direct a strong light toward the creature.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki",
+        "ml-moomin-comet-history"
+      ],
+      "source_locator": "Seabed rescue; specific mirror detail in secondary synopsis.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c11",
+      "anchor": "The Hemulen's large garment becomes the means by which they escape the storm.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki"
+      ],
+      "source_locator": "Tornado episode.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c12",
+      "anchor": "Moomintroll also remembers the silk-monkey and goes to bring her back.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary"
+      ],
+      "source_locator": "Late rescue in the Portch-version synopsis.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c13",
+      "anchor": "The comet has passed without colliding with the Earth.",
+      "kind": "novel_event",
+      "source_ids": [
+        "ml-moomin-comet-supersummary",
+        "ml-moomin-comet-wiki"
+      ],
+      "source_locator": "Resolution.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052700-c14",
+      "anchor": "She was also an artist whose work appeared in the satirical magazine Garm.",
+      "kind": "historical_context",
+      "source_ids": [
+        "ml-moomin-comet-history",
+        "ml-moomin-comet-biography"
+      ],
+      "source_locator": "Author biography and early visual work.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c15",
+      "anchor": "The official history of Jansson's work explicitly draws that comparison.",
+      "kind": "critical_context",
+      "source_ids": [
+        "ml-moomin-comet-history"
+      ],
+      "source_locator": "Comparison of cave scene to an air-raid shelter.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c16",
+      "anchor": "He reads the early story in light of Finnish fears of Soviet occupation and the final revision in light of fears of nuclear war.",
+      "kind": "attributed_scholarly_interpretation",
+      "source_ids": [
+        "ml-moomin-comet-markkanen"
+      ],
+      "source_locator": "Abstract, not independent collation of the revised texts.",
+      "audit_status": "reference_recorded"
+    }
+  ],
+  "chronology": {
+    "work": {
+      "start": 1946,
+      "basis": "publication",
+      "approximate": false,
+      "note": "First Swedish-language publication as Kometjakten; later revisions in 1956 and 1968.",
+      "source_ids": [
+        "ml-moomin-comet-catalogue",
+        "ml-moomin-comet-work"
+      ]
+    }
+  },
+  "creators": [
+    {
+      "name": "Tove Jansson",
+      "role": "author"
+    },
+    {
+      "name": "Tove Jansson",
+      "role": "illustrator"
+    },
+    {
+      "name": "Elizabeth Portch",
+      "role": "translator",
+      "note": "First English translation, 1951, based on the early version."
+    }
+  ],
+  "places": [
+    "Finland",
+    "Helsinki"
+  ],
+  "periods": [
+    "Second World War",
+    "Postwar period"
+  ],
+  "tags": [
+    "Literature",
+    "Finnish literature",
+    "Swedish-language literature",
+    "Children’s literature",
+    "Fantasy",
+    "Comet in Moominland",
+    "Tove Jansson",
+    "Moomins",
+    "Comets",
+    "Catastrophe",
+    "Friendship",
+    "Hospitality",
+    "Home",
+    "Courage",
+    "Uncertainty",
+    "Possessions",
+    "Domestic labor",
+    "Illustration",
+    "War",
+    "Nuclear anxiety"
+  ],
+  "description": "A story-first introduction to Tove Jansson’s early Moomin novel, covering the quest for astronomical knowledge, the return journey, the shelter and the ending, and exploring the wartime context, the meaning of home, contrasting attitudes toward possessions, friendship, and survival under uncertainty.",
+  "tag_paths": [
+    [
+      "Literature",
+      "Finnish literature",
+      "Comet in Moominland"
+    ],
+    [
+      "Literature",
+      "Children’s literature",
+      "Moomins"
+    ],
+    [
+      "Literature",
+      "Fantasy",
+      "Comet in Moominland"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Catastrophe"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Friendship"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Home"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Care"
+    ],
+    [
+      "History",
+      "European history",
+      "Second World War"
+    ],
+    [
+      "Astronomy",
+      "Comets"
+    ],
+    [
+      "Art",
+      "Illustration"
+    ]
+  ]
+}

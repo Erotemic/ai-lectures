@@ -6,7 +6,7 @@ The full-work studies preserve complete plots and endings. The Ficciones entranc
 
 ## Current inventory
 
-Inventory updated 5 December 2026: **109 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
+Inventory updated 5 December 2026: **111 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
 
 | Work study, in listening order | Current lecture IDs | Estimated minutes at 145 wpm |
 | --- | --- | ---: |
@@ -25,7 +25,9 @@ Inventory updated 5 December 2026: **109 indexed manuscripts**. Durations are de
 | The Grapes of Wrath | [024200](024200-the-grapes-of-wrath-the-story.md), [025000](025000-the-grapes-of-wrath-analysis.md) | 14.5, 13.4 |
 | The Stranger | [049100](049100-the-stranger-the-complete-story-and-critical-reading.md) | 55.5 |
 | Ficciones | [043000](043000-ficciones-i-invented-worlds-authors-dreams-chance-libraries-and-paths.md), [043600](043600-ficciones-ii-memory-manufactured-histories-detection-faith-and-endings.md), [044200](044200-reading-borges-documents-infinity-causality-identity-politics-and-afterlives.md) | 30.7, 30.2, 40.8 |
+| Comet in Moominland | [052700](052700-comet-in-moominland-a-home-under-a-threatening-sky.md) | 24.9 |
 | Nineteen Eighty-Four | [021200](021200-nineteen-eighty-four-the-story.md), [022000](022000-nineteen-eighty-four-analysis.md) | 20.7, 16.2 |
+| The Rebel | [052857](052857-the-rebel-solidarity-and-the-limits-of-revolt.md) | 34.0 |
 | Invisible Man | [007200](007200-invisible-man-the-story.md), [008000](008000-invisible-man.md) | 16.3, 34.1 |
 | Fahrenheit 451 | [028200](028200-fahrenheit-451-the-story.md), [029000](029000-fahrenheit-451-analysis.md) | 14.6, 14.6 |
 | Waiting for Godot | [045000](045000-waiting-for-godot-i-the-two-acts-repetition-clowning-and-conversation.md), [045500](045500-waiting-for-godot-ii-power-absence-memory-stagecraft-text-and-reception.md) | 33.5, 38.7 |
