@@ -4,80 +4,88 @@
   "transcript": "052500-the-cyberiad-robot-fables-and-the-limits-of-invention.md",
   "related_resources": [
     {
-      "source_id": "ml-cyberiad-edition",
-      "reason": "Bibliographic record for Seabury Press first English edition; not the complete text."
+      "source_id": "ml-cyberiad-author-wiki",
+      "reason": "Author and work orientation."
+    },
+    {
+      "source_id": "ml-cyberiad-bard-review",
+      "reason": "Supplementary plot check of bard’s reception and removal; non-scholarly."
     },
     {
       "source_id": "ml-cyberiad-contents",
       "reason": "Library catalog lists all fifteen entries, including the two lettered sallies."
     },
     {
-      "source_id": "ml-cyberiad-official",
-      "reason": "Authorized Kandel translation of How the World Was Saved; Lem on the quantum-physics parody in Dragons of Probability, and critical excerpts."
+      "source_id": "ml-cyberiad-critical",
+      "reason": "Critical account of language, Gargantius, Pugg, and Excelsius. Archived reference; consult original work for exact wording."
     },
     {
-      "source_id": "ml-cyberiad-sfe",
-      "reason": "Author bibliography, original 1965 collection, expanded Polish versions, first English translation."
+      "source_id": "ml-cyberiad-desk",
+      "reason": "Secondary commentary on probability dragons and the information demon."
+    },
+    {
+      "source_id": "ml-cyberiad-doodle",
+      "reason": "Describes the adaptation of the baby cannonade and Pugg. Distinguish adaptation from the text."
     },
     {
       "source_id": "ml-cyberiad-ebsco",
       "reason": "Publication dates, structure of the fifteen-tale English edition and setting."
     },
     {
+      "source_id": "ml-cyberiad-edition",
+      "reason": "Bibliographic record for Seabury Press first English edition; not the complete text."
+    },
+    {
       "source_id": "ml-cyberiad-grade",
       "reason": "Community-contributed secondary plot guide for opening tales, King Genius episode, Seventh Sally and final fairy tale; not full-text authority."
     },
     {
-      "source_id": "ml-cyberiad-critical",
-      "reason": "Critical account of language, Gargantius, Pugg, and Excelsius. Archived reference; consult original work for exact wording."
-    },
-    {
-      "source_id": "ml-cyberiad-poetry",
-      "reason": "Kandel excerpt establishes the mathematical love-poem challenge; lecture does not reproduce poem."
+      "source_id": "ml-cyberiad-harvard-marc",
+      "reason": "First English edition, contents, Kandel and Mróz credits."
     },
     {
       "source_id": "ml-cyberiad-hayles",
       "reason": "Critical discussion of A Good Shellacking and artificial subjects of the Seventh Sally."
     },
     {
+      "source_id": "ml-cyberiad-htmlgiant",
+      "reason": "Secondary review of fantastical technology, robotic poets, dragons, and the Femfatalatron."
+    },
+    {
+      "source_id": "ml-cyberiad-krool-math",
+      "reason": "Supplementary check of mathematical battle imagery and Mymosh’s solipsism; not primary-text authority."
+    },
+    {
+      "source_id": "ml-cyberiad-krool-wiki",
+      "reason": "Supplementary reader-maintained plot check of King Krool; not a scholarly source."
+    },
+    {
       "source_id": "ml-cyberiad-krzanowski",
       "reason": "DOI 10.5817/pf21-3-2405; analysis of body swapping in King Balerion and philosophical implications."
+    },
+    {
+      "source_id": "ml-cyberiad-official",
+      "reason": "Authorized Kandel translation of How the World Was Saved; Lem on the quantum-physics parody in Dragons of Probability, and critical excerpts."
+    },
+    {
+      "source_id": "ml-cyberiad-poetry",
+      "reason": "Kandel excerpt establishes the mathematical love-poem challenge; lecture does not reproduce poem."
     },
     {
       "source_id": "ml-cyberiad-prescription",
       "reason": "Supplementary narrative-analysis site, not an independently verified primary edition or scholarly authority; bureaucratic solution."
     },
     {
-      "source_id": "ml-cyberiad-altruizine",
-      "reason": "Supplementary secondary account of Bonhomius and consequences of distributing the drug; not independently verified primary text."
+      "source_id": "ml-cyberiad-rangan",
+      "reason": "Reader review: supplementary plot orientation, including King Krool, Pantagoon, and the storytelling machines; not a scholarly or primary edition."
     },
     {
-      "source_id": "ml-cyberiad-blog",
-      "reason": "Nested tales and political interpretation."
+      "source_id": "ml-cyberiad-sfe",
+      "reason": "Author bibliography, original 1965 collection, expanded Polish versions, first English translation."
     },
     {
       "source_id": "ml-cyberiad-wiki",
       "reason": "Orientation to publication, character names and story titles; not sole authority on disputed details."
-    },
-    {
-      "source_id": "ml-cyberiad-author-wiki",
-      "reason": "Author and work orientation."
-    },
-    {
-      "source_id": "ml-cyberiad-cybernetics",
-      "reason": "Technical and historical orientation to feedback, communication and control."
-    },
-    {
-      "source_id": "ml-cyberiad-maxwell",
-      "reason": "Scientific thought experiment, not evidence for Lem’s fictional information device."
-    },
-    {
-      "source_id": "ml-cyberiad-htmlgiant",
-      "reason": "Secondary review of fantastical technology, robotic poets, dragons, and the Femfatalatron."
-    },
-    {
-      "source_id": "ml-cyberiad-desk",
-      "reason": "Secondary commentary on probability dragons and the information demon."
     }
   ],
   "historical_claims": [
@@ -252,121 +260,79 @@
       "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
     },
     {
-      "id": "052500-c17",
-      "anchor": "a Demon of the Second Kind",
+      "anchor": "Trurl and Klapaucius visit neighboring kingdoms ruled by Atrocitus and Ferocitus.",
       "kind": "story_event_or_form",
       "source_ids": [
-        "ml-cyberiad-critical",
-        "ml-cyberiad-wiki",
-        "ml-cyberiad-desk"
-      ],
-      "source_locator": "Pugg and information-producing demon.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c18",
-      "anchor": "Maxwell's demon is a thought experiment",
-      "kind": "scientific_context",
-      "source_ids": [
-        "ml-cyberiad-maxwell"
-      ],
-      "source_locator": "Description of thought experiment.",
-      "audit_status": "reference_recorded"
-    },
-    {
-      "id": "052500-c19",
-      "anchor": "Trurl encounters a deposed tyrant named Excelsius.",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-hayles",
-        "ml-cyberiad-critical",
-        "ml-cyberiad-grade"
-      ],
-      "source_locator": "Seventh Sally miniature kingdom and moral problem.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c20",
-      "anchor": "escaped their confinement, and dealt with their tyrant.",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-critical",
-        "ml-cyberiad-grade"
-      ],
-      "source_locator": "Seventh Sally resolution.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c21",
-      "anchor": "Trurl provides the king with machines that tell tales",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-blog",
-        "ml-cyberiad-contents"
-      ],
-      "source_locator": "Title and Solaris blog on nested stories.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c22",
-      "anchor": "A supposedly meaningful pattern invites an elaborate investigation",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-grade"
-      ],
-      "source_locator": "King Genius episode, nonexistent secret message.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c23",
-      "anchor": "a substance called Altruizine, which allows people in its vicinity of action to experience one another's emotions and sensations.",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-altruizine"
-      ],
-      "source_locator": "Supplementary plot orientation on shared emotion.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c24",
-      "anchor": "Bonhomius's attempt to distribute it leads to a social disaster.",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-altruizine"
-      ],
-      "source_locator": "Supplementary account of failed intervention.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
-    },
-    {
-      "id": "052500-c25",
-      "anchor": "the legendary race that the robots call Palefaces.",
-      "kind": "story_event_or_form",
-      "source_ids": [
-        "ml-cyberiad-grade",
+        "ml-cyberiad-rangan",
         "ml-cyberiad-critical"
       ],
-      "source_locator": "Prince Ferrix and the Princess Crystal.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+      "source_locator": "First Sally: rival kings and linked soldiers.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "052500-c17"
     },
     {
-      "id": "052500-c26",
-      "anchor": "Ferrix and Crystal can then have their fairy-tale marriage.",
+      "anchor": "Trurl ultimately removes it to a remote asteroid.",
       "kind": "story_event_or_form",
       "source_ids": [
-        "ml-cyberiad-grade"
+        "ml-cyberiad-rangan",
+        "ml-cyberiad-bard-review"
       ],
-      "source_locator": "Final tale resolution.",
-      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+      "source_locator": "First Sally A: bard’s removal; reader-review cross-check.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "052500-c18"
     },
     {
-      "id": "052500-c27",
-      "anchor": "Cybernetics developed as a field concerned with control, communication and feedback in machines and living organisms.",
-      "kind": "scientific_context",
+      "anchor": "His previous engineers have paid for their disappointing performance with their lives.",
+      "kind": "story_event_or_form",
       "source_ids": [
-        "ml-cyberiad-cybernetics"
+        "ml-cyberiad-krool-wiki",
+        "ml-cyberiad-rangan"
       ],
-      "source_locator": "History and definition.",
-      "audit_status": "reference_recorded"
+      "source_locator": "Second Sally: fate of prior engineers.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "052500-c19"
+    },
+    {
+      "anchor": "Their solution ultimately changes the kind of contest the king is having.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-krool-wiki",
+        "ml-cyberiad-rangan"
+      ],
+      "source_locator": "Second Sally: capture rather than lethal victory; secondary cross-check.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "052500-c20"
+    },
+    {
+      "anchor": "The simulated contest takes place in a landscape of equations.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-krool-math"
+      ],
+      "source_locator": "Second Sally: mathematical battle; secondary quotation/context check.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "052500-c21"
+    },
+    {
+      "anchor": "he sends babies rather than ordinary destructive projectiles.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-rangan",
+        "ml-cyberiad-doodle"
+      ],
+      "source_locator": "Fourth Sally: baby cannonade; Doodle is an adaptation, not a literal text source.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "052500-c22"
+    },
+    {
+      "anchor": "A later adaptation of the story in the interactive Lem Google Doodle makes that economic pressure particularly explicit.",
+      "kind": "historical_fact",
+      "source_ids": [
+        "ml-cyberiad-doodle"
+      ],
+      "source_locator": "Official site, Step 3 description.",
+      "audit_status": "reference_recorded",
+      "id": "052500-c23"
     }
   ],
   "chronology": {
@@ -390,6 +356,11 @@
       "name": "Michael Kandel",
       "role": "translator",
       "note": "English edition discussed."
+    },
+    {
+      "name": "Daniel Mróz",
+      "role": "illustrator",
+      "note": "Credited in the 1974 English edition."
     }
   ],
   "places": [
@@ -411,9 +382,7 @@
     "Cybernetics",
     "Artificial intelligence",
     "Machine creativity",
-    "Information theory",
     "Personal identity",
-    "Artificial consciousness",
     "Science and ethics",
     "Technological risk",
     "Political satire",
@@ -425,12 +394,21 @@
     "The Seven Sallies",
     "Trurl’s Electronic Bard",
     "The Dragons of Probability",
-    "Altruizine",
     "Specification",
-    "Simulated civilizations",
-    "Maxwell’s demon"
+    "Daniel Mróz",
+    "Michael Kandel",
+    "Gargantius",
+    "King Krool",
+    "King Balerion",
+    "Prince Pantagoon",
+    "Trurl’s Prescription",
+    "Femfatalatron",
+    "Probability",
+    "Body swapping",
+    "Bureaucracy",
+    "Mechanism design"
   ],
-  "description": "Introduces Stanisław Lem’s robot constructors Trurl and Klapaucius and the fifteen tales of the English Cyberiad, with selected plot endings and closer readings of ambiguous instructions, machine poetry, information overload, artificial minds, and the failed attempt to engineer universal happiness.",
+  "description": "Follows the first ten tales of the English Cyberiad, from the letter-N machine to Trurl’s Prescription. Explores the constructors’ friendship, Gargantius, machine poetry, King Krool’s impossible commission, probability dragons, Pantagoon, body swapping, and bureaucracy, with attention to translation and mathematical parody.",
   "tag_paths": [
     [
       "Literature",
@@ -458,10 +436,6 @@
       "Machine creativity"
     ],
     [
-      "Computer science",
-      "Information theory"
-    ],
-    [
       "Engineering",
       "Cybernetics",
       "Feedback"
@@ -470,11 +444,6 @@
       "Philosophy",
       "Philosophy of mind",
       "Personal identity"
-    ],
-    [
-      "Philosophy",
-      "Ethics",
-      "Artificial consciousness"
     ],
     [
       "Literature",
@@ -505,6 +474,22 @@
       "Philosophy",
       "Ethics",
       "Technological risk"
+    ],
+    [
+      "Mathematics",
+      "Probability"
+    ],
+    [
+      "Literature",
+      "Translation"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of language"
+    ],
+    [
+      "Political science",
+      "Bureaucracy"
     ]
   ]
 }

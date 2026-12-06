@@ -41,7 +41,7 @@ Inventory updated 5 December 2026: **113 indexed manuscripts**. Durations are de
 | Catch-22 | [023200](023200-catch-22-the-story.md), [024000](024000-catch-22-analysis.md) | 16.9, 13.0 |
 | Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 21.7 |
 | Dune | [022200](022200-dune-the-story.md), [023000](023000-dune-analysis.md) | 28.8, 18.7 |
-| The Cyberiad | [052500](052500-the-cyberiad-robot-fables-and-the-limits-of-invention.md) | 32.3 |
+| The Cyberiad | [052500](052500-the-cyberiad-robot-fables-and-the-limits-of-invention.md), [053190](053190-the-cyberiad-ii-information-creation-and-happiness.md) | 32.0, 31.6 |
 | Cosmicomics | [052930](052930-cosmicomics-i-moon-signs-space-colors-games.md), [053058](053058-cosmicomics-ii-evolution-prediction-geometry-light-vision.md) | 27.7, 35.7 |
 | Season of Migration to the North | [010200](010200-season-of-migration-to-the-north-the-story.md), [011000](011000-season-of-migration-to-the-north-analysis.md) | 17.0, 17.4 |
 | Wide Sargasso Sea | [013200](013200-wide-sargasso-sea-the-story.md), [014000](014000-wide-sargasso-sea-analysis.md) | 17.5, 16.0 |

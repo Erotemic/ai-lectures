@@ -4,6 +4,15 @@ transcript:
     models:
     - GPT-6.2
     sources:
+    - lecture: '052500'
+      composition_record: metadata/052500.json
+    - lecture: '053190'
+      composition_record: metadata/053190.json
+    scope: Pass 2 literature review: split and expand The Cyberiad, deepen selected narrative and philosophical treatments, and partition metadata and evidence.
+  - date: '2026-12-05'
+    models:
+    - GPT-6.2
+    sources:
     - lecture: '052400'
       composition_record: metadata/052400.json
     scope: Pass 1 literature review: refine discovery metadata and source evidence categories.

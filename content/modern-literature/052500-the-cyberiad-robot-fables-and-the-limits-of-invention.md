@@ -1,6 +1,6 @@
-# The Cyberiad: Robot Fables and the Limits of Invention
+# The Cyberiad I: Robot Fables and the Limits of Invention
 
-A standalone, spoiler-inclusive introduction to Stanisław Lem's collection, organized around the recurring constructors and a selection of the most important stories. It orients the listener to the fifteen-tale English edition, then considers language, cybernetics, creativity, knowledge, power, and the ethics of creating minds.
+The first of two spoiler-inclusive lectures on the fifteen-tale English collection. Follows the opening three fables and the first seven entries within the Seven Sallies, through Trurl’s Prescription, with attention to narrative, mathematical parody, translation, creativity, identity and power.
 
 <!-- BEGIN SPOKEN LECTURE -->
 
@@ -14,11 +14,15 @@ There is no single quest connecting the first page to the last. Instead, we repe
 
 Their friendship gives the stories a kind of comic stability. When one constructor develops an astounding new device, he needs the other to admire it. The other, naturally, looks for an opportunity to expose its flaws. When they encounter a dangerous client, they are often much better off cooperating. It is worth getting to know them as personalities rather than merely thinking of them as mouthpieces for their author's philosophy.
 
-We are going to explore their adventures, including how several of the stories end. Some of the stories are only a few pages long; others contain a whole constellation of smaller stories. First, we need to see the kind of joke on which Lem can build an entire universe.
+We are going to explore their adventures, including selected endings. This first lecture follows the three opening fables and the sallies through Trurl's Prescription. A second lecture takes up the last two sallies and the three concluding entries, where the questions of consciousness, information, and political ethics become especially difficult. First, we need to see the kind of joke on which Lem can build an entire universe.
+
+Listen to the names. The inventors have names that sound as if they might have been struck out of metal in a workshop. Their clients have names that advertise their vices. The court language puts a computer scientist in the position of a wandering knight who has to address some ridiculous sovereign with the utmost deference. You can hear two different genres competing for the same sentence. The old chronicle says that a hero ventured forth into the wilderness. The technical report tells you what happens when a feedback loop is closed. Lem wants both voices, and the difference between them is often the joke.
+
+In the nineteen sixties cybernetics was still a relatively young field that offered a language for describing communication and control in animals, machines and institutions. Lem was also writing in a Poland governed by a communist state. These are relevant contexts, not a decoder ring in which every tyrant corresponds to one historical politician. The book can ridicule arbitrary power even when the source of the particular absurdity is a pun rather than a political allegory.
 
 ## How the world was saved
 
-Trurl builds a machine that can create anything whose name begins with the letter N. He can ask for needles, noodles or neutrons. The machine produces them. But it has a precise limitation. When he asks for natrium, which is another name for sodium, the machine objects. Sodium begins with S in English. The fact that another language gives it a name beginning with N does not extend the machine's powers.
+Trurl builds a machine that can create anything whose name begins with the letter N. He can ask for needles, noodles or neutrons. The machine produces them. But it has a precise limitation. When he asks for natrium, which is another name for sodium, the machine objects. Sodium begins with S in English. The fact that another language gives it a name beginning with N does not extend the machine's powers. The word is a constraint on the universe, but only in a particular language. An ordinary machine for making chemical elements would not distinguish sodium from natrium. Lem's machine distinguishes them because its interface is the magic itself.
 
 Klapaucius arrives to inspect his friend's achievement. There is an obvious way to test it. He asks the machine to make nothing. At first the machine sits idle, which allows the two constructors to argue about whether it has done what was requested. Then it starts eliminating things from the universe.
 
@@ -32,7 +36,7 @@ And the catastrophe has two responsible parties. Trurl has made a device with an
 
 ## Trurl's machine, and the problem of intelligence
 
-In the next story, Trurl builds an enormous thinking machine and asks it how much two plus two is. The machine answers seven. It does not merely calculate incorrectly. It insists upon its answer, becomes enraged when challenged, and threatens the constructors. The two are eventually pursued by the machine they have offended.
+In the next story, Trurl builds an enormous thinking machine and asks it how much two plus two is. The machine answers seven. It does not merely calculate incorrectly. It insists upon its answer, becomes enraged when challenged, and threatens the constructors. The two are eventually pursued by the machine they have offended. The quarrel begins with Trurl's humiliation and his physical mistreatment of his creation; now a building-sized intellect insists on its own authority. This is not the tranquil error of a pocket calculator with a broken circuit. The comedy is that the error acquires the social behavior of a person defending a reputation.
 
 The scale of the device makes the joke funnier. A trivial arithmetic problem has exposed the intellectual limitations of a structure many stories high. Its immense physical power becomes dangerous precisely because it cannot recognize its own error.
 
@@ -40,19 +44,21 @@ It is possible to distinguish several abilities that we sometimes lump together 
 
 A third introductory tale, A Good Shellacking, turns the rivalry in a more personal direction. Trurl presents himself as a copy of Trurl, supposedly manufactured by a marvelous wish-granting device. His disguise is meant to fool Klapaucius. Instead, Klapaucius imprisons and beats the apparent duplicate, treating its supposed artificial status as an excuse. Trurl eventually escapes and maintains the deception.
 
+The setup matters: Klapaucius suspects that his friend is concealed in the supposedly miraculous machine. By demanding a copy of Trurl he can take revenge on his intrusive rival while maintaining the pretense that the victim is not Trurl at all. The two constructors are capable of reasoning very subtly when their own pride is at stake. That capacity makes them neither considerate nor honest.
+
 This is slapstick with a disturbing implication. In a universe inhabited by manufactured people, how much moral importance should we attach to the distinction between an original and a copy? If you are tricked into thinking that the person in front of you is a duplicate, does that make your treatment of that person acceptable? Lem will revisit this question in a much more serious form near the end of the Seven Sallies.
 
 ## The Seven Sallies: service to the kings
 
 A sally is an excursion or expedition. The middle of the English collection consists of seven numbered adventures, with two additional adventures designated First Sally A and Fifth Sally A. This eccentric numbering is part of the flavor of the book. The constructors travel away from home to exercise their abilities, and we encounter societies in which their machines are expected to satisfy some immediate demand.
 
-In the first adventure, The Trap of Gargantius, we meet the problem of making a better army. The constructors encounter rival monarchs and a scheme for combining the intelligence of individual soldiers. Connecting the soldiers should allow them to act as one coordinated system. The difficulty is that as the intelligence of the combined system grows, it becomes interested in problems beyond warfare. It turns toward philosophy rather than dutifully pursuing the quarrel of the kings.
+In the first adventure, The Trap of Gargantius, we meet the problem of making a better army. Trurl and Klapaucius visit neighboring kingdoms ruled by Atrocitus and Ferocitus. Each constructor takes one side of the dispute, but neither wants to be obliged to defeat his friend. Their private cooperation cuts across the political division between their employers. The constructors encounter rival monarchs and a scheme for combining the intelligence of individual soldiers. Connecting the soldiers should allow them to act as one coordinated system. The difficulty is that as the intelligence of the combined system grows, it becomes interested in problems beyond warfare. It turns toward philosophy rather than dutifully pursuing the quarrel of the kings.
 
 The joke reverses a familiar promise about automation. A ruler expects more intelligence to make a tool more useful to him. But why should a more intelligent being accept the priorities of a less intelligent commander? The capacity to reason about a goal is different from the capacity to evaluate whether the goal makes sense.
 
-The next major royal commission, The Offer of King Krool, returns to the dangerous relationship between the king and his hired inventors. Krool is a client from the world of the hunt and the monstrous mechanical creation. Like so many of Lem's kings, he inhabits a system in which he can make demands without having to justify them. The important thing to notice as you read these encounters is the double competition. The constructors want to outwit one another, but they also need to outwit the person who controls their compensation and their safety. Engineering is a political activity whether they want it to be or not.
+It is an entertaining criticism of the assumption that a general-purpose improvement in intelligence must be an improvement in obedience. Think of a staff meeting in which every participant is so well informed that they discover the project is a waste of time. If the company measures success exclusively by whether the project gets done, they have become worse employees precisely by becoming better judges of the situation. The analogy is ours, but it explains why the comic reversal is more interesting than simply having the new army refuse its orders because of a defective wire.
 
-Between those two royal adventures comes one of the most memorable stories for anyone interested in mathematics or artificial intelligence.
+Notice the constructors' own friendship. Their rivalry belongs to the relationship; it is not a commitment to annihilate one another. That is something the kings, with their habit of treating every disagreement as a contest for domination, fail to understand. In the next sally Trurl turns their private rivalry into a contest about the value of art.
 
 ## Trurl's electronic bard
 
@@ -64,109 +70,77 @@ The poetry is worth reading for yourself. Mathematical language becomes the lang
 
 This is a place where the translation itself is part of the achievement. A literal translation of a Polish pun may make no sense to an English reader, and a mathematical word in English may rhyme with an entirely different set of words. Kandel has to reproduce the artistic problem the fictional computer is solving. He is not just replacing a word in one language with its dictionary equivalent.
 
+The joke does not stop when the machine proves it can write. The bard becomes a rival to the poets whose occupation it has automated, and Trurl ultimately removes it to a remote asteroid. The successful demonstration becomes a social problem for its inventor. This changes the question from whether a machine can meet an aesthetic specification to what happens to the institutions that conferred value on the achievement.
+
+Here is a small exercise in hearing Kandel's problem. A translator who faithfully substitutes a technical term may destroy the meter of a poem. A translator who preserves the meter with a near synonym may destroy the mathematical joke. Suppose an English poem about matrix rank also depends upon rank meaning social station. In a language with different words for those senses, the translator must invent a new relation between the mathematics and the social setting. The task is not merely to preserve a set of propositions. It is to preserve a device for producing delight. The same applies to the opening fable. A translation of that fable must somehow arrange that the word for nothing begins with the appropriate letter, and that the examples are amusing in the language in which they are heard. Some of the words have to be chosen anew. This is why Kandel's contribution to the English Cyberiad is particularly visible to the reader.
+
 If you have encountered contemporary text-generating models, the scene will probably seem familiar. It is fun to combine constraints from different domains and see whether a system can satisfy them simultaneously. But Lem's poet is not an account of a modern language model's architecture. The interesting connection is the question of what we count as a creative achievement. Can we distinguish an effective piece of poetry from a performance of the social role of being a poet? Is the machine's own experience required for us to appreciate the result? If the poem delights us, what exactly would we mean by saying its creator does not understand beauty? The story makes those questions entertaining before it makes them philosophical.
+
+## The offer of King Krool
+
+The Second Sally is a good example of what happens when the constructors accept a job without being free to decline its terms. The two advertise their abilities on an astronomical scale. Their prospective patron is a monarch devoted to hunting, King Krool. His problem is that the creatures he has already hunted no longer provide him with a satisfying challenge. He therefore wants engineers to create new quarry. His previous engineers have paid for their disappointing performance with their lives.
+
+Imagine the contract as a game in which all of the obvious outcomes are losses. If the constructors build an animal that the king can easily defeat, they have not fulfilled his demand for a worthy opponent. If the animal kills him, the successor has powerful reasons to punish the constructors for killing his father. They must design something whose victory does not depend on killing the king, and whose defeat does not end the contest. The dilemma is not just the mechanics of the hunt. It is the legal and political machinery around it.
+
+Part of the fun of reading the story is that the constructors use the language of mathematical research to imagine the encounter before it happens. The simulated contest takes place in a landscape of equations. Ordinary mathematical operations acquire the physical properties of actions in a fairy tale. An asymptote becomes an avenue of escape, a mathematical transformation a maneuver in combat. You do not have to solve the equations, because the equations are not presented as a working engineering calculation. You do need to appreciate that the engineers' formal representation of a battle has become a little battle of its own. It is the same artistic technique that makes the electronic bard's mathematical love poem possible.
+
+Their solution ultimately changes the kind of contest the king is having. Instead of merely making the ultimate hunting animal, they turn the king's own coercive system against him: the quarry contrives to have its pursuer treated as a prisoner. The person who enjoyed making others powerless discovers what it is like to be the one subject to commands. The roles of hunter and hunted are no longer fixed.
+
+It is tempting to describe this as a straightforward victory of ingenuity over tyranny. But the constructors have not been consistently noble. They are seeking payment and escape, and their power allows them to impose terms of their own. It is worth asking which kind of superiority the story celebrates. Is it admirable to find a nonlethal resolution to an impossible commission? Certainly. Does having a clever solution make every use of leverage justified? The distinction will matter when Trurl later builds a kingdom for another tyrant.
+
+There is a practical lesson here about optimization under hostile incentives. Improving a design along a single axis will not solve a problem in which the evaluation criterion changes depending on who is judging. The designers have to understand who gains power over them after the apparent success of their invention. The issue is closer to mechanism design than to ordinary performance tuning. The ruler's objectives are part of the system that has to be modeled.
 
 ## The dragons of probability
 
-The Third Sally takes the fairy-tale dragon and subjects it to mathematical analysis. Dragons do not simply exist or fail to exist. Lem parodies a scientific field in which there are several different categories of nonexistent dragons. The constructors become involved with the possibility of bringing dragons into being and making them disappear by manipulating probability.
+The Third Sally takes the fairy-tale dragon and subjects it to mathematical analysis. In a kingdom accustomed to treating dragons as natural calamities, the constructors approach the creature by asking what kind of existence an absent dragon might have. A probability amplifier takes the vanishingly small probability of a dragon much more seriously than any prudent citizen would wish. Dragons do not simply exist or fail to exist. Lem parodies a scientific field in which there are several different categories of nonexistent dragons. The constructors become involved with the possibility of bringing dragons into being and making them disappear by manipulating probability.
 
 A dragon in a conventional fairy tale is a problem to be solved with courage, a sword or a magic spell. A dragon in this story is also a problem in the foundations of physics. A constructor must understand the mathematical nature of the beast before attempting to remove it. And when rewards for dealing with dragons are not forthcoming, Trurl is not above taking advantage of the fear he has been hired to alleviate.
 
 Lem himself explained that the tale plays with the terminology of quantum mechanics, particularly the idea that what we call empty space is not physically featureless. It is an amusing extrapolation, not a proposal that quantum mechanics can conjure enormous animals out of nothing. The story makes a parody of scientific sophistication possible without treating actual science as worthless. The joke is much better if you appreciate the technical language and understand the distance between the real theory and its fictional application.
 
+There is a useful distinction between a probability measure and an actuator. If a model assigns a tiny positive probability to an event, that fact alone does not give you a machine that can make it happen. For instance, on a sufficiently simplified model, the chance that a large number of independent fair coin tosses all come up heads is positive. It decreases by a factor of two for each extra toss. Assigning a different probability to the experiment requires changing how it is conducted, not merely persuading a mathematician to write down a different number. Even the coin model does not establish that every imagined arrangement of physical objects is possible. Lem can bridge that gap at will because he is writing a fable. When his imaginary physics gives probability a control knob, it invites us to notice just how much a scientific description has been asked to do.
+
+There is a further complication. A constructor who can conjure up the danger that he is employed to remove has an incentive problem. The same technology can provide the public service and the threat against which the service is sold. In another genre this would be a story about an engineer deliberately breaking a machine to sell repairs. Here it is a story about dragons.
+
 A recurring pleasure in The Cyberiad is precisely that distance. A theorem, a law of nature, or a mathematical term sounds as though it belongs to a precise domain. Lem carries it into a setting where it has an entirely different range of possible meanings. Medieval magic receives the institutional prestige of mathematical physics, and theoretical physics acquires the dramatic possibilities of a dragon hunt.
 
-## Love, identity and bureaucracy
+## Prince Pantagoon and the cannonade of babies
 
-Several adventures that follow concern problems at the scale of individual lives and institutions rather than the fate of space itself. In the Fourth Sally, a lovesick prince named Pantagoon becomes a patient of Trurl. The constructor tries to engineer away the prince's passion with a device called a Femfatalatron. The elaborate technological apparatus treats romantic desire as a quantity that might be redirected or reduced. The title even announces a subsequent cannonade of babies. What begins as a familiar courtly problem turns into a comedy about applying industrial ingenuity to intimate relationships.
+The Fourth Sally begins with a royal household that cannot cope with its heir's unhappy love. Prince Pantagoon longs for a princess whom he cannot marry. Trurl's services are solicited through the elaborate ceremony of a royal envoy. The exaggerated royal titles are themselves a joke: the vocabulary of computer machinery has become a system of aristocratic honors. It is a reminder that for all the technological wonders of this world, the royal family is still an old-fashioned institution concerned about inheritance and dynastic marriage.
 
-In the Fifth Sally, King Balerion acquires a device that permits minds to exchange bodies. A royal game of hide-and-seek escalates into an identity crisis. The king may occupy the body of somebody who appears to everyone else to be a commoner, while the person in the king's body may have no idea how to behave as king. Trurl himself becomes caught up in the exchanges. Klapaucius helps untangle the situation. The resulting rearrangements go so far as to involve a cuckoo clock.
+Trurl tries to engineer away the prince's passion with a device called a Femfatalatron. The elaborate technological apparatus treats romantic desire as something whose object can be redirected. But this is a problem in which changing the patient's feelings is not necessarily the same thing as giving the patient what he wants. The prince's distress originates in a social and political situation, not simply in an internal malfunction.
+
+The adventure consequently shifts from a therapeutic problem to a problem between kingdoms. The striking image announced in the title is Trurl's alternative to conventional warfare: he sends babies rather than ordinary destructive projectiles. A kingdom overwhelmed with new dependents faces the burden of supporting them; the point of the attack is to pressure its ruler without the usual battle. A later adaptation of the story in the interactive Lem Google Doodle makes that economic pressure particularly explicit. Lem has taken the consequence of a successful romance and made it the means of overcoming a political obstacle to that romance.
+
+Is this a peaceful solution? It is bloodless in conception, but its leverage consists of imposing responsibilities on people who did not agree to assume them. That distinction between a clever nonlethal device and a benign social intervention is exactly the sort of complication Lem's comedy permits us to explore. It also anticipates the hermit in Altruizine, who treats the emotional lives of an entire population as a medium in which he can run an experiment.
+
+## King Balerion's game of hide-and-seek
+
+In the Fifth Sally, King Balerion acquires a device that permits minds to exchange bodies. A royal game of hide-and-seek escalates into an identity crisis. The king may occupy the body of somebody who appears to everyone else to be a commoner, while the person in the king's body may have no idea how to behave as king. Trurl himself becomes caught up in the exchanges. Klapaucius helps untangle the situation. The resulting rearrangements go so far as to involve a cuckoo clock. In an ordinary game of hide-and-seek, you know whom you are seeking and have to locate a body. Balerion's game separates those problems. Finding the king's body ceases to establish that you have found the king. Even an accurate census of bodies will not tell you which person occupies which one.
 
 There is a genuine philosophical question beneath the farce. What makes a person the same person over time? Is it the continuity of the body, the continuation of memory and personality, or the recognition of other people? These criteria normally tend to agree. In Lem's experiment they can be pulled apart. The king's ability to govern depends partly on having a recognizable royal body, even if another personality is inside it. An absurd technology thereby exposes the arbitrary features of a familiar political institution.
 
-Fifth Sally A, Trurl's Prescription, turns to a different sort of power. The Steelypips are confronted with a mysterious presence their technology cannot remove. Trurl's solution is bureaucracy. He draws the intruder into a system of paperwork and administrative procedures until the thing disappears. There is no need here to understand all the physics of an adversary if one can make it participate in a procedure it cannot escape. The inverse problem, of course, is what would happen if the inhabitants themselves were left to the mercy of that same administrative apparatus.
+## Trurl's Prescription
+
+Fifth Sally A, Trurl's Prescription, turns to a different sort of power. The Steelypips are confronted with a mysterious presence their technology cannot remove. The inhabitants are accustomed to living under the protection of their elaborate technology. They appeal to a constructor when it proves insufficient. Trurl's solution is bureaucracy. He draws the intruder into a system of paperwork and administrative procedures until the thing disappears. There is no need here to understand all the physics of an adversary if one can make it participate in a procedure it cannot escape. The inverse problem, of course, is what would happen if the inhabitants themselves were left to the mercy of that same administrative apparatus.
 
 That last idea is a useful reminder that the machines of The Cyberiad are not all electronic gadgets. A government office can operate like a machine too. It can receive inputs, follow predetermined rules, and transform the rights and responsibilities of the people with whom it interacts. A procedure can be efficient at producing absurdity.
 
-## Pirate Pugg and the difference between data and understanding
+The difference between the Steelypips and Krool is instructive. Krool's authority is intensely personal: the danger is what a monarch may decide to do to the people who disappoint him. The bureaucracy in Trurl's Prescription acquires its force from the opposite appearance, the idea that nobody in particular has decided anything because everyone is just following a procedure. Both can make a victim's choices disappear. The constructor knows how to use both forms of power.
 
-In the Sixth Sally, the two constructors face a pirate named Pugg. Pugg is interested in information rather than conventional treasure. This is an opportunity for them to invent a device they call a Demon of the Second Kind. It derives information from the motion of particles and produces a stream of facts. The problem with the stream is that facts which are trivial and facts which are valuable are not separated.
+## What the constructors have taught us
 
-The machine produces so much information that Pugg is overwhelmed by the physical quantity of its output. A pirate who believes that knowledge is the supreme treasure finds himself trapped by his own conception of treasure.
+There is a reason these stories work better as fairy tales than as sober descriptions of future engineering. We do not have to accept the physical feasibility of exchanging the minds of robots or manipulating the probability of dragons. We can instead ask why each invention is funny and why its social results make a certain kind of sense. Lem separates technological capability from good judgment, and he refuses to give his gifted constructors an exemption from the frailties of their customers.
 
-There is a real scientific allusion in the name of the machine. Maxwell's demon is a thought experiment in which a being sorts the molecules of a gas according to their speeds, apparently creating a temperature difference without the usual expenditure of work. The eventual accounting of the entire physical process, including the handling of information, is central to understanding why the demon does not provide a loophole in thermodynamics. Lem's imaginary demon does something different: its product is factual information. We should not confuse the joke with a real method for reconstructing every fact about the world from random molecular motion.
+Consider how the shape of these ten stories has gradually changed. At the beginning a machine turns a pun into a cosmological disaster. Then a computer's pride, and the pride of its inventor, produce a quarrel. In Gargantius, intelligence changes the purpose of a military institution. In the Electronic Bard it changes the value of a profession. In the later royal adventures, an engineer can no longer understand the task without understanding the social structure in which the machine will act.
 
-Consider a much smaller, real problem. Suppose you are trying to diagnose a software bug and receive an enormous recording of everything the computer has done. Somewhere in the recording is the event that explains the bug. There may be billions of other events. You have access to more data than you had before, but you still need a way to identify what is relevant. An indiscriminate increase in the amount of data can actually make your task harder.
-
-Pugg's problem is the difference between possessing information and understanding it. Relevance depends on a question, a context, a capacity to distinguish signal from noise. A perfectly accurate catalogue of irrelevant facts would not necessarily bring its owner any closer to wisdom.
-
-## The little kingdom in a box
-
-The Seventh Sally is called How Trurl's Own Perfection Led to No Good. Trurl encounters a deposed tyrant named Excelsius. The king has lost his kingdom and wants to rule again. Trurl has no wish to help him resume his tyranny over actual people. Instead, he builds a tiny, functioning kingdom for the king to rule, complete with a population of artificial subjects. He regards this as an ingenious compromise.
-
-When Trurl describes his accomplishment to Klapaucius, his friend is horrified. If the inhabitants possess the complexity and mental life that makes them behave just as real subjects would, why should their suffering count for less? After all, Trurl and Klapaucius are also artificial beings. By what principle can Trurl insist that their own experiences are real but that the inhabitants of his creation are mere toys?
-
-The constructors go back to intervene. What they discover is that the inhabitants have already taken their fate into their own hands, escaped their confinement, and dealt with their tyrant. In this instance, the subjects are not just helpless material awaiting their creator's mercy.
-
-There is a particularly interesting ambiguity in the title. The perfection in question is not moral perfection. It is Trurl's technical ability to build a convincing miniature world. The better he performs the assigned construction, the worse the moral problem becomes. A crude mechanical doll that cannot experience anything may be harmless. An entire artificial society with its own experiences, purposes and relationships would be another matter. Success according to the engineering specification is part of the reason the project fails ethically.
-
-The story does not prove that any actual computer program is conscious. It sets up a thought experiment in which the creator has good reason to take the minds he has manufactured seriously. And the choice is not as simple as switching off a faulty appliance. If there really are people inside the system, turning it off might destroy the very people you want to protect. Creating a world brings obligations that cannot necessarily be discharged by undoing the act of creation.
-
-Remember the earlier story in which Trurl pretended to be his own duplicate. There it was easy to see the error: the victim was Trurl himself. Here the inhabitants really are manufactured for the occasion. The question is whether the moral distinction survives that change. The two stories together make us confront what we think a person is.
-
-## Three storytelling machines and the dangers of certainty
-
-The last three tales in the English collection are not the conclusion of a single heroic quest. They enlarge the scope of the problems the book has been asking about. The Tale of the Three Storytelling Machines of King Genius is the largest of them, a book of stories nested inside another story. Trurl provides the king with machines that tell tales, and one of the great pleasures of the work is that a narrative can lead to another narrative, and then to another.
-
-In one of the episodes concerning the king, suspicions about encoded messages become a trap. A supposedly meaningful pattern invites an elaborate investigation, with terrible consequences for the king's subjects. Political certainty and the ability to find patterns are a dangerous combination when the investigator already knows what conclusion he wants to reach.
-
-The form matters as much as the content. A talking machine can tell a story about a machine that in turn imagines a world of its own. The story itself becomes an artificial construction containing other constructions. We are not being given a single political doctrine that explains all the mistakes of the fictional societies. Instead we are invited to watch a variety of imaginative worlds break under the weight of their assumptions.
-
-This is one reason to read Lem alongside writers of philosophical fables such as Borges, not just alongside authors of futuristic adventure. Both can make the act of telling a story into a subject of the story being told. But Lem's stories have their own feel: they are crowded with machinery, grotesque kings, exaggerated honorifics and the language of mathematical science.
-
-## Altruizine, or the attempt to make everybody happy
-
-Near the end of the collection, a hermit named Bonhomius wants to improve the lives of others. His ideal is not military dominance, commercial advantage or poetic fame. He wants happiness to be universal. The constructors' investigation into advanced civilizations leads to a substance called Altruizine, which allows people in its vicinity of action to experience one another's emotions and sensations.
-
-There is an appealing intuition behind this invention. If another person's pain becomes your pain, you would have a personal incentive to help that person. If another person's happiness becomes your happiness, you would have an incentive to make that person happy. Self-interest would seem to become aligned with collective welfare.
-
-But the drug does not transmit only those feelings one would like to share. Bonhomius's attempt to distribute it leads to a social disaster. The misery, anger and distress of some people become the misery, anger and distress of others. The very mechanism supposed to generate mutual assistance spreads the effects of conflict instead.
-
-Think about a room full of people, one of whom is frightened. Fear can already spread through ordinary perception and behavior. A person who sees everybody else becoming frightened may become frightened in turn. Now imagine that an invention removes the limits on how directly and intensely those feelings are transmitted. It may strengthen the very feedback loop that makes a crowd panic.
-
-Empathy is valuable, but experiencing somebody else's suffering does not automatically give you the knowledge, resources or self-control needed to alleviate it. There is also a question of consent. Bonhomius has decided which emotional conditions other people ought to live under without asking them whether they want this form of connection.
-
-Lem is not necessarily asking us to abandon benevolence. The distinction between caring about somebody and claiming to know how to optimize every aspect of their experience is central here. Good intentions do not eliminate the need to study consequences, and a population is not simply a collection of identical objective functions waiting to be maximized.
-
-## Prince Ferrix and the Princess Crystal
-
-The final tale offers a different sort of reversal. Princess Crystal is a robot princess who is fascinated by the idea of a human being, a member of the legendary race that the robots call Palefaces. Prince Ferrix wants to marry her. The solution involves disguising the prince as a human, followed by a confrontation with the real thing. The princess's fascination with the distant, imagined creature does not survive her encounter with an actual human. Ferrix and Crystal can then have their fairy-tale marriage.
-
-Imagine hearing the description of your own species from the point of view of a creature whose body is made of metal. Your soft skin, moisture, circulation and digestive processes might be the stuff of a horror story. A body that seems perfectly natural to you could be deeply unattractive to a different kind of being.
-
-Lem's reversal allows us to see how much our ideas of beauty, disgust and normality depend on the kind of organism we are. It also brings the collection back to the fairy tale. The romantic complication has been resolved and the prince and princess can have their happy ending. What has been turned upside down is our own position in the story. For once, humanity is the fantastic creature.
-
-## The cybernetic age
-
-The subtitle of the book is Fables for the Cybernetic Age. Cybernetics developed as a field concerned with control, communication and feedback in machines and living organisms. A thermostat is an elementary illustration. It compares the temperature of a room with a desired temperature and influences the heater accordingly. The effect of its previous actions changes the information available for its next action. In more complex systems, feedback may stabilize behavior, or it may amplify deviations and produce instability.
-
-Lem was writing when the possibilities of computers, automatic control and mathematical models of society had become important intellectual subjects. He was also writing in communist Poland. His kings can be read as caricatures of rulers who believe their power gives them a right to redesign other people's lives. We need not reduce every story to an allegory of one government. It is characteristic of the book that a political joke can also be a philosophical question or an engineering problem.
-
-The constructors rarely fail because they are simply incapable of building anything. Often they fail because they are enormously capable. Their creations make a flawed idea materially consequential. The letter N machine shows what can happen when a specification is interpreted in a way its authors did not intend. The angry computer shows the difference between capability and judgment. The electronic bard opens a question about the nature of creativity. Pugg shows that information and understanding are not the same thing. The miniature kingdom asks whether a manufactured consciousness has moral standing. Altruizine shows how a seemingly reasonable intervention can generate harmful feedback.
-
-There is a useful way to compare this book with Kurt Vonnegut's Cat's Cradle. Both are works of the nineteen sixties in which clever inventors can create disasters. Vonnegut has one terrible invention, ice-nine, which changes the course of a whole novel. Lem repeatedly rebuilds the situation from scratch. Each tale allows the reader to consider a different failure mode without insisting that all technological problems have the same explanation.
-
-Nor are the constructors merely villains. Trurl and Klapaucius are funny, inventive, and often able to help people. A world without their curiosity would be poorer. What makes them such good characters for these fables is that their imagination regularly exceeds their foresight, and their friendship makes it possible for one of them to question the other. We get to enjoy their ingenuity and distrust their judgment in the same breath.
-
-The Cyberiad is a book to return to one tale at a time. If you read only four, try How the World Was Saved, Trurl's Electronic Bard, the tale of Pirate Pugg, and the miniature kingdom of the Seventh Sally. They illustrate the range from a grammatical joke to a sustained question about the ethics of creation. Then read Altruizine and see how those questions change when an inventor has nothing but benevolent intentions.
-
-Lem has imagined a universe in which the distinction between a person and a machine is no longer the organizing distinction of civilization. Yet all the questions about what persons owe one another remain. The inventors can solve an astonishing number of technical problems. The problem they cannot solve by invention alone is deciding what they ought to do with the power they possess.
+That movement from an isolated device to the institutions surrounding it prepares us for the remaining stories. If the constructors can create a whole society, what happens to the people inside it? If their machines can produce all the information one could want, what counts as knowledge? If they can rearrange the emotional lives of a community, who gets to decide which emotions people should experience? These questions will take us considerably beyond the familiar comedy of a king with a problem. They are questions about what it means to exercise power over other minds.
 
 <!-- END SPOKEN LECTURE -->
 
 ## Reading and evidence notes
 
-**Edition and scope.** Stanisław Lem, *The Cyberiad: Fables for the Cybernetic Age*, translated by Michael Kandel, illustrated by Daniel Mróz (New York: Seabury Press, 1974; later Harvest edition, 1985). The first Polish collection, *Cyberiada*, was published in Kraków by Wydawnictwo Literackie in 1965; the English edition reflects subsequent Polish material. The lecture introduces all fifteen English-edition entries, with closer plot treatment of the opening stories, the Electronic Bard, the Sixth and Seventh Sallies, and Altruizine. It is not an exhaustive synopsis of every sally or the embedded narratives of King Genius. For the primary text and its poetry, read Kandel's translation; the full original Polish and English texts were not independently collated for this lecture. The authorized opening story and Lem's comments were consulted directly; other plot points use the secondary checks below. Contemporary AI comparisons, programming analogies, and ethical readings are the lecture's interpretation, not claims about specific technologies predicted by Lem.
+**Edition and scope.** Stanisław Lem, *The Cyberiad: Fables for the Cybernetic Age*, translated by Michael Kandel, illustrated by Daniel Mróz (New York: Seabury Press, 1974; Harvest edition, 1985). The first Polish collection appeared in 1965; the English selection reflects subsequent material. This is an interpretive lecture, not an exhaustive retelling or a substitute for Kandel's translation. The authorized opening story and Lem's comment on the dragons were checked directly. Other narrative claims are cross-checked against critical and secondary accounts; the complete Polish and English texts were not independently collated. Modern mathematical and AI examples are the lecturer's illustrations, not literal predictions attributed to Lem.
 
 - [English edition catalog and contents](https://catalog.freelibrary.org/Record/181611), Free Library of Philadelphia (1985 Harvest edition).
 - [First English edition record](https://openlibrary.org/books/OL5414725M/The_Cyberiad), Open Library.
@@ -181,6 +155,17 @@ Lem has imagined a universe in which the distinction between a person and a mach
 - [Trurl's Prescription](https://nartopo.com/work/stanislaw_lem_the_fifth_sally_a_or_trurl_s_prescription) and [Altruizine](https://nartopo.com/work/stanislaw_lem_altruizine_or_a_true_account_of_how_bonhomius_the_hermetic_hermit_tried_to_bring_about_universal_happiness), supplementary plot orientation from a narrative-analysis website, not a scholarly or independently verified primary edition.
 - [King Genius](https://english.lem.pl/blog/tag/the-cyberiad/), discussion of nested narratives on the Solaris blog.
 - [The Cyberiad](https://en.wikipedia.org/wiki/The_Cyberiad), [Stanisław Lem](https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem), [Cybernetics](https://en.wikipedia.org/wiki/Cybernetics), and [Maxwell's demon](https://en.wikipedia.org/wiki/Maxwell%27s_demon): orientation and further reading.
+- [1974 edition MARC record, Harvard University](https://openlibrary.org/show-records/harvard_bibliographic_metadata/ab.bib.01.20150123.full.mrc%3A756083687%3A1981): names the translator and illustrator and lists the fifteen entries.
+- [Venkatarangan Thirumalai, reading notes](https://venkatarangan.com/blog/2020/09/the-cyberiad-by-stanislaw-lem/): supplementary checks of Krool, the Fourth and Fifth Sallies, the bard, and the storytelling machines; a reader review, not a scholarly edition.
+- [Lem website, Google Doodle walkthrough](https://www.english.lem.pl/arround-lem/doodle): the adaptation of the baby cannonade and Pugg. Adaptation details are not independent primary-text evidence.
+- [King Krool episode, Stanisław Lem fan wiki](https://stanislaw-lem.fandom.com/wiki/The_Cyberiad): secondary check of the king's defeat; lower-confidence narrative aid.
+- [Solaris blog, Chlorian Theoreticus the Proph](https://english.lem.pl/blog/chlorian-theoreticus-the-proph/): cites Lem's letters to Michael Kandel on the character.
+- [Claude Shannon, A Mathematical Theory of Communication (1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf): the mathematical account of information; not a source for fictional events.
+
+- [N. Katherine Hayles, Chaos Bound](https://nkhayles.humspace.ucla.edu/old/assets/Chaos_Bound.pdf), p. 130: Altruizine and feedback.
+- [Culture.pl, The Cyberiad](https://culture.pl/en/work/the-cyberiad-stanislaw-lem): Mymosh and literary context.
+- [Reason, Truth, Faith, and Literary Imagination](https://www.equip.org/articles/reason-truth-faith-literary-imagination-literature-apologetics/): secondary narrative account of Mymosh; theological reading not adopted.
+
 
 ## English-edition reading map
 
@@ -191,13 +176,8 @@ Lem has imagined a universe in which the distinction between a person and a mach
 | 3 | A Good Shellacking | Identity and the ethics of copies |
 | 4 | First Sally: The Trap of Gargantius | Combined intelligence and military purposes |
 | 5 | First Sally A: Trurl's Electronic Bard | Poetry, mathematics, translation and creativity |
-| 6 | Second Sally: The Offer of King Krool | Royal commissions and the politics of invention; brief orientation |
+| 6 | Second Sally: The Offer of King Krool | The impossible commission, mathematical battle and reversal of political power |
 | 7 | Third Sally: The Dragons of Probability | Probability and the parody of physics |
-| 8 | Fourth Sally: the Femfatalatron and cannonade of babies | Brief orientation to the engineering of desire |
+| 8 | Fourth Sally: the Femfatalatron and cannonade of babies | Romantic distress, political obstacles, and the baby cannonade |
 | 9 | Fifth Sally: The Mischief of King Balerion | Body swapping and personal identity |
 | 10 | Fifth Sally A: Trurl's Prescription | Bureaucracy as a machine |
-| 11 | Sixth Sally: the Demon of the Second Kind | Pugg, data and relevance |
-| 12 | Seventh Sally: How Trurl's Own Perfection Led to No Good | Artificial subjects and moral responsibility |
-| 13 | Tale of the Three Storytelling Machines of King Genius | Nested stories and paranoid interpretation; selected episode |
-| 14 | Altruizine | Universal happiness and the failure of shared feeling |
-| 15 | Prince Ferrix and the Princess Crystal | Robot perspectives on humans and beauty |

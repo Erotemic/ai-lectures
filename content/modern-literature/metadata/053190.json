@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "lecture_id": "053190",
+  "transcript": "053190-the-cyberiad-ii-information-creation-and-happiness.md",
+  "related_resources": [
+    {
+      "source_id": "ml-cyberiad-altruizine",
+      "reason": "Supplementary secondary account of Bonhomius and consequences of distributing the drug; not independently verified primary text."
+    },
+    {
+      "source_id": "ml-cyberiad-author-wiki",
+      "reason": "Author and work orientation."
+    },
+    {
+      "source_id": "ml-cyberiad-blog",
+      "reason": "Nested tales and political interpretation."
+    },
+    {
+      "source_id": "ml-cyberiad-chlorian",
+      "reason": "Chlorian episode and citation of Lem’s letters to Kandel, Fame and Fortune, p. 49."
+    },
+    {
+      "source_id": "ml-cyberiad-contents",
+      "reason": "Library catalog lists all fifteen entries, including the two lettered sallies."
+    },
+    {
+      "source_id": "ml-cyberiad-critical",
+      "reason": "Critical account of language, Gargantius, Pugg, and Excelsius. Archived reference; consult original work for exact wording."
+    },
+    {
+      "source_id": "ml-cyberiad-culture",
+      "reason": "Cultural-institution account of Mymosh’s accidental origin, narrative satire and the collection."
+    },
+    {
+      "source_id": "ml-cyberiad-cybernetics",
+      "reason": "Technical and historical orientation to feedback, communication and control."
+    },
+    {
+      "source_id": "ml-cyberiad-desk",
+      "reason": "Secondary commentary on probability dragons and the information demon."
+    },
+    {
+      "source_id": "ml-cyberiad-ebsco",
+      "reason": "Publication dates, structure of the fifteen-tale English edition and setting."
+    },
+    {
+      "source_id": "ml-cyberiad-edition",
+      "reason": "Bibliographic record for Seabury Press first English edition; not the complete text."
+    },
+    {
+      "source_id": "ml-cyberiad-grade",
+      "reason": "Community-contributed secondary plot guide for opening tales, King Genius episode, Seventh Sally and final fairy tale; not full-text authority."
+    },
+    {
+      "source_id": "ml-cyberiad-harvard-marc",
+      "reason": "First English edition, contents, Kandel and Mróz credits."
+    },
+    {
+      "source_id": "ml-cyberiad-hayles",
+      "reason": "Critical discussion of A Good Shellacking and artificial subjects of the Seventh Sally."
+    },
+    {
+      "source_id": "ml-cyberiad-hayles-chaos",
+      "reason": "Altruizine: chapter page 130 on HPLDs, doctrine of inaction, water supply, toothache, and feedback."
+    },
+    {
+      "source_id": "ml-cyberiad-maxwell",
+      "reason": "Scientific thought experiment, not evidence for Lem’s fictional information device."
+    },
+    {
+      "source_id": "ml-cyberiad-mymosh",
+      "reason": "Secondary plot account of Mymosh’s loss of senses and death; theological interpretation not adopted as authority."
+    },
+    {
+      "source_id": "ml-cyberiad-official",
+      "reason": "Authorized Kandel translation of How the World Was Saved; Lem on the quantum-physics parody in Dragons of Probability, and critical excerpts."
+    },
+    {
+      "source_id": "ml-cyberiad-rangan",
+      "reason": "Reader review: supplementary plot orientation, including King Krool, Pantagoon, and the storytelling machines; not a scholarly or primary edition."
+    },
+    {
+      "source_id": "ml-cyberiad-sfe",
+      "reason": "Author bibliography, original 1965 collection, expanded Polish versions, first English translation."
+    },
+    {
+      "source_id": "ml-cyberiad-shannon",
+      "reason": "Classical communication theory; information measure, entropy, fair binary outcomes."
+    },
+    {
+      "source_id": "ml-cyberiad-speculiction",
+      "reason": "Secondary orientation to Thumbscrew and perfection episodes."
+    },
+    {
+      "source_id": "ml-cyberiad-wiki",
+      "reason": "Orientation to publication, character names and story titles; not sole authority on disputed details."
+    }
+  ],
+  "historical_claims": [
+    {
+      "id": "053190-c01",
+      "anchor": "a Demon of the Second Kind",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-critical",
+        "ml-cyberiad-wiki",
+        "ml-cyberiad-desk"
+      ],
+      "source_locator": "Pugg and information-producing demon.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "053190-c02",
+      "anchor": "Maxwell's demon is a thought experiment",
+      "kind": "scientific_context",
+      "source_ids": [
+        "ml-cyberiad-maxwell"
+      ],
+      "source_locator": "Description of thought experiment.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "053190-c03",
+      "anchor": "Trurl encounters a deposed tyrant named Excelsius.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-hayles",
+        "ml-cyberiad-critical",
+        "ml-cyberiad-grade"
+      ],
+      "source_locator": "Seventh Sally miniature kingdom and moral problem.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "053190-c04",
+      "anchor": "escaped their confinement, and dealt with their tyrant.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-critical",
+        "ml-cyberiad-grade"
+      ],
+      "source_locator": "Seventh Sally resolution.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "053190-c05",
+      "anchor": "a substance called Altruizine, which allows people in its vicinity of action to experience one another's emotions and sensations.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-altruizine"
+      ],
+      "source_locator": "Supplementary plot orientation on shared emotion.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "053190-c06",
+      "anchor": "the legendary race that the robots call Palefaces.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-grade",
+        "ml-cyberiad-critical"
+      ],
+      "source_locator": "Prince Ferrix and the Princess Crystal.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "053190-c07",
+      "anchor": "Ferrix and Crystal can then have their fairy-tale marriage.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-grade"
+      ],
+      "source_locator": "Final tale resolution.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "053190-c08",
+      "anchor": "Cybernetics developed as a field concerned with control, communication and feedback in machines and living organisms.",
+      "kind": "scientific_context",
+      "source_ids": [
+        "ml-cyberiad-cybernetics"
+      ],
+      "source_locator": "History and definition.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "anchor": "In Shannon's mathematical theory of communication, the information conveyed by an outcome is connected with how surprising it is under an assigned probability distribution.",
+      "kind": "scientific_context",
+      "source_ids": [
+        "ml-cyberiad-shannon"
+      ],
+      "source_locator": "Mathematical Theory of Communication; entropy and logarithmic information measure.",
+      "audit_status": "reference_recorded",
+      "id": "053190-c09"
+    },
+    {
+      "anchor": "Mandrillion is a ruler inside one of the stories they produce.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-rangan",
+        "ml-cyberiad-critical",
+        "ml-cyberiad-grade"
+      ],
+      "source_locator": "King Genius frame vs. embedded Perfect Adviser narrative.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c10"
+    },
+    {
+      "anchor": "He presents a message that looks as if it conceals a secret, even though there is no secret meaning to recover.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-critical",
+        "ml-cyberiad-grade"
+      ],
+      "source_locator": "Mandrillion episode, feigned cipher.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c11"
+    },
+    {
+      "anchor": "The story of King Thumbscrew and other experiments in perfection",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-speculiction",
+        "ml-cyberiad-rangan"
+      ],
+      "source_locator": "King Genius, selected perfectionist episodes.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c12"
+    },
+    {
+      "anchor": "The Solaris blog identifies the name as a satirical disguise for Marx in the context of censorship in communist Poland.",
+      "kind": "interpretation",
+      "source_ids": [
+        "ml-cyberiad-blog"
+      ],
+      "source_locator": "Solaris blog, King Genius article: Malapusticus as Marx; attributed reading.",
+      "audit_status": "reference_recorded",
+      "id": "053190-c13"
+    },
+    {
+      "anchor": "whose accidental origin turns a problem of metaphysics into a comic life story.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-culture",
+        "ml-cyberiad-mymosh"
+      ],
+      "source_locator": "Mymosh episode, chance origin and solipsism.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c14"
+    },
+    {
+      "anchor": "Later he loses his sensory access to his surroundings and retreats into the conviction that his own thought constitutes reality.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-mymosh"
+      ],
+      "source_locator": "Mymosh’s sensory loss and ending; secondary plot account, theological interpretation not adopted.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c15"
+    },
+    {
+      "anchor": "Lem even acknowledged a partial autobiographical resemblance to the disappointed thinker in his correspondence with Kandel",
+      "kind": "author_comment",
+      "source_ids": [
+        "ml-cyberiad-chlorian"
+      ],
+      "source_locator": "Solaris blog, footnote citing Fame and Fortune, p. 49.",
+      "audit_status": "reference_recorded",
+      "id": "053190-c16"
+    },
+    {
+      "anchor": "One of Chlorian's books proposes a two-cycle evolution of reason.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-hayles"
+      ],
+      "source_locator": "Hayles, Space for Writing, discussion of The Evolution of Reason as a Two-Cycle Phenomenon.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c17"
+    },
+    {
+      "anchor": "Hayles observes that the increasingly intricate arrangement of narrative frames resembles the self-organizing processes the book explores.",
+      "kind": "interpretation",
+      "source_ids": [
+        "ml-cyberiad-hayles"
+      ],
+      "source_locator": "Hayles, Space for Writing, discussion of King Genius narrative frames.",
+      "audit_status": "reference_recorded",
+      "id": "053190-c18"
+    },
+    {
+      "anchor": "Inside that account is Klapaucius's search for beings who have attained the Highest Possible Level of Development.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-hayles-chaos",
+        "ml-cyberiad-rangan"
+      ],
+      "source_locator": "Altruizine: framing and HPLDs.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c19"
+    },
+    {
+      "anchor": "Bonhomius puts it into a community's water supply.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-hayles-chaos"
+      ],
+      "source_locator": "Chaos Bound, p. 130, Altruizine.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c20"
+    },
+    {
+      "anchor": "A toothache that would otherwise be one person's private misery becomes part of the suffering of the people nearby.",
+      "kind": "story_event_or_form",
+      "source_ids": [
+        "ml-cyberiad-hayles-chaos"
+      ],
+      "source_locator": "Chaos Bound, p. 130, example of amplified suffering.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation",
+      "id": "053190-c21"
+    }
+  ],
+  "chronology": {
+    "work": {
+      "start": 1965,
+      "basis": "publication",
+      "approximate": false,
+      "note": "First Polish collection; later expansions and the 1974 English translation differ in contents. Not the fictional setting.",
+      "source_ids": [
+        "ml-cyberiad-sfe",
+        "ml-cyberiad-ebsco"
+      ]
+    }
+  },
+  "creators": [
+    {
+      "name": "Stanisław Lem",
+      "role": "author"
+    },
+    {
+      "name": "Michael Kandel",
+      "role": "translator",
+      "note": "English edition discussed."
+    },
+    {
+      "name": "Daniel Mróz",
+      "role": "illustrator",
+      "note": "Credited in the 1974 English edition."
+    }
+  ],
+  "places": [
+    "Poland"
+  ],
+  "periods": [
+    "Cold War"
+  ],
+  "tags": [
+    "Literature",
+    "Polish literature",
+    "Science fiction",
+    "Short stories",
+    "Stanisław Lem",
+    "The Cyberiad",
+    "Satire",
+    "Fairy tales",
+    "Robots",
+    "Cybernetics",
+    "Artificial intelligence",
+    "Information theory",
+    "Personal identity",
+    "Artificial consciousness",
+    "Science and ethics",
+    "Technological risk",
+    "Political satire",
+    "Feedback",
+    "Translation",
+    "Trurl",
+    "Klapaucius",
+    "The Seven Sallies",
+    "Altruizine",
+    "Simulated civilizations",
+    "Maxwell’s demon",
+    "Daniel Mróz",
+    "Michael Kandel",
+    "Pirate Pugg",
+    "Excelsius",
+    "King Genius",
+    "King Mandrillion",
+    "Chlorian Theoreticus the Proph",
+    "Mymosh the Selfbegotten",
+    "Bonhomius",
+    "Prince Ferrix",
+    "Princess Crystal",
+    "Shannon entropy",
+    "Other minds",
+    "Solipsism",
+    "Narrative frames",
+    "Utopianism",
+    "Noninterference"
+  ],
+  "description": "Follows the final five English-edition entries: Pirate Pugg, the miniature kingdom of Excelsius, selected nested tales of King Genius, Altruizine, and Prince Ferrix. Examines Shannon information, artificial consciousness, paranoia, narrative frames, the cyclic origin of intelligence, feedback and the ethics of compulsory happiness.",
+  "tag_paths": [
+    [
+      "Literature",
+      "Polish literature",
+      "The Cyberiad"
+    ],
+    [
+      "Literature",
+      "Science fiction",
+      "Robots"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Satire"
+    ],
+    [
+      "Literature",
+      "Literary forms",
+      "Fairy tales"
+    ],
+    [
+      "Computer science",
+      "Information theory"
+    ],
+    [
+      "Engineering",
+      "Cybernetics",
+      "Feedback"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of mind",
+      "Personal identity"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Artificial consciousness"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Science and ethics"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Political satire"
+    ],
+    [
+      "Literature",
+      "Authors",
+      "Stanisław Lem"
+    ],
+    [
+      "Literature",
+      "Literary forms",
+      "Short stories"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Technological risk"
+    ],
+    [
+      "Computer science",
+      "Information theory",
+      "Shannon entropy"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of mind",
+      "Other minds"
+    ],
+    [
+      "Philosophy",
+      "Epistemology",
+      "Solipsism"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Frame narratives"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Utopianism"
+    ],
+    [
+      "Mathematics",
+      "Dynamical systems",
+      "Stability"
+    ]
+  ]
+}
