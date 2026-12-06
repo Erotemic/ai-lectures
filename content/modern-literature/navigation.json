@@ -220,6 +220,13 @@
           "collection": "dune"
         },
         {
+          "title": "1965 · The Cyberiad",
+          "lectures": [
+            "052500"
+          ],
+          "collection": "the-cyberiad"
+        },
+        {
           "title": "1966 · Season of Migration to the North",
           "lectures": [
             "010200",
@@ -697,6 +704,16 @@
         "023000"
       ],
       "summary": "The complete existing treatment, including the story and all available critical perspectives."
+    },
+    {
+      "id": "the-cyberiad",
+      "title": "The Cyberiad · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052500"
+      ],
+      "summary": "A standalone story-first introduction to the English collection, with selected plot resolutions and analysis of language, cybernetics, creativity, and technological ethics."
     },
     {
       "id": "season-migration",

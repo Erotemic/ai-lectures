@@ -37,6 +37,7 @@ Inventory updated 5 December 2026: **106 indexed manuscripts**. Durations are de
 | Catch-22 | [023200](023200-catch-22-the-story.md), [024000](024000-catch-22-analysis.md) | 16.9, 13.0 |
 | Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 21.7 |
 | Dune | [022200](022200-dune-the-story.md), [023000](023000-dune-analysis.md) | 28.8, 18.7 |
+| The Cyberiad | [052500](052500-the-cyberiad-robot-fables-and-the-limits-of-invention.md) | 32.3 |
 | Season of Migration to the North | [010200](010200-season-of-migration-to-the-north-the-story.md), [011000](011000-season-of-migration-to-the-north-analysis.md) | 17.0, 17.4 |
 | Wide Sargasso Sea | [013200](013200-wide-sargasso-sea-the-story.md), [014000](014000-wide-sargasso-sea-analysis.md) | 17.5, 16.0 |
 | One Hundred Years of Solitude | [005200](005200-one-hundred-years-of-solitude-the-story.md), [006000](006000-one-hundred-years-of-solitude.md) | 17.2, 34.4 |
