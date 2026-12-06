@@ -6,7 +6,7 @@ The full-work studies preserve complete plots and endings. The Ficciones entranc
 
 ## Current inventory
 
-Inventory updated 5 December 2026: **111 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
+Inventory updated 5 December 2026: **113 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
 
 | Work study, in listening order | Current lecture IDs | Estimated minutes at 145 wpm |
 | --- | --- | ---: |
@@ -42,6 +42,7 @@ Inventory updated 5 December 2026: **111 indexed manuscripts**. Durations are de
 | Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 21.7 |
 | Dune | [022200](022200-dune-the-story.md), [023000](023000-dune-analysis.md) | 28.8, 18.7 |
 | The Cyberiad | [052500](052500-the-cyberiad-robot-fables-and-the-limits-of-invention.md) | 32.3 |
+| Cosmicomics | [052930](052930-cosmicomics-i-moon-signs-space-colors-games.md), [053058](053058-cosmicomics-ii-evolution-prediction-geometry-light-vision.md) | 27.7, 33.6 |
 | Season of Migration to the North | [010200](010200-season-of-migration-to-the-north-the-story.md), [011000](011000-season-of-migration-to-the-north-analysis.md) | 17.0, 17.4 |
 | Wide Sargasso Sea | [013200](013200-wide-sargasso-sea-the-story.md), [014000](014000-wide-sargasso-sea-analysis.md) | 17.5, 16.0 |
 | One Hundred Years of Solitude | [005200](005200-one-hundred-years-of-solitude-the-story.md), [006000](006000-one-hundred-years-of-solitude.md) | 17.2, 34.4 |

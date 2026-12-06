@@ -90,6 +90,14 @@
           ]
         },
         {
+          "title": "Early modern · Gulliver's Travels",
+          "collection": "gullivers-travels",
+          "lectures": [
+            "583095",
+            "584087"
+          ]
+        },
+        {
           "title": "Nineteenth century · Faust",
           "collection": "faust",
           "lectures": [
@@ -152,6 +160,13 @@
           "collection": "great-expectations"
         },
         {
+          "title": "Nineteenth century · Alice's Adventures in Wonderland",
+          "collection": "alice-wonderland",
+          "lectures": [
+            "581054"
+          ]
+        },
+        {
           "title": "Nineteenth century · Crime and Punishment",
           "lectures": [
             "188000",
@@ -165,6 +180,13 @@
           "lectures": [
             "114000",
             "123000"
+          ]
+        },
+        {
+          "title": "Nineteenth century · Through the Looking-Glass",
+          "collection": "through-the-looking-glass",
+          "lectures": [
+            "582045"
           ]
         },
         {
@@ -525,6 +547,40 @@
       "preparation_collections": [
         "journey-west-expanded"
       ]
+    },
+    {
+      "id": "gullivers-travels",
+      "title": "Gulliver's Travels · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "583095",
+        "584087"
+      ],
+      "summary": "All four voyages and critical discussion of political scale, the authority of knowledge, and misanthropy.",
+      "related_collections": []
+    },
+    {
+      "id": "alice-wonderland",
+      "title": "Alice's Adventures in Wonderland · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "581054"
+      ],
+      "summary": "All twelve chapters and discussion of size, identity, logic, language and authority.",
+      "related_collections": []
+    },
+    {
+      "id": "through-the-looking-glass",
+      "title": "Through the Looking-Glass · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "582045"
+      ],
+      "summary": "All twelve chapters and discussion of chess, time, names, and the dream frame.",
+      "related_collections": []
     }
   ]
 }

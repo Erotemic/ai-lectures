@@ -255,6 +255,14 @@
           "collection": "the-cyberiad"
         },
         {
+          "title": "1965 · Cosmicomics",
+          "collection": "cosmicomics",
+          "lectures": [
+            "052930",
+            "053058"
+          ]
+        },
+        {
           "title": "1966 · Season of Migration to the North",
           "lectures": [
             "010200",
@@ -1013,6 +1021,18 @@
         "012000"
       ],
       "summary": "The complete existing treatment, including the story and all available critical perspectives."
+    },
+    {
+      "id": "cosmicomics",
+      "title": "Cosmicomics · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052930",
+        "053058"
+      ],
+      "summary": "All twelve original stories in order, with scientific and philosophical commentary and edition-aware source notes.",
+      "related_collections": []
     }
   ]
 }
