@@ -205,6 +205,13 @@
           "collection": "catch-22"
         },
         {
+          "title": "1963 · Cat’s Cradle",
+          "lectures": [
+            "052400"
+          ],
+          "collection": "cats-cradle"
+        },
+        {
           "title": "1965 · Dune",
           "lectures": [
             "022200",
@@ -669,6 +676,16 @@
         "024000"
       ],
       "summary": "The complete existing treatment, including the story and all available critical perspectives."
+    },
+    {
+      "id": "cats-cradle",
+      "title": "Cat’s Cradle · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052400"
+      ],
+      "summary": "The central story through the ending, followed by analysis of Bokononism, scientific responsibility, and satire."
     },
     {
       "id": "dune",

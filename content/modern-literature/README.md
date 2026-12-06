@@ -6,7 +6,7 @@ The full-work studies preserve complete plots and endings. The Ficciones entranc
 
 ## Current inventory
 
-Checked 16 November 2026: **105 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
+Inventory updated 5 December 2026: **106 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
 
 | Work study, in listening order | Current lecture IDs | Estimated minutes at 145 wpm |
 | --- | --- | ---: |
@@ -35,6 +35,7 @@ Checked 16 November 2026: **105 indexed manuscripts**. Durations are descriptive
 | Things Fall Apart | [001200](001200-things-fall-apart-the-story.md), [002000](002000-things-fall-apart.md) | 19.6, 41.4 |
 | To Kill a Mockingbird | [000200](000200-to-kill-a-mockingbird-the-story.md), [001000](001000-to-kill-a-mockingbird.md) | 30.5, 43.3 |
 | Catch-22 | [023200](023200-catch-22-the-story.md), [024000](024000-catch-22-analysis.md) | 16.9, 13.0 |
+| Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 21.7 |
 | Dune | [022200](022200-dune-the-story.md), [023000](023000-dune-analysis.md) | 28.8, 18.7 |
 | Season of Migration to the North | [010200](010200-season-of-migration-to-the-north-the-story.md), [011000](011000-season-of-migration-to-the-north-analysis.md) | 17.0, 17.4 |
 | Wide Sargasso Sea | [013200](013200-wide-sargasso-sea-the-story.md), [014000](014000-wide-sargasso-sea-analysis.md) | 17.5, 16.0 |

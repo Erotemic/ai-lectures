@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "lecture_id": "052400",
+  "transcript": "052400-cats-cradle-the-story-science-and-useful-lies.md",
+  "related_resources": [
+    {
+      "source_id": "ml-cats-primary",
+      "reason": "Bibliographic witness to original publication; copyright-protected novel not independently collated. The linked page is an edition record, not the full text."
+    },
+    {
+      "source_id": "ml-cats-publisher",
+      "reason": "Publisher guide: publication year, character and chapter orientation, themes and suggested questions."
+    },
+    {
+      "source_id": "ml-cats-spark",
+      "reason": "Secondary plot check; not a source for exact wording of the novel."
+    },
+    {
+      "source_id": "ml-cats-characters",
+      "reason": "Character relationships, positions, religious affiliations, and motives; consult novel for nuances."
+    },
+    {
+      "source_id": "ml-cats-ending",
+      "reason": "Final catastrophe, survivors, and closing encounter with Bokonon; secondary guide."
+    },
+    {
+      "source_id": "ml-cats-litcharts",
+      "reason": "Independent secondary synopsis; island politics, ice-nine and plot resolution."
+    },
+    {
+      "source_id": "ml-cats-encyclopedia",
+      "reason": "Literary reference with chapter summaries, characters, themes, criticism and historical context."
+    },
+    {
+      "source_id": "ml-cats-wiki",
+      "reason": "Orientation to publication, characters, plot, and reception."
+    },
+    {
+      "source_id": "ml-cats-author-wiki",
+      "reason": "Author background and bibliography."
+    },
+    {
+      "source_id": "ml-cats-hiroshima-wiki",
+      "reason": "Historical orientation; distinguish real bombing from invented scientist and plot."
+    },
+    {
+      "source_id": "ml-cats-crisis-wiki",
+      "reason": "General orientation to the October 1962 confrontation."
+    },
+    {
+      "source_id": "ml-cats-crisis-history",
+      "reason": "US State Department historical account of nuclear confrontation and resolution; page is retired but accessible."
+    }
+  ],
+  "historical_claims": [
+    {
+      "id": "052400-c01",
+      "anchor": "The book appeared in 1963.",
+      "kind": "publication",
+      "source_ids": [
+        "ml-cats-primary",
+        "ml-cats-publisher"
+      ],
+      "source_locator": "Edition bibliography and publisher guide.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052400-c02",
+      "anchor": "In August 1945, the United States had destroyed much of Hiroshima with an atomic bomb.",
+      "kind": "historical_context",
+      "source_ids": [
+        "ml-cats-hiroshima-wiki"
+      ],
+      "source_locator": "Historical introduction; August 6, 1945.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052400-c03",
+      "anchor": "In October 1962, the Cuban Missile Crisis had brought the United States and Soviet Union dangerously close to nuclear war.",
+      "kind": "historical_context",
+      "source_ids": [
+        "ml-cats-crisis-history",
+        "ml-cats-crisis-wiki"
+      ],
+      "source_locator": "Historical account of October 1962 crisis.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052400-c04",
+      "anchor": "Vonnegut's narrator is a writer named John, who also introduces himself as Jonah.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-spark",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Opening narrator and book project.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c05",
+      "anchor": "Felix Hoenikker is already dead when John begins his investigation.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-characters",
+        "ml-cats-spark"
+      ],
+      "source_locator": "Hoenikker family, opening investigation.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c06",
+      "anchor": "On the day of the Hiroshima bombing, Felix tried to entertain his little boy with a cat's cradle",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-spark",
+        "ml-cats-publisher"
+      ],
+      "source_locator": "Newt’s recollection of Felix and the string game.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c07",
+      "anchor": "John's research takes him to the fictional New York town of Ilium.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-spark",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Research laboratory and Asa Breed.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c08",
+      "anchor": "Felix calls this substance ice-nine.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-spark",
+        "ml-cats-encyclopedia"
+      ],
+      "source_locator": "Breed’s account of hypothetical ice-nine; later confirmation of invention.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c09",
+      "anchor": "His children inherit portions of it after his death, and they keep the discovery secret.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-characters",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Hoenikker siblings divide the substance.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c10",
+      "anchor": "John discovers that Frank has resurfaced on San Lorenzo, a fictional Caribbean island republic",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-publisher",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Journey to San Lorenzo.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c11",
+      "anchor": "Among the other Americans in the novel are the new ambassador, Horlick Minton, and his wife Claire",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-publisher",
+        "ml-cats-characters"
+      ],
+      "source_locator": "Travelers and their interests.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c12",
+      "anchor": "Bokonon supplied the people with a religion; McCabe made the religion illegal.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-encyclopedia",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "History of San Lorenzo and outlawed religion.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c13",
+      "anchor": "He persuades John to accept the role instead, with the prospect of marrying Mona.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-spark",
+        "ml-cats-characters"
+      ],
+      "source_locator": "Proposed succession and marriage.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c14",
+      "anchor": "Papa dies by suicide using some of the substance, and his physician dies through contact with it.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-litcharts",
+        "ml-cats-spark"
+      ],
+      "source_locator": "Deaths at palace and revelation of ice-nine.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c15",
+      "anchor": "Frank used his fragment to obtain his position.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-litcharts",
+        "ml-cats-characters"
+      ],
+      "source_locator": "Siblings and the distribution of ice-nine.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c16",
+      "anchor": "Papa's contaminated body falls into the sea.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-ending",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Final ceremony and accident.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c17",
+      "anchor": "Mona dies too.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-ending",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Aftermath and group of survivors.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c18",
+      "anchor": "It does not explicitly narrate John carrying it out.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-ending",
+        "ml-cats-litcharts"
+      ],
+      "source_locator": "Closing encounter: distinguish imagined gesture from narrated event.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c19",
+      "anchor": "Newt returns to this image in his painting and his conversation on San Lorenzo.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-encyclopedia",
+        "ml-cats-publisher"
+      ],
+      "source_locator": "Newt’s painting and title motif.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c20",
+      "anchor": "A karass is a group of people whose interconnected lives supposedly serve a divine purpose that they cannot fully discover.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-encyclopedia",
+        "ml-cats-publisher"
+      ],
+      "source_locator": "Bokononist terminology; chapter summaries and guide.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c21",
+      "anchor": "A duprass is a karass of two people, an idea associated in the novel with the Mintons' marriage.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-encyclopedia",
+        "ml-cats-spark"
+      ],
+      "source_locator": "Bokononism and Mintons.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c22",
+      "anchor": "The ritual called boko-maru, in which two people touch the soles of their feet, offers another way to understand Bokononism.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-characters",
+        "ml-cats-encyclopedia"
+      ],
+      "source_locator": "Boko-maru and Mona’s religious practice.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052400-c23",
+      "anchor": "Cat's Cradle has 127 very short chapters.",
+      "kind": "novel_event_or_form",
+      "source_ids": [
+        "ml-cats-ending",
+        "ml-cats-publisher"
+      ],
+      "source_locator": "Chapter ranges and final chapter numbering.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    }
+  ],
+  "chronology": {
+    "work": {
+      "start": 1963,
+      "basis": "publication",
+      "approximate": false,
+      "note": "Year of original publication, not fictional chronology.",
+      "source_ids": [
+        "ml-cats-primary",
+        "ml-cats-publisher"
+      ]
+    }
+  },
+  "creators": [
+    {
+      "name": "Kurt Vonnegut",
+      "role": "author"
+    }
+  ],
+  "places": [
+    "United States",
+    "Japan",
+    "Caribbean"
+  ],
+  "tags": [
+    "Literature",
+    "Novels",
+    "Science fiction",
+    "Kurt Vonnegut",
+    "Cat's Cradle",
+    "Satire",
+    "Black comedy",
+    "Bokononism",
+    "Science and ethics",
+    "Nuclear weapons",
+    "Cold War",
+    "Religion",
+    "Technological risk",
+    "Apocalyptic fiction"
+  ],
+  "description": "An introduction to Kurt Vonnegut’s 1963 novel for listeners who have never read it. Follows John’s investigation of the Hoenikker family, ice-nine, the invented religion of Bokononism, and the disaster on San Lorenzo through the ending; then examines the title, scientific responsibility, political satire, and the distinction between truth and consolation.",
+  "tag_paths": [
+    [
+      "Literature",
+      "American literature",
+      "Cat's Cradle"
+    ],
+    [
+      "Literature",
+      "Science fiction",
+      "Apocalyptic fiction"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Science and ethics"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Religion"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Satire"
+    ],
+    [
+      "History",
+      "Cold War",
+      "Nuclear weapons"
+    ]
+  ]
+}
