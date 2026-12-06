@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "lecture_id": "581048",
+  "transcript": "581048-candide-the-story-optimism-and-the-garden.md",
+  "description": "Follows Candide from the Westphalian castle through war, Lisbon, the Americas, El Dorado, Venice and Constantinople to the final garden, then examines Pangloss and Leibniz, moral responsibility, colonial commerce, and Voltaire’s philosophical satire. No previous reading assumed.",
+  "related_resources": [
+    {
+      "source_id": "cl-candide-primary",
+      "reason": "Public-domain English witness. Chapter I–XXX plot orientation and selected passages checked; translator not identified on title page. Not a collation with the French original."
+    },
+    {
+      "source_id": "cl-candide-foundation",
+      "reason": "Biography, Lisbon earthquake and literary responses, and Candide publication."
+    },
+    {
+      "source_id": "cl-candide-letter",
+      "reason": "Direct evidence of Voltaire’s response to the Lisbon earthquake; distinguish letter from the fictional events."
+    },
+    {
+      "source_id": "cl-candide-leibniz-sep",
+      "reason": "Theodicy (1710), whole-world optimality, and metaphysical commitments; contextualizes the difference between Leibniz and the fictional Pangloss."
+    },
+    {
+      "source_id": "cl-candide-wiki-book",
+      "reason": "Publication year, thirty-chapter structure, narrative orientation and historical allusions."
+    },
+    {
+      "source_id": "cl-candide-wiki-author",
+      "reason": "Biographical orientation and literary context."
+    },
+    {
+      "source_id": "cl-candide-wiki-leibniz",
+      "reason": "Orientation to Leibniz and philosophical optimism; use the SEP for the precise doctrine."
+    },
+    {
+      "source_id": "cl-candide-wiki-theodicy",
+      "reason": "General conceptual orientation to the problem of evil and theological attempts to reconcile it with divine goodness."
+    },
+    {
+      "source_id": "cl-candide-wiki-lisbon",
+      "reason": "Date and earthquake, fire and tsunami; historical event distinct from Voltaire’s invented ceremony."
+    },
+    {
+      "source_id": "cl-candide-wiki-seven-years-war",
+      "reason": "Historical context of warfare and imperial rivalry in the 1750s."
+    },
+    {
+      "source_id": "cl-candide-wiki-byng",
+      "reason": "Historical execution in 1757 and its literary afterlife in Candide."
+    }
+  ],
+  "historical_claims": [
+    {
+      "id": "581048-c01",
+      "anchor": "Voltaire conducts in Candide, or Optimism, published in 1759.",
+      "kind": "publication",
+      "source_ids": [
+        "cl-candide-foundation",
+        "cl-candide-wiki-book"
+      ],
+      "source_locator": "Publication and original title.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c02",
+      "anchor": "Its thirty chapters take us across much of the eighteenth-century world",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter headings I–XXX and book structure.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c03",
+      "anchor": "Voltaire was the pen name of François-Marie Arouet",
+      "kind": "historical_context",
+      "source_ids": [
+        "cl-candide-foundation",
+        "cl-candide-wiki-author"
+      ],
+      "source_locator": "Biographical orientation.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c04",
+      "anchor": "Candide grows up in the castle of the Baron of Thunder-ten-tronckh",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter I, household and upbringing.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c05",
+      "anchor": "Noses, for example, must have been made for spectacles",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter I, Pangloss’s argument.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c06",
+      "anchor": "The baron discovers them and throws Candide out of the castle.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter I, expulsion.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c07",
+      "anchor": "When the army fights the Abares",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary",
+        "cl-candide-wiki-seven-years-war"
+      ],
+      "source_locator": "Chapters II–III, fictionalized war.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c08",
+      "anchor": "An Anabaptist named James, or Jacques in French, helps him instead.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters III–IV, James’s charity.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c09",
+      "anchor": "James dies. The brutal sailor survives, as do Candide and Pangloss.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter V, shipwreck and Pangloss’s intervention.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c10",
+      "anchor": "On the first of November, 1755, an earthquake, fires and a tsunami devastated the Portuguese capital.",
+      "kind": "historical_context",
+      "source_ids": [
+        "cl-candide-wiki-lisbon",
+        "cl-candide-foundation",
+        "cl-candide-letter"
+      ],
+      "source_locator": "Historical event, 1 November 1755.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c11",
+      "anchor": "Voltaire responded in a poem about the disaster before he wrote Candide.",
+      "kind": "historical_context",
+      "source_ids": [
+        "cl-candide-foundation",
+        "cl-candide-letter"
+      ],
+      "source_locator": "Voltaire Foundation, Lisbon and the poem; contemporary letter.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c12",
+      "anchor": "Candide is punished, and Pangloss appears to be executed. Another tremor follows.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter VI, invented auto-da-fé and further tremor.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c13",
+      "anchor": "Her recognition of Candide during his public punishment led her to send the old woman to rescue him.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters VII–VIII, Cunégonde’s explanation.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c14",
+      "anchor": "Candide kills both of them.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter IX, confrontations with Issachar and the Inquisitor.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c15",
+      "anchor": "she was the daughter of a pope and a princess",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters XI–XII, explicitly fictional history of the old woman.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c16",
+      "anchor": "The governor of Buenos Aires wants Cunégonde for himself and proposes marriage.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XIII, governor and the pursuit of Candide.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c17",
+      "anchor": "The commander they meet turns out to be Cunégonde's brother",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters XIV–XV, Paraguay and reunion.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c18",
+      "anchor": "Cacambo uses his knowledge of local language and circumstances",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XVI, fictional Oreillons episode.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c19",
+      "anchor": "Children play with stones that would constitute vast fortunes in Europe.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XVII, arrival in El Dorado.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c20",
+      "anchor": "Candide asks to see courts and prisons and learns that these do not exist in El Dorado.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XVIII, institutions and scientific palace.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c21",
+      "anchor": "His engineers help them leave with a flock of red sheep carrying enormous wealth.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XVIII, departure.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c22",
+      "anchor": "He tells them that he has been punished for attempting to escape and injured in the process of producing sugar.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XIX, enslaved man near Surinam.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c23",
+      "anchor": "Vanderdendur, who steals the remaining sheep and much of the treasure.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XIX, loss of treasure.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c24",
+      "anchor": "The man he selects is Martin, an impoverished scholar",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters XIX–XX, selection and voyage.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c25",
+      "anchor": "A surviving red sheep is recovered.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XX, encounter at sea.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c26",
+      "anchor": "The allusion is to the historical Admiral John Byng, executed in 1757",
+      "kind": "historical_allusion",
+      "source_ids": [
+        "cl-candide-primary",
+        "cl-candide-wiki-byng"
+      ],
+      "source_locator": "Chapter XXIII and editorial note 32; historical record.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c27",
+      "anchor": "The woman turns out to be Paquette, the maid from the castle.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XXIV, Paquette and Giroflée.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c28",
+      "anchor": "Senator Pococurante, who owns an extraordinary collection of art, books and other luxuries.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XXV, Venice and the dissatisfied senator.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c29",
+      "anchor": "six men who turn out to be displaced rulers or claimants to thrones.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XXVI, dinner and Cacambo’s return.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c30",
+      "anchor": "On a galley they recognize two enslaved rowers: Pangloss and Cunégonde's brother.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters XXVII–XXVIII, ransoms and survival.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c31",
+      "anchor": "sending him back to the galley without consulting his sister.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapters XXIX–XXX, marriage and removal of the baron.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c32",
+      "anchor": "Then they meet an older Turkish farmer who lives with his children",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XXX, farmer and the division of useful labor.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c33",
+      "anchor": "Cunégonde becomes an accomplished pastry cook.",
+      "kind": "primary_plot_or_form",
+      "source_ids": [
+        "cl-candide-primary"
+      ],
+      "source_locator": "Chapter XXX, farm and final exchange.",
+      "audit_status": "public_domain_english_witness_consulted_not_exhaustive_collation"
+    },
+    {
+      "id": "581048-c34",
+      "anchor": "In his Theodicy, published in 1710, Leibniz tried to reconcile the existence of evil",
+      "kind": "philosophical_context",
+      "source_ids": [
+        "cl-candide-leibniz-sep",
+        "cl-candide-wiki-theodicy"
+      ],
+      "source_locator": "SEP, mature account and publication.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c35",
+      "anchor": "Leibniz's comparison concerns whole possible worlds.",
+      "kind": "philosophical_context",
+      "source_ids": [
+        "cl-candide-leibniz-sep"
+      ],
+      "source_locator": "SEP, best of all possible worlds; distinguish global from local optimality.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "581048-c36",
+      "anchor": "Pangloss is a caricature of philosophical optimism, not a faithful exposition of Leibniz.",
+      "kind": "interpretive_claim",
+      "source_ids": [
+        "cl-candide-primary",
+        "cl-candide-leibniz-sep"
+      ],
+      "source_locator": "SEP and Chapters I, V, XXX; lecture interpretation distinguishes the arguments.",
+      "audit_status": "reference_recorded"
+    }
+  ],
+  "chronology": {
+    "work": {
+      "start": 1759,
+      "basis": "publication",
+      "approximate": false,
+      "note": "First publication of the French tale, not a precise chronology of fictional events.",
+      "source_ids": [
+        "cl-candide-foundation",
+        "cl-candide-wiki-book"
+      ]
+    }
+  },
+  "creators": [
+    {
+      "name": "Voltaire",
+      "role": "author"
+    }
+  ],
+  "places": [
+    "France",
+    "Portugal",
+    "Netherlands",
+    "Germany",
+    "Argentina",
+    "Paraguay",
+    "Suriname",
+    "Italy",
+    "United Kingdom",
+    "Turkey"
+  ],
+  "periods": [
+    "Enlightenment",
+    "Eighteenth century"
+  ],
+  "tags": [
+    "Literature",
+    "French literature",
+    "Candide",
+    "Voltaire",
+    "Philosophical fiction",
+    "Satire",
+    "Enlightenment",
+    "Philosophical optimism",
+    "Leibniz",
+    "Theodicy",
+    "Problem of evil",
+    "Religious persecution",
+    "Colonialism",
+    "Slavery",
+    "Utopia",
+    "El Dorado",
+    "Moral responsibility",
+    "Work and cooperation",
+    "Irony"
+  ],
+  "tag_paths": [
+    [
+      "Literature",
+      "French literature",
+      "Candide"
+    ],
+    [
+      "Literature",
+      "Novellas",
+      "Philosophical fiction"
+    ],
+    [
+      "Literature",
+      "Satire",
+      "Political satire"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Irony"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Utopia"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of religion",
+      "Problem of evil"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Moral responsibility"
+    ],
+    [
+      "History",
+      "Enlightenment"
+    ],
+    [
+      "History",
+      "Colonialism",
+      "Atlantic slavery"
+    ]
+  ]
+}
