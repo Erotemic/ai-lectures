@@ -196,6 +196,13 @@
           "collection": "rhinoceros"
         },
         {
+          "title": "1959 · The Sirens of Titan",
+          "collection": "sirens-of-titan",
+          "lectures": [
+            "052633"
+          ]
+        },
+        {
           "title": "1960 · To Kill a Mockingbird",
           "collection": "mockingbird",
           "lectures": [
@@ -678,6 +685,16 @@
         "052600"
       ],
       "summary": "The complete three-act story through the ending, followed by a critical reading of conformity, political violence, language, and absurdist theatre."
+    },
+    {
+      "id": "sirens-of-titan",
+      "title": "The Sirens of Titan · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052633"
+      ],
+      "summary": "The central story through the ending, followed by free will, coercion, cosmic purpose, religion, and human attachment."
     },
     {
       "id": "mockingbird",
