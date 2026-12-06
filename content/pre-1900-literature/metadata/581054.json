@@ -14,7 +14,18 @@
     "Language",
     "Identity",
     "Authority",
-    "Victorian literature"
+    "Victorian literature",
+    "White Rabbit",
+    "Cheshire Cat",
+    "Mad Hatter",
+    "Mock Turtle",
+    "Queen of Hearts",
+    "Parody",
+    "Converse implication",
+    "Wordplay",
+    "Dream narratives",
+    "Victorian education",
+    "John Tenniel"
   ],
   "tag_paths": [
     [
@@ -26,16 +37,66 @@
       "Literature",
       "Authors",
       "Lewis Carroll"
+    ],
+    [
+      "Literature",
+      "English literature",
+      "Alice's Adventures in Wonderland"
+    ],
+    [
+      "Literature",
+      "Children’s literature",
+      "Nonsense literature"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Identity"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Parody"
+    ],
+    [
+      "Literature",
+      "Narrative form",
+      "Dream narratives"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of language",
+      "Meaning and reference"
+    ],
+    [
+      "Mathematics",
+      "Logic",
+      "Implication"
+    ],
+    [
+      "Political science",
+      "Authority"
+    ],
+    [
+      "History",
+      "Victorian Britain",
+      "Childhood and education"
     ]
   ],
   "creators": [
     {
       "name": "Lewis Carroll",
       "role": "author"
+    },
+    {
+      "name": "John Tenniel",
+      "role": "illustrator",
+      "note": "Illustrator of the original edition."
     }
   ],
   "periods": [
-    "Victorian era"
+    "Victorian era",
+    "Nineteenth century"
   ],
   "chronology": {
     "work": {
@@ -60,13 +121,25 @@
     {
       "source_id": "cl-carroll-nonsense-bl",
       "reason": "Nonsense and literary use of animal characters."
+    },
+    {
+      "source_id": "cl-rev-wiki-wonderland",
+      "reason": "Publication, illustrations and literary context."
+    },
+    {
+      "source_id": "cl-rev-wiki-carroll",
+      "reason": "Carroll’s mathematical and literary background."
+    },
+    {
+      "source_id": "cl-rev-southey-morgan",
+      "reason": "Southey’s autograph poem and transcription, for comparing the original with Carroll’s parody."
     }
   ],
   "historical_claims": [
     {
       "id": "581054-c01",
       "anchor": "The story grew out of an oral tale told in 1862 to the Liddell sisters, among them Alice Liddell.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "composition_history",
       "source_ids": [
         "cl-carroll-wonderland-bl"
       ],
@@ -76,7 +149,7 @@
     {
       "id": "581054-c02",
       "anchor": "A small golden key fits a tiny door concealed behind a curtain.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -86,7 +159,7 @@
     {
       "id": "581054-c03",
       "anchor": "The Dodo also presents Alice with her own thimble, which she had to supply herself.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -96,7 +169,7 @@
     {
       "id": "581054-c04",
       "anchor": "The Rabbit returns and mistakes Alice for his servant Mary Ann.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -106,7 +179,7 @@
     {
       "id": "581054-c05",
       "anchor": "the Caterpillar tells Alice that one side of the mushroom will make her taller and the other shorter.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -116,7 +189,7 @@
     {
       "id": "581054-c06",
       "anchor": "The Cheshire Cat appears in a tree and gives Alice directions.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -126,7 +199,7 @@
     {
       "id": "581054-c07",
       "anchor": "The Hatter asks why a raven is like a writing desk.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -136,7 +209,7 @@
     {
       "id": "581054-c08",
       "anchor": "In the garden, three playing-card gardeners are painting white roses red because they planted the wrong kind and fear the Queen's punishment.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -146,7 +219,7 @@
     {
       "id": "581054-c09",
       "anchor": "The Queen sends Alice to hear the Mock Turtle's story.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -156,7 +229,7 @@
     {
       "id": "581054-c10",
       "anchor": "The Knave of Hearts stands accused of stealing the Queen's tarts.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -166,7 +239,7 @@
     {
       "id": "581054-c11",
       "anchor": "The last perspective is not Alice's but the sister's.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-wonderland-pg"
       ],
@@ -176,12 +249,45 @@
     {
       "id": "581054-c12",
       "anchor": "Animals occupy a crucial middle position.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "editorial_interpretation",
       "source_ids": [
         "cl-carroll-nonsense-bl"
       ],
       "source_locator": "Anthropomorphism; interpretive analysis",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
+    },
+    {
+      "id": "581054-c13",
+      "anchor": "The Hatter answers with the distinction between seeing everything one eats and eating everything one sees.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "cl-carroll-wonderland-pg"
+      ],
+      "source_locator": "Chapter VII, tea-party exchange",
+      "audit_status": "selected_passage_checked"
+    },
+    {
+      "id": "581054-c14",
+      "anchor": "Its arithmetic includes Ambition, Distraction, Uglification, and Derision.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "cl-carroll-wonderland-pg"
+      ],
+      "source_locator": "Chapter IX, Mock Turtle’s curriculum",
+      "audit_status": "selected_passage_checked"
+    },
+    {
+      "id": "581054-c15",
+      "anchor": "The Father William dialogue parodies Robert Southey’s poem The Old Man’s Comforts and How He Gained Them.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "cl-rev-southey-morgan"
+      ],
+      "source_locator": "Autograph poem; compare chapter V of Wonderland",
+      "audit_status": "selected_passage_checked"
     }
+  ],
+  "places": [
+    "England"
   ]
 }

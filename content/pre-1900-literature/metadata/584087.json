@@ -18,7 +18,16 @@
     "Misanthropy",
     "Reason",
     "Travel writing",
-    "Immortality"
+    "Immortality",
+    "Lindalino",
+    "Glubbdubdrib",
+    "Luggnagg",
+    "Pedro de Mendez",
+    "Academy of Lagado",
+    "Word-generating machine",
+    "Scientific method",
+    "Colonialism",
+    "Unreliable narration"
   ],
   "tag_paths": [
     [
@@ -30,6 +39,56 @@
       "Literature",
       "Authors",
       "Jonathan Swift"
+    ],
+    [
+      "Literature",
+      "English literature",
+      "Gulliver's Travels"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Satire"
+    ],
+    [
+      "Literature",
+      "Literary forms",
+      "Travel writing"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of science",
+      "Scientific reasoning"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Misanthropy"
+    ],
+    [
+      "Philosophy",
+      "Political philosophy",
+      "Reason and coercion"
+    ],
+    [
+      "Philosophy",
+      "Metaphysics",
+      "Immortality"
+    ],
+    [
+      "History",
+      "Colonialism",
+      "Imperialism"
+    ],
+    [
+      "Astronomy",
+      "Mars",
+      "Moons of Mars"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Unreliable narration"
     ]
   ],
   "creators": [
@@ -68,13 +127,21 @@
     {
       "source_id": "cl-swift-mars-nasa",
       "reason": "Confirms Asaph Hall’s 1877 discoveries; no inference of prophecy."
+    },
+    {
+      "source_id": "cl-rev-wiki-gulliver",
+      "reason": "Edition and four-voyage orientation."
+    },
+    {
+      "source_id": "cl-rev-wiki-swift",
+      "reason": "Historical and literary context."
     }
   ],
   "historical_claims": [
     {
       "id": "584087-c01",
       "anchor": "This is Laputa, a kingdom whose elite are deeply absorbed in mathematics, astronomy, and music.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -84,7 +151,7 @@
     {
       "id": "584087-c02",
       "anchor": "The city of Lindalino devises resistance, making the risk of such domination visible.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -94,7 +161,7 @@
     {
       "id": "584087-c03",
       "anchor": "Swift gives Mars two satellites, long before the actual discoveries of Phobos and Deimos in 1877.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_and_later_scientific_history",
       "source_ids": [
         "cl-swift-mars-nasa",
         "cl-swift-gulliver-pg"
@@ -105,7 +172,7 @@
     {
       "id": "584087-c04",
       "anchor": "Munodi's own estate is prosperous.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -115,7 +182,7 @@
     {
       "id": "584087-c05",
       "anchor": "One researcher attempts to extract sunshine from cucumbers and store it for future use.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -125,7 +192,7 @@
     {
       "id": "584087-c06",
       "anchor": "One of the most memorable inventions is a large machine that rearranges words.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -135,7 +202,7 @@
     {
       "id": "584087-c07",
       "anchor": "Its governor can summon the dead.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -144,8 +211,8 @@
     },
     {
       "id": "584087-c08",
-      "anchor": "He is delighted.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "anchor": "Then Gulliver hears about a class of people called Struldbrugs, who are marked at birth and will never die naturally.",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -155,7 +222,7 @@
     {
       "id": "584087-c09",
       "anchor": "These horses are called Houyhnhnms, a word the book describes as connected with the perfection of nature.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -165,7 +232,7 @@
     {
       "id": "584087-c10",
       "anchor": "The Houyhnhnm language has difficulty expressing a deliberate falsehood, which is understood through the idea of saying what is not so.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -175,7 +242,7 @@
     {
       "id": "584087-c11",
       "anchor": "Their general assembly discusses the prospect of eliminating the Yahoo population, and Gulliver's master advances a proposal involving castration of the young Yahoos so that the population will die out over time and other animals can take its place.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -185,7 +252,7 @@
     {
       "id": "584087-c12",
       "anchor": "The captain, Pedro de Mendez, behaves with generosity, patience, and compassion toward this difficult stranger.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -195,7 +262,7 @@
     {
       "id": "584087-c13",
       "anchor": "He acquires horses and spends time with them rather than cultivating ordinary human relationships.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -205,12 +272,19 @@
     {
       "id": "584087-c14",
       "anchor": "At the very end, Gulliver addresses the question of whether the lands he has visited ought to be claimed for the British crown.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
       "source_locator": "Part IV, chapter XII",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
     }
+  ],
+  "places": [
+    "Ireland",
+    "England",
+    "Europe",
+    "Japan",
+    "Portugal"
   ]
 }

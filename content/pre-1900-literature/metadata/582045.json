@@ -15,7 +15,19 @@
     "Logic",
     "Skepticism",
     "Red Queen hypothesis",
-    "Victorian literature"
+    "Victorian literature",
+    "Jabberwocky",
+    "Humpty Dumpty",
+    "White Knight",
+    "Red Queen",
+    "White Queen",
+    "Portmanteau",
+    "Promotion",
+    "Names and reference",
+    "Quantification",
+    "Reversed causality",
+    "Dream skepticism",
+    "John Tenniel"
   ],
   "tag_paths": [
     [
@@ -27,16 +39,66 @@
       "Literature",
       "Authors",
       "Lewis Carroll"
+    ],
+    [
+      "Literature",
+      "English literature",
+      "Through the Looking-Glass"
+    ],
+    [
+      "Literature",
+      "Children’s literature",
+      "Nonsense literature"
+    ],
+    [
+      "Literature",
+      "Narrative form",
+      "Dream narratives"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of language",
+      "Meaning and reference"
+    ],
+    [
+      "Philosophy",
+      "Epistemology",
+      "Skepticism"
+    ],
+    [
+      "Mathematics",
+      "Logic",
+      "Quantification"
+    ],
+    [
+      "Games",
+      "Chess"
+    ],
+    [
+      "Biology",
+      "Evolution",
+      "Red Queen hypothesis"
+    ],
+    [
+      "Philosophy",
+      "Metaphysics",
+      "Time"
     ]
   ],
   "creators": [
     {
       "name": "Lewis Carroll",
       "role": "author"
+    },
+    {
+      "name": "John Tenniel",
+      "role": "illustrator",
+      "note": "Illustrator of the original edition."
     }
   ],
   "periods": [
-    "Victorian era"
+    "Victorian era",
+    "Nineteenth century"
   ],
   "chronology": {
     "work": {
@@ -69,13 +131,25 @@
     {
       "source_id": "cl-carroll-red-queen-openstax",
       "reason": "Later evolutionary use of the Red Queen metaphor, not a claim about Carroll’s own scientific intentions."
+    },
+    {
+      "source_id": "cl-rev-wiki-looking-glass",
+      "reason": "Publication, chess framework and characters."
+    },
+    {
+      "source_id": "cl-rev-wiki-carroll",
+      "reason": "Author background."
+    },
+    {
+      "source_id": "cl-rev-wiki-red-queen",
+      "reason": "Later evolutionary metaphor, distinct from Carroll’s fictional scene."
     }
   ],
   "historical_claims": [
     {
       "id": "582045-c01",
       "anchor": "It appeared at the end of 1871 with an 1872 title-page date and was again illustrated by John Tenniel.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "publication",
       "source_ids": [
         "cl-carroll-looking-glass-glasgow"
       ],
@@ -85,7 +159,7 @@
     {
       "id": "582045-c02",
       "anchor": "She finds a book in mirror writing and reads it by holding it to the glass.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -95,7 +169,7 @@
     {
       "id": "582045-c03",
       "anchor": "The land is divided by streams and hedges into squares like an immense chessboard.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -105,7 +179,7 @@
     {
       "id": "582045-c04",
       "anchor": "The scene has a special afterlife in evolutionary biology, where the Red Queen hypothesis concerns continuing evolutionary change in order to maintain relative fitness against changing competitors.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "scientific_context",
       "source_ids": [
         "cl-carroll-red-queen-openstax",
         "cl-carroll-looking-glass-pg"
@@ -116,7 +190,7 @@
     {
       "id": "582045-c05",
       "anchor": "Alice then enters a wood in which things lose their names.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -126,7 +200,7 @@
     {
       "id": "582045-c06",
       "anchor": "The twins lead Alice to the sleeping Red King.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -136,7 +210,7 @@
     {
       "id": "582045-c07",
       "anchor": "She can remember events that have not yet happened.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -146,7 +220,7 @@
     {
       "id": "582045-c08",
       "anchor": "Humpty insists that a word means what he chooses it to mean.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -156,7 +230,7 @@
     {
       "id": "582045-c09",
       "anchor": "The Unicorn is startled to see Alice because he had thought children were imaginary creatures.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -166,7 +240,7 @@
     {
       "id": "582045-c10",
       "anchor": "A Red Knight claims Alice as a prisoner, but a White Knight arrives, fights him, and wins the right to escort her.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -176,7 +250,7 @@
     {
       "id": "582045-c11",
       "anchor": "Alice has reached the eighth rank and become a queen.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-carroll-looking-glass-pg"
       ],
@@ -186,12 +260,35 @@
     {
       "id": "582045-c12",
       "anchor": "Some moves are figurative, and the distribution of turns is loose.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "work_structure",
       "source_ids": [
         "cl-carroll-chess-moves"
       ],
       "source_locator": "Chess diagram and move interpretation",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
+    },
+    {
+      "id": "582045-c13",
+      "anchor": "He derives slithy from lithe and slimy, and mimsy from miserable and flimsy.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "cl-carroll-looking-glass-pg"
+      ],
+      "source_locator": "Chapter VI, Humpty Dumpty",
+      "audit_status": "selected_passage_checked"
+    },
+    {
+      "id": "582045-c14",
+      "anchor": "Carroll actually prints the initial chess arrangement and a move list in the front matter.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "cl-carroll-looking-glass-pg"
+      ],
+      "source_locator": "Front matter, move list",
+      "audit_status": "selected_passage_checked"
     }
+  ],
+  "places": [
+    "England"
   ]
 }

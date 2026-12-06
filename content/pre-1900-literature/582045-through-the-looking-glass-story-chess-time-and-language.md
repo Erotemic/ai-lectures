@@ -64,6 +64,8 @@ There is a sensible version of Humpty's position. Mathematicians and writers can
 
 Alice asks Humpty to explain the strange words in Jabberwocky. He provides definitions, including a discussion of words in which two meanings are packed together. Carroll helped popularize the term portmanteau in this sense. Some of Humpty's explanations are helpful and imaginative. The book does not suggest that invented words are worthless. On the contrary, its own success depends on them. It suggests that the invention of a linguistic convention and the abuse of conversational power are distinct activities.
 
+Humpty’s examples are worth hearing. He derives slithy from lithe and slimy, and mimsy from miserable and flimsy. The sound of a combined word is not a formula that can be inverted uniquely. Without the explanation, an English speaker might guess a meaning, but there is no guarantee that the guess will agree with the inventor’s intention. Alice participates in the process when she guesses the meaning of wabe, the grassy area around a sundial. In one conversation Carroll presents both arbitrary linguistic domination and cooperative word-making. The latter succeeds where the former fails.
+
 Alice leaves Humpty Dumpty and hears a heavy crash. The King's soldiers and horses appear in the following chapter. The rhyme has prevailed over his assurances, and the expert who thought himself the master of words cannot master the narrative in which he is a character.
 
 ## The Lion and the Unicorn, and the White Knight
@@ -94,6 +96,8 @@ A chessboard is a system with a finite set of positions and permitted transforma
 
 The second book also uses the looking glass as something more flexible than a physical mirror. A physical mirror does not swap the past and future or reverse the order of cutting and serving a cake. It reverses the direction perpendicular to its surface, not in general the distinction between the viewer's left and right. Carroll begins with familiar visual reversal and then extends it into grammar, social practice, and time. The poetic operation is to invert a relation and ask which other rules would have to change for the inverted world to be livable. We should not demand that a single geometrical transformation explain all the episodes. The connections are literary rather than a physical model.
 
+Carroll actually prints the initial chess arrangement and a move list in the front matter. Alice begins as the White Queen’s pawn on its second rank, and the railway takes her across the third rank to the fourth, a double move corresponding to a pawn’s initial advance. The fifth rank contains the shop and river; the sixth is Humpty Dumpty’s territory; the seventh brings the knightly encounter. The eighth is the site of her promotion. The final capture of the Red Queen is presented as a win. The encounters are not all alternating legal chess moves, and the party at the end is not an instruction for playing an ordinary game. The diagram is a compositional skeleton that relates narrative geography to chess, rather than a score of a plausible competitive match.
+
 ## The philosophy of words and other minds
 
 A recurring problem is how to tell whether a description reaches a thing. Humpty changes a word's use, the King reifies Nobody, the Fawn forgets its species, and the Knight distinguishes several names for a song. These examples show different failures, not one identical fallacy. Mistaking a name for a thing differs from imposing a private convention. Losing a classification differs from referring to a word instead of its referent. Carroll makes the distinctions memorable by assigning each its own little world.
@@ -121,3 +125,9 @@ Published at the end of 1871 with an 1872 title-page date.
 The narration includes spoilers. It is an original orientation and critical reading, not a substitute for the primary text. Modern scientific or philosophical comparisons are editorial explanations, not claims that the author anticipated a particular contemporary theory.
 
 See `metadata/582045.json` and `metadata/sources.json` for passage locators and references.
+
+### Additional reading and reference topics
+
+- [Wikipedia: Through the Looking-Glass](https://en.wikipedia.org/wiki/Through_the_Looking-Glass) — Publication, chess framework and characters.
+- [Wikipedia: Lewis Carroll](https://en.wikipedia.org/wiki/Lewis_Carroll) — Author background.
+- [Wikipedia: Red Queen hypothesis](https://en.wikipedia.org/wiki/Red_Queen_hypothesis) — Later evolutionary metaphor, distinct from Carroll’s fictional scene.

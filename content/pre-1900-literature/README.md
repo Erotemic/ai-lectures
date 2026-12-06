@@ -35,10 +35,10 @@ Inventory updated 5 December 2026: **148 indexed manuscripts**. Durations are de
 | Moby-Dick | [147000](147000-moby-dick-i-the-voyage-and-its-catastrophe.md), [153000](153000-moby-dick-ii-narration-command-labor-science-and-prophecy.md) | 34.2, 34.8 |
 | Madame Bovary | [103000](103000-madame-bovary-i-the-complete-story.md), [107000](107000-madame-bovary-ii-style-reading-gender-debt-and-the-public-trial.md) | 23.4, 37.8 |
 | Great Expectations | [091000](091000-great-expectations-i-the-complete-story.md), [095000](095000-great-expectations-ii-class-shame-evidence-and-endings.md) | 26.1, 44.0 |
-| Alice's Adventures in Wonderland | [581054](581054-alice-wonderland-story-nonsense-and-rules.md) | 25.4 |
+| Alice's Adventures in Wonderland | [581054](581054-alice-wonderland-story-nonsense-and-rules.md) | 27.9 |
 | Crime and Punishment | [188000](188000-crime-and-punishment-i-the-complete-story.md), [195000](195000-crime-and-punishment-ii-exception-mind-testimony-poverty-and-renewal.md) | 32.6, 37.0 |
 | War and Peace | [114000](114000-war-and-peace-i-the-complete-family-and-war-narrative.md), [123000](123000-war-and-peace-ii-crowds-historical-causes-social-order-and-literary-form.md) | 45.2, 33.9 |
-| Through the Looking-Glass | [582045](582045-through-the-looking-glass-story-chess-time-and-language.md) | 26.7 |
+| Through the Looking-Glass | [582045](582045-through-the-looking-glass-story-chess-time-and-language.md) | 28.3 |
 | Middlemarch | [173000](173000-middlemarch-i-the-eight-book-story-and-finale.md), [181000](181000-middlemarch-ii-networks-vocation-institutions-money-and-reform.md) | 38.8, 33.6 |
 | Anna Karenina | [160000](160000-anna-karenina-i-the-two-households-and-their-endings.md), [167000](167000-anna-karenina-ii-interwoven-form-gender-work-faith-and-interpretation.md) | 37.6, 28.9 |
 | The Brothers Karamazov | [130000](130000-the-brothers-karamazov-i-the-complete-story.md), [137000](137000-the-brothers-karamazov-ii-rebellion-responsibility-voices-and-the-trial.md) | 34.1, 47.0 |

@@ -7,7 +7,6 @@
     "Literature",
     "Cosmicomics",
     "Italo Calvino",
-    "Cosmicomics",
     "Qfwfq",
     "Evolution",
     "Prediction",
@@ -16,7 +15,20 @@
     "Light-years",
     "Perception",
     "Semiotics",
-    "Anthropomorphism"
+    "Anthropomorphism",
+    "The Aquatic Uncle",
+    "How Much Shall We Bet?",
+    "The Dinosaurs",
+    "The Form of Space",
+    "The Light-Years",
+    "The Spiral",
+    "Adaptation",
+    "Evolution of vision",
+    "Cosmological horizons",
+    "Non-Euclidean geometry",
+    "Feedback",
+    "Causal communication",
+    "Reputation"
   ],
   "tag_paths": [
     [
@@ -28,12 +40,75 @@
       "Literature",
       "Authors",
       "Italo Calvino"
+    ],
+    [
+      "Literature",
+      "Italian literature",
+      "Cosmicomics"
+    ],
+    [
+      "Literature",
+      "Science fiction",
+      "Literary thought experiments"
+    ],
+    [
+      "Literature",
+      "Literary forms",
+      "Short stories"
+    ],
+    [
+      "Biology",
+      "Evolution",
+      "Adaptation"
+    ],
+    [
+      "Biology",
+      "Evolution",
+      "Evolution of vision"
+    ],
+    [
+      "Paleontology",
+      "Dinosaurs"
+    ],
+    [
+      "Physics",
+      "Cosmology",
+      "Cosmological horizons"
+    ],
+    [
+      "Physics",
+      "Relativity",
+      "Spacetime"
+    ],
+    [
+      "Mathematics",
+      "Geometry",
+      "Non-Euclidean geometry"
+    ],
+    [
+      "Science",
+      "Scientific reasoning",
+      "Prediction"
+    ],
+    [
+      "Philosophy",
+      "Philosophy of perception"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Identity and reputation"
     ]
   ],
   "creators": [
     {
       "name": "Italo Calvino",
       "role": "author"
+    },
+    {
+      "name": "William Weaver",
+      "role": "translator",
+      "note": "1968 English translation discussed."
     }
   ],
   "periods": [
@@ -102,13 +177,37 @@
     {
       "source_id": "ml-calvino-nasa-universe",
       "reason": "Modern hot early universe, nucleosynthesis and recombination; distinguishes scientific account from Calvino’s fable."
+    },
+    {
+      "source_id": "ml-rev-wiki-calvino",
+      "reason": "Author context."
+    },
+    {
+      "source_id": "ml-rev-wiki-cosmicomics",
+      "reason": "Collection and story orientation."
+    },
+    {
+      "source_id": "ml-rev-wiki-horizon",
+      "reason": "Distinguishes causal horizons from recession-speed thresholds."
+    },
+    {
+      "source_id": "ml-rev-wiki-geometry",
+      "reason": "Background for the geometry of parallel paths, not a literal model of the story."
+    },
+    {
+      "source_id": "ml-rev-wiki-eye",
+      "reason": "Orientation to the evolution of visual organs."
+    },
+    {
+      "source_id": "ml-rev-nilsson-eye",
+      "reason": "Research review on the functional evolution of visual systems and the role of behavior."
     }
   ],
   "historical_claims": [
     {
       "id": "053058-c01",
       "anchor": "The original Cosmicomics consists of twelve stories, first published together by Italo Calvino in 1965 and translated into English by William Weaver in 1968.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "publication",
       "source_ids": [
         "ml-calvino-cosmicomics-edition"
       ],
@@ -118,7 +217,7 @@
     {
       "id": "053058-c02",
       "anchor": "An elderly relative, Great-Uncle N'ba N'ga, insists on remaining a fish.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-uncle"
       ],
@@ -128,7 +227,7 @@
     {
       "id": "053058-c03",
       "anchor": "The narrator is inclined toward predictions of new developments; the Dean tends to deny that anything new will happen.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-bet"
       ],
@@ -138,7 +237,7 @@
     {
       "id": "053058-c04",
       "anchor": "The competitors eventually rely on extensive records and electronic computers in a modern research establishment.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-bet"
       ],
@@ -148,7 +247,7 @@
     {
       "id": "053058-c05",
       "anchor": "They call him the Ugly One, employ his strength, and tell frightening stories about extinct dinosaurs without recognizing the dinosaur in front of them.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-dinosaurs"
       ],
@@ -158,7 +257,7 @@
     {
       "id": "053058-c06",
       "anchor": "After an encounter with a female of mixed ancestry, he later discovers a child of his own who looks like a dinosaur but regards himself as one of the New Ones.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-dinosaurs"
       ],
@@ -168,7 +267,7 @@
     {
       "id": "053058-c07",
       "anchor": "Modern biology recognizes birds as living descendants of theropod dinosaurs; the extinction event roughly sixty-six million years ago eliminated the non-avian dinosaurs rather than every dinosaur lineage.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "scientific_context",
       "source_ids": [
         "ml-calvino-smithsonian-dinosaurs"
       ],
@@ -178,7 +277,7 @@
     {
       "id": "053058-c08",
       "anchor": "The tenth story has an unnamed narrator, continually falling through space along a trajectory parallel to those of a woman named Ursula H'x and a rival, Lieutenant Fenimore.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-space"
       ],
@@ -188,7 +287,7 @@
     {
       "id": "053058-c09",
       "anchor": "Even the lines of handwriting on a page become possible paths for the falling figures.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-space"
       ],
@@ -198,7 +297,7 @@
     {
       "id": "053058-c10",
       "anchor": "He observes a distant galaxy displaying a message that someone saw him.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-light"
       ],
@@ -208,7 +307,7 @@
     {
       "id": "053058-c11",
       "anchor": "At the end he finds some relief in the prospect of distant observers passing beyond the limits of communication, taking their irreversible judgments with them.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-light"
       ],
@@ -218,7 +317,7 @@
     {
       "id": "053058-c12",
       "anchor": "His attraction to another creature inspires him to produce a distinctively patterned shell.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-spiral"
       ],
@@ -228,12 +327,45 @@
     {
       "id": "053058-c13",
       "anchor": "As visual organs develop in other organisms, the shell becomes something that can be seen.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "ml-calvino-story-spiral"
       ],
       "source_locator": "The Spiral, perception",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
+    },
+    {
+      "id": "053058-c14",
+      "anchor": "Early in the story the formation of atoms is still a possibility to bet on.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "ml-calvino-story-bet"
+      ],
+      "source_locator": "Opening wagers and later street-corner wager",
+      "audit_status": "selected_passage_checked"
+    },
+    {
+      "id": "053058-c15",
+      "anchor": "Near the close of the story Calvino invokes a polynomial whose unlike terms cannot simply be collected into one.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "ml-calvino-story-light"
+      ],
+      "source_locator": "Final mathematical image",
+      "audit_status": "selected_passage_checked"
+    },
+    {
+      "id": "053058-c16",
+      "anchor": "He is jealous of Fenimore and fantasizes about paths that would bring him physically close to Ursula while disposing of his rival.",
+      "kind": "fictional_event_or_form",
+      "source_ids": [
+        "ml-calvino-story-space"
+      ],
+      "source_locator": "Narrator’s jealous geometrical fantasies",
+      "audit_status": "selected_passage_checked"
     }
+  ],
+  "places": [
+    "Italy"
   ]
 }

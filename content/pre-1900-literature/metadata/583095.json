@@ -15,7 +15,14 @@
     "Political institutions",
     "Travel writing",
     "Imperialism",
-    "Eighteenth-century literature"
+    "Eighteenth-century literature",
+    "Blefuscu",
+    "Glumdalclitch",
+    "Square-cube law",
+    "Political patronage",
+    "Religious conflict",
+    "Empire",
+    "Unreliable narration"
   ],
   "tag_paths": [
     [
@@ -27,6 +34,45 @@
       "Literature",
       "Authors",
       "Jonathan Swift"
+    ],
+    [
+      "Literature",
+      "English literature",
+      "Gulliver's Travels"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Satire"
+    ],
+    [
+      "Literature",
+      "Literary forms",
+      "Travel writing"
+    ],
+    [
+      "Mathematics",
+      "Geometry",
+      "Scaling"
+    ],
+    [
+      "Political science",
+      "Political institutions"
+    ],
+    [
+      "History",
+      "British history",
+      "Religious conflict"
+    ],
+    [
+      "History",
+      "Colonialism",
+      "Imperialism"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Power and responsibility"
     ]
   ],
   "creators": [
@@ -61,13 +107,21 @@
     {
       "source_id": "cl-swift-gulliver-inflibnet",
       "reason": "Historical and critical context for satire, travel writing, politics and scientific institutions."
+    },
+    {
+      "source_id": "cl-rev-wiki-gulliver",
+      "reason": "Publication history and political satire."
+    },
+    {
+      "source_id": "cl-rev-wiki-swift",
+      "reason": "Irish and English political and literary context."
     }
   ],
   "historical_claims": [
     {
       "id": "583095-c01",
       "anchor": "Jonathan Swift's Gulliver's Travels was first published in 1726.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "publication",
       "source_ids": [
         "cl-swift-gulliver-uva"
       ],
@@ -77,7 +131,7 @@
     {
       "id": "583095-c02",
       "anchor": "The inhabitants of Lilliput are about one twelfth Gulliver's height.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -87,7 +141,7 @@
     {
       "id": "583095-c03",
       "anchor": "The Lilliputians reckon that Gulliver requires food corresponding to that many of their people.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -97,7 +151,7 @@
     {
       "id": "583095-c04",
       "anchor": "Candidates for important positions demonstrate their abilities by dancing on a tightrope.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -107,7 +161,7 @@
     {
       "id": "583095-c05",
       "anchor": "A second conflict concerns the neighboring empire of Blefuscu.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -117,7 +171,7 @@
     {
       "id": "583095-c06",
       "anchor": "Gulliver refuses to become the instrument for enslaving a free people.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -127,7 +181,7 @@
     {
       "id": "583095-c07",
       "anchor": "The proposed response includes blinding him.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -137,7 +191,7 @@
     {
       "id": "583095-c08",
       "anchor": "Gulliver escapes to Blefuscu rather than submit.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -147,7 +201,7 @@
     {
       "id": "583095-c09",
       "anchor": "The farmer examines Gulliver, feeds him, and brings him home.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -157,7 +211,7 @@
     {
       "id": "583095-c10",
       "anchor": "Eventually the Queen summons him and buys him from the farmer.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -167,7 +221,7 @@
     {
       "id": "583095-c11",
       "anchor": "The King of Brobdingnag is interested in Gulliver's country.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -177,7 +231,7 @@
     {
       "id": "583095-c12",
       "anchor": "The King is horrified by the destructive possibilities and refuses the offer.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
@@ -187,12 +241,17 @@
     {
       "id": "583095-c13",
       "anchor": "During an outing near the sea, an eagle lifts the box and carries it away.",
-      "kind": "primary_plot_context_or_editorial_interpretation",
+      "kind": "fictional_event_or_form",
       "source_ids": [
         "cl-swift-gulliver-pg"
       ],
       "source_locator": "Part II, chapter VIII",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
     }
+  ],
+  "places": [
+    "Ireland",
+    "England",
+    "Europe"
   ]
 }

@@ -131,3 +131,8 @@ First publication in 1726; later readings include revisions such as the Lindalin
 The narration includes spoilers. It is an original orientation and critical reading, not a substitute for the primary text. Modern scientific or philosophical comparisons are editorial explanations, not claims that the author anticipated a particular contemporary theory.
 
 See `metadata/584087.json` and `metadata/sources.json` for passage locators and references.
+
+### Additional reading and reference topics
+
+- [Wikipedia: Gulliver’s Travels](https://en.wikipedia.org/wiki/Gulliver%27s_Travels) — Edition and four-voyage orientation.
+- [Wikipedia: Jonathan Swift](https://en.wikipedia.org/wiki/Jonathan_Swift) — Historical and literary context.

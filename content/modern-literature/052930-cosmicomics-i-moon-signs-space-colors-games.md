@@ -115,3 +115,9 @@ Original Italian collection, Le cosmicomiche, 1965; English translation by Willi
 The narration includes spoilers. It is an original orientation and critical reading, not a substitute for the primary text. Modern scientific or philosophical comparisons are editorial explanations, not claims that the author anticipated a particular contemporary theory.
 
 See `metadata/052930.json` and `metadata/sources.json` for passage locators and references.
+
+### Additional reading and reference topics
+
+- [Wikipedia: Italo Calvino](https://en.wikipedia.org/wiki/Italo_Calvino) — Author bibliography and literary context.
+- [Wikipedia: Cosmicomics](https://en.wikipedia.org/wiki/Cosmicomics) — Original collection and later editions.
+- [Wikipedia: Steady-state model](https://en.wikipedia.org/wiki/Steady-state_model) — Historical continuous-creation cosmology contrasted with the modern hot Big Bang account.
