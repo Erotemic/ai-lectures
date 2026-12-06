@@ -201,6 +201,10 @@
     {
       "source_id": "ml-rev-nilsson-eye",
       "reason": "Research review on the functional evolution of visual systems and the role of behavior."
+    },
+    {
+      "source_id": "ml-final-evolution-openstax",
+      "reason": "Modern biological account of non-goal-directed evolution and environment-specific adaptation."
     }
   ],
   "historical_claims": [
@@ -363,6 +367,26 @@
       ],
       "source_locator": "Narrator’s jealous geometrical fantasies",
       "audit_status": "selected_passage_checked"
+    },
+    {
+      "id": "053058-c17",
+      "anchor": "The story is divided into three parts, and its movement between them is worth noticing.",
+      "kind": "textual_fact",
+      "source_ids": [
+        "ml-calvino-story-spiral"
+      ],
+      "source_locator": "The Spiral, sections I–III.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "053058-c18",
+      "anchor": "A particle horizon concerns the regions from which signals have had time to reach us by the present epoch.",
+      "kind": "scientific_fact",
+      "source_ids": [
+        "ml-rev-wiki-horizon"
+      ],
+      "source_locator": "Particle horizon and event horizon sections; scientific orientation.",
+      "audit_status": "reference_recorded"
     }
   ],
   "places": [

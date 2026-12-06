@@ -25,9 +25,9 @@ Inventory updated 5 December 2026: **113 indexed manuscripts**. Durations are de
 | The Grapes of Wrath | [024200](024200-the-grapes-of-wrath-the-story.md), [025000](025000-the-grapes-of-wrath-analysis.md) | 14.5, 13.4 |
 | The Stranger | [049100](049100-the-stranger-the-complete-story-and-critical-reading.md) | 55.5 |
 | Ficciones | [043000](043000-ficciones-i-invented-worlds-authors-dreams-chance-libraries-and-paths.md), [043600](043600-ficciones-ii-memory-manufactured-histories-detection-faith-and-endings.md), [044200](044200-reading-borges-documents-infinity-causality-identity-politics-and-afterlives.md) | 30.7, 30.2, 40.8 |
-| Comet in Moominland | [052700](052700-comet-in-moominland-a-home-under-a-threatening-sky.md) | 24.9 |
+| Comet in Moominland | [052700](052700-comet-in-moominland-a-home-under-a-threatening-sky.md) | 26.3 |
 | Nineteen Eighty-Four | [021200](021200-nineteen-eighty-four-the-story.md), [022000](022000-nineteen-eighty-four-analysis.md) | 20.7, 16.2 |
-| The Rebel | [052857](052857-the-rebel-solidarity-and-the-limits-of-revolt.md) | 35.6 |
+| The Rebel | [052857](052857-the-rebel-solidarity-and-the-limits-of-revolt.md) | 38.1 |
 | Invisible Man | [007200](007200-invisible-man-the-story.md), [008000](008000-invisible-man.md) | 16.3, 34.1 |
 | Fahrenheit 451 | [028200](028200-fahrenheit-451-the-story.md), [029000](029000-fahrenheit-451-analysis.md) | 14.6, 14.6 |
 | Waiting for Godot | [045000](045000-waiting-for-godot-i-the-two-acts-repetition-clowning-and-conversation.md), [045500](045500-waiting-for-godot-ii-power-absence-memory-stagecraft-text-and-reception.md) | 33.5, 38.7 |
@@ -35,14 +35,14 @@ Inventory updated 5 December 2026: **113 indexed manuscripts**. Durations are de
 | Lolita | [050100](050100-lolita-i-the-whole-story-its-editor-its-style-and-dolores.md), [050700](050700-lolita-ii-america-doubles-failed-adults-ethics-and-reception.md) | 37.3, 29.5 |
 | Giovanni's Room | [015200](015200-giovannis-room-the-story.md), [016000](016000-giovannis-room-analysis.md) | 22.5, 15.9 |
 | Things Fall Apart | [001200](001200-things-fall-apart-the-story.md), [002000](002000-things-fall-apart.md) | 19.6, 41.4 |
-| Rhinoceros | [052600](052600-rhinoceros-the-last-human-and-the-pull-of-the-herd.md) | 26.6 |
+| Rhinoceros | [052600](052600-rhinoceros-the-last-human-and-the-pull-of-the-herd.md) | 28.3 |
 | The Sirens of Titan | [052633](052633-the-sirens-of-titan-the-story-and-the-meaning-of-life.md) | 31.3 |
 | To Kill a Mockingbird | [000200](000200-to-kill-a-mockingbird-the-story.md), [001000](001000-to-kill-a-mockingbird.md) | 30.5, 43.3 |
 | Catch-22 | [023200](023200-catch-22-the-story.md), [024000](024000-catch-22-analysis.md) | 16.9, 13.0 |
-| Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 21.7 |
+| Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 24.3 |
 | Dune | [022200](022200-dune-the-story.md), [023000](023000-dune-analysis.md) | 28.8, 18.7 |
 | The Cyberiad | [052500](052500-the-cyberiad-robot-fables-and-the-limits-of-invention.md), [053190](053190-the-cyberiad-ii-information-creation-and-happiness.md) | 32.0, 31.6 |
-| Cosmicomics | [052930](052930-cosmicomics-i-moon-signs-space-colors-games.md), [053058](053058-cosmicomics-ii-evolution-prediction-geometry-light-vision.md) | 27.7, 35.7 |
+| Cosmicomics | [052930](052930-cosmicomics-i-moon-signs-space-colors-games.md), [053058](053058-cosmicomics-ii-evolution-prediction-geometry-light-vision.md) | 32.0, 41.0 |
 | Season of Migration to the North | [010200](010200-season-of-migration-to-the-north-the-story.md), [011000](011000-season-of-migration-to-the-north-analysis.md) | 17.0, 17.4 |
 | Wide Sargasso Sea | [013200](013200-wide-sargasso-sea-the-story.md), [014000](014000-wide-sargasso-sea-analysis.md) | 17.5, 16.0 |
 | One Hundred Years of Solitude | [005200](005200-one-hundred-years-of-solitude-the-story.md), [006000](006000-one-hundred-years-of-solitude.md) | 17.2, 34.4 |

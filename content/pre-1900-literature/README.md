@@ -26,7 +26,7 @@ Inventory updated 5 December 2026: **148 indexed manuscripts**. Durations are de
 | Journey to the West · Seven Critical Lectures | [574000](574000-journey-west-analysis-a-novel-made-from-many-roads.md), [575000](575000-journey-west-analysis-the-monkey-and-the-monk.md), [576000](576000-journey-west-analysis-the-company-on-the-road.md), [577000](577000-journey-west-analysis-many-heavens-and-three-teachings.md), [578000](578000-journey-west-analysis-demons-rulers-and-the-cost-of-rescue.md), [579000](579000-journey-west-analysis-bodies-desire-and-disguise.md), [580000](580000-journey-west-analysis-eighty-one-ordeals-and-what-remains.md) | 16.0, 16.0, 15.2, 14.5, 14.1, 14.4, 18.5 |
 | Paradise Lost | [252000](252000-paradise-lost-i-the-complete-twelve-book-narrative.md), [264000](264000-paradise-lost-ii-freedom-marriage-heroism-politics-verse-and-reception.md) | 55.0, 51.5 |
 | Candide | [581048](581048-candide-the-story-optimism-and-the-garden.md) | 33.4 |
-| Gulliver's Travels | [583095](583095-gullivers-travels-i-lilliput-brobdingnag-and-scale.md), [584087](584087-gullivers-travels-ii-laputa-immortality-rational-horses.md) | 24.9, 27.6 |
+| Gulliver's Travels | [583095](583095-gullivers-travels-i-lilliput-brobdingnag-and-scale.md), [584087](584087-gullivers-travels-ii-laputa-immortality-rational-horses.md) | 26.6, 30.6 |
 | Faust | [229000](229000-faust-i-the-bargain-and-gretchens-tragedy.md), [235000](235000-faust-ii-empire-helen-land-and-the-final-salvation.md), [243000](243000-reading-faust-striving-coercion-political-economy-theatre-and-textual-history.md) | 26.1, 31.9, 39.1 |
 | Pride and Prejudice | [069000](069000-pride-and-prejudice-the-story-and-the-education-of-judgment.md) | 47.3 |
 | Frankenstein | [079000](079000-frankenstein-the-story-responsibility-and-competing-testimonies.md) | 55.5 |
@@ -35,10 +35,10 @@ Inventory updated 5 December 2026: **148 indexed manuscripts**. Durations are de
 | Moby-Dick | [147000](147000-moby-dick-i-the-voyage-and-its-catastrophe.md), [153000](153000-moby-dick-ii-narration-command-labor-science-and-prophecy.md) | 34.2, 34.8 |
 | Madame Bovary | [103000](103000-madame-bovary-i-the-complete-story.md), [107000](107000-madame-bovary-ii-style-reading-gender-debt-and-the-public-trial.md) | 23.4, 37.8 |
 | Great Expectations | [091000](091000-great-expectations-i-the-complete-story.md), [095000](095000-great-expectations-ii-class-shame-evidence-and-endings.md) | 26.1, 44.0 |
-| Alice's Adventures in Wonderland | [581054](581054-alice-wonderland-story-nonsense-and-rules.md) | 27.9 |
+| Alice's Adventures in Wonderland | [581054](581054-alice-wonderland-story-nonsense-and-rules.md) | 29.9 |
 | Crime and Punishment | [188000](188000-crime-and-punishment-i-the-complete-story.md), [195000](195000-crime-and-punishment-ii-exception-mind-testimony-poverty-and-renewal.md) | 32.6, 37.0 |
 | War and Peace | [114000](114000-war-and-peace-i-the-complete-family-and-war-narrative.md), [123000](123000-war-and-peace-ii-crowds-historical-causes-social-order-and-literary-form.md) | 45.2, 33.9 |
-| Through the Looking-Glass | [582045](582045-through-the-looking-glass-story-chess-time-and-language.md) | 28.3 |
+| Through the Looking-Glass | [582045](582045-through-the-looking-glass-story-chess-time-and-language.md) | 30.4 |
 | Middlemarch | [173000](173000-middlemarch-i-the-eight-book-story-and-finale.md), [181000](181000-middlemarch-ii-networks-vocation-institutions-money-and-reform.md) | 38.8, 33.6 |
 | Anna Karenina | [160000](160000-anna-karenina-i-the-two-households-and-their-endings.md), [167000](167000-anna-karenina-ii-interwoven-form-gender-work-faith-and-interpretation.md) | 37.6, 28.9 |
 | The Brothers Karamazov | [130000](130000-the-brothers-karamazov-i-the-complete-story.md), [137000](137000-the-brothers-karamazov-ii-rebellion-responsibility-voices-and-the-trial.md) | 34.1, 47.0 |

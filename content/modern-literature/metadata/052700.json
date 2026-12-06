@@ -46,6 +46,10 @@
     {
       "source_id": "ml-moomin-comet-hindle-ingram",
       "reason": "Further reading on emotional responses to the comet and wartime context; abstract consulted."
+    },
+    {
+      "source_id": "ml-final-moomin-translation-berry",
+      "reason": "Archival scholarship on the British publication and Jansson’s collaboration with Portch."
     }
   ],
   "historical_claims": [
@@ -96,7 +100,7 @@
     },
     {
       "id": "052700-c05",
-      "anchor": "A new English translation of the 1968 revision appeared for the book's eightieth anniversary in 2026.",
+      "anchor": "The eightieth-anniversary edition, a new English translation of the 1968 revision, was published in October 2025 ahead of the anniversary year.",
       "kind": "edition_history",
       "source_ids": [
         "ml-moomin-comet-revised-edition",
@@ -225,6 +229,27 @@
         "ml-moomin-comet-markkanen"
       ],
       "source_locator": "Abstract, not independent collation of the revised texts.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c17",
+      "anchor": "Elizabeth Portch's translation was made in close collaboration with Jansson herself.",
+      "kind": "edition_history",
+      "source_ids": [
+        "ml-final-moomin-translation-berry"
+      ],
+      "source_locator": "Berry, p. 150, publication and translation discussion.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052700-c18",
+      "anchor": "In the 1968 version a kitten replaces the monkey, and the final rescue more directly develops the relationship between Sniff and Moomintroll.",
+      "kind": "edition_history",
+      "source_ids": [
+        "ml-moomin-comet-wiki",
+        "ml-moomin-comet-revised-edition"
+      ],
+      "source_locator": "Revised versions comparison; publisher confirms newly translated revision.",
       "audit_status": "reference_recorded"
     }
   ],

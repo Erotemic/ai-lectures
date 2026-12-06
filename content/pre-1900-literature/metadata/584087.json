@@ -135,6 +135,14 @@
     {
       "source_id": "cl-rev-wiki-swift",
       "reason": "Historical and literary context."
+    },
+    {
+      "source_id": "cl-final-royal-society",
+      "reason": "Institutional history for distinguishing experimental inquiry from the Academy’s caricature."
+    },
+    {
+      "source_id": "cl-final-fumie-met",
+      "reason": "Historical context for the ceremony mentioned in the Japan episode."
     }
   ],
   "historical_claims": [
@@ -278,6 +286,37 @@
       ],
       "source_locator": "Part IV, chapter XII",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
+    },
+    {
+      "id": "584087-c15",
+      "anchor": "The episode was absent from the early published texts and was restored in a collected edition in 1899.",
+      "kind": "edition_history",
+      "source_ids": [
+        "cl-rev-wiki-gulliver",
+        "cl-swift-gulliver-pg"
+      ],
+      "source_locator": "Publication history, Lindalino; PG Part III ch. III confirms presence.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "584087-c16",
+      "anchor": "Its journal Philosophical Transactions began in 1665.",
+      "kind": "historical_fact",
+      "source_ids": [
+        "cl-final-royal-society"
+      ],
+      "source_locator": "Institutional history, early years.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "584087-c17",
+      "anchor": "In Tokugawa Japan, the authorities had employed the practice of stepping on Christian images, called fumi-e, to test suspected believers.",
+      "kind": "historical_fact",
+      "source_ids": [
+        "cl-final-fumie-met"
+      ],
+      "source_locator": "Museum object essay on the icon-trampling practice; distinguishes historical practice from Swift’s account.",
+      "audit_status": "reference_recorded"
     }
   ],
   "places": [

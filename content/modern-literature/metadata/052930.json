@@ -179,6 +179,10 @@
     {
       "source_id": "ml-rev-wiki-steady-state",
       "reason": "Historical continuous-creation cosmology contrasted with the modern hot Big Bang account."
+    },
+    {
+      "source_id": "ml-final-wmap-nasa",
+      "reason": "Observational measurements supporting modern early-universe cosmology."
     }
   ],
   "historical_claims": [
@@ -292,6 +296,26 @@
       ],
       "source_locator": "Games Without End, final chase",
       "audit_status": "reference_and_selected_passages_checked_not_full_textual_collation"
+    },
+    {
+      "id": "052930-c12",
+      "anchor": "The family called immigrants are treated as though their arrival had been later than everybody else's, even though no distinct places or moments yet exist.",
+      "kind": "fictional_event",
+      "source_ids": [
+        "ml-calvino-story-point"
+      ],
+      "source_locator": "All at One Point; description of the Z’zu family.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052930-c13",
+      "anchor": "WMAP was one of the space missions that made such measurements with high precision.",
+      "kind": "scientific_fact",
+      "source_ids": [
+        "ml-final-wmap-nasa"
+      ],
+      "source_locator": "NASA mission overview, background radiation and anisotropy measurements.",
+      "audit_status": "reference_recorded"
     }
   ],
   "places": [

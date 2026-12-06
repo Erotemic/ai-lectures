@@ -24,6 +24,8 @@ The island dominates the mainland kingdom of Balnibarbi. A rebellious city can b
 
 The Laputans make astronomical observations of remarkable precision. Swift gives Mars two satellites, long before the actual discoveries of Phobos and Deimos in 1877. The resemblance is striking, but it is not evidence that Swift had secretly discovered them. Speculation about the number of Martian satellites was possible before their observation, and the details of his invented system are not a correct modern orbital model. The example shows how easily a later fact can make an earlier work of imagination look prophetic.
 
+The reference to Lindalino is particularly important because Swift has provided a case in which the regime's technology cannot be assumed to guarantee its power. The city's inhabitants organize resistance and expose a physical vulnerability of the floating island. The officers charged with moving it discover that their own apparatus behaves differently near the city. The monarch has to concede the inhabitants' demands. The story is commonly read in connection with Dublin and the controversy over William Wood's copper coinage for Ireland, opposed by Swift in the Drapier's Letters. In that reading the people below are not merely a target of an abstract satire about mathematicians. They are the subjects of a political arrangement that gives them inadequate control over decisions affecting their lives. The episode was absent from the early published texts and was restored in a collected edition in 1899. If your edition lacks it, this is a textual difference, not a missing piece of your memory.
+
 ## Balnibarbi and the Academy of Lagado
 
 Gulliver descends to the mainland and is received by Lord Munodi. Much of the capital, Lagado, looks dilapidated. Agricultural land appears poorly maintained. Munodi's own estate is prosperous. He explains that travelers who had spent time on Laputa returned with schemes for transforming the country's arts, sciences, agriculture, and manufacture. They established an academy of projectors, people devoted to ambitious inventions and plans of improvement. Those who retain the older ways are regarded as backward, even when their methods yield better results.
@@ -41,6 +43,8 @@ In political projects at the Academy, Gulliver encounters proposals for detectin
 ## What is Swift satirizing in science?
 
 It is worth resisting the easy conclusion that Swift is hostile to all experimental investigation. He lived in the aftermath of major advances in natural philosophy, including Newtonian physics, and in a culture enthusiastic about useful inventions. The Royal Society and the speculative improvement projects of his age are important contexts for the Academy, although individual schemes need not have a single historical counterpart. The satire attacks the claim to authority made on behalf of speculative expertise, particularly when the costs of failed experiments are imposed on others and when success is defined by enthusiasm rather than results.
+
+The historical institution makes this distinction particularly interesting. The Royal Society, founded in 1660, made the observation of nature, experimental inquiry, and the communication of findings central to its work. Its journal Philosophical Transactions began in 1665. Swift's Academy resembles the culture of ambitious research projects, but it caricatures the very practices that ought to keep a research institution honest. A demonstration that does not measure the proposed benefit, a speculative claim that persists in spite of contrary results, and an invention with no account of its costs are failures of inquiry, not examples of its best principles. Munodi is an opponent of the schemes he has encountered, not a demonstration that established practice must always be correct. The satirical tension is more interesting if we recognize the institutional aspiration as well as the failure.
 
 Munodi's estate supplies a comparison case. It produces useful crops by practices the projectors despise. That contrast is more damaging to their pretensions than merely saying their ideas sound strange. It gives the reader an observable consequence. A proposed improvement ought to be assessed against what it is supposed to improve. The existing method might have deficiencies and the novel method might eventually succeed, but novelty alone does not establish either claim.
 
@@ -67,6 +71,8 @@ The disappointment illustrates the danger of optimizing the wrong quantity. Gull
 Swift's portrayal is also harsh toward aging people. The novel uses disability and cognitive decline as sources of horror. It does not provide a humane or comprehensive account of what it means to live with those conditions. We can retain the distinction between lifespan and well-being while declining to treat elderly people as the caricatures Gulliver encounters.
 
 Gulliver eventually leaves Luggnagg, reaches Japan, obtains permission not to participate in a religious test associated in his account with Dutch traders, and returns to Europe and England. Japan is a real place within the sequence of fictional countries, and its inclusion helps the invented travel report appear connected to actual geography. The third voyage ends with Gulliver alive and largely capable of resuming his former existence. The final voyage will test something different.
+
+The Japanese episode is also a small test of Gulliver's veracity. He presents himself as a Dutch merchant and requests exemption from the ceremony of trampling on a Christian image. In Tokugawa Japan, the authorities had employed the practice of stepping on Christian images, called fumi-e, to test suspected believers. Swift uses a fictional encounter with this real history. Gulliver obtains special treatment and evades the questions of Dutch sailors. The story should not be taken as independent evidence that all Dutch traders were required to perform precisely this ceremony. What matters for the narrative is that Gulliver can avoid a public declaration of a belief by a combination of patronage and verbal evasions. That makes a telling preparation for the fourth voyage, where he will admire creatures who have almost no conception of deliberate falsehood.
 
 ## Voyage four: the Yahoos and the Houyhnhnms
 
@@ -126,7 +132,7 @@ We finish with a question rather than an ideal civilization. Can a human being a
 
 **Work:** Jonathan Swift, *Gulliver's Travels* (1726).
 
-First publication in 1726; later readings include revisions such as the Lindalino episode. The narration uses the complete later reading text.
+First publication in 1726. The reading text is Project Gutenberg ebook 829, *Gulliver’s Travels into Several Remote Nations of the World*, including the Lindalino passage in Part III, ch. III, restored to publication in 1899. This electronic reading text does not identify its underlying print impression on the displayed title page and is not a first-edition facsimile.
 
 The narration includes spoilers. It is an original orientation and critical reading, not a substitute for the primary text. Modern scientific or philosophical comparisons are editorial explanations, not claims that the author anticipated a particular contemporary theory.
 
@@ -136,3 +142,4 @@ See `metadata/584087.json` and `metadata/sources.json` for passage locators and 
 
 - [Wikipedia: Gulliver’s Travels](https://en.wikipedia.org/wiki/Gulliver%27s_Travels) — Edition and four-voyage orientation.
 - [Wikipedia: Jonathan Swift](https://en.wikipedia.org/wiki/Jonathan_Swift) — Historical and literary context.
+- [Royal Society, History of the Royal Society](https://www.royalsociety.org/about-us/who-we-are/history/) — Origins of experimental inquiry and publication in the institution. [Metropolitan Museum of Art, Stomping on a Christian Icon](https://www.metmuseum.org/art/collection/search/871874) — Historical background to the fumi-e practice.
