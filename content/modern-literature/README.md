@@ -6,7 +6,7 @@ The full-work studies preserve complete plots and endings. The Ficciones entranc
 
 ## Current inventory
 
-Inventory updated 5 December 2026: **106 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
+Inventory updated 5 December 2026: **108 indexed manuscripts**. Durations are descriptive estimates from canonical spoken text, not acceptance limits.
 
 | Work study, in listening order | Current lecture IDs | Estimated minutes at 145 wpm |
 | --- | --- | ---: |
@@ -33,6 +33,7 @@ Inventory updated 5 December 2026: **106 indexed manuscripts**. Durations are de
 | Lolita | [050100](050100-lolita-i-the-whole-story-its-editor-its-style-and-dolores.md), [050700](050700-lolita-ii-america-doubles-failed-adults-ethics-and-reception.md) | 37.3, 29.5 |
 | Giovanni's Room | [015200](015200-giovannis-room-the-story.md), [016000](016000-giovannis-room-analysis.md) | 22.5, 15.9 |
 | Things Fall Apart | [001200](001200-things-fall-apart-the-story.md), [002000](002000-things-fall-apart.md) | 19.6, 41.4 |
+| Rhinoceros | [052600](052600-rhinoceros-the-last-human-and-the-pull-of-the-herd.md) | 26.6 |
 | To Kill a Mockingbird | [000200](000200-to-kill-a-mockingbird-the-story.md), [001000](001000-to-kill-a-mockingbird.md) | 30.5, 43.3 |
 | Catch-22 | [023200](023200-catch-22-the-story.md), [024000](024000-catch-22-analysis.md) | 16.9, 13.0 |
 | Cat’s Cradle | [052400](052400-cats-cradle-the-story-science-and-useful-lies.md) | 21.7 |

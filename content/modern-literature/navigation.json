@@ -189,6 +189,13 @@
           ]
         },
         {
+          "title": "1959 · Rhinoceros",
+          "lectures": [
+            "052600"
+          ],
+          "collection": "rhinoceros"
+        },
+        {
           "title": "1960 · To Kill a Mockingbird",
           "collection": "mockingbird",
           "lectures": [
@@ -661,6 +668,16 @@
         "002000"
       ],
       "summary": "The complete existing treatment, including the story and all available critical perspectives."
+    },
+    {
+      "id": "rhinoceros",
+      "title": "Rhinoceros · Full Study",
+      "role": "deep_dive",
+      "parent": "survey",
+      "lectures": [
+        "052600"
+      ],
+      "summary": "The complete three-act story through the ending, followed by a critical reading of conformity, political violence, language, and absurdist theatre."
     },
     {
       "id": "mockingbird",

@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "lecture_id": "052600",
+  "transcript": "052600-rhinoceros-the-last-human-and-the-pull-of-the-herd.md",
+  "related_resources": [
+    {
+      "source_id": "ml-rhinoceros-edition",
+      "reason": "Licensing record identifies the English translation and basic premise, not the complete copyrighted script."
+    },
+    {
+      "source_id": "ml-rhinoceros-canope",
+      "reason": "French educational resource on publication, three acts and four scenes, and productions. Other sources corroborate 1959 as premiere year."
+    },
+    {
+      "source_id": "ml-rhinoceros-encyclopedia",
+      "reason": "Literary reference for publication, early performances, characters and historical context."
+    },
+    {
+      "source_id": "ml-rhinoceros-corpus",
+      "reason": "Secondary synopsis following the three-act organization."
+    },
+    {
+      "source_id": "ml-rhinoceros-spark",
+      "reason": "Secondary synopsis of the central events and ending."
+    },
+    {
+      "source_id": "ml-rhinoceros-litcharts",
+      "reason": "Additional plot cross-check, not evidence of exact wording."
+    },
+    {
+      "source_id": "ml-rhinoceros-act1",
+      "reason": "First scene and Logician’s fallacious deduction; the lecture uses an illustrative reconstruction, not quoted dialogue."
+    },
+    {
+      "source_id": "ml-rhinoceros-jean",
+      "reason": "Detailed secondary account of Jean’s physical transformation and changing arguments; this guide numbers the office scene differently from the French text."
+    },
+    {
+      "source_id": "ml-rhinoceros-act3",
+      "reason": "Final act, Dudard’s departure, Daisy’s attraction to the herd and Bérenger’s ending."
+    },
+    {
+      "source_id": "ml-rhinoceros-interview-1983",
+      "reason": "Ionesco’s own retrospective connection between the play, his acquaintances’ Nazism and Romania’s Iron Guard."
+    },
+    {
+      "source_id": "ml-rhinoceros-interview-1987",
+      "reason": "Ionesco explicitly identifies Nazism, Stalinism, totalitarianism and conformity as targets."
+    },
+    {
+      "source_id": "ml-rhinoceros-ushmm",
+      "reason": "Independent historical context for the Iron Guard and its antisemitic violence."
+    },
+    {
+      "source_id": "ml-rhinoceros-esslin",
+      "reason": "Critical history of Esslin’s 1960 article and 1961 book and the term’s broad application."
+    },
+    {
+      "source_id": "ml-rhinoceros-wiki",
+      "reason": "Work orientation and publication history."
+    },
+    {
+      "source_id": "ml-rhinoceros-author-wiki",
+      "reason": "Author orientation."
+    },
+    {
+      "source_id": "ml-rhinoceros-absurd-wiki",
+      "reason": "Orientation to the critical term."
+    },
+    {
+      "source_id": "ml-rhinoceros-iron-guard-wiki",
+      "reason": "Orientation to Romanian fascism, distinct from the fictional events."
+    },
+    {
+      "source_id": "ml-rhinoceros-logic-wiki",
+      "reason": "Further reading on the logical error illustrated in the lecture."
+    }
+  ],
+  "historical_claims": [
+    {
+      "id": "052600-c01",
+      "anchor": "The play was published in 1959 and first performed in Germany that year.",
+      "kind": "publication",
+      "source_ids": [
+        "ml-rhinoceros-encyclopedia",
+        "ml-rhinoceros-canope"
+      ],
+      "source_locator": "Publication and German premiere; year only.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052600-c02",
+      "anchor": "It consists of three acts, with the second act divided into two scenes.",
+      "kind": "work_form",
+      "source_ids": [
+        "ml-rhinoceros-canope",
+        "ml-rhinoceros-corpus"
+      ],
+      "source_locator": "Three acts, four scenes; French edition organization.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052600-c03",
+      "anchor": "A rhinoceros races past the café.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-corpus",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Act I opening disturbance.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c04",
+      "anchor": "This time an animal kills a woman's cat.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-corpus",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Act I second passage.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c05",
+      "anchor": "The lesson is impressive in form and defective in reasoning.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-act1",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Logician’s deduction; qualitative interpretation of comic failure.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c06",
+      "anchor": "Looking down at it, Madame Boeuf recognizes her husband.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-corpus",
+        "ml-rhinoceros-litcharts"
+      ],
+      "source_locator": "Office scene; revelation of transformed employee.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c07",
+      "anchor": "The fire brigade comes to their assistance.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-litcharts",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Office escape.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c08",
+      "anchor": "The man who previously insisted on all the requirements of civilized conduct is becoming an advocate of the supremacy of nature.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-jean",
+        "ml-rhinoceros-corpus"
+      ],
+      "source_locator": "Jean’s transformation, comparison with opening scene.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c09",
+      "anchor": "Even the Logician has joined them.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-act3",
+        "ml-rhinoceros-litcharts"
+      ],
+      "source_locator": "Logician’s appearance in the herd.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c10",
+      "anchor": "The man who was so determined to reject the rhinoceros phenomenon has himself succumbed to it.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-act3",
+        "ml-rhinoceros-corpus"
+      ],
+      "source_locator": "Daisy’s news about Botard.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c11",
+      "anchor": "Dudard decides to join the others.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-act3",
+        "ml-rhinoceros-litcharts"
+      ],
+      "source_locator": "Dudard leaves the pair.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c12",
+      "anchor": "At one point Bérenger strikes Daisy, then apologizes.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-act3",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Daisy and Bérenger’s final conversation.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c13",
+      "anchor": "Daisy leaves him.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-act3",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Departure rather than visibly staged transformation.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c14",
+      "anchor": "Finally he declares his determination to resist and remain human.",
+      "kind": "play_event_or_form",
+      "source_ids": [
+        "ml-rhinoceros-corpus",
+        "ml-rhinoceros-spark"
+      ],
+      "source_locator": "Final monologue; no rescue narrated.",
+      "audit_status": "secondary_plot_crosscheck_not_full_primary_collation"
+    },
+    {
+      "id": "052600-c15",
+      "anchor": "In the Romania of his youth, he witnessed the growth of the Iron Guard, an antisemitic fascist movement.",
+      "kind": "historical_context",
+      "source_ids": [
+        "ml-rhinoceros-interview-1983",
+        "ml-rhinoceros-ushmm"
+      ],
+      "source_locator": "Interview recollection and independent history.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052600-c16",
+      "anchor": "He also said that the play applied to Stalinism and other forms of totalitarianism.",
+      "kind": "author_statement",
+      "source_ids": [
+        "ml-rhinoceros-interview-1987"
+      ],
+      "source_locator": "1987 interview answer about rhinoceritis.",
+      "audit_status": "reference_recorded"
+    },
+    {
+      "id": "052600-c17",
+      "anchor": "Rhinoceros is commonly associated with the Theater of the Absurd, a critical term popularized by Martin Esslin in his 1961 book of that name.",
+      "kind": "literary_history",
+      "source_ids": [
+        "ml-rhinoceros-esslin"
+      ],
+      "source_locator": "Introduction to Oxford Bibliographies article; 1960 article and 1961 book.",
+      "audit_status": "reference_recorded"
+    }
+  ],
+  "chronology": {
+    "work": {
+      "start": 1959,
+      "basis": "publication",
+      "approximate": false,
+      "note": "French play publication, also year of German premiere; not the fictional setting.",
+      "source_ids": [
+        "ml-rhinoceros-encyclopedia",
+        "ml-rhinoceros-canope"
+      ]
+    }
+  },
+  "creators": [
+    {
+      "name": "Eugène Ionesco",
+      "role": "author"
+    },
+    {
+      "name": "Derek Prouse",
+      "role": "translator",
+      "note": "English translation identified by licensing record."
+    }
+  ],
+  "places": [
+    "Romania",
+    "France",
+    "Germany"
+  ],
+  "periods": [
+    "Interwar period",
+    "Postwar period"
+  ],
+  "tags": [
+    "Literature",
+    "French literature",
+    "Drama",
+    "Rhinoceros",
+    "Eugène Ionesco",
+    "Absurdist theatre",
+    "Political satire",
+    "Allegory",
+    "Metamorphosis",
+    "Conformity",
+    "Fascism",
+    "Totalitarianism",
+    "Iron Guard",
+    "Antisemitism",
+    "Individuality",
+    "Moral responsibility",
+    "Social pressure",
+    "Logical fallacies",
+    "Stage directions",
+    "Physical comedy",
+    "Language and power"
+  ],
+  "description": "Follows Eugène Ionesco’s three-act play from the first rhinoceros in the town square to Bérenger’s final refusal to join the herd. Examines the characters’ different paths to conformity, the Romanian fascist context, fallacious reasoning, theatrical transformation, and the ambiguity of the last human’s resistance.",
+  "tag_paths": [
+    [
+      "Literature",
+      "French literature",
+      "Rhinoceros"
+    ],
+    [
+      "Literature",
+      "Drama",
+      "Absurdist theatre"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Political satire"
+    ],
+    [
+      "Literature",
+      "Literary themes",
+      "Conformity"
+    ],
+    [
+      "Literature",
+      "Narrative technique",
+      "Allegory"
+    ],
+    [
+      "History",
+      "European history",
+      "Iron Guard"
+    ],
+    [
+      "Political science",
+      "Totalitarianism",
+      "Fascism"
+    ],
+    [
+      "Philosophy",
+      "Ethics",
+      "Moral responsibility"
+    ],
+    [
+      "Logic",
+      "Logical fallacies"
+    ],
+    [
+      "Performing arts",
+      "Theatre",
+      "Physical comedy"
+    ]
+  ]
+}
