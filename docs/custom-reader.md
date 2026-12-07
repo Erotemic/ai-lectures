@@ -57,6 +57,9 @@ and cancels outstanding jobs for that reading. Publication cannot reactivate
 it because its source dependency is no longer active. Like ordinary pack
 retirement, discard is not secure deletion: immutable releases, snapshots,
 finished job specifications, caches, and earlier exports can remain on disk.
+After discard, new requests for the reading's transcript, published media and
+job playback/control return not found. Previously downloaded or browser-cached
+bytes cannot be recalled. Explicit exports remain independently downloadable.
 To erase the entire custom workspace, stop the server and remove that separate
 root (and any independently retained exports/backups); do not remove the official
 root. Per-reading secure erasure is not implemented.

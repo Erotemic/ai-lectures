@@ -106,6 +106,19 @@ class JobStore:
             ]
 
     @staticmethod
+    def lecture_id(directory, job_id):
+        """Read a job's owner without opening or initializing a writable queue."""
+        checksum(job_id)
+        database = Path(directory) / "production.sqlite3"
+        if database.is_file():
+            with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='jobs'").fetchone():
+                    row = db.execute("SELECT json_extract(specification, '$.row.id') FROM jobs WHERE id=?", (job_id,)).fetchone()
+                    if row and isinstance(row[0], str):
+                        return row[0]
+        raise KeyError("Unknown preparation job")
+
+    @staticmethod
     def has_pending(directory):
         database = Path(directory) / "production.sqlite3"
         if not database.is_file():

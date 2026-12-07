@@ -1480,6 +1480,7 @@ async function init() {
     if (result.status === "rejected") message(result.reason.message);
   if (location.hash) revealAnchor();
   let polling = false;
+  let pollWarning = null;
   async function poll() {
     if (polling || document.hidden) return;
     polling = true;
@@ -1551,7 +1552,16 @@ async function init() {
           }
         }
       }
-    } catch {} finally { polling = false; }
+      pollWarning = null;
+      $("sync-warning").hidden = true;
+    } catch (error) {
+      const warning = String(error?.message || error);
+      if (warning !== pollWarning) console.warn("Library synchronization failed", error);
+      pollWarning = warning;
+      const notice = $("sync-warning");
+      notice.textContent = "Library synchronization failed. Displayed status may be outdated; retrying automatically.";
+      notice.hidden = false;
+    } finally { polling = false; }
   }
   if (catalog.capabilities?.fixed_catalog) {
     setInterval(() => { if (profile) poll(); }, 60000);

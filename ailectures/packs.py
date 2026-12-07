@@ -494,15 +494,6 @@ class PackStore:
                 ).fetchone()
                 if not selected or not selected["enabled"] or selected["release"] != required:
                     raise Conflict(f"Missing required pack release: {dependency}:{required}")
-            if staged != destination:
-                try:
-                    staged.rename(destination)
-                except OSError:
-                    if (
-                        not destination.is_dir()
-                        or load_release(destination)["manifest"]["release"] != revision
-                    ):
-                        raise
             previous = db.execute(
                 "SELECT * FROM selections WHERE pack_id=?", (pack_id,)
             ).fetchone()
@@ -514,6 +505,13 @@ class PackStore:
                     )
             elif expected is not None and previous is None:
                 raise Conflict("Expected base pack is not installed")
+            # Narrow admission check for newly registered data only. Do not
+            # retrofit validation rules onto already registered releases.
+            if db.execute("SELECT 1 FROM releases WHERE release=?", (revision,)).fetchone() is None:
+                for key, row in release["catalog"]["lectures"].items():
+                    for field in ("metadata", "sources"):
+                        if field in row and not isinstance(row[field], dict):
+                            raise ValueError(f"{key}: {field} must be an object")
             db.execute(
                 "INSERT OR IGNORE INTO releases VALUES (?,?,?,?,?)",
                 (
@@ -528,6 +526,18 @@ class PackStore:
                 "INSERT OR REPLACE INTO selections VALUES (?,?,1)", (pack_id, revision)
             )
             self.compose(self.active(db))  # Any conflict rolls back this activation.
+            # Only publish the staged directory after all selection/compose
+            # conflicts have been checked. Otherwise rejected releases become
+            # discoverable as independent filesystem candidates.
+            if staged != destination:
+                try:
+                    staged.rename(destination)
+                except OSError:
+                    if (
+                        not destination.is_dir()
+                        or load_release(destination)["manifest"]["release"] != revision
+                    ):
+                        raise
             self._write_lock(db)
             db.execute("INSERT OR REPLACE INTO release_validation VALUES (?,?)",
                        (revision, self._directory_signature(destination)))
@@ -698,7 +708,7 @@ class PackStore:
         lecture = json.loads(row["catalog"])["lectures"][lecture_id]
         return lecture, Path(row["directory"])
 
-    def media_file(self, release_id, recording_id, index, *, allow_changed=False):
+    def media_file(self, release_id, recording_id, index, *, allow_changed=False, allowed_lectures=None):
         checksum(release_id)
         checksum(recording_id)
         # Resolve aliases and removals on each request. The release identity
@@ -711,8 +721,11 @@ class PackStore:
         if row is None:
             raise KeyError("Unknown release")
         row = self.release_row(row)
-        segment = self._media_segments(row["release"]).get((recording_id, index))
-        if segment is None:
+        entry = self._media_segments(row["release"]).get((recording_id, index))
+        if entry is None:
+            raise KeyError("Unknown recording or block")
+        segment, owners = entry
+        if allowed_lectures is not None and owners.isdisjoint(allowed_lectures):
             raise KeyError("Unknown recording or block")
         path = contained(row["directory"], segment["path"])
         stamp = path.stat()
@@ -727,9 +740,14 @@ class PackStore:
     def _load_media_segments(self, release_id):
         row = self._lookup_release(release_id)
         catalog = json.loads(row["catalog"])
-        return {
-            (recording["id"], segment["index"]): segment
-            for lecture in catalog["lectures"].values()
-            for recording in lecture.get("recordings", [])
-            for segment in recording["segments"]
-        }
+        index = {}
+        for key, lecture in catalog["lectures"].items():
+            for recording in lecture.get("recordings", []):
+                for segment in recording["segments"]:
+                    address = recording["id"], segment["index"]
+                    # Identical recordings may be referenced by more than one
+                    # lecture. Keep ownership alongside the immutable segment.
+                    owners = index[address][1] if address in index else set()
+                    owners.add(key)
+                    index[address] = segment, owners
+        return index

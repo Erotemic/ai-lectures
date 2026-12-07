@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import shutil
 import socket
+from string import ascii_letters
 import subprocess
 import threading
 import tempfile
@@ -55,6 +56,7 @@ PAGINATION_VERSION = 'sentence-aware-v2'
 # Unlike an uppercase-only lookahead this also handles sentences intentionally
 # followed by lowercase starts (for example, quoted or mathematical text).
 SENTENCE_BOUNDARY = re.compile(r'[.!?][\"”’\)\]]*\s+')
+_ASCII_LETTERS = frozenset(ascii_letters)
 NON_TERMINAL_ABBREVIATIONS = frozenset({
     'mr.', 'mrs.', 'ms.', 'dr.', 'prof.', 'fig.', 'eq.', 'sec.',
     'e.g.', 'i.e.', 'etc.', 'vs.', 'cf.', 'no.', 'st.',
@@ -92,11 +94,26 @@ def _sentences(paragraph: str) -> list[str]:
         end = match.start() + len(match.group().rstrip())  # before whitespace
         # match.start() is the first terminal punctuation character. Checking
         # the word ending there avoids a break at Dr., e.g., or initials.
-        prefix = paragraph[:match.start()+1]
-        word = re.search(r'([A-Za-z]+(?:\.[A-Za-z]+)*\.)$', prefix)
-        if word and (word.group(1).lower() in NON_TERMINAL_ABBREVIATIONS
-                     or len(word.group(1)) == 2 and word.group(1)[0].isupper()):
-            continue
+        # The old regex searched the whole prefix for a dotted ASCII word
+        # ending at this period. Scan only that suffix, backwards. A previous
+        # boundary's whitespace stops this scan, so the work is linear in the
+        # paragraph length, even for a large pasted single paragraph. Keep
+        # exactly the old match semantics and PAGINATION_VERSION/cache keys.
+        stop = match.start()
+        if paragraph[stop] == '.':
+            cursor = stop
+            while cursor > 0 and paragraph[cursor - 1] in _ASCII_LETTERS:
+                cursor -= 1
+            if cursor != stop:
+                while (cursor >= 2 and paragraph[cursor - 1] == '.'
+                       and paragraph[cursor - 2] in _ASCII_LETTERS):
+                    cursor -= 1
+                    while cursor > 0 and paragraph[cursor - 1] in _ASCII_LETTERS:
+                        cursor -= 1
+                word = paragraph[cursor:stop + 1]
+                if (word.lower() in NON_TERMINAL_ABBREVIATIONS
+                        or len(word) == 2 and word[0].isupper()):
+                    continue
         sentence = paragraph[start:end].strip()
         if sentence:
             pieces.append(sentence)

@@ -19,6 +19,8 @@ from urllib.parse import quote
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
+from starlette.middleware import Middleware
+from starlette.requests import Request
 from starlette.responses import (
     FileResponse,
     JSONResponse,
@@ -49,6 +51,30 @@ def collection_members(snapshot, course_id):
     key = qualified(course_id)
     collection = snapshot["listening_courses"].get(key) or snapshot["courses"][key]
     return collection["lectures"]
+
+
+class SameOriginActions:
+    """Apply the local-action policy to every unsafe HTTP method, including mounts.
+
+    Non-browser clients without Origin remain supported. This is not authentication.
+    Compare the request origin, not its path or mount prefix.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["method"] not in {"GET", "HEAD", "OPTIONS"}:
+            request = Request(scope)
+            origins = request.headers.getlist("origin")
+            expected = f"{request.url.scheme}://{request.url.netloc}"
+            if (len(origins) > 1 or (origins and origins[0].rstrip("/") != expected)
+                    or request.headers.get("sec-fetch-site") == "cross-site"):
+                await JSONResponse(
+                    {"error": "Use this library's own page for this action"}, status_code=403
+                )(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 class LazyLegacy:
@@ -146,6 +172,7 @@ def create_app(
     cloud_lock = threading.Lock()
     cleanup_previews = {}
     cleanup_task = None
+    reconciliation_error = None
 
     def production():
         if playback_disabled():
@@ -185,11 +212,6 @@ def create_app(
 
             slide_service = SlideCompanions(library.repository)
         return slide_service
-
-    def require_local_action(request):
-        origin = request.headers.get("origin")
-        if origin and origin.rstrip("/") != str(request.base_url).rstrip("/"):
-            raise HTTPException(403, "Use this library's own page for this action")
 
     async def document(request):
         if request.url.path == "/" and "deck" in request.query_params and legacy:
@@ -309,6 +331,8 @@ def create_app(
             raise ValueError("Unknown catalog view")
         scope = (view, selector)
         snapshot = library.snapshot(refresh=refresh, copy=False)
+        if reconciliation_error:
+            snapshot = dict(snapshot, errors=[*snapshot["errors"], reconciliation_error])
         with catalog_lock:
             identity = (snapshot["generation"], tuple(snapshot["errors"]), assets.version)
             previous = catalog_cache.get("key")
@@ -520,7 +544,6 @@ def create_app(
         selected = request.path_params["profile"]
         if request.method == "GET":
             return JSONResponse(listeners.learning(selected), headers={"Cache-Control": "no-store"})
-        require_local_action(request)
         return JSONResponse(listeners.set_learning(selected, await body(request)), headers={"Cache-Control": "no-store"})
 
     def slide_decks(request):
@@ -537,7 +560,6 @@ def create_app(
         return JSONResponse(slides().status(request.path_params["deck_id"]), headers={"Cache-Control": "no-store"})
 
     async def slide_build(request):
-        require_local_action(request)
         await body(request)
         result = await run_in_threadpool(slides().build, request.path_params["deck_id"])
         return JSONResponse(result, headers={"Cache-Control": "no-store"})
@@ -551,7 +573,6 @@ def create_app(
     async def deployment(request):
         from .deployment import deployment_plan, browser_deployment
         from .maintenance import media_lock
-        require_local_action(request)
         payload = await body(request)
         def perform():
             with media_lock(library.store.root):
@@ -617,7 +638,6 @@ def create_app(
     async def pack_export(request):
         from .exports import export_pack
 
-        require_local_action(request)
         payload = await body(request)
         result = await run_in_threadpool(export_pack, library, payload["pack_id"], source_only=payload.get("source_only", False))
         return JSONResponse(dict(result, url=prefix + "/api/library/exports/" + result["id"]), status_code=201)
@@ -692,8 +712,7 @@ def create_app(
 
     def transcript(request):
         key = qualified(request.path_params["lecture_id"])
-        if _custom_workspace and key not in library.snapshot(copy=False)["lectures"]:
-            raise KeyError("This custom reading was discarded or does not exist")
+        require_active_custom_lecture(key)
         release = request.query_params.get("release")
         row = (
             library.historical(release, key)
@@ -708,12 +727,13 @@ def create_app(
             request.path_params["recording"],
             int(request.path_params["index"]),
             allow_changed=True,
+            allowed_lectures=(library.snapshot(copy=False)["lectures"] if _custom_workspace else None),
         )
         return FileResponse(
             path,
             media_type=segment["media_type"],
             headers={
-                "Cache-Control": "no-store" if segment.get("playback_warning") else "private, max-age=31536000, immutable",
+                "Cache-Control": "no-store" if _custom_workspace or segment.get("playback_warning") else "private, max-age=31536000, immutable",
                 "ETag": '"' + segment["sha256"] + '"',
                 "X-Content-Type-Options": "nosniff",
                 **({"X-Playback-Warning": segment["playback_warning"]} if segment.get("playback_warning") else {}),
@@ -926,7 +946,6 @@ def create_app(
     async def metadata_audit_decision(request):
         from .metadata_audit import AuditStore
 
-        require_local_action(request)
         payload = await body(request)
         return JSONResponse(
             await run_in_threadpool(
@@ -953,8 +972,7 @@ def create_app(
 
     def production_narrators(request):
         key = qualified(request.query_params["lecture_id"])
-        if _custom_workspace and key not in library.snapshot(copy=False)["lectures"]:
-            raise KeyError("This custom reading was discarded or does not exist")
+        require_active_custom_lecture(key)
         release = request.query_params.get("release")
         row = (
             library.historical(checksum(release), key)
@@ -988,19 +1006,34 @@ def create_app(
             production().saved_narrators(row)
         )
 
+    def require_active_custom_lecture(key):
+        if _custom_workspace and key not in library.snapshot(copy=False)["lectures"]:
+            raise KeyError("This custom reading was discarded or does not exist")
+
+    def accessible_job_id(request):
+        job_id = checksum(request.path_params["job_id"])
+        if _custom_workspace:
+            # Authorize from durable intent, not from a job's frozen transcript.
+            # Do not initialize a TTS engine merely to check a discarded ID.
+            from .jobs import JobStore
+
+            require_active_custom_lecture(JobStore.lecture_id(library.store.state, job_id))
+        return job_id
+
     async def production_playback(request):
+        job_id = accessible_job_id(request)
         if request.method == "POST":
             payload = await body(request)
             return JSONResponse(
                 await run_in_threadpool(
                     production().prioritize,
-                    checksum(request.path_params["job_id"]),
+                    job_id,
                     payload["index"],
                 ),
                 status_code=202,
             )
         row = await run_in_threadpool(
-            configured_production().playback, checksum(request.path_params["job_id"])
+            configured_production().playback, job_id
         )
         return JSONResponse(
             annotate(library.remember_playback(row)),
@@ -1008,8 +1041,9 @@ def create_app(
         )
 
     def production_media(request):
+        job_id = accessible_job_id(request)
         path = configured_production().playback_file(
-            checksum(request.path_params["job_id"]),
+            job_id,
             request.path_params["index"],
             checksum(request.path_params["sha256"]),
         )
@@ -1099,7 +1133,6 @@ def create_app(
     async def server_settings(request):
         if request.method == "GET":
             return JSONResponse(await run_in_threadpool(settings_document))
-        require_local_action(request)
         payload = await body(request)
         document = payload["configuration"]
         # Validate before applying any runtime effects.
@@ -1146,7 +1179,6 @@ def create_app(
         return JSONResponse(await run_in_threadpool(settings_document))
 
     async def settings_voices(request):
-        require_local_action(request)
         payload = await body(request)
         profile = payload["profile"]
         manager = configured_production()
@@ -1178,7 +1210,6 @@ def create_app(
         )
 
     async def voice_profile_template(request):
-        require_local_action(request)
         return JSONResponse(
             await run_in_threadpool(
                 configured_production().save_profile,
@@ -1188,7 +1219,6 @@ def create_app(
         )
 
     async def voice_profile_preview(request):
-        require_local_action(request)
         return JSONResponse(
             await run_in_threadpool(production().preview_profile, await body(request))
         )
@@ -1213,7 +1243,6 @@ def create_app(
         )
 
     async def voice_profile_save(request):
-        require_local_action(request)
         payload = await body(request)
         return JSONResponse(
             await run_in_threadpool(configured_production().save_profile, payload),
@@ -1221,7 +1250,6 @@ def create_app(
         )
 
     async def voice_profile_action(request):
-        require_local_action(request)
         payload = await body(request)
         manager = configured_production()
         manager.sync_saved_profiles()
@@ -1243,7 +1271,6 @@ def create_app(
         manager = configured_production()
         key = request.path_params["backend_id"]
         if request.method == "POST":
-            require_local_action(request)
             payload = await body(request)
             manager.sync_saved_profiles()
             backend = next(
@@ -1276,7 +1303,6 @@ def create_app(
                             headers={"Cache-Control": "no-store"})
 
     async def voice_reference_record(request):
-        require_local_action(request)
         manager = production()
         # Bound the actual stream, including requests without Content-Length.
         raw = bytearray()
@@ -1295,7 +1321,6 @@ def create_app(
         ), status_code=201, headers={"Cache-Control": "no-store"})
 
     async def clear_voice_cache(request):
-        require_local_action(request)
         manager = production()
         payload = await body(request)
         if payload.get("profile_revision"):
@@ -1319,7 +1344,6 @@ def create_app(
         )
 
     async def prepare(request):
-        require_local_action(request)
         payload = await body(request)
         queue_options = {}
         if "coverage" in payload:
@@ -1441,14 +1465,15 @@ def create_app(
         return JSONResponse(result, status_code=202)
 
     async def job(request):
+        job_id = accessible_job_id(request)
         if request.method == "DELETE":
             return JSONResponse(
                 await run_in_threadpool(
-                    production().cancel, request.path_params["job_id"]
+                    production().cancel, job_id
                 )
             )
         return JSONResponse(
-            await run_in_threadpool(production().status, request.path_params["job_id"])
+            await run_in_threadpool(production().status, job_id)
         )
 
     def jobs(request):
@@ -1463,12 +1488,12 @@ def create_app(
         return JSONResponse({"jobs": records})
 
     def cancel_jobs(request):
-        require_local_action(request)
         return JSONResponse(production().cancel_all())
 
     async def retry_job(request):
+        job_id = accessible_job_id(request)
         return JSONResponse(
-            await run_in_threadpool(production().retry, request.path_params["job_id"]),
+            await run_in_threadpool(production().retry, job_id),
             status_code=202,
         )
 
@@ -1477,7 +1502,6 @@ def create_app(
         if request.method == "GET":
             return JSONResponse({"readings": await run_in_threadpool(history, library)},
                                 headers={"Cache-Control": "no-store"})
-        require_local_action(request)
         if playback_disabled():
             raise HTTPException(403, "Creating custom readings is disabled in playback-only mode")
         payload = await body(request)
@@ -1486,7 +1510,6 @@ def create_app(
 
     async def custom_discard(request):
         from .custom_reader import discard_draft
-        require_local_action(request)
         key = qualified(request.path_params["lecture_id"])
         result = await run_in_threadpool(discard_draft, library, key)
         # The pack dependency prevents a late publish from restoring the draft.
@@ -1531,6 +1554,7 @@ def create_app(
         return JSONResponse({"error": str(exc)}, status_code=code)
 
     async def reconcile():
+        nonlocal reconciliation_error
         while True:
             try:
                 if library.store.discover:
@@ -1541,8 +1565,18 @@ def create_app(
                         production()
                 if producer is not None and not playback_disabled():
                     await run_in_threadpool(producer.tick)
-            except (OSError, ValueError, sqlite3.Error) as exc:
-                library.store.errors = [str(exc)]
+            except Exception as exc:
+                # Keep reconciliation alive after an unexpected failure. The
+                # next successful cycle clears only this operational warning.
+                # asyncio.CancelledError is not an Exception and still exits.
+                warning = f"Background reconciliation failed ({type(exc).__name__}): {exc}"
+                if reconciliation_error != warning:
+                    logger.exception("%s workspace reconciliation failed", prefix or "Official")
+                reconciliation_error = warning
+            else:
+                if reconciliation_error is not None:
+                    logger.info("%s workspace reconciliation recovered", prefix or "Official")
+                reconciliation_error = None
             await asyncio.sleep(max(0.05, interval))
 
     custom_app = None
@@ -1738,6 +1772,7 @@ def create_app(
     app = Starlette(
         routes=routes,
         lifespan=lifespan,
+        middleware=[Middleware(SameOriginActions)],
         exception_handlers={
             ValueError: error,
             KeyError: error,

@@ -104,15 +104,30 @@ def test_published_audio_isolation_and_portable_export(tmp_path, monkeypatch, sa
         detail = client.get(base + '/lectures/' + key).json()
         url = detail['recordings'][0]['segments'][0]['url']
         assert url.startswith(base + '/media/')
-        assert client.get(url).status_code == 200
+        playable = client.get(url)
+        assert playable.status_code == 200
+        assert playable.headers['cache-control'] == 'no-store'
         assert client.get(url.removeprefix('/custom-reader')).status_code == 404
+        job_url = base + '/production/jobs/' + job['id']
+        playback = client.get(job_url + '/playback')
+        assert playback.status_code == 200, playback.text
+        job_media = playback.json()['recordings'][0]['segments'][0]['url']
+        assert client.get(job_media).status_code == 200
         profiles = client.get(base + '/production?probe=0').json()
         assert profiles['profiles'] == client.get('/api/library/production?probe=0').json()['profiles']
-    # Published media has the draft's source dependency. Discard both selections
-    # and reject a late activation even when its staged bytes are valid.
-    media = next(item for item in workspace.store.active() if item['pack_id'].startswith('audio-'))
-    assert json.loads(media['manifest'])['dependencies'] == media_dependencies(row)
-    discard_draft(workspace, key)
+        # Both the already-published bytes and the durable job's private
+        # playback endpoints must stop serving a discarded reading.
+        media = next(item for item in workspace.store.active() if item['pack_id'].startswith('audio-'))
+        assert json.loads(media['manifest'])['dependencies'] == media_dependencies(row)
+        assert client.delete(base + '/custom-readings/' + key).status_code == 200
+        for path in (url, job_media, job_url, job_url + '/playback'):
+            assert client.get(path).status_code == 404, path
+        assert client.post(job_url + '/retry').status_code == 404
+        assert client.post(job_url + '/playback', json={'index': 0}).status_code == 404
+        assert client.delete(job_url).status_code == 404
+        # Explicitly exported packs are independent retained artifacts.
+        assert client.get(base + '/exports/' + report['id']).status_code == 200
+    # The media directory is retained, but a late activation cannot resurrect it.
     assert workspace.snapshot()['lectures'] == {}
     with pytest.raises(Conflict):
         workspace.store.install(Path(media['directory']))
