@@ -19,16 +19,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-11-29T15:12:48.067365+00:00",
-  "ledger_rows": 306,
-  "commits_accounted": 298,
-  "turns": 4311,
+  "through": "2026-12-07T19:11:02.536230+00:00",
+  "ledger_rows": 311,
+  "commits_accounted": 302,
+  "turns": 4437,
   "tokens": {
-    "input": 13162512,
-    "cache_write": 0,
-    "cache_read": 858281536,
-    "output": 3516355,
-    "billable_input": 871444048
+    "input": 13165638,
+    "cache_write": 229426,
+    "cache_read": 879834842,
+    "output": 3599010,
+    "billable_input": 893229906
   },
   "by_model": {
     "gpt-6.1-sol": {
@@ -50,32 +50,44 @@
       "output": 6384
     },
     "gpt-6.2-sol": {
-      "input": 3504763,
+      "input": 3507639,
       "cache_write": 0,
-      "cache_read": 193909888,
-      "output": 563566
+      "cache_read": 194970240,
+      "output": 564258
+    },
+    "claude-opus-5-5": {
+      "input": 250,
+      "cache_write": 229426,
+      "cache_read": 20492954,
+      "output": 81963
     }
   },
   "by_activity": {
     "unlabeled": {
-      "input": 13162512,
-      "cache_write": 0,
-      "cache_read": 858281536,
-      "output": 3516355
+      "input": 13165638,
+      "cache_write": 229426,
+      "cache_read": 879834842,
+      "output": 3599010
     }
   },
   "by_agent": {
     "codex": {
-      "input": 10998423,
+      "input": 11001299,
       "cache_write": 0,
-      "cache_read": 828771968,
-      "output": 3064933
+      "cache_read": 829832320,
+      "output": 3065625
     },
     "pi": {
       "input": 2164089,
       "cache_write": 0,
       "cache_read": 29509568,
       "output": 451422
+    },
+    "claude-code": {
+      "input": 250,
+      "cache_write": 229426,
+      "cache_read": 20492954,
+      "output": 81963
     }
   },
   "server_tool_calls": {
@@ -83,7 +95,7 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 508512.0
+    "wall_clock_s": 509847.3
   },
   "compaction_signals": {
     "events": 0,
