@@ -1,5 +1,6 @@
 import { api, post, el, getStored, store } from "./api.mjs";
 import { renderVoiceProfiles } from "./voice-profile-settings.mjs";
+import { renderHealth } from "./operational-health.mjs";
 
 export async function renderSettings(target, { message, player }) {
   const root = el(
@@ -90,10 +91,12 @@ export async function renderSettings(target, { message, player }) {
       player.lectureController.ahead.value = String(count);
   };
   const profiles = el("section", { id: "voice-profiles" });
+  const health = el("section", { class: "section", id: "operational-health" });
   root.replaceChildren(
     el("h1", { text: "Settings" }),
     profiles,
     server,
+    health,
     el(
       "section",
       { class: "section" },
@@ -106,6 +109,9 @@ export async function renderSettings(target, { message, player }) {
       el("label", {}, "Blocks ahead", ahead),
     ),
   );
+  renderHealth(health, { detailed: true }).catch((error) => {
+    health.replaceChildren(el("p", { class: "notice", text: error.message }));
+  });
   await renderVoiceProfiles(profiles, {
     playbackOnly: () => data.playback_only,
     player,

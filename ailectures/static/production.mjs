@@ -1,3 +1,4 @@
+import { renderHealth } from "./operational-health.mjs";
 import { earlierTranscript, activeJob, preparationState } from "./audio-status.mjs";
 import { customReader, api, post, el, store, lectureURL } from "./api.mjs";
 import { NarrationControls } from "./narration.mjs";
@@ -55,8 +56,10 @@ export class ProductionPanel {
       ),
       setup,
       el("section", { id: "jobs", class: "section" }),
+      el("section", { id: "operational-health", class: "section" }),
     );
     const loadingJobs = this.showJobs().catch((error) => this.message(error.message));
+    this.showHealth();
     const profiles = await api("/api/library/production?probe=0");
     if (!main.isConnected) return;
     if (!profiles.profiles.length) {
@@ -212,7 +215,12 @@ export class ProductionPanel {
     if (location.hash === "#jobs")
       $("jobs")?.scrollIntoView({ block: "start" });
   }
+  async showHealth() {
+    const target = this.root?.isConnected && this.root.querySelector("#operational-health");
+    if (target) await renderHealth(target).catch(() => {});
+  }
   async refreshHealth() {
+    await this.showHealth();
     const select =
       this.root?.isConnected && this.root.querySelector("#production-profile");
     if (!select) return;

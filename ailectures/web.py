@@ -183,8 +183,9 @@ def create_app(
     cloud_lock = threading.Lock()
     cleanup_previews = {}
     cleanup_task = None
-    reconciliation_error = None
-    reconciliation_state = dict(last_attempt=None, last_success=None, consecutive_failures=0)
+    # The single record of background reconciliation, read by the catalog
+    # (as an operational warning) and the health projection.
+    reconciliation_state = dict(last_attempt=None, last_success=None, consecutive_failures=0, error=None)
     custom_status = None
 
     def production():
@@ -344,8 +345,8 @@ def create_app(
             raise ValueError("Unknown catalog view")
         scope = (view, selector)
         snapshot = library.snapshot(refresh=refresh, copy=False)
-        if reconciliation_error:
-            snapshot = dict(snapshot, errors=[*snapshot["errors"], reconciliation_error])
+        if reconciliation_state["error"]:
+            snapshot = dict(snapshot, errors=[*snapshot["errors"], reconciliation_state["error"]])
         with catalog_lock:
             identity = (snapshot["generation"], tuple(snapshot["errors"]), assets.version)
             previous = catalog_cache.get("key")
@@ -530,7 +531,7 @@ def create_app(
         snapshot = library.snapshot(copy=False)
         result = workspace_health(
             library.store,
-            reconciliation=dict(reconciliation_state, error=reconciliation_error,
+            reconciliation=dict(reconciliation_state,
                                 discovery=library.store.discover, fixed_catalog=fixed_catalog),
             catalog_errors=snapshot["errors"],
             custom=custom_status,
@@ -994,11 +995,9 @@ def create_app(
                     "error": "Playback-only server: existing recordings are available; generation and cache clearing are disabled.",
                 }
             )
-        from dkvis.presentation.speech_capacity import snapshot as speech_capacity
-
         catalog = production().profile_catalog(probe=request.query_params.get("probe", "1") != "0")
-        # Process-local admission per backend (shared by both workspaces).
-        return JSONResponse({**catalog, "speech_capacity": speech_capacity()})
+        # Backend admission state is reported once, by /api/library/health.
+        return JSONResponse(catalog)
 
     def production_narrators(request):
         key = qualified(request.query_params["lecture_id"])
@@ -1593,7 +1592,6 @@ def create_app(
         return JSONResponse({"error": str(exc)}, status_code=code)
 
     async def reconcile():
-        nonlocal reconciliation_error
         while True:
             reconciliation_state["last_attempt"] = time.time()
             try:
@@ -1610,15 +1608,14 @@ def create_app(
                 # next successful cycle clears only this operational warning.
                 # asyncio.CancelledError is not an Exception and still exits.
                 warning = f"Background reconciliation failed ({type(exc).__name__}): {exc}"
-                if reconciliation_error != warning:
+                if reconciliation_state["error"] != warning:
                     logger.exception("%s workspace reconciliation failed", prefix or "Official")
-                reconciliation_error = warning
+                reconciliation_state["error"] = warning
                 reconciliation_state["consecutive_failures"] += 1
             else:
-                if reconciliation_error is not None:
+                if reconciliation_state["error"] is not None:
                     logger.info("%s workspace reconciliation recovered", prefix or "Official")
-                reconciliation_error = None
-                reconciliation_state.update(last_success=time.time(), consecutive_failures=0)
+                reconciliation_state.update(error=None, last_success=time.time(), consecutive_failures=0)
             await asyncio.sleep(max(0.05, interval))
 
     custom_app = None
