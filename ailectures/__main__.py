@@ -349,7 +349,8 @@ def main(argv=None):
             if args.saved_profile and (args.voice is not None or args.speed != 1):
                 raise ValueError("Saved profiles already fix the voice and generation speed; edit the recipe in Settings")
             if args.skip_complete:
-                selection = [key for key in selection if not any(rec["complete"] for rec in snapshot["lectures"][key]["recordings"])]
+                from .audio_status import has_complete_audio
+                selection = [key for key in selection if not has_complete_audio(snapshot["lectures"][key])]
                 if not selection:
                     print("All selected lectures already have complete published audio.")
                     return 0
@@ -372,7 +373,7 @@ def main(argv=None):
                                 flush=True,
                             )
                             previous = state
-                        if job["state"] in {"failed", "cancelled", "settings_changed"}:
+                        if job["state"] in {"failed", "cancelled", "settings_changed", "superseded"}:
                             raise ValueError(
                                 f'{lecture_id}: preparation {job["state"]}: {job.get("error") or ""}; rerun to reuse completed pages'
                             )

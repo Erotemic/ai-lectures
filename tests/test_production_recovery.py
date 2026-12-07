@@ -46,7 +46,7 @@ def finished(manager, job_id):
     deadline = time.monotonic() + 8
     while time.monotonic() < deadline:
         job = manager.status(job_id)
-        if job["state"] in {"ready", "failed", "settings_changed", "cancelled"}:
+        if job["state"] in {"ready", "failed", "settings_changed", "cancelled", "superseded"}:
             return job
         time.sleep(0.02)
     pytest.fail("Preparation did not reach a terminal state")
@@ -196,6 +196,7 @@ def test_source_revision_reuses_unchanged_pages_and_metadata_only_reuses_all(
         export_release(notes, tmp_path / "notes", parent=next_manifest["release"])
         library.store.install(tmp_path / "notes")
         bibliographic = finished(manager, manager.prepare("music:001000", "test")["id"])
+        assert bibliographic["id"] == result["id"]
         assert bibliographic["published"] == result["published"]
         assert len(calls) == 3
     finally:
@@ -257,9 +258,9 @@ def test_revision_changed_during_staging_retires_in_flight_and_queued_work(
                 release_stage.set()
             publishing.result(timeout=5)
         result = manager.jobs.get(first["id"])
-        assert result["state"] == "settings_changed"
+        assert result["state"] == "superseded"
         assert result["published"] is None
-        assert manager.jobs.get(queued["id"])["state"] == "settings_changed"
+        assert manager.jobs.get(queued["id"])["state"] == "superseded"
         assert library.snapshot()["lectures"]["music:001000"]["recordings"] == []
         assert calls == ["The original dialogue."]
     finally:
@@ -664,3 +665,51 @@ def test_playback_only_server_keeps_audio_and_does_not_resume_jobs(tmp_path, mon
             assert client.post('/api/library/production/'+path, json={}).status_code == 403
         assert client.get('/api/library/production/jobs').json() == {'jobs': []}
     assert manager.jobs.get(digest('queued'))['state'] == 'queued'
+
+
+def test_metadata_edit_while_rendering_reuses_job_and_spoken_edit_retires_it(tmp_path, monkeypatch):
+    from ailectures.core import Conflict
+
+    library, pack, manifest, audio, config = setup_library(tmp_path, monkeypatch)
+    started, release = threading.Event(), threading.Event()
+
+    def sender(text, settings, dest):
+        started.set()
+        release.wait(8)
+        shutil.copyfile(audio, dest)
+
+    manager = manager_for(library, config, sender, max_active_jobs=1)
+    lecture_id = 'music:001000'
+    try:
+        original = library.snapshot()['lectures'][lecture_id]
+        first = manager.prepare(lecture_id, 'test')
+        assert started.wait(3)
+        notes = deepcopy(pack)
+        row = notes['lectures'][lecture_id]
+        row['metadata'] = {'note': 'Corrected bibliography'}
+        row['revision'] = lecture_revision(row)
+        new_manifest = export_release(notes, tmp_path / 'notes', parent=manifest['release'])
+        library.store.install(tmp_path / 'notes')
+        current = library.snapshot()['lectures'][lecture_id]
+        assert current['revision'] != original['revision']
+        assert current['spoken_sha256'] == original['spoken_sha256']
+        repeated = manager.prepare(lecture_id, 'test', revision=original['revision'],
+                                   spoken_sha256=original['spoken_sha256'])
+        assert repeated['id'] == first['id']
+        assert len(manager.list()) == 1
+        assert repeated['state'] == 'running'
+        queued = manager.prepare(lecture_id, 'test', speed=1.2)
+        assert queued['state'] == 'queued'
+        revised = source_pack(text='A genuinely different spoken passage.')
+        export_release(revised, tmp_path / 'new-text', parent=new_manifest['release'])
+        library.store.install(tmp_path / 'new-text')
+        with pytest.raises(Conflict):
+            manager.prepare(lecture_id, 'test', revision=original['revision'],
+                            spoken_sha256=original['spoken_sha256'])
+        manager.tick()
+        assert manager.jobs.get(first['id'])['state'] == 'superseded'
+        assert manager.jobs.get(queued['id'])['state'] == 'superseded'
+        assert library.snapshot()['lectures'][lecture_id]['recordings'] == []
+    finally:
+        release.set()
+        manager.close()

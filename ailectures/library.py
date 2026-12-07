@@ -7,6 +7,7 @@ import threading
 import time
 
 from .catalog import RepositoryCatalog
+from .audio_status import same_transcript, has_complete_audio
 from .core import digest
 from .listening_catalog import listening_catalog, listening_organization
 from .packs import PackStore
@@ -118,14 +119,14 @@ class Library:
                 r for r in row["recordings"] if (row["id"], r["id"]) not in hidden
             ]
         def remember_earlier_audio(row, candidates):
-            if any(recording["complete"] for recording in row["recordings"]):
+            if has_complete_audio(row):
                 return
             earlier = max(
                 (
                     recording
                     for version in candidates
                     for recording in version["recordings"]
-                    if recording["spoken_sha256"] != row["spoken_sha256"]
+                    if not same_transcript(row, recording)
                     and recording["segments"]
                 ),
                 key=lambda recording: (recording["complete"], len(recording["segments"])),
@@ -147,7 +148,7 @@ class Library:
                     r["id"]: r
                     for version in candidates
                     for r in version["recordings"]
-                    if r["spoken_sha256"] == row["spoken_sha256"]
+                    if same_transcript(row, r)
                 }
                 row["recordings"] = list(recordings.values())
                 remember_earlier_audio(row, candidates)

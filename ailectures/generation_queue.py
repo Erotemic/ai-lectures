@@ -1,5 +1,6 @@
 """Plan and atomically enqueue declared content for saved rendering profiles."""
 from .deployment import select_content
+from .audio_status import has_complete_audio
 
 
 def selected_audio(snapshot, selection, *, all_audio=False):
@@ -49,19 +50,18 @@ def queue_audio(manager, selection, profiles, *, all_audio=False, dry_run=False)
         remaining = []
         for key in keys:
             row = snapshot['lectures'][key]
-            prepared = any(recording['complete']
-                and recording['spoken_sha256'] == row['spoken_sha256']
-                and recording.get('generator', {}).get('profile') == profile['id']
-                and recording['generator'].get('profile_revision') == profile['revision']
-                for recording in row['recordings'])
+            prepared = has_complete_audio(row, dict(profile=profile['id'], profile_revision=profile['revision']))
             if not prepared:
                 remaining.append(key)
         requests.extend(manager.saved_requests(remaining, profile['id'], profile_revision=profile['revision'], snapshot=snapshot))
         plans.append(dict(id=profile['id'], label=profile['label'], revision=profile['revision'],
                           voice=profile['voice'], complete=len(keys)-len(remaining), requested=len(remaining)))
     previous = manager.jobs.states()
-    if not dry_run:
-        manager.jobs.enqueue(requests, requeue_ready=True)
+    if dry_run:
+        requests = manager.jobs.resolve_targets(requests)
+    else:
+        accepted = manager.jobs.enqueue(requests, requeue_ready=True)
+        requests = [(key, spec) for key, (_, spec) in zip(accepted, requests)]
     jobs = [dict(id=key, lecture_id=spec['row']['id'], profile=spec['profile'],
                  profile_revision=spec['voice_profile']['revision'],
                  action='new' if key not in previous else 'reuse' if previous[key] in {'queued','running'} else 'retry')

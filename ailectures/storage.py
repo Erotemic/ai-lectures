@@ -12,6 +12,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from .maintenance import media_operation
+from .audio_status import has_complete_audio
 from .core import contained, read_json, relative, write_json
 from .visuals import VISUAL_DIRECTORIES
 
@@ -52,7 +53,7 @@ def storage_summary(store):
                 bytes=tree_bytes(directory),
                 lectures=len(lectures),
                 ready=sum(
-                    any(r["complete"] for r in lecture.get("recordings", []))
+                    has_complete_audio(lecture)
                     for lecture in lectures
                 ),
                 narrators=len({r["variant"] for r in recordings}),

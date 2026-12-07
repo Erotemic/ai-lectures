@@ -15,7 +15,7 @@ function totalsTable(rows, label, nameCell) {
         el("th", { scope: "row" }, nameCell ? nameCell(row) : row.title),
         el("td", { text: number(row.lectures) }), el("td", { text: number(row.words) }),
         el("td", { text: formatMinutes(row.minutes) }),
-        el("td", { text: `${number(row.complete)} / ${number(row.lectures)}` }))))));
+        el("td", { text: `${number(row.complete)} / ${number(row.audioLectures)}` }))))));
 }
 
 export function renderStats(main, catalog, { link, refresh }) {
@@ -29,7 +29,7 @@ export function renderStats(main, catalog, { link, refresh }) {
     ["Unique lectures", number(data.lectures), "/lectures"], ["Collections", number(data.collections), "/#library-categories"],
     ["Content packs", number(data.packs), "/packs"], ["Transcript words", number(data.words)],
     ["Estimated listening", `${(data.minutes / 60).toLocaleString(undefined, { maximumFractionDigits: 1 })} h`],
-    ["Complete audio", `${number(data.complete)} / ${number(data.lectures)}`],
+    ["Complete audio", `${number(data.complete)} / ${number(data.audioLectures)}`],
   ];
   main.replaceChildren(
     el("div", { class: "stats-heading" }, el("div", {}, el("p", { class: "eyebrow", text: "Across the library" }),
@@ -43,14 +43,14 @@ export function renderStats(main, catalog, { link, refresh }) {
   main.append(tagBrowser(catalog.lectures || [], link, { packs: catalog.packs || [] }));
   const availability = statsSection("audio", "Ready to listen");
   for (const [label, value, style] of [["Complete audio", data.complete, "complete"], ["Partial audio", data.partial, "partial"], ["No prepared audio", data.missing, "missing"]]) {
-    const percent = data.lectures ? value / data.lectures * 100 : 0;
+    const percent = data.audioLectures ? value / data.audioLectures * 100 : 0;
     const bar = el("span", { class: `stats-fill ${style}` });
     bar.style.width = `${percent}%`;
     availability.append(el("div", { class: "stats-availability" },
       el("span", { text: label }), el("strong", { text: `${number(value)} (${Math.round(percent)}%)` }),
       el("div", { class: "stats-bar", "aria-hidden": "true" }, bar)));
   }
-  availability.append(el("p", { class: "muted", text: `${number(data.companions)} lectures have current companion files. Audio readiness counts a lecture once if any narrator has a complete recording; partial recordings count separately.` }));
+  availability.append(el("p", { class: "muted", text: `${number(data.companions)} lectures have current companion files. Audio readiness counts a lecture once if any narrator has a complete recording; partial recordings count separately. Presentation-only items are excluded from audio coverage.` }));
   availability.append(el("p", { class: "muted", text: "Listening time is estimated from transcript words at 145 words per minute. Actual recordings, playback speed, and pauses will differ. Subject and audience groups may overlap; their rows should not be added together." }));
   main.append(availability);
   const tagLink = (prefix, row) => row.title === "Unspecified" ? "Not recorded" : link(row.title, "/lectures?" + new URLSearchParams({ tag: prefix + row.title }));

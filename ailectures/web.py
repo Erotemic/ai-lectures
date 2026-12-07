@@ -30,6 +30,7 @@ from starlette.routing import Mount, Route
 
 from .core import Conflict, checksum, finite, qualified, digest
 from .library import Library
+from .audio_status import has_complete_audio, matches_preparation
 from .state import ListenerState, utcnow
 from .organization import categories as category_labels, collection_metadata
 from .companions import available_companions
@@ -438,7 +439,7 @@ def create_app(
                     summary["recordings"] = [{"complete": any(rec["complete"] for rec in recordings)}] if recordings else []
                 else:
                     summary["recordings"] = [
-                        {key: rec[key] for key in ("complete", "generator") if key in rec}
+                        {key: rec[key] for key in ("complete", "generator", "spoken_sha256") if key in rec}
                         for rec in recordings
                     ]
             else:
@@ -1287,7 +1288,7 @@ def create_app(
                     manager.clear_saved_cache,
                     qualified(payload["lecture_id"]),
                     payload["profile"],
-                    revision=payload["revision"],
+                    revision=payload["revision"], spoken_sha256=payload.get("spoken_sha256"),
                     profile_revision=payload["profile_revision"],
                 )
             )
@@ -1297,7 +1298,7 @@ def create_app(
                 qualified(payload["lecture_id"]),
                 payload["profile"],
                 payload.get("voice"),
-                revision=payload["revision"],
+                revision=payload["revision"], spoken_sha256=payload.get("spoken_sha256"),
             )
         )
 
@@ -1317,15 +1318,11 @@ def create_app(
                 voice=payload.get("voice"), speed=payload.get("speed", 1),
             )
 
+            if coverage == "any":
+                settings = None
+
             def matches(item):
-                if coverage == "any":
-                    return True
-                if item.get("profile") != settings["profile"]:
-                    return False
-                if settings["profile_revision"]:
-                    return item.get("profile_revision") == settings["profile_revision"]
-                return (item.get("voice") == settings["voice"]
-                        and item.get("speed", item.get("speech_speed", 1)) == settings["speed"])
+                return matches_preparation(item, settings)
 
             active = {
                 (job["lecture_id"], job["spoken_sha256"])
@@ -1337,9 +1334,7 @@ def create_app(
                 key for key in dict.fromkeys(qualified(item) for item in ids)
                 if (row := snapshot["lectures"].get(key)) and row.get("kind") == "audio"
                 and (key, row["spoken_sha256"]) not in active
-                and not any(r["complete"] and r["spoken_sha256"] == row["spoken_sha256"]
-                            and matches(r.get("generator") or {})
-                            for r in row["recordings"])
+                and not has_complete_audio(row, settings)
             ]
             if not payload["lecture_ids"]:
                 return JSONResponse({"jobs": []}, status_code=202)
@@ -1379,19 +1374,13 @@ def create_app(
                 raise ValueError("Select a lecture list")
             if not single and payload.get("blocks") is not None:
                 raise ValueError("Choose blocks within one lecture")
-            if (
-                single
-                and payload.get("revision")
-                and library.snapshot(copy=False)["lectures"][selection[0]]["revision"]
-                != payload["revision"]
-            ):
-                raise Conflict("This lecture changed; reopen it before generation")
             jobs = await run_in_threadpool(
                 manager.prepare_saved,
                 [qualified(key) for key in selection],
                 payload["profile"],
                 profile_revision=profile["revision"],
                 blocks=payload.get("blocks"),
+                **({"revision": payload.get("revision"), "spoken_sha256": payload.get("spoken_sha256")} if single else {}),
                 **queue_options,
             )
             return JSONResponse(jobs[0] if single else {"jobs": jobs}, status_code=202)
@@ -1419,22 +1408,13 @@ def create_app(
                 **queue_options,
             )
             return JSONResponse({"jobs": result}, status_code=202)
-        if (
-            payload.get("revision")
-            and library.snapshot(copy=False)["lectures"][
-                qualified(payload["lecture_id"])
-            ]["revision"]
-            != payload["revision"]
-        ):
-            raise Conflict(
-                "This lecture has changed; open its current revision before generating audio."
-            )
         result = await run_in_threadpool(
             production().prepare,
             qualified(payload["lecture_id"]),
             payload["profile"],
             voice=payload.get("voice"),
             speed=payload.get("speed", 1),
+            revision=payload.get("revision"), spoken_sha256=payload.get("spoken_sha256"),
             **({"blocks": payload["blocks"]} if "blocks" in payload else {}),
             **(
                 {"base_recording_id": payload["base_recording_id"]}

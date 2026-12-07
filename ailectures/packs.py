@@ -21,6 +21,7 @@ from functools import lru_cache
 from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from .audio_status import same_transcript
 from .core import (
     Conflict,
     canonical,
@@ -107,7 +108,7 @@ def validate_catalog(catalog, checksums):
 def validate_recording(recording, row, checksums):
     name(recording["variant"])
     checksum(recording["recipe"])
-    if recording.get("spoken_sha256") != row["spoken_sha256"] or recording.get(
+    if not same_transcript(row, recording) or recording.get(
         "id"
     ) != recording_id(recording):
         raise ValueError("Recording does not match its speech or artifact identity")
@@ -399,7 +400,7 @@ class PackStore:
                 previous = result["lectures"].get(key)
                 if previous and previous["revision"] != lecture["revision"]:
                     if is_media:
-                        if previous["spoken_sha256"] != lecture["spoken_sha256"]:
+                        if not same_transcript(previous, lecture):
                             if key not in source_ids:
                                 ambiguous_media.add(key)
                                 result["lectures"].pop(key)

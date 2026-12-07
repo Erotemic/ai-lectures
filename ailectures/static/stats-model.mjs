@@ -1,3 +1,4 @@
+import { audioAvailability } from "./audio-status.mjs";
 import { dateAxes, chronologyRecord } from "./chronology.mjs";
 import { tagLabels } from "./tag-model.mjs";
 /** Library totals count content identities, never repeated listening-route entries. */
@@ -7,16 +8,17 @@ const positive = value => Number.isFinite(value) && value > 0 ? value : 0;
 
 export function contentTotals(rows) {
   const unique = [...new Map(rows.map(row => [row.id, row])).values()];
-  let words = 0, complete = 0, partial = 0, companions = 0;
+  let words = 0, complete = 0, partial = 0, audioLectures = 0, companions = 0;
   for (const row of unique) {
     words += positive(row.words);
-    const recordings = row.recordings || [];
-    if (recordings.some(recording => recording.complete)) complete++;
-    else if (recordings.length) partial++;
+    const availability = audioAvailability(row);
+    if (availability !== "not-applicable") audioLectures++;
+    if (availability === "complete") complete++;
+    else if (availability === "partial") partial++;
     if (row.companions?.some(companion => !companion.stale)) companions++;
   }
   return { lectures: unique.length, words, minutes: words / 145, complete, partial,
-    missing: unique.length - complete - partial, companions };
+    audioLectures, missing: audioLectures - complete - partial, companions };
 }
 
 export function libraryStats(catalog) {

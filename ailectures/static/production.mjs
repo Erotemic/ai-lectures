@@ -1,3 +1,4 @@
+import { earlierTranscript, activeJob, preparationState } from "./audio-status.mjs";
 import { api, post, el, store, lectureURL } from "./api.mjs";
 import { NarrationControls } from "./narration.mjs";
 import { blockGrid, generationStatus } from "./audio-blocks.mjs";
@@ -10,7 +11,7 @@ export function partitionJobs(jobs) {
     attention = [],
     history = [];
   for (const job of jobs) {
-    if (["queued", "running"].includes(job.state)) active.push(job);
+    if (activeJob(job)) active.push(job);
     else if (["ready", "cancelled"].includes(job.state)) history.push(job);
     else attention.push(job);
   }
@@ -232,9 +233,7 @@ export class ProductionPanel {
     return `${job.profile} · ${job.voice || "configured voice"} · ${job.model || "configured model"} · ${job.speed || 1}× speech`;
   }
   earlierTranscript(job) {
-    if (!job.spoken_sha256) return false;
-    const current = this.byId(job.lecture_id);
-    return Boolean(current && current.spoken_sha256 !== job.spoken_sha256);
+    return Boolean(job.spoken_sha256 && earlierTranscript(this.byId(job.lecture_id), job));
   }
   jobCard(job) {
     const id = job.id;
@@ -246,7 +245,7 @@ export class ProductionPanel {
       el(
         "h3",
         {},
-        this.link(this.jobTitle(job), lectureURL(job.lecture_id)),
+        this.link(this.jobTitle(job), lectureURL(job.lecture_id) + (job.variant ? "?" + new URLSearchParams({narrator: job.variant}) : "")),
       ),
       el("p", {
         text: this.jobNarrator(job),
@@ -262,8 +261,8 @@ export class ProductionPanel {
       }),
       el("p", {
         text: job.published
-          ? "Recording published"
-          : `${job.state} · ${inv.ready} / ${inv.total || "?"} passages ready`,
+          ? `Request published · ${inv.ready} / ${inv.total || "?"} blocks rendered at completion`
+          : `${preparationState(job)} · ${inv.ready} / ${inv.total || "?"} blocks rendered (last observed)`,
       }),
       el("progress", {
         value: inv.ready,
@@ -291,9 +290,9 @@ export class ProductionPanel {
           }),
         ),
       ),
-      earlier || job.state === "settings_changed"
+      earlier || ["settings_changed", "superseded"].includes(job.state)
         ? this.link(
-            earlier ? "Prepare current transcript" : "Prepare with current settings",
+            earlier || job.state === "superseded" ? "Prepare current transcript" : "Prepare with current settings",
             "/production?lecture=" + encodeURIComponent(job.lecture_id),
           )
         : ["failed", "cancelled"].includes(job.state)

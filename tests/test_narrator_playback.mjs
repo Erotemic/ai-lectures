@@ -7,9 +7,9 @@ const row = {id:'stories:001000',revision:'current',spoken_sha256:'spoken',recor
 const choice = {profile:'kokoro',voice:'af_alloy',speed:1,variant:'selected'};
 assert.equal(resumeTarget(row,{spoken_sha256:'older',anchor_word:3},['One.','Two.']),null);
 assert.equal(resumeTarget(row,{spoken_sha256:'spoken',anchor_word:3},['One two.','Three four.']).index,1);
-const pending = {id:'job',lecture_id:row.id,revision:row.revision,variant:'selected',speed:1,inventory:{states:['ready','rendering']}};
+const pending = {id:'job',lecture_id:row.id,revision:row.revision,spoken_sha256:row.spoken_sha256,state:'running',variant:'selected',speed:1,inventory:{states:['ready','rendering']}};
 assert.deepEqual(narratorInventory(choice,row,[],['One.','Two.']).states,['missing','missing']);
-assert.deepEqual(narratorInventory(choice,row,[{...pending,revision:'old'}],['One.','Two.']).states,['missing','missing']);
+assert.deepEqual(narratorInventory(choice,row,[{...pending,revision:'old'}],['One.','Two.']).states,['ready','rendering']);
 assert.deepEqual(narratorInventory(choice,row,[pending],['One.','Two.']).states,['ready','rendering']);
 assert.equal(narratorInventory({...choice,recording_id:installed.id},row,[pending],[]).recording,installed);
 
@@ -124,7 +124,7 @@ comparison.select.value='second';
 comparison.choose();
 const secondRequest=comparison.prepare(false,[1]);
 assert.equal(replies.length,2);
-const receipt=(id,selected)=>({id,lecture_id:row.id,revision:row.revision,variant:selected.variant,speed:1,state:'queued',requested_blocks:[1],inventory:{states:['missing','queued']}});
+const receipt=(id,selected)=>({id,lecture_id:row.id,revision:row.revision,spoken_sha256:row.spoken_sha256,variant:selected.variant,speed:1,state:'queued',requested_blocks:[1],inventory:{states:['missing','queued']}});
 replies[0].resolve({ok:true,json:async()=>receipt('first',voices[0])});
 await firstRequest;
 assert.equal(comparison.submitting,true);
@@ -265,3 +265,47 @@ assert.deepEqual(audioPreparationCoverage(lectures,[...jobHistory,queued,extra],
 assert.deepEqual(audioPreparationCoverage(lectures,[]),
   {active:[],ready:3,total:4,partial:0,generating:0,missing:[fourth.id]});
 console.log('Bulk preparation counts current recordings and whole jobs by lecture and voice.');
+
+// A metadata-only edit, historical cancellation, and all-rendered but not
+// published job must not change the selected voice's published coverage.
+const statusRow = {...row, recordings:[{...installed, spoken_sha256:row.spoken_sha256}]};
+const running = {...pending, id:'active', revision:'previous-metadata', requested_blocks:null,
+  updated_at:1, inventory:{states:['ready','ready'],ready:2,total:2}};
+const cancelled = {...running,id:'cancelled',state:'cancelled',updated_at:2,inventory:{states:['missing','missing']}};
+const obsolete = {...running,id:'obsolete',spoken_sha256:'earlier',updated_at:3};
+const status = narratorInventory(choice,statusRow,[running,cancelled,obsolete],installed.pages);
+assert.equal(status.job.id,'active');
+assert.deepEqual(status.published,['missing','missing']);
+assert.deepEqual(status.states,['ready','ready']);
+const {inventoryLabel} = await import('../ailectures/static/lecture-audio.mjs');
+assert.match(inventoryLabel(status),/0\/2 published.*Publishing/);
+const history = narratorInventory(choice,statusRow,[{...running,state:'ready'}],installed.pages);
+assert.deepEqual(history.states,['missing','missing']);
+assert.equal(coversBlocks(history.job,[0]),false);
+assert.equal(preferredNarrator([{...choice,key:'target'},readyOther],{}, {targetVariant:choice.variant}).key,'target');
+const {audioAvailability} = await import('../ailectures/static/audio-status.mjs');
+assert.equal(audioAvailability(statusRow),'complete');
+assert.equal(audioAvailability({...statusRow,recordings:[{...installed,spoken_sha256:'earlier'}],earlier_audio_release:'previous'}),'stale');
+assert.equal(audioAvailability({...statusRow,recordings:[{...installed,_job:true}]}),'missing');
+assert.equal(audioAvailability({...statusRow,kind:'presentation'}),'not-applicable');
+
+// Publication updates the inventory but must not reopen an immutable player.
+const refreshController = Object.create(LectureAudio.prototype);
+const newRecording = {...installed,id:'published-selected',variant:choice.variant,spoken_sha256:row.spoken_sha256};
+const newRow = {...statusRow,origin:{release:'published'},recordings:[...statusRow.recordings,newRecording]};
+const newChoice = {...choice,key:'target',recording_id:newRecording.id};
+const refreshOpened=[]; const playedPublished=[];
+Object.assign(refreshController,{row:statusRow,choices:[{...choice,key:'target'}],select:{value:'target'},
+  data:{tools_available:false},speed:{value:'1'},jobs:[],pages:installed.pages,active:()=>true,
+  player:{open(...args){refreshOpened.push(args);},play(...args){playedPublished.push(args);}},
+  voiceOptions(key){this.select.value=key;},render(){}});
+globalThis.fetch = async url=>({ok:true,json:async()=>url.includes('/narrators?')?
+  {choices:[newChoice],pages:installed.pages,tools_available:false}:newRow});
+await refreshController.refreshPublished();
+assert.equal(refreshController.row.origin.release,'published');
+assert.equal(refreshController.inventory.recording.id,newRecording.id);
+assert.equal(refreshOpened.length,0);
+await refreshController.require(1,0.25);
+assert.equal(refreshOpened.length,1);
+assert.deepEqual(playedPublished,[[1,0.25]]);
+console.log('Shared freshness, published coverage, active-job precedence and noninterrupting publication refresh passed');

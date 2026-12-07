@@ -1,3 +1,4 @@
+import { audioAvailability, hasCompleteAudio, sameTranscript } from "./audio-status.mjs";
 import { ReactionState, reactionControls, migrateReactions } from "./reactions.mjs";
 import { creatorLine } from "./creators.mjs";
 import {
@@ -96,15 +97,9 @@ async function loadPageModule(load, token) {
   }
 }
 const byId = (id) => lectureIndex.get(id);
-const ready = (row) => row?.recordings.some((r) => r.complete);
-const badgeText = (row) =>
-  row?.kind === "presentation"
-    ? "Presentation"
-    : ready(row)
-      ? "Ready to play"
-      : row?.recordings.length
-        ? "Partial audio"
-        : row?.earlier_audio_release ? "Audio needs an update" : "Transcript available";
+const ready = row => hasCompleteAudio(row);
+const badgeText = row => ({"not-applicable": "Presentation", complete: "Ready to play",
+  partial: "Partial audio", stale: "Audio needs an update", missing: "Transcript available"})[audioAvailability(row)];
 const badge = (row) => el("span", { class: "badge", text: badgeText(row) });
 const courseLink = (course) => "/collections/" + encodeURIComponent(course.id);
 const lectureLink = (id, course = null) => {
@@ -477,9 +472,9 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     history.replaceState(history.state, "", pageURL);
   }
   id = requested.id;
-  const row = !release && player.row?.id === id
-    && player.row.revision === requested.revision && !player.audio.paused
-    ? player.row : requested;
+  // The detail view uses the current publication inventory, never the player's
+  // immutable (possibly in-progress or superseded) recording snapshot.
+  const row = requested;
   if (row.kind === "presentation") {
     location.href = "/presentations?deck=" + encodeURIComponent(row.deck);
     return;
@@ -496,6 +491,8 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     message,
     course: currentCourse,
     archived: Boolean(release && byId(id)?.spoken_sha256 !== row.spoken_sha256),
+    historical: Boolean(release),
+    targetVariant: new URLSearchParams(location.search).get("narrator"),
     active: () => token === renderToken,
     onChange: () => refreshTranscript(),
     onActivate: () => {
@@ -554,7 +551,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
   const previousRelease = saved?.spoken_sha256 && saved.spoken_sha256 !== row.spoken_sha256
     ? saved.release : null;
   if (!release && requested.earlier_audio_release)
-    top.append(el("div", { class: "notice" },
+    top.append(el("div", { id: "earlier-audio-notice", class: "notice" },
       "The spoken text was revised. Audio for the revised transcript still needs preparation. ",
       link("Open earlier recording", recordingLink(id, currentCourse, requested.earlier_audio_release)),
     ));
@@ -652,7 +649,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
   const transcriptHeading = el("h2", { id: "lecture-transcript", tabindex: "-1", text: "Transcript" });
   let renderedTranscript;
   refreshTranscript = () => {
-    const recording = player.row?.id === row.id && player.row.revision === row.revision
+    const recording = player.row?.id === row.id && sameTranscript(row, player.row)
       ? player.recording : null;
     const toolsAvailable = Boolean(recording && audio.data?.tools_available);
     if (renderedTranscript?.recording === recording && renderedTranscript.toolsAvailable === toolsAvailable)
@@ -1491,7 +1488,12 @@ async function init() {
       ) {
         const current = byId(lectureAudio.row.id);
         const notice = $("transcript-update");
-        if (notice && current) notice.hidden = current.spoken_sha256 === lectureAudio.row.spoken_sha256;
+        if (notice && current) notice.hidden = sameTranscript(lectureAudio.row, current);
+        if (current) {
+          const olderAudio = $("earlier-audio-notice");
+          if (olderAudio) olderAudio.hidden = !current.earlier_audio_release;
+          await lectureAudio.refreshPublished().catch(error => message(error.message));
+        }
       }
       await production?.showJobs();
       await production?.refreshHealth();

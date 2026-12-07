@@ -8,6 +8,7 @@ import tempfile
 from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from .audio_status import current_recordings, has_complete_audio
 from .maintenance import media_operation
 from .core import contained, file_digest, write_json
 from .discovery import discovery_fields
@@ -63,10 +64,11 @@ def deployment_plan(library, selection, *, snapshot=None):
     snapshot = snapshot or library.snapshot(copy=False)
     keys = select_content(snapshot, selection)
     rows = [snapshot['lectures'][key] for key in keys]
-    complete = sum(any(rec['complete'] for rec in row['recordings']) for row in rows)
-    partial = sum(bool(row['recordings']) and not any(rec['complete'] for rec in row['recordings']) for row in rows)
+    audio_rows = [row for row in rows if row.get('kind') == 'audio']
+    complete = sum(has_complete_audio(row) for row in audio_rows)
+    partial = sum(bool(current_recordings(row)) and not has_complete_audio(row) for row in audio_rows)
     return dict(selection=selection, lecture_ids=keys, lectures=len(keys), complete=complete, partial=partial,
-                missing=len(keys)-complete-partial, recordings=sum(len(row['recordings']) for row in rows),
+                missing=len(audio_rows)-complete-partial, audio_lectures=len(audio_rows), recordings=sum(len(row['recordings']) for row in rows),
                 namespaces=sorted({key.split(':')[0] for key in keys}))
 
 

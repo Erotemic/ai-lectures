@@ -1,3 +1,4 @@
+import { hasCompleteAudio, currentRecordings } from "./audio-status.mjs";
 import { api, clock, el, post } from "./api.mjs";
 
 const shellQuote = value => "'" + value.replaceAll("'", "'\\''") + "'";
@@ -112,16 +113,13 @@ export async function showStorage(panel, cards, catalog) {
         const rows = catalog.lectures.filter(
           (row) => row.origin?.pack === pack.id,
         );
-        const count = pack.source ? rows.length : stored?.lectures || 0;
-        const ready = pack.source
-          ? rows.filter((row) => row.recordings.some((r) => r.complete)).length
-          : stored?.ready || 0;
-        const narrators = pack.source
-          ? new Set(rows.flatMap((row) => row.recordings.map((r) => r.variant)))
-              .size
-          : stored?.narrators || 0;
+        // Pack coverage uses composed current library rows, while byte counts
+        // and the release inventory below describe physical stored releases.
+        const count = rows.length;
+        const ready = rows.filter(row => hasCompleteAudio(row)).length;
+        const narrators = new Set(rows.flatMap(row => currentRecordings(row).map(r => r.variant))).size;
         card.querySelector("[data-coverage]").textContent =
-          `${count} lectures · ${ready} with complete audio · ${narrators} narrators${!pack.source && stored ? " · " + bytes(stored.bytes) : ""}`;
+          `${count} current library lectures · ${ready} with complete audio · ${narrators} narrators${!pack.source && stored ? " · " + bytes(stored.bytes) : ""}`;
       }
       const retained = data.releases.filter((row) => !row.active);
       content.replaceChildren(

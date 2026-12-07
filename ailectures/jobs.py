@@ -13,6 +13,7 @@ import sqlite3
 import time
 
 from .core import canonical, checksum, digest
+from .audio_status import render_target
 
 
 class JobStore:
@@ -31,6 +32,9 @@ class JobStore:
                 "CREATE TABLE IF NOT EXISTS cache_epochs (scope TEXT PRIMARY KEY, epoch TEXT NOT NULL)"
             )
             db.execute("CREATE INDEX IF NOT EXISTS jobs_by_state ON jobs(state)")
+            db.execute("""CREATE INDEX IF NOT EXISTS jobs_by_speech ON jobs(
+                json_extract(specification, '$.row.id'),
+                json_extract(specification, '$.row.spoken_sha256'))""")
             if "requested_blocks" not in {
                 row[1] for row in db.execute("PRAGMA table_info(jobs)")
             }:
@@ -111,12 +115,48 @@ class JobStore:
                 return False  # Another process may still be initializing the queue.
             return db.execute("SELECT 1 FROM jobs WHERE state IN ('queued','running') LIMIT 1").fetchone() is not None
 
+    def retire_queued(self, job_ids):
+        if not job_ids:
+            return
+        with self.connect() as db:
+            db.executemany("""UPDATE jobs SET state='superseded',error=?,updated_at=?
+                WHERE id=? AND state='queued'""",
+                [("This job is for an earlier transcript. Prepare the current transcript to update its audio.",
+                  time.time(), key) for key in job_ids])
+
     def states(self):
         """Inspect queue identities without loading frozen transcripts/recipes."""
         with self.connect() as db:
             return dict(db.execute("SELECT id,state FROM jobs"))
 
-    def enqueue(self, specifications, *, blocks=None, requeue_ready=False, fresh_cache=False, skip_active_audio=False):
+    @staticmethod
+    def _resolve_target(db, job_id, specification):
+        # Preserve old durable IDs, including pre-consolidation jobs. The
+        # lookup is inside enqueue's write transaction, not a racy UI check.
+        if db.execute("SELECT 1 FROM jobs WHERE id=?", (job_id,)).fetchone():
+            return job_id
+        target = render_target(specification)
+        if target is None:
+            return job_id
+        row = specification['row']
+        candidates = db.execute("""SELECT id, specification FROM jobs
+            WHERE json_extract(specification, '$.row.id')=?
+              AND json_extract(specification, '$.row.spoken_sha256')=?
+              AND state != 'cleared'
+            ORDER BY CASE state WHEN 'running' THEN 0 WHEN 'queued' THEN 1
+                      WHEN 'ready' THEN 2 ELSE 3 END, updated_at DESC, id""",
+            (row['id'], row['spoken_sha256']))
+        for candidate in candidates:
+            if render_target(json.loads(candidate['specification'])) == target:
+                return candidate['id']
+        return job_id
+
+    def resolve_targets(self, specifications):
+        """Read-only planning; enqueue resolves again under its write lock."""
+        with self.connect() as db:
+            return [(self._resolve_target(db, key, spec), spec) for key, spec in specifications]
+
+    def enqueue(self, specifications, *, blocks=None, requeue_ready=False, missing_published=(), fresh_cache=False, skip_active_audio=False):
         now = time.time()
         accepted = []
         with self.connect() as db:
@@ -136,6 +176,8 @@ class JobStore:
                     if speech in active:
                         continue
                     active.add(speech)
+                needs_publication = requeue_ready or job_id in missing_published
+                job_id = self._resolve_target(db, job_id, specification)
                 accepted.append(job_id)
                 scope = self.cache_scope(specification)
                 if fresh_cache:
@@ -161,13 +203,16 @@ class JobStore:
                         "INSERT INTO jobs (id,specification,state,created_at,updated_at,requested_blocks) VALUES (?,?,?,?,?,?)",
                         (job_id, data, "queued", now, now, requested),
                     )
-                elif previous["specification"] != data:
+                elif previous["specification"] != data and (
+                    render_target(specification) is None or
+                    render_target(json.loads(previous["specification"])) != render_target(specification)
+                ):
                     raise ValueError(
                         "Preparation identity has conflicting specifications"
                     )
-                elif previous["state"] in {"failed", "cancelled", "settings_changed"}:
+                elif previous["state"] in {"failed", "cancelled", "settings_changed", "superseded"}:
                     db.execute(
-                        "UPDATE jobs SET state='queued',attempts=0,retry_at=0,error=NULL,owner=NULL,lease_until=NULL,published=NULL,requested_blocks=?,updated_at=? WHERE id=?",
+                        "UPDATE jobs SET state='queued',attempts=0,retry_at=0,error=NULL,owner=NULL,lease_until=NULL,published=NULL,inventory=NULL,requested_blocks=?,updated_at=? WHERE id=?",
                         (requested, now, job_id),
                     )
                 else:
@@ -188,10 +233,10 @@ class JobStore:
                     merged = (
                         canonical(combined).decode() if combined is not None else None
                     )
-                    if merged != previous["requested_blocks"] or (requeue_ready and previous["state"] == "ready"):
+                    if merged != previous["requested_blocks"] or (needs_publication and previous["state"] == "ready"):
                         if previous["state"] == "ready":
                             db.execute(
-                                "UPDATE jobs SET requested_blocks=?,state='queued',attempts=0,retry_at=0,owner=NULL,lease_until=NULL,published=NULL,error=NULL,updated_at=? WHERE id=?",
+                                "UPDATE jobs SET requested_blocks=?,state='queued',attempts=0,retry_at=0,owner=NULL,lease_until=NULL,published=NULL,inventory=NULL,error=NULL,updated_at=? WHERE id=?",
                                 (merged, now, job_id),
                             )
                         else:
@@ -286,7 +331,7 @@ class JobStore:
             ).fetchall()
             for row in candidates:
                 db.execute(
-                    "UPDATE jobs SET state='running',owner=?,lease_until=?,attempts=attempts+1,updated_at=? WHERE id=?",
+                    "UPDATE jobs SET state='running',owner=?,lease_until=?,inventory=NULL,attempts=attempts+1,updated_at=? WHERE id=?",
                     (owner, now + lease_seconds, now, row["id"]),
                 )
         return [self.get(row["id"]) for row in candidates]
@@ -316,7 +361,7 @@ class JobStore:
             ).rowcount
         return bool(changed)
 
-    def fail(self, job_id, owner, error, *, retry=True, max_attempts=3, delay=5):
+    def fail(self, job_id, owner, error, *, retry=True, max_attempts=3, delay=5, superseded=False):
         now = time.time()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -326,6 +371,7 @@ class JobStore:
             ).fetchone()
             if row:
                 state = (
+                    "superseded" if superseded else
                     "queued"
                     if retry and row["attempts"] < max_attempts
                     else "failed"

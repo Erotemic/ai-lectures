@@ -1,38 +1,32 @@
 import { api, post, el, getStored, store } from "./api.mjs";
 import { timeAtWord } from "./transcript.mjs";
+import { sameTranscript, earlierTranscript, activeJob, terminalJob, currentRecordings,
+  matchesJob, selectJob, preparationState } from "./audio-status.mjs";
 import {
   blockGrid,
   recordingStates,
   generationStatus,
 } from "./audio-blocks.mjs";
 
+// The block grid may show live cache observations, but only installed segments
+// count toward published audio. A terminal job is not a current cache probe.
 export function narratorInventory(choice, row, jobs, pages) {
-  const recording = row.recordings.find((r) => r.id === choice?.recording_id);
-  const job = [...jobs]
-    .reverse()
-    .find(
-      (job) =>
-        job.lecture_id === row.id &&
-        job.revision === row.revision &&
-        job.variant === choice?.variant &&
-        job.speed === choice?.speed,
-    );
-  pages = recording?.pages || choice?.pages || pages;
-  const states = recording
-    ? recordingStates(recording)
-    : pages.map(() => "missing");
-  if (job?.inventory.states?.length && (!recording || (!recording.complete && job.inventory.states.length === states.length)))
-    return {
-      states: job.inventory.states.map((state, index) =>
-        states.length === job.inventory.states.length &&
-        states[index] === "ready"
-          ? "ready"
-          : state,
-      ),
-      job,
-      recording,
-    };
-  return { states, job, recording };
+  const recording = currentRecordings(row).find(r => r.id === choice?.recording_id);
+  const job = selectJob(row, jobs, choice);
+  pages = recording?.pages || choice?.pages || pages || [];
+  const published = recording ? recordingStates(recording) : pages.map(() => "missing");
+  const states = published.slice();
+  if (activeJob(job) && job.inventory?.states?.length === states.length)
+    for (let index = 0; index < states.length; index++)
+      if (states[index] !== "ready") states[index] = job.inventory.states[index];
+  return { states, published, job, recording };
+}
+
+export function inventoryLabel({states, published, job, recording}) {
+  const count = values => values.filter(state => state === "ready").length;
+  return `${count(published)}/${published.length} published` +
+    (recording?.complete ? " · complete" : "") +
+    (activeJob(job) ? ` · ${preparationState(job)} (${count(states)}/${states.length} available or rendered)` : "");
 }
 
 export function voiceGroups(choices, row, jobs, pages, selected) {
@@ -43,11 +37,11 @@ export function voiceGroups(choices, row, jobs, pages, selected) {
   ];
   for (const choice of choices) {
     const { states, job } = narratorInventory(choice, row, jobs, pages);
-    const generating = ["queued", "running"].includes(job?.state);
+    const generating = activeJob(job);
     if (choice.quick_select === false && choice.key !== selected && !generating) continue;
-    if (states.includes("ready")) groups[0].choices.push(choice);
-    else if (["queued", "running"].includes(job?.state))
+    if (generating)
       groups[1].choices.push(choice);
+    else if (states.includes("ready")) groups[0].choices.push(choice);
     else if (choice.quick_select || choice.profile_default || choice.key === selected)
       groups[2].choices.push(choice);
   }
@@ -62,7 +56,7 @@ export function lectureGenerations(
   return jobs.filter(
     (job) =>
       job.lecture_id === lectureId &&
-      (["queued", "running", "failed", "settings_changed"].includes(
+      (["queued", "running", "failed", "settings_changed", "superseded"].includes(
         job.state,
       ) ||
         recentlyStopped.has(job.id)),
@@ -99,7 +93,7 @@ export function blockWindow(index, total, ahead = 0) {
 export function coversBlocks(job, blocks) {
   return Boolean(
     job &&
-    !["cancelled", "failed", "settings_changed"].includes(job.state) &&
+    activeJob(job) &&
     (job.requested_blocks === null ||
       blocks.every((block) => job.requested_blocks?.includes(block))),
   );
@@ -108,10 +102,11 @@ export function coversBlocks(job, blocks) {
 export function preferredNarrator(
   choices,
   data,
-  { remembered, recordingId, profile, voice } = {},
+  { remembered, recordingId, profile, voice, targetVariant } = {},
 ) {
   const rememberedChoice = choices.find((choice) => choice.key === remembered || choice.aliases?.includes(remembered));
   return (
+    (targetVariant && choices.find(choice => choice.variant === targetVariant || choice.key === "recording:" + targetVariant)) ||
     choices.find(
       (choice) => choice.recording_id && choice.recording_id === recordingId,
     ) ||
@@ -150,10 +145,11 @@ export class LectureAudio {
     archived = false,
     active = () => true,
     course = null,
+    targetVariant = null,
+    historical = false,
   }) {
-    Object.assign(this, { row, player, progress, onChange, onActivate, message, archived, active, course });
+    Object.assign(this, { row, player, progress, onChange, onActivate, message, archived, active, course, targetVariant, historical });
     this.jobs = [];
-    this.views = new Map();
     this.recentlyStopped = new Set();
     this.stopping = new Set();
     this.epoch = 0;
@@ -334,7 +330,7 @@ export class LectureAudio {
     if (this.archived || this.row?.prepared_narrators || this.row?.recordings?.some((recording) => recording.segments.length)) {
       this.preparedOptions();
       this.select.value = preferredNarrator(this.choices, this.data, {
-        remembered: getStored("narrator-choice"), recordingId: this.progress?.recording_id,
+        remembered: getStored("narrator-choice"), recordingId: this.progress?.recording_id, targetVariant: this.targetVariant,
       })?.key || "";
       this.choose(false);
       // Prepared playback must not wait for profile or generation discovery.
@@ -363,6 +359,7 @@ export class LectureAudio {
     const voice = getStored("production-voice:" + profile);
     const preferred = preferredNarrator(this.choices, this.data, {
       remembered,
+      targetVariant: this.targetVariant,
       profile,
       voice,
       recordingId:
@@ -434,7 +431,9 @@ export class LectureAudio {
     // Browsing a different lecture or revision leaves the player in place
     // until the listener explicitly plays the displayed version.
     const different = this.player.row && (this.player.row.id !== this.row.id ||
-      this.player.row.revision !== this.row.revision);
+      this.player.row.revision !== this.row.revision ||
+      (!remember && this.player.audio?.paused === false &&
+        this.player.recording?.id !== choice?.recording_id));
     if (different && this.player.revealed !== false && !activate) {
       this.resume ||= this.progress;
       this.target = resumeTarget(this.row, this.resume, this.pages);
@@ -451,12 +450,10 @@ export class LectureAudio {
       this.player.lectureController = this;
       this.onActivate?.();
     }
-    this.player.open(
-      this.views.get(choice?.recording_id) || this.row,
-      remember ? null : this.resume,
-      choice?.recording_id || false,
-      this.course,
-    );
+    if (activate || remember || this.player.audio?.paused !== false ||
+        this.player.row?.id !== this.row.id || this.player.recording?.id !== choice?.recording_id)
+      this.player.open(this.row, remember ? null : this.resume,
+        choice?.recording_id || false, this.course);
     if (this.continueBlocks) {
       this.continueBlocks.checked = getStored("continue-blocks", true);
       if (this.ahead) this.ahead.disabled = !this.continueBlocks.checked;
@@ -485,7 +482,7 @@ export class LectureAudio {
   render() {
     this.jobsSignature = JSON.stringify(this.jobs);
     this.voiceOptions();
-    const canGenerate = Boolean(this.data.tools_available && this.choice?.profile && this.choice.available !== false);
+    const canGenerate = Boolean(!this.transcriptChanged && this.data.tools_available && this.choice?.profile && this.choice.available !== false);
     const savedProfiles = this.data.schema === "voice-profiles-v1";
     this.select.setAttribute("aria-label", savedProfiles ? "Voice profile" : "Voice");
     this.more.querySelector("summary").textContent = savedProfiles ? "More profiles and recordings" : "More voices";
@@ -498,35 +495,35 @@ export class LectureAudio {
     this.clearCache.hidden = this.stop.hidden = !canGenerate;
     const useChoice = key => {this.voiceOptions(key);this.select.value=key;this.choose();};
     this.generationNotice.replaceChildren();
+    if (this.transcriptChanged) this.generationNotice.append("A newer spoken transcript is available. Open it before generating or clearing audio. ");
+    const otherJobs = this.jobs.filter(job => job.lecture_id === this.row.id && sameTranscript(this.row, job) && activeJob(job) && !matchesJob(this.row, job, this.choice));
+    if (otherJobs.length) this.generationNotice.append(`${otherJobs.length} other generation ${otherJobs.length === 1 ? "job is" : "jobs are"} active for this transcript. The block counts below describe only the selected voice. `);
+    if (this.targetVariant && !this.choices.some(c => c.variant === this.targetVariant || c.key === "recording:" + this.targetVariant))
+      this.generationNotice.append("The linked job's exact narration recipe is not selectable here. Its status is listed below. ");
     if (this.backendHealth?.get(this.choice?.backend_id)?.reachable === false)
       this.generationNotice.append("The speech service is unreachable. Existing audio remains playable; missing blocks cannot be generated until it returns. ");
     if (this.choice?.recording_id && (this.choice.warning || this.initialError || this.queueError))
       this.generationNotice.append((this.choice.warning || "Generation information is unavailable. Existing audio remains playable.") + " ");
-    if (this.data.tools_available && !canGenerate && generationTarget) {
+    if (!this.transcriptChanged && this.data.tools_available && !canGenerate && generationTarget) {
       this.generationNotice.append("This saved recording remains playable. Select a current voice profile to cache new audio. ",
         el("button", {type:"button", text:"Use " + generationTarget.label, onclick:()=>useChoice(generationTarget.key)}));
     } else if (canGenerate && !this.choice?.recording_id && this.row.recordings.some(r=>r.segments.length)) {
       const prepared=this.choices.find(c=>c.recording_complete)||this.choices.find(c=>c.recording_id);
-      this.generationNotice.append(...["No audio is cached for this profile revision yet. Other prepared recordings are available. ",
+      this.generationNotice.append(...["No recording is published for this profile revision yet. Other prepared recordings are available. ",
         prepared ? el("button", {type:"button",text:"Use available recording",onclick:()=>useChoice(prepared.key)}):null].filter(Boolean));
     }
     this.generationNotice.hidden = !this.generationNotice.childNodes.length;
     this.clearCache.disabled = !canGenerate || this.submitting || this.clearing;
-    this.generations.hidden = !canGenerate;
-    this.generationQueueLink.hidden = !canGenerate;
+    this.generations.hidden = this.archived || (!this.data.tools_available && !this.jobs.length && !this.queueError);
+    this.generationQueueLink.hidden = this.generations.hidden;
     this.speechSettings.hidden = !canGenerate || savedProfiles;
     for (const option of this.select.options) {
       const choice = this.choices.find((c) => c.key === option.value);
-      const { states, job, recording } = narratorInventory(
-        choice,
-        this.row,
-        this.jobs,
-        this.pages,
-      );
-      const count = states.filter((state) => state === "ready").length;
-      option.textContent = `${choice.label} · ${count}/${states.length} generated${recording?.complete ? " · ready" : job && ["queued", "running"].includes(job.state) ? " · generating" : ""}`;
+      const inventory = narratorInventory(choice, this.row, this.jobs, this.pages);
+      option.textContent = `${choice.label} · ${inventoryLabel(inventory)}`;
     }
-    const { states, job } = this.inventory;
+    const inventory = this.inventory;
+    const { states, job } = inventory;
     this.playButton.disabled = !this.choice || (!canGenerate && !this.choice.recording_id);
     const wholeLectureActive =
       ["queued", "running"].includes(job?.state) &&
@@ -548,8 +545,8 @@ export class LectureAudio {
     this.more.hidden = this.choices.length < 2;
     this.status.textContent = this.pending
       ? `Waiting for block ${this.pending.index + 1} in ${this.choice.label}. Playback will start when it is ready.${job?.error ? " · " + job.error : ""}`
-      : job
-        ? `${job.state} · ${states.filter((state) => state === "ready").length}/${states.length} audio blocks ready${job.error ? " · " + job.error : ""}`
+      : job || inventory.recording
+        ? `${inventoryLabel(inventory)}${job && !activeJob(job) && !inventory.recording?.complete ? " · " + preparationState(job) : ""}${job?.error && !inventory.recording?.complete ? " · " + job.error : ""}`
         : this.initialError ||
           (this.choice?.recording_id
             ? ""
@@ -560,8 +557,9 @@ export class LectureAudio {
               : "No voice or prepared recording is available. Configure a TTS connection in Production.");
     this.blocks.replaceChildren(
       el("h3", { text: "Audio blocks" }),
+      el("p", {class: "muted", text: inventoryLabel(inventory) + (activeJob(job) ? " · Grid includes live cached blocks; publication may still be pending." : "")}),
       blockGrid(states, (index) => this.play(index, 0)),
-      ...(job?.inventory.queue || []).map((item) =>
+      ...(activeJob(job) ? job.inventory?.queue || [] : []).map((item) =>
         el("p", {
           class: "muted",
           text: `Block ${item.page + 1} · ${generationStatus(item)}`,
@@ -620,16 +618,11 @@ export class LectureAudio {
         this.data.profiles?.find((profile) => profile.id === choice.profile)
           ?.label || "Installed recordings";
       if (!groups.has(label)) groups.set(label, []);
-      const { states } = narratorInventory(
-        choice,
-        this.row,
-        this.jobs,
-        this.pages,
-      );
+      const inventory = narratorInventory(choice, this.row, this.jobs, this.pages);
       groups.get(label).push(
         el("option", {
           value: choice.key,
-          text: `${choice.label} · ${states.filter((state) => state === "ready").length}/${states.length} generated`,
+          text: `${choice.label} · ${inventoryLabel(inventory)}`,
         }),
       );
     }
@@ -662,7 +655,7 @@ export class LectureAudio {
           el("strong", { text: label }),
           el("p", {
             class: "muted",
-            text: `${job.profile_revision ? "Recipe " + job.profile_revision.slice(0, 8) : (job.speed || 1) + "× speech"} · ${job.state} · ${job.requested_blocks ? (job.requested_blocks.length === 1 ? "block " + (job.requested_blocks[0] + 1) + " requested" : job.requested_blocks.length + " blocks requested") : "whole lecture"} · ${job.inventory.ready}/${job.inventory.total || "?"} blocks ready${job.revision !== this.row.revision ? " · earlier transcript revision" : ""}`,
+            text: `${job.profile_revision ? "Recipe " + job.profile_revision.slice(0, 8) : (job.speed || 1) + "× speech"} · ${preparationState(job)} · ${job.requested_blocks ? (job.requested_blocks.length === 1 ? "block " + (job.requested_blocks[0] + 1) + " requested" : job.requested_blocks.length + " blocks requested") : "whole lecture"} · ${job.inventory.ready}/${job.inventory.total || "?"} blocks rendered (last observed)${earlierTranscript(this.row, job) ? " · earlier transcript" : ""}`,
           }),
           job.error ? el("p", { class: "notice", text: job.error }) : null,
           ...(active ? job.inventory.queue || [] : []).slice(0, 1).map((item) =>
@@ -733,7 +726,22 @@ export class LectureAudio {
     }
     this.play(target, seconds);
   }
+  playPublishedBlock(index, seconds) {
+    const recording = this.inventory.recording;
+    if (!recording?.segments.some(segment => segment.index === index)) return false;
+    this.pending = null;
+    this.player.open(this.row, null, recording.id);
+    this.onChange?.();
+    this.render();
+    this.player.play(index, seconds);
+    return true;
+  }
   async require(index, seconds) {
+    if (this.playPublishedBlock(index, seconds)) return;
+    if (this.transcriptChanged) {
+      this.showError(new Error("The spoken transcript changed. Open the current lecture before generating more audio."));
+      return;
+    }
     if (!this.choice?.profile || !this.data.tools_available || this.choice.available === false) {
       this.showError(
         new Error(
@@ -773,7 +781,7 @@ export class LectureAudio {
   }
   async clearVoiceCache() {
     const choice = this.choice;
-    if (!choice?.profile || this.clearing || this.submitting) return;
+    if (this.transcriptChanged || !choice?.profile || this.clearing || this.submitting) return;
     const prompt = choice.fixed_recipe ? `Clear cached audio for ${choice.label}, revision ${choice.profile_revision.slice(0,8)}, in this lecture? Other profiles and revisions remain available. Historical files remain for later garbage collection.` : `Clear cached audio for ${choice.voice} (${choice.profile}) in this lecture at all generation speeds? Other voices are kept. Historical media files remain available for later garbage collection. You can then generate fresh audio with the current title settings.`;
     if (!globalThis.confirm(prompt)) return;
     this.clearing = true;
@@ -783,11 +791,10 @@ export class LectureAudio {
     this.render();
     try {
       await post("/api/library/production/clear-cache", {
-        lecture_id: this.row.id, revision: this.row.revision,
+        lecture_id: this.row.id, revision: this.row.revision, spoken_sha256: this.row.spoken_sha256,
         profile: choice.profile, ...(choice.fixed_recipe ? {profile_revision: choice.profile_revision} : {voice: choice.voice}),
       });
       this.row = await api("/api/library/lectures/" + encodeURIComponent(this.row.id));
-      this.views.clear();
       this.jobs = (await api(this.jobsURL())).jobs;
       await this.loadOptions();
       if (this.disposed || !this.active()) return;
@@ -797,7 +804,7 @@ export class LectureAudio {
     finally { this.clearing = false; if (!this.disposed) this.render(); }
   }
   async prepare(forPlayback, blocks = null) {
-    if (this.submitting || this.clearing || !this.data.tools_available) return;
+    if (this.transcriptChanged || this.submitting || this.clearing || !this.data.tools_available) return;
     const choice = this.choice;
     if (!choice?.profile) return;
     const epoch = this.epoch;
@@ -814,6 +821,7 @@ export class LectureAudio {
       const job = await post("/api/library/production/prepare", {
         lecture_id: this.row.id,
         revision: this.row.revision,
+        spoken_sha256: this.row.spoken_sha256,
         profile: choice.profile,
         ...(choice.fixed_recipe ? {profile_revision: choice.profile_revision} : {voice: choice.voice, speed: choice.speed}),
         ...(choice.base_recording_id
@@ -844,6 +852,44 @@ export class LectureAudio {
       }
     }
   }
+  async refreshPublished() {
+    if (this.historical || this.archived || this.disposed || this.clearing || !this.active() || this.refreshingPublished) return;
+    this.refreshingPublished = true;
+    this.refreshRequired = true;
+    const speed = this.speed.value;
+    try {
+      const row = await api("/api/library/lectures/" + encodeURIComponent(this.row.id));
+      if (this.disposed || !this.active() || this.clearing) return;
+      const wasChanged = this.transcriptChanged;
+      this.transcriptChanged = !sameTranscript(this.row, row);
+      if (this.transcriptChanged || (row.origin.release === this.row.origin.release && row.revision === this.row.revision)) {
+        this.refreshRequired = false;
+        if (wasChanged !== this.transcriptChanged) this.render();
+        return;
+      }
+      const data = await api("/api/library/production/narrators?" + new URLSearchParams({
+        lecture_id: row.id, release: row.origin.release, speed,
+      }));
+      if (this.disposed || !this.active() || this.clearing) return;
+      if (speed !== this.speed.value) return;
+      const selected = this.choice;
+      this.row = row;
+      this.data = data;
+      this.choices = data.choices;
+      const choice = this.choices.find(c => c.key === selected?.key) ||
+        this.choices.find(c => c.recording_id && c.recording_id === selected?.recording_id) ||
+        preferredNarrator(this.choices, data, {targetVariant: this.targetVariant});
+      this.pages = row.recordings.find(r => r.id === choice?.recording_id)?.pages || choice?.pages || data.pages;
+      if (selected && choice?.variant !== selected.variant) this.pending = null;
+      this.voiceSignature = null;
+      this.voiceOptions(choice?.key || "");
+      this.refreshRequired = false;
+      this.render();
+      this.onChange?.();
+    } finally {
+      this.refreshingPublished = false;
+    }
+  }
   async poll() {
     if (this.polling || this.clearing) return;
     this.lastPoll = Date.now();
@@ -855,13 +901,18 @@ export class LectureAudio {
       if (epoch !== this.epoch || this.disposed) return;
       const signature = JSON.stringify(jobs);
       const changed = signature !== this.jobsSignature || this.queueError;
+      const publishedChanged = jobs.some(job => job.published && !this.jobs.some(old => old.id === job.id && old.published === job.published));
       this.jobs = jobs;
       this.queueError = null;
       if (changed) this.render();
+      if (publishedChanged || this.refreshRequired) await this.refreshPublished().catch(error => this.showError(error));
+      if (epoch !== this.epoch || this.disposed) return;
       const { job } = this.inventory;
       const pending = this.pending;
-      if (!pending || !job) return;
-      if (["failed", "cancelled", "settings_changed"].includes(job.state)) {
+      if (!pending) return;
+      if (this.playPublishedBlock(pending.index, pending.seconds)) return;
+      if (!job) return;
+      if (terminalJob(job)) {
         this.pending = null;
         this.showError(
           new Error(
@@ -889,21 +940,19 @@ export class LectureAudio {
           "/api/library/lectures/" + encodeURIComponent(this.row.id),
         );
         if (
-          row.revision !== this.row.revision ||
-          !row.recordings.some((r) => r.variant === job.variant)
+          !sameTranscript(this.row, row) ||
+          !row.recordings.some((r) => r.variant === job.variant && r.segments.some(s => s.index === pending.index))
         )
           row = null;
       }
       row ||= await api(`/api/library/production/jobs/${job.id}/playback`);
       if (epoch !== this.epoch || this.pending !== pending || this.disposed)
         return;
-      const recording = row.recordings.find((r) => r.variant === job.variant);
+      const recording = row.recordings.find((r) => r.variant === job.variant && r.segments.some(s => s.index === pending.index));
       if (!recording?.segments.some((s) => s.index === pending.index)) return;
-      this.row.recordings = this.row.recordings
-        .filter((r) => r.variant !== recording.variant)
-        .concat(recording);
-      this.choice.recording_id = recording.id;
-      this.views.set(recording.id, row);
+      // Job playback can serve cached blocks before publication. Do not insert
+      // that ephemeral recording into the published catalog or narrator choice.
+      if (!sameTranscript(this.row, row)) return;
       this.pending = null;
       this.player.open(row, null, recording.id);
       this.onChange?.();
@@ -916,8 +965,7 @@ export class LectureAudio {
   async cancel(job = this.inventory.job) {
     if (!job || this.stopping.has(job.id)) return;
     if (
-      job.variant === this.choice?.variant &&
-      job.revision === this.row.revision
+      matchesJob(this.row, job, this.choice)
     ) {
       this.pending = null;
       this.epoch++;

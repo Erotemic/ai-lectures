@@ -1,3 +1,4 @@
+import { audioAvailability } from "./audio-status.mjs";
 import { reactionValue } from "./reactions.mjs";
 /** A flat catalog view never rewrites collection membership or playback order. */
 import { lecturePackId, matchesLecture, matchesTag } from "./browse-model.mjs";
@@ -6,8 +7,7 @@ import { dateOrder, sortChronologically, chronologyRecord } from "./chronology.m
 export function allLectureRows(lectures, filters = {}, reactions = {}) {
   const byId = new Map(lectures.map(row => [row.id, row]));
   const rows = [...byId.values()].filter(row => {
-    const recordings = row.recordings || [];
-    const complete = recordings.some(recording => recording.complete);
+    const availability = audioAvailability(row);
     const rating = reactionValue(reactions, row.id, "rating");
     const personal = filters.personal || "";
     const axis = dateOrder(filters.sort)?.axis;
@@ -19,8 +19,8 @@ export function allLectureRows(lectures, filters = {}, reactions = {}) {
       && (!filters.pack || lecturePackId(row) === filters.pack)
       && matchesTag(row, filters.tag)
       && matchesLecture(row.id, id => byId.get(id), filters.q)
-      && (!filters.audio || (filters.audio === "ready" ? complete
-        : filters.audio === "partial" ? !complete && recordings.length > 0 : recordings.length === 0));
+      && (!filters.audio || (filters.audio === "ready" ? availability === "complete"
+        : filters.audio === "partial" ? availability === "partial" : ["missing", "stale"].includes(availability)));
   });
   const sort = filters.sort || "title";
   if (dateOrder(sort)) return sortChronologically(rows, sort);

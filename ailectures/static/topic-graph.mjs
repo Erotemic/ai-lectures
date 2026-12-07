@@ -1,3 +1,4 @@
+import { audioAvailability } from "./audio-status.mjs";
 import { el, lectureURL } from "./api.mjs";
 import {
   topicGraph,
@@ -361,14 +362,7 @@ export function renderTopicGraph(main, catalog) {
             }),
             el("small", {
               class: "muted",
-              text:
-                row.kind && row.kind !== "audio"
-                  ? "Presentation"
-                  : row.recordings?.some((r) => r.complete)
-                    ? "Audio ready"
-                    : row.recordings?.length
-                      ? "Partial audio"
-                      : "Audio not generated",
+              text: ({"not-applicable": "Presentation", complete: "Audio ready", partial: "Partial audio", stale: "Audio needs an update", missing: "Audio not generated"})[audioAvailability(row)],
             }),
             el("button", {
               type: "button",

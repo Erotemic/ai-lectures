@@ -1,3 +1,4 @@
+import { audioAvailability } from "./audio-status.mjs";
 import { el } from "./api.mjs";
 import { chronologyRecord } from "./chronology.mjs";
 import { lecturePackId, formatMinutes } from "./browse-model.mjs";
@@ -22,8 +23,9 @@ export function inventoryItem(row, view, { item, link, reactions, packs, returnT
 
   const feedback = reactions ? reactionControls(row, reactions, { compact: true }) : null;
   if (view === "compact") {
-    const complete = row.recordings?.some(recording => recording.complete);
-    const audio = row.kind === "presentation" ? "Slides" : complete ? "Audio" : row.recordings?.length ? "Partial" : row.earlier_audio_release ? "Needs update" : "Not generated";
+    const availability = audioAvailability(row);
+    const complete = availability === "complete";
+    const audio = ({"not-applicable": "Slides", complete: "Audio", partial: "Partial", stale: "Needs update", missing: "Not generated"})[availability];
     anchor.classList.add("compact-lecture-title");
     anchor.title = row.title;
     const record = axis && chronologyRecord(row, axis);

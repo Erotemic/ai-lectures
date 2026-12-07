@@ -23,6 +23,7 @@ from uuid import uuid4
 from .core import Conflict, digest, file_digest, write_json, finite
 from .packs import export_release, recording_id, media_digest
 from .jobs import JobStore
+from .audio_status import same_transcript, current_recordings, render_target, require_audio_input, has_published_blocks
 from .narration import TITLE_POLICY, speech_cache_key
 
 
@@ -657,10 +658,7 @@ class GenerationManager:
             )
             variant = self.variant(spec)
             recordings = [
-                r
-                for r in row["recordings"]
-                if r.get("generator", {}).get("profile") == profile["id"]
-                and r["generator"].get("profile_revision") == profile["revision"]
+                r for r in current_recordings(row, dict(profile=profile['id'], profile_revision=profile['revision']))
             ]
             recording = max(
                 recordings,
@@ -731,17 +729,19 @@ class GenerationManager:
         return dict(**catalog, choices=choices, pages=pages)
 
     def prepare_saved(
-        self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, skip_active_audio=False
+        self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, skip_active_audio=False, revision=None, spoken_sha256=None
     ):
-        requests = self.saved_requests(lecture_ids, profile_id, profile_revision=profile_revision, blocks=blocks)
+        snapshot = self.library.snapshot(copy=False)
+        requests = self.saved_requests(lecture_ids, profile_id, profile_revision=profile_revision, blocks=blocks, snapshot=snapshot, revision=revision, spoken_sha256=spoken_sha256)
         accepted = self.jobs.enqueue(
             requests, blocks=sorted(set(blocks)) if blocks is not None else None,
             skip_active_audio=skip_active_audio,
+            missing_published=self._missing_published(requests, snapshot, blocks),
         )
         self.tick()
         return [self._public(self.jobs.get(key)) for key in accepted]
 
-    def saved_requests(self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, snapshot=None):
+    def saved_requests(self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, snapshot=None, revision=None, spoken_sha256=None):
         """Validate and freeze job specifications without opening an engine or queueing."""
         self.sync_saved_profiles()
         store = self.saved_profile_store()
@@ -759,6 +759,7 @@ class GenerationManager:
         requests = []
         for lecture_id in dict.fromkeys(lecture_ids):
             row = deepcopy(snapshot["lectures"][lecture_id])
+            require_audio_input(row, revision=revision, spoken_sha256=spoken_sha256)
             if row.get("kind") != "audio":
                 raise ValueError("Select an audio lecture")
             row.pop("origin", None)
@@ -801,11 +802,7 @@ class GenerationManager:
 
     @staticmethod
     def _saved_job_id(spec):
-        return digest(dict(
-            lecture=spec["row"]["id"], revision=spec["row"]["revision"],
-            profile=spec["profile"], render_revision=spec["voice_profile"]["revision"],
-            cache_epoch=spec.get("cache_epoch"),
-        ))
+        return render_target(spec)
 
     def queue_saved_repair(self, lecture_id, recording, *, snapshot):
         from .audio_audit import REPAIR_CACHE_PREFIX
@@ -819,8 +816,7 @@ class GenerationManager:
             raise ValueError("The saved recipe would produce a different recording variant")
         spec["cache_epoch"] = REPAIR_CACHE_PREFIX + uuid4().hex
         job_id = self._saved_job_id(spec)
-        self.jobs.enqueue([(job_id, spec)], fresh_cache=True)
-        return job_id
+        return self.jobs.enqueue([(job_id, spec)], fresh_cache=True)[0]
 
     def _open_saved(self, record, *, start=True):
         from .audio_audit import REPAIR_CACHE_PREFIX, signal_problem
@@ -910,11 +906,10 @@ class GenerationManager:
         )
         return job
 
-    def clear_saved_cache(self, lecture_id, profile_id, *, revision, profile_revision):
+    def clear_saved_cache(self, lecture_id, profile_id, *, revision=None, profile_revision, spoken_sha256=None):
         with self._lock:
             row = self.library.snapshot(copy=False)["lectures"][lecture_id]
-            if row["revision"] != revision:
-                raise ValueError("This lecture changed; reopen it first")
+            require_audio_input(row, revision=revision, spoken_sha256=spoken_sha256)
             self.saved_profile_store().get(profile_id, profile_revision)
             recordings = [
                 r
@@ -1121,6 +1116,8 @@ class GenerationManager:
         speed=1,
         blocks=None,
         base_recording_id=None,
+        revision=None,
+        spoken_sha256=None,
     ):
         return self.prepare_many(
             [lecture_id],
@@ -1129,6 +1126,7 @@ class GenerationManager:
             speed=speed,
             blocks=blocks,
             base_recording_id=base_recording_id,
+            revision=revision, spoken_sha256=spoken_sha256,
         )[0]
 
     def narrators(self, row, *, speed=1):
@@ -1260,6 +1258,8 @@ class GenerationManager:
         blocks=None,
         base_recording_id=None,
         skip_active_audio=False,
+        revision=None,
+        spoken_sha256=None,
     ):
         finite(speed, 0.5)
         if speed > 2 or (
@@ -1304,6 +1304,7 @@ class GenerationManager:
         requests = []
         for lecture_id in dict.fromkeys(lecture_ids):
             row = deepcopy(snapshot["lectures"][lecture_id])
+            require_audio_input(row, revision=revision, spoken_sha256=spoken_sha256)
             if row.get("kind") != "audio":
                 raise ValueError(
                     "Use the existing presentation renderer for this lecture"
@@ -1357,16 +1358,6 @@ class GenerationManager:
                     )
                 )
             )
-            job_id = digest(
-                {
-                    **({"cache_epoch": cache_epoch} if cache_epoch else {}),
-                    "lecture": lecture_id,
-                    "revision": row["revision"],
-                    "configuration": configuration,
-                    "speed": speed,
-                    **({"base_recording": base_recording_id} if base else {}),
-                }
-            )
             specification = {
                 **({"cache_epoch": cache_epoch} if cache_epoch else {}),
                 "row": row,
@@ -1376,10 +1367,15 @@ class GenerationManager:
                 "configuration": configuration,
                 **({"base_recording": base} if base else {}),
             }
-            requests.append((job_id, specification))
-        accepted = self.jobs.enqueue(requests, blocks=blocks, skip_active_audio=skip_active_audio)
+            requests.append((render_target(specification), specification))
+        accepted = self.jobs.enqueue(requests, blocks=blocks, skip_active_audio=skip_active_audio,
+                                     missing_published=self._missing_published(requests, snapshot, blocks))
         self.tick()
         return [self._public(self.jobs.get(job_id)) for job_id in accepted]
+
+    def _missing_published(self, requests, snapshot, blocks):
+        return {key for key, spec in requests
+                if not has_published_blocks(snapshot['lectures'][spec['row']['id']], self.variant(spec), blocks)}
 
     def _heartbeat(self):
         while not self._heartbeat_stop.wait(max(0.05, self.lease_seconds / 3)):
@@ -1747,6 +1743,13 @@ class GenerationManager:
             if self._closing:
                 return
             self.jobs.heartbeat(self.owner, self.lease_seconds)
+            # One snapshot per reconciliation, not one expensive catalog scan
+            # per block or job. Publication still rechecks at activation.
+            snapshot = self.library.snapshot(copy=False) if self._jobs or self.jobs.has_pending(self.library.store.state) else None
+            if snapshot is not None and snapshot['generation'] != getattr(self, '_reconciled_generation', None):
+                self.jobs.retire_queued([job['id'] for job in self.jobs.active_audio()
+                    if job['state'] == 'queued' and not same_transcript(snapshot['lectures'].get(job['lecture_id']), job)])
+                self._reconciled_generation = snapshot['generation']
             for job_id, job in list(self._jobs.items()):
                 record = self.jobs.get(job_id)
                 if record["state"] != "running" or record["owner"] != self.owner:
@@ -1759,6 +1762,7 @@ class GenerationManager:
                     del self._jobs[job_id]
                     continue
                 try:
+                    self._require_current_transcript(job['row'], snapshot=snapshot)
                     self._request_blocks(job, record["requested_blocks"])
                     inventory = self._inventory(job)
                     if not self.jobs.save(job_id, self.owner, inventory=inventory):
@@ -1813,7 +1817,8 @@ class GenerationManager:
                         job["engine"].close()
                         del self._jobs[job_id]
                 except PreparationTranscriptChanged as exc:
-                    self.jobs.fail(job_id, self.owner, str(exc), retry=False)
+                    self.jobs.fail(job_id, self.owner, str(exc), retry=False, superseded=True)
+                    job["engine"].cancel("000000", job["settings"])
                     job["engine"].close()
                     del self._jobs[job_id]
                 except (
@@ -1851,7 +1856,8 @@ class GenerationManager:
                         )
                         self._heartbeat_thread.start()
                 except (ImportError, OSError, ValueError, KeyError) as exc:
-                    self.jobs.fail(job_id, self.owner, str(exc), retry=False)
+                    self.jobs.fail(job_id, self.owner, str(exc), retry=False,
+                                   superseded=isinstance(exc, PreparationTranscriptChanged))
                     if live := self._jobs.pop(job_id, None):
                         live["engine"].close()
 
@@ -1877,10 +1883,10 @@ class GenerationManager:
         with self._publication(job) as activate:
             return activate()
 
-    def _require_current_transcript(self, row):
-        snapshot = self.library.snapshot(copy=False)
+    def _require_current_transcript(self, row, *, snapshot=None):
+        snapshot = snapshot if snapshot is not None else self.library.snapshot(copy=False)
         current = snapshot["lectures"].get(row["id"])
-        if current is None or current["spoken_sha256"] != row["spoken_sha256"]:
+        if not same_transcript(current, row):
             raise PreparationTranscriptChanged(
                 "This job is for an earlier transcript. Prepare the current transcript to update its audio."
             )
@@ -1920,7 +1926,7 @@ class GenerationManager:
                     for r in snapshot["lectures"][row["id"]]["recordings"]
                 }
                 old["recordings"] = [r for r in old["recordings"] if r["id"] in visible]
-            if old and old["spoken_sha256"] == row["spoken_sha256"]:
+            if same_transcript(row, old):
                 for existing in old["recordings"]:
                     if (
                         existing["variant"] == rec["variant"]
@@ -1982,15 +1988,12 @@ class GenerationManager:
 
             yield activate
 
-    def clear_voice_cache(self, lecture_id, profile, voice, *, revision):
+    def clear_voice_cache(self, lecture_id, profile, voice, *, revision=None, spoken_sha256=None):
         from dkvis.presentation.tts import load_profiles
 
         with self._lock:
             row = self.library.snapshot(copy=False)["lectures"][lecture_id]
-            if row["revision"] != revision:
-                raise ValueError(
-                    "This lecture changed; reopen it before clearing audio"
-                )
+            require_audio_input(row, revision=revision, spoken_sha256=spoken_sha256)
             if row.get("kind") != "audio":
                 raise ValueError("Select an audio lecture")
             config, configuration = self._configuration(

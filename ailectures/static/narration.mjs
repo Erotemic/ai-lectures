@@ -1,3 +1,5 @@
+import { sameTranscript, activeJob, matchesPreparation, audioAvailability } from "./audio-status.mjs";
+export { matchesPreparation } from "./audio-status.mjs";
 import { api, el, getStored, store } from "./api.mjs";
 
 function oldPreference(key) {
@@ -220,34 +222,21 @@ export class NarrationControls {
   }
 }
 
-export function matchesPreparation(item, settings) {
-  return (
-    item.profile === settings.profile &&
-    (settings.profile_revision
-      ? item.profile_revision === settings.profile_revision
-      : item.voice === settings.voice && (item.speed ?? item.speech_speed ?? 1) === settings.speed)
-  );
-}
-
 export function audioPreparationCoverage(lectures, jobs = [], settings = null) {
   const byId = new Map(lectures.filter(row => row?.kind === "audio").map(row => [row.id, row]));
   const active = jobs.filter(job => {
     const row = byId.get(job.lecture_id);
-    return row && row.spoken_sha256 === job.spoken_sha256 &&
-      ["queued", "running"].includes(job.state) && (!settings || matchesPreparation(job, settings));
+    return row && sameTranscript(row, job) && activeJob(job) && matchesPreparation(job, settings);
   });
   const scheduled = new Set(active.filter(job => job.requested_blocks === null).map(job => job.lecture_id));
   const missing = [];
   let ready = 0, partial = 0, generating = 0;
   for (const row of byId.values()) {
-    const recordings = (row.recordings || []).filter(recording =>
-      (!recording.spoken_sha256 || recording.spoken_sha256 === row.spoken_sha256) &&
-      (!settings || recording.generator && matchesPreparation(recording.generator, settings)),
-    );
-    if (recordings.some(recording => recording.complete)) {
+    const availability = audioAvailability(row, settings);
+    if (availability === "complete") {
       ready++;
     } else {
-      if (recordings.length) partial++;
+      if (availability === "partial") partial++;
       if (scheduled.has(row.id)) generating++;
       else missing.push(row.id);
     }
@@ -316,11 +305,12 @@ function openBulkAudio(lectures, scope, canStop) {
     coverageLine.textContent = [
       `${target.ready.toLocaleString()} of ${target.total.toLocaleString()} complete ${coverageLabel}`,
       target.partial.toLocaleString() + " partial",
-      (target.total - target.ready - target.partial).toLocaleString() + " without current audio",
+      (target.total - target.ready - target.partial).toLocaleString() + " without current published audio",
     ].join(" · ");
     if (queueLoaded) {
       queueLine.textContent = [
-        target.generating.toLocaleString() + " queued or running",
+        target.generating.toLocaleString() + " incomplete lectures with whole-lecture jobs",
+        target.active.length.toLocaleString() + " active jobs in this scope (including partial requests)",
         target.missing.length.toLocaleString() + " to queue",
       ].join(" · ");
     }

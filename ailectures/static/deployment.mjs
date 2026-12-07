@@ -24,7 +24,7 @@ export function deploymentControls(catalog) {
     try {
       const selection=Object.fromEntries(Object.entries(inputs).map(([field,input])=>[field,[...input.selectedOptions].map(o=>o.value)]));
       const data=await post("/api/library/deployment",{selection,preview:onlyPreview});
-      status.textContent=`${data.lectures} lectures · ${data.complete} with complete audio · ${data.partial} with partial audio · ${data.missing} without audio · ${data.recordings} recordings`;
+      status.textContent=`${data.lectures} lectures (${data.audio_lectures ?? data.lectures} audio items) · ${data.complete} with complete audio · ${data.partial} with partial audio · ${data.missing} without audio · ${data.recordings} recordings`;
       if(data.url) result.append(el("a",{href:data.url,download:"",text:`Download bundle (${bytes(data.bytes)})`}),
         el("p",{text:"Copy the ZIP to the new machine. Install the standalone reader, then restore into a new library directory and serve it without --repository:"}),
         el("pre",{text:"python -m ailectures --library /path/to/new-library restore BUNDLE.zip\npython -m ailectures --library /path/to/new-library serve --installed-only --host 0.0.0.0"}));
