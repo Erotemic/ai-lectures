@@ -183,3 +183,59 @@ def test_two_workspaces_and_concurrent_jobs_share_one_backend_limit(tmp_path, mo
     finally:
         for manager in managers:
             manager.close()
+
+
+def test_waiting_background_request_is_promoted_and_measured():
+    gate, owner = BackendGate("http://x:7"), Owner()
+    gate.declare(owner, 1)
+    order, first, rest = [], threading.Event(), threading.Event()
+    blocker = hold(gate, "cache", order, first)
+    wait_until(lambda: order == ["cache"])
+    request = {"kind": "prefetch"}
+
+    def promoted():
+        with gate.slot(lambda: request["kind"]):
+            order.append("promoted")
+            rest.wait(5)
+    waiter = threading.Thread(target=promoted, daemon=True)
+    waiter.start()
+    wait_until(lambda: gate.snapshot()["waiting"] == {"prefetch": 1})
+    other = hold(gate, "cache", order, rest)
+    wait_until(lambda: gate.snapshot()["waiting"] == {"prefetch": 1, "cache": 1})
+    request["kind"] = "playback"  # The listener asked for this block.
+    assert gate.snapshot()["waiting"] == {"playback": 1, "cache": 1}
+    time.sleep(0.02)
+    assert gate.snapshot()["oldest_wait_seconds"] >= 0.02
+    first.set()
+    rest.set()
+    for thread in (blocker, waiter, other):
+        thread.join(5)
+    assert order == ["cache", "promoted", "cache"]
+    metrics = gate.snapshot()
+    assert metrics["by_kind"]["playback"]["admitted"] == 1
+    assert metrics["by_kind"]["playback"]["promoted"] == 1
+    assert metrics["by_kind"]["cache"]["admitted"] == 2
+    assert metrics["by_kind"]["playback"]["max_wait_seconds"] > 0
+    assert metrics["oldest_wait_seconds"] == 0
+
+
+def test_queue_promotes_a_started_task_still_waiting_for_capacity():
+    from dkvis.presentation.audio_jobs import SpeechQueue
+
+    queue = SpeechQueue(workers=1, limit=4)
+    started, release = threading.Event(), threading.Event()
+
+    def work(task):
+        started.set()
+        release.wait(5)
+        return task.kind
+    try:
+        task = queue.submit("block", work, kind="prefetch", lecture_id="x", page=0, words=1, config_key="c")
+        started.wait(5)
+        same = queue.submit("block", work, kind="playback", lecture_id="x", page=0, words=1, config_key="c")
+        assert same is task and task.kind == "playback"
+        release.set()
+        assert task.future.result(5) == "playback"
+    finally:
+        release.set()
+        queue.close() if hasattr(queue, "close") else None

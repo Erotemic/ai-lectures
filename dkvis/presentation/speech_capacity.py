@@ -17,8 +17,11 @@ largest worker count configured by a live engine for the backend, unless
 Waiting requests are admitted by priority class (interactive ``playback``
 before background ``cache`` before ``prefetch``), with aging so sustained
 interactive demand cannot starve background work indefinitely, then by
-arrival. A cancelled request leaves the wait queue; a released slot is
-always returned, including after failures.
+arrival. A request's class is read while it waits, so a background block
+the listener asks for is promoted even after its worker reached the gate.
+A cancelled request leaves the wait queue; a released slot is always
+returned, including after failures. ``snapshot`` reports admissions, waits
+and promotions per class.
 """
 from __future__ import annotations
 
@@ -66,12 +69,17 @@ def explicit_limit():
 
 @dataclass(eq=False)
 class _Waiter:
-    kind: str
+    current: object  # Callable returning the request's present priority class.
     sequence: int
     arrived: float = field(default_factory=time.monotonic)
 
+    @property
+    def kind(self):
+        kind = self.current()
+        return kind if kind in PRIORITY else 'cache'
+
     def rank(self, now):
-        aged = PRIORITY.get(self.kind, PRIORITY['cache']) - 10 * (now - self.arrived) / AGING_SECONDS
+        aged = PRIORITY[self.kind] - 10 * (now - self.arrived) / AGING_SECONDS
         return (aged, self.sequence)
 
 
@@ -86,6 +94,7 @@ class BackendGate:
         self._active = {}
         self._sequence = itertools.count()
         self.admitted = 0
+        self._metrics = {}  # kind -> admitted, promoted, wait totals
 
     def declare(self, owner, workers):
         """Record a live engine's configured concurrency for this backend."""
@@ -110,8 +119,13 @@ class BackendGate:
 
     @contextmanager
     def slot(self, kind='playback', *, cancelled=lambda: False, progress=None):
-        """Hold one slot; ``cancelled`` is polled while waiting and may raise."""
-        waiter = _Waiter(kind, next(self._sequence))
+        """Hold one slot; ``cancelled`` is polled while waiting and may raise.
+
+        ``kind`` is a priority class or a callable returning the current one.
+        """
+        current = kind if callable(kind) else (lambda: kind)
+        waiter = _Waiter(current, next(self._sequence))
+        initial = waiter.kind
         marked = False
         with self._condition:
             self._waiters.append(waiter)
@@ -132,6 +146,13 @@ class BackendGate:
             finally:
                 self._waiters.remove(waiter)
                 self._condition.notify_all()
+            kind = waiter.kind
+            waited = time.monotonic() - waiter.arrived
+            metrics = self._metrics.setdefault(kind, dict(admitted=0, promoted=0, wait_seconds=0.0, max_wait_seconds=0.0))
+            metrics['admitted'] += 1
+            metrics['promoted'] += PRIORITY[kind] < PRIORITY[initial]
+            metrics['wait_seconds'] += waited
+            metrics['max_wait_seconds'] = max(metrics['max_wait_seconds'], waited)
             self._active[kind] = self._active.get(kind, 0) + 1
             self.admitted += 1
         if progress is not None:
@@ -147,6 +168,7 @@ class BackendGate:
 
     def snapshot(self):
         with self._condition:
+            now = time.monotonic()
             waiting = {}
             for waiter in self._waiters:
                 waiting[waiter.kind] = waiting.get(waiter.kind, 0) + 1
@@ -156,7 +178,11 @@ class BackendGate:
             return dict(backend=self.identity, limit=limit,
                         active=sum(self._active.values()),
                         active_by_kind={k: v for k, v in self._active.items() if v},
-                        waiting=waiting, admitted=self.admitted)
+                        waiting=waiting, admitted=self.admitted,
+                        oldest_wait_seconds=round(max((now - w.arrived for w in self._waiters), default=0.0), 3),
+                        by_kind={kind: dict(values, wait_seconds=round(values['wait_seconds'], 3),
+                                            max_wait_seconds=round(values['max_wait_seconds'], 3))
+                                 for kind, values in sorted(self._metrics.items())})
 
 
 _gates = {}

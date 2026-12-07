@@ -873,7 +873,7 @@ class AudioLectureLibrary:
         try:
             parts = self._target_delivery.get(str(target))
             # Hold a backend slot only for synthesis, not for post-processing.
-            with self._capacity.slot(getattr(task, 'kind', 'playback'), cancelled=task.check_cancelled,
+            with self._capacity.slot(lambda: getattr(task, 'kind', 'playback'), cancelled=task.check_cancelled,
                                      progress=getattr(task, 'progress', None)):
                 if parts and self.title_handling and self._native_sender:
                     from dkvis.presentation.title_audio import render_title_page

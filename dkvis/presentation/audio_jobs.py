@@ -75,6 +75,10 @@ class SpeechQueue:
                     heapq.heappush(self.heap, (previous.priority, previous.sequence,
                                                previous.revision, key))
                     self.condition.notify()
+                elif PRIORITY[kind] < previous.priority:
+                    # Started, but possibly still waiting for backend capacity:
+                    # the shared admission gate reads the promoted class.
+                    previous.kind = kind
                 return previous
             count = sum(not task.future.done() and not task.cancel_event.is_set()
                         for task in self.tasks.values())
