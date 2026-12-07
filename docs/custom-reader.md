@@ -15,7 +15,11 @@ the official catalog. By default `--library /data/library` creates
 `/data/library-custom-reader` as its separate durable root. Configure another
 location with `serve --custom-reader-root /data/readings` or the top-level
 `custom_reader_root` key in the server TOML. Both roots must be disjoint, and
-both need writable persistent volumes when deploying in containers.
+both need writable persistent volumes when deploying in containers. If the
+default root would land on a container's ephemeral image layer, the server does
+not enable the custom workspace and reports why in its health report; mount a
+volume and set the root explicitly (see the commented example in `compose.yaml`).
+An explicitly configured root on that layer is used, with a health warning.
 
 Each workspace has its own `packs/`, `state/` (catalog, snapshots, jobs, listener
 state), `build-cache/`, and `exports/`. The custom workspace does not discover
@@ -63,7 +67,10 @@ job playback/control return not found. Previously downloaded or browser-cached
 bytes cannot be recalled. Explicit exports remain independently downloadable.
 To erase the entire custom workspace, stop the server and remove that separate
 root (and any independently retained exports/backups); do not remove the official
-root. Per-reading secure erasure is not implemented.
+root. Per-reading secure erasure is not implemented. The discard time is recorded;
+the explicit `gc` preview/apply for the custom root can remove a discarded
+reading's releases and caches once the retention period has passed (see
+[cleanup](deploying-selected-library.md#clean-up-stale-audio)).
 
 This is a local/server-shared workspace, not an access-controlled private vault.
 Anyone allowed to use the reader server can open saved custom readings. When

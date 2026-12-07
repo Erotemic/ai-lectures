@@ -110,6 +110,15 @@ removed by their owner on success or failure. Only a crash leaves one behind; th
 stale-audio preview lists those older than the retention period as
 `abandoned-staging`.
 
+Discarded custom readings (in the custom workspace's root) become candidates only
+after the retention period has passed since the recorded discard time, as a whole:
+their source and media releases (`discarded-release`), their finished job caches
+and speech caches used only by them. A reading discarded before discard times were
+recorded, or one referenced by listener progress or feedback, is retained and
+reported. Explicit exports are never candidates. The preview reports logical
+`bytes` and `reclaimable_bytes`, the allocated bytes freed because every name of a
+file is a candidate (hard-linked media shared with a retained release is not).
+
 ## Duplicate published media and leftover publication staging
 
 New publications stage in a hidden directory, move it into the pack store and
@@ -132,21 +141,62 @@ its release declares (expect it to read every published byte once), then saves
 - hard links replacing byte-identical copies of verified immutable release files
   under `packs/`. Paths, manifests, checksums, release and recording IDs and media
   URLs are unchanged;
-- removal of publication staging whose release is installed with exactly the same
-  declared files, all verified.
+- removal of a publication staging directory only with positive evidence for
+  every file in it: each is a regular file with a counterpart at the same path in
+  the registered, installed release, and both copies hash identically (and match
+  the declared checksum where one exists).
 
-It retains, and lists, staging whose release never activated (it may be the only
-copy of unpublished audio), hand-made bundles and export tickets in `exports/`,
-and any file whose bytes do not match its declared checksum (reported as a
-finding, never linked or repaired). Speech caches in `build-cache/` and files in
-other workspaces are not touched. Applying requires the reader and
-export/preparation commands to be stopped; it rechecks each file's identity,
-skips anything changed since the preview, records progress in
-`state/reclaim-receipts/` and can be rerun. It refreshes the affected releases'
-validation fingerprints, so the next startup does not rehash them. `storage`
-reports `unique_bytes` (allocated once per file) beside the logical per-release
-and per-area sizes. Copy hard-linked libraries with a tool that preserves hard
-links (for example `rsync -H`) or the copy will be larger, though still correct.
+It retains, and lists, staging holding any other file, link or special entry,
+staging whose release never activated (it may be the only copy of unpublished
+audio), hand-made bundles and export tickets in `exports/`, and any file whose
+bytes do not match its declared checksum (reported as a finding, never linked or
+repaired). Speech caches in `build-cache/` and files in other workspaces are not
+touched.
+
+Applying requires the reader and export/preparation commands to be stopped. It
+links into a release only if the release directory is exactly what its last full
+validation certified, and refreshes that release's validation fingerprint only if
+nothing but the linked names changed meanwhile; otherwise the release is left for
+normal (hashing) revalidation and listed under `uncertified`. Before removing a
+staging directory it rehashes both copies of every file under the exclusive lock.
+Every removal is journaled durably (atomic replace plus fsync) in
+`state/reclaim-receipts/` before it happens. `--recover` deletes a quarantined
+staging copy only after re-verifying its remaining files against the surviving
+installed copies; anything it cannot verify is restored to `exports/`. Temporary
+links are removed only if they are verifiably an extra name of the planned keeper.
+Plans saved by an earlier version are refused; run a fresh preview.
+
+`storage` and the preview distinguish the measures: **logical** bytes count every
+name (a hard-linked file counts in each release), **unique** bytes count each
+distinct inode's size once, **allocated** bytes count each distinct inode's
+allocated blocks once, and **reclaimable** bytes (preview only) count inodes whose
+every name the plan removes or replaces. Copy hard-linked libraries with a tool
+that preserves hard links (for example `rsync -H`) or the copy will be larger,
+though still correct.
+
+## Interrupted publications
+
+A release becomes active exactly when its activation transaction commits. Staged
+bytes enter `packs/` only inside that transaction, beside a
+`.<release>.activating` marker. An error before the commit moves them back to the
+publisher's disposable staging, so the request fails and a retry republishes
+from cached audio. If the process dies instead, discovery ignores the marked
+directory, and the next reconciliation moves it to `recovered-activations/` (never
+deleting it) and clears the marker; a marker whose release did commit is simply
+cleared. The health report lists quarantined directories until an operator removes
+them.
+
+# Operational health
+
+`GET /api/library/health` (and `/custom-reader/api/library/health`) reports one
+workspace's last reconciliation attempt and success, consecutive failures and the
+current warning, pack discovery errors, recovered/quarantined activations,
+preparation job counts and failures in the last 24 hours (truncated error messages;
+no transcript text), speech backend capacity (limit, active and waiting requests by
+priority, admissions, promotions and waits), and the custom workspace's root and
+persistence. `status` is `degraded` whenever `warnings` is not empty. Listener
+progress is written directly by each request; there is no server-side sync backlog
+to report.
 
 # Ogg Opus for new recordings
 

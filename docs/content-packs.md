@@ -655,8 +655,11 @@ need no configuration edits. Selection-policy changes in the config file are
 read at startup; pack additions and revisions under its configured roots are live.
 The operator CLI command `remove PACK_ID` disables a pack immediately and retains
 its data; explicit installation re-enables it. Automatic discovery respects
-that removal. The web interface has no pack removal control. Garbage collection
-is intentionally absent in this first release.
+that removal. The web interface has no pack removal control. The retirement time
+is recorded; removal never deletes data by itself (see
+[cleanup](deploying-selected-library.md#clean-up-stale-audio)). A publication
+interrupted mid-activation is never activated later by discovery (see
+[interrupted publications](deploying-selected-library.md#interrupted-publications)).
 
 SQLite is the activation authority. `library.lock.json` is a generated diagnostic
 snapshot, never an authored registry or an input supplied by a content producer.
