@@ -48,6 +48,9 @@ TEMPORARY_LINK = re.compile(r"\.(?P<name>.+)\.reclaim-(?P<ticket>[0-9a-f]{32})")
 SCHEMA = "storage-reclaim-v2"
 
 
+ABSENT = "not present at apply"  # Receipt reason: staging already gone.
+
+
 def _identity(path):
     stat = path.lstat()
     return [stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns]
@@ -506,7 +509,11 @@ def apply_reclaim(store, plan_id, *, report_progress=None):
         trash = root / "exports" / f".reclaim-trash-{ticket}"
         for item in plan["operations"]["staging"]:
             source = root / item["path"]
-            if not source.is_dir() or source.is_symlink():
+            if source.is_symlink() or (source.exists() and not source.is_dir()):
+                receipt["skipped"].append(dict(path=item["path"], reason="no longer a staging directory"))
+                continue
+            if not source.exists():  # e.g. removed by an earlier application.
+                receipt["skipped"].append(dict(path=item["path"], reason=ABSENT))
                 continue
             reason = _verify_staging(store, item, source)
             if reason:

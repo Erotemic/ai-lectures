@@ -1,7 +1,12 @@
 # Storage evidence (7 December 2026)
 
-Machine-readable outputs of the read-only `integrity-audit` command, run after the
-v1 reclaim was applied, and the identity baselines saved immediately before it.
+Machine-readable outputs of the read-only `integrity-audit` command (schema
+`library-integrity-audit-v2`, regenerated after the audit began reporting
+per-directory staging outcomes from receipts), run after the v1 reclaim was
+applied, and the identity baselines saved immediately before it. Both roots
+have one historical (v1, count-only) receipt; its count matches the plan minus
+skips and every such directory is gone, so all removals are confirmed
+(2,512 official, 75 custom) with no skipped, restored or unattributed paths.
 
 | File | Produced by |
 | --- | --- |

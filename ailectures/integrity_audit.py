@@ -30,9 +30,9 @@ import time
 from . import packs
 from .core import canonical, digest, file_digest, read_json
 from .packs import PackStore, load_release
-from .reclaim import usage
+from .reclaim import ABSENT, usage
 
-SCHEMA = "library-integrity-audit-v1"
+SCHEMA = "library-integrity-audit-v2"
 
 
 class ReadOnlyStore(PackStore):
@@ -85,6 +85,69 @@ def _fdupes_groups(path, root):
             if line.startswith(prefix):
                 groups[line[len(prefix):]] = group
     return groups
+
+
+# Precedence when one path appears in several applications of a plan: a
+# removal is final; otherwise the most decisive recorded outcome stands.
+_PRECEDENCE = ("removed", "restored", "interrupted", "skipped", "absent at apply", "unattributed", "not applied")
+
+
+def staging_outcomes(root, receipts, plans):
+    """Per planned staging path, what the receipts say actually happened.
+
+    Current receipts record each staging path's state (``removed``,
+    ``restored`` by recovery, or ``quarantining``, i.e. interrupted) and each
+    skip with its reason. Historical v1 receipts record only a removal count
+    and skips: their removals are inferred as planned minus skipped, accepted
+    only when that matches the recorded count and every such path is gone,
+    and otherwise reported as unattributed. Repeated applications of one plan
+    are merged by path.
+    """
+    root = Path(root)
+    outcomes = {}
+
+    def note(path, item, state, receipt, reason=None, basis="receipt"):
+        current = outcomes.setdefault(path, dict(state="not applied", item=item, receipts=[], basis=None))
+        current["receipts"].append(receipt.get("id"))
+        if _PRECEDENCE.index(state) < _PRECEDENCE.index(current["state"]):
+            current.update(state=state, reason=reason, basis=basis)
+
+    for receipt in receipts:
+        plan_file = plans.get(receipt.get("plan_id"))
+        if plan_file is None:
+            continue
+        items = {item["path"]: item for item in read_json(plan_file)["operations"]["staging"]}
+        skipped = {entry["path"]: entry.get("reason") for entry in receipt.get("skipped", []) if entry.get("path") in items}
+        if "staging" in receipt:
+            recorded = {}
+            for record in receipt["staging"]:
+                state = record.get("state")
+                recorded[record["path"]] = ("interrupted" if state == "quarantining" else
+                                            state if state in ("removed", "restored") else "unattributed")
+            for path, item in items.items():
+                if path in recorded:
+                    note(path, item, recorded[path], receipt)
+                elif path in skipped:
+                    state = "absent at apply" if skipped[path] == ABSENT else "skipped"
+                    note(path, item, state, receipt, reason=skipped[path])
+                elif receipt.get("state") == "complete":
+                    note(path, item, "absent at apply", receipt, reason="no outcome recorded")
+                else:
+                    note(path, item, "not applied", receipt)
+            continue
+        # Historical v1 receipt: a count and skips only.
+        inferred = [path for path in items if path not in skipped]
+        consistent = (receipt.get("state") == "complete" and len(inferred) == receipt.get("removed_staging")
+                      and not any((root / path).exists() for path in inferred))
+        for path, item in items.items():
+            if path in skipped:
+                note(path, item, "skipped", receipt, reason=skipped[path])
+            elif consistent:
+                note(path, item, "removed", receipt, basis="v1 receipt: count matches plan minus skips; path absent")
+            else:
+                note(path, item, "unattributed", receipt,
+                     reason="v1 receipt count does not match the plan, or the run did not complete")
+    return outcomes
 
 
 def audit_library(root, *, baseline=None, fdupes=None, listing=None, workers=8, report_progress=None):
@@ -179,39 +242,53 @@ def audit_library(root, *, baseline=None, fdupes=None, listing=None, workers=8, 
                 index = parts.index("exports")
                 if len(parts) > index + 2:
                     listed.setdefault(parts[index + 1], []).append(Path(*parts[index + 2:]).as_posix())
-    staging, retained = [], []
+    outcomes, retained = staging_outcomes(root, receipts, plans), []
     for receipt in receipts:
         plan_file = plans.get(receipt.get("plan_id"))
-        if receipt.get("state") != "complete" or plan_file is None:
+        if plan_file is not None and receipt.get("state") == "complete":
+            retained += [dict(path=item["path"], present=(root / item["path"]).exists())
+                         for item in read_json(plan_file).get("retained", [])]
+    retained = list({item["path"]: item for item in retained}.values())  # Repeated applications.
+    staging = []
+    for path, outcome in sorted(outcomes.items()):
+        if outcome["state"] != "removed":
             continue
-        plan = read_json(plan_file)
-        retained += [dict(path=item["path"], present=(root / item["path"]).exists()) for item in plan.get("retained", [])]
-        for item in plan["operations"]["staging"]:
-            installed_rel = item.get("installed") or f"packs/{item['pack_id']}/{item['release']}"
-            installed = root / installed_rel
-            files = {p.relative_to(installed).as_posix(): p.stat().st_size for p in installed.rglob("*") if p.is_file()}
-            record = dict(path=item["path"], release=item["release"], installed_present=installed.is_dir(),
-                          staging_bytes=item["bytes"], installed_bytes=sum(files.values()), installed_files=len(files))
-            if groups is not None:
-                prefix = item["path"] + "/"
-                names = [p[len(prefix):] for p in groups if p.startswith(prefix)]
-                record["fdupes_names"] = len(names)
-                record["not_proven_identical"] = sorted(
-                    n for n in names if groups.get(f"{installed_rel}/{n}") != groups[prefix + n])
-            if listed is not None:
-                names = listed.get(Path(item["path"]).name)
-                record["listed_before_apply"] = names is not None
-                if names is not None:
-                    record["listed_without_installed_counterpart"] = sorted(set(names) - set(files))
-            staging.append(record)
+        item = outcome["item"]
+        installed_rel = item.get("installed") or f"packs/{item['pack_id']}/{item['release']}"
+        installed = root / installed_rel
+        files = {p.relative_to(installed).as_posix(): p.stat().st_size for p in installed.rglob("*") if p.is_file()}
+        record = dict(path=path, release=item["release"], basis=outcome["basis"], receipts=outcome["receipts"],
+                      present_now=(root / path).exists(), installed_present=installed.is_dir(),
+                      staging_bytes=item["bytes"], installed_bytes=sum(files.values()), installed_files=len(files))
+        if groups is not None:
+            prefix = path + "/"
+            names = [p[len(prefix):] for p in groups if p.startswith(prefix)]
+            record["fdupes_names"] = len(names)
+            record["not_proven_identical"] = sorted(
+                n for n in names if groups.get(f"{installed_rel}/{n}") != groups[prefix + n])
+        if listed is not None:
+            names = listed.get(Path(path).name)
+            record["listed_before_apply"] = names is not None
+            if names is not None:
+                record["listed_without_installed_counterpart"] = sorted(set(names) - set(files))
+        staging.append(record)
+    counts = {}
+    for outcome in outcomes.values():
+        counts[outcome["state"]] = counts.get(outcome["state"], 0) + 1
     report["removed_staging"] = dict(
         directories=len(staging),
+        planned_directories=len(outcomes),
+        outcomes=counts,
         byte_total_mismatches=[r["path"] for r in staging if r["staging_bytes"] != r["installed_bytes"]],
+        removed_but_present=[r["path"] for r in staging if r["present_now"]],
         fdupes_evidence=None if groups is None else dict(
             files_proven_identical=sum(r["fdupes_names"] - len(r["not_proven_identical"]) for r in staging),
             files_not_proven=sum(len(r["not_proven_identical"]) for r in staging),
             directories_with_count_mismatch=[r["path"] for r in staging if r["fdupes_names"] != r["installed_files"]]),
         records=staging,
+        not_removed=[dict(path=path, state=o["state"], reason=o.get("reason"), receipts=o["receipts"],
+                          present_now=(root / path).exists())
+                     for path, o in sorted(outcomes.items()) if o["state"] != "removed"],
     )
     report["retained_from_plans"] = dict(count=len(retained), missing=[r["path"] for r in retained if not r["present"]])
     report["usage"] = usage(root)
@@ -228,6 +305,8 @@ def summary(report):
         releases={k: (len(v) if isinstance(v, list) else v) for k, v in releases.items()},
         identity_differences=report["identity"]["differences"],
         removed_staging=dict(directories=staging["directories"],
+                             outcomes=staging["outcomes"],
+                             removed_but_present=len(staging["removed_but_present"]),
                              byte_total_mismatches=len(staging["byte_total_mismatches"]),
                              fdupes_evidence=None if staging["fdupes_evidence"] is None else
                              {k: (len(v) if isinstance(v, list) else v) for k, v in staging["fdupes_evidence"].items()}),
