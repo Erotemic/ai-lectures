@@ -19,16 +19,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-07T19:59:56.516223+00:00",
-  "ledger_rows": 315,
-  "commits_accounted": 306,
-  "turns": 4516,
+  "through": "2026-12-07T20:42:57.356328+00:00",
+  "ledger_rows": 319,
+  "commits_accounted": 309,
+  "turns": 4643,
   "tokens": {
-    "input": 13165804,
-    "cache_write": 339944,
-    "cache_read": 904480435,
-    "output": 3673370,
-    "billable_input": 917986183
+    "input": 13166060,
+    "cache_write": 595973,
+    "cache_read": 928228972,
+    "output": 3803250,
+    "billable_input": 941991005
   },
   "by_model": {
     "gpt-6.1-sol": {
@@ -56,18 +56,18 @@
       "output": 564258
     },
     "claude-opus-5-5": {
-      "input": 416,
-      "cache_write": 339944,
-      "cache_read": 45138547,
-      "output": 156323
+      "input": 672,
+      "cache_write": 595973,
+      "cache_read": 68887084,
+      "output": 286203
     }
   },
   "by_activity": {
     "unlabeled": {
-      "input": 13165804,
-      "cache_write": 339944,
-      "cache_read": 904480435,
-      "output": 3673370
+      "input": 13166060,
+      "cache_write": 595973,
+      "cache_read": 928228972,
+      "output": 3803250
     }
   },
   "by_agent": {
@@ -84,10 +84,10 @@
       "output": 451422
     },
     "claude-code": {
-      "input": 416,
-      "cache_write": 339944,
-      "cache_read": 45138547,
-      "output": 156323
+      "input": 672,
+      "cache_write": 595973,
+      "cache_read": 68887084,
+      "output": 286203
     }
   },
   "server_tool_calls": {
@@ -95,11 +95,11 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 512743.4
+    "wall_clock_s": 515304.4
   },
   "compaction_signals": {
-    "events": 0,
-    "peak_context_tokens": 0,
+    "events": 1,
+    "peak_context_tokens": 366547,
     "summary_chars": 0
   },
   "modeled_post_hoc": "inference_seconds, energy_kwh, carbon_gco2e, usd — derived from the measurements above by `estimate`; not stored here."
