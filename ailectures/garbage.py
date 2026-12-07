@@ -231,13 +231,11 @@ def discarded_readings(library, protected, cutoff, candidates, retained):
     history, a job or a retained snapshot, are retained and reported. Explicit
     exports are never candidates.
     """
-    from .custom_reader import DISCARDS
     from .workspaces import CUSTOM_READER, workspace_kind
     if workspace_kind(library.store.root) != CUSTOM_READER:
         return set()
     eligible = set()
     with library.store.connect() as db:
-        db.execute(DISCARDS)
         discards = db.execute("SELECT lecture_id, pack_id, media_pack_id, discarded_at FROM custom_discards "
                               "ORDER BY lecture_id").fetchall()
         recorded = {pack_id for _l, pack_id, _m, _t in discards}

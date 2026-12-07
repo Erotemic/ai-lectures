@@ -9,7 +9,7 @@ import time
 
 import pytest
 
-from ailectures.custom_reader import DISCARDS, create_draft, discard_draft
+from ailectures.custom_reader import create_draft, discard_draft
 from ailectures.garbage import collect_garbage, garbage_plan
 from ailectures.library import Library
 from ailectures.state import ListenerState
@@ -69,7 +69,6 @@ def test_promoted_reading_in_the_official_library_keeps_official_retention(tmp_p
     official.store.remove(draft["pack_id"])
     with official.store.connect() as db:
         # Even a discard-shaped record does not make official content collectable.
-        db.execute(DISCARDS)
         db.execute("INSERT INTO custom_discards VALUES (?,?,?,?)",
                    (draft["id"], draft["pack_id"], "audio-x", time.time() - 365 * DAY))
     plan = garbage_plan(official, keep_days=0)
@@ -106,6 +105,26 @@ def test_restored_reading_is_not_collected(tmp_path):
     library.store.install(directory)  # Explicit restore of the same release.
     plan = garbage_plan(library, keep_days=0)
     assert not any(item.get("lecture_id") == draft["id"] for item in plan["candidates"])
+    # The restore withdrew the discard, so an ordinary deactivation later is
+    # not a discard and gives no basis for collection.
+    library.store.remove(draft["pack_id"])
+    with library.store.connect() as db:
+        assert db.execute("SELECT 1 FROM custom_discards WHERE lecture_id=?", (draft["id"],)).fetchone() is None
+    plan = garbage_plan(library, keep_days=0)
+    assert not any(item.get("lecture_id") == draft["id"] for item in plan["candidates"])
+    assert directory.is_dir()
+
+
+def test_discard_record_left_by_an_earlier_restore_is_withdrawn(tmp_path):
+    library = Library(tmp_path / "readings", discover=False)
+    draft, _release, directory = discarded(library, "Restored before restores cleared discards.")
+    library.store.install(directory)
+    with library.store.connect() as db:  # The state an earlier restore left behind.
+        db.execute("INSERT INTO custom_discards VALUES (?,?,?,?)",
+                   (draft["id"], draft["pack_id"], "audio-x", time.time() - 365 * DAY))
+    library.store.remove(draft["pack_id"])
+    plan = garbage_plan(library, keep_days=0)
+    assert not any(item.get("lecture_id") == draft["id"] for item in plan["candidates"])
 
 
 def test_workspace_markers_cannot_be_reinterpreted(tmp_path):
@@ -118,3 +137,4 @@ def test_workspace_markers_cannot_be_reinterpreted(tmp_path):
         create_app(tmp_path / "readings", custom_reader_root=tmp_path / "other")
     with pytest.raises(ValueError):
         mark_workspace(root, CUSTOM_READER)
+

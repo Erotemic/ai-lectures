@@ -109,11 +109,6 @@ def create_draft(library, text, title=None):
     return {"id": key, "pack_id": namespace, "title": title}
 
 
-DISCARDS = """CREATE TABLE IF NOT EXISTS custom_discards (
-    lecture_id TEXT PRIMARY KEY, pack_id TEXT NOT NULL, media_pack_id TEXT NOT NULL,
-    discarded_at REAL NOT NULL)"""
-
-
 @media_operation
 def discard_draft(library, lecture_id):
     from .workspaces import CUSTOM_READER, workspace_kind
@@ -126,13 +121,10 @@ def discard_draft(library, lecture_id):
     # Disable both selections in one transaction. Draft audio releases require
     # the source release, so concurrent publication cannot resurrect a draft.
     pack_id, media_pack_id = draft_pack_id(row), "audio-" + digest(lecture_id)[:24]
-    library.store.remove_many([pack_id, media_pack_id])
-    # Explicit discard intent and time: the only basis for later collection.
-    # If this is interrupted, the reading is simply retained.
-    with library.store.connect() as db:
-        db.execute(DISCARDS)
-        db.execute("INSERT OR REPLACE INTO custom_discards VALUES (?,?,?,?)",
-                   (lecture_id, pack_id, media_pack_id, time.time()))
+    # Explicit discard intent, recorded with the deselection: the only basis
+    # for later collection. Restoring the reading withdraws it.
+    library.store.remove_many([pack_id, media_pack_id], discard=dict(
+        lecture_id=lecture_id, pack_id=pack_id, media_pack_id=media_pack_id))
     return {"id": lecture_id, "discarded": True}
 
 

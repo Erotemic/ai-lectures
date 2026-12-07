@@ -325,6 +325,15 @@ def unpack_archive(archive_path, destination, *, max_bytes=100 * 1024**3):
     return load_release(destination)
 
 
+# Explicit discard intent for a reading: its source pack and dependent media
+# pack, recorded by ``remove_many(..., discard=...)`` in the deselection
+# transaction and cleared by ``activate_install`` when either pack is selected
+# again. Garbage collection treats a record as intent only while it exists.
+DISCARDS = """CREATE TABLE IF NOT EXISTS custom_discards (
+    lecture_id TEXT PRIMARY KEY, pack_id TEXT NOT NULL, media_pack_id TEXT NOT NULL,
+    discarded_at REAL NOT NULL)"""
+
+
 class PackStore:
     def __init__(
         self, root, *, discovery_roots=(), interval=2.0, pins=None, excluded=(), discover=True
@@ -360,6 +369,7 @@ class PackStore:
                     original TEXT PRIMARY KEY, replacement TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS release_validation (release TEXT PRIMARY KEY, signature TEXT NOT NULL);
             """)
+            db.execute(DISCARDS)
 
     @contextmanager
     def connect(self, *, timeout=30):
@@ -570,6 +580,10 @@ class PackStore:
                 db.execute(
                     "INSERT OR REPLACE INTO selections VALUES (?,?,1)", (pack_id, revision)
                 )
+                # Restoring either pack of a discarded reading withdraws the
+                # discard: a later ordinary deactivation is not a discard.
+                db.execute("DELETE FROM custom_discards WHERE pack_id=? OR media_pack_id=?",
+                           (pack_id, pack_id))
                 self.compose(self.active(db))  # Any conflict rolls back this activation.
                 # Only publish the staged directory after all selection/compose
                 # conflicts have been checked. Otherwise rejected releases become
@@ -640,12 +654,25 @@ class PackStore:
     def remove(self, pack_id):
         self.remove_many([pack_id])
 
-    def remove_many(self, pack_ids):
+    def remove_many(self, pack_ids, *, discard=None):
+        """Deselect packs together; optionally record explicit discard intent.
+
+        ``discard`` (lecture_id, pack_id, media_pack_id) is written in the same
+        transaction, so a reading is never deselected-and-discarded by halves.
+        """
         # A source and its dependent releases can be retired atomically.
         ids = [(name(pack_id),) for pack_id in dict.fromkeys(pack_ids)]
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            # A discard record whose source is still selected was withdrawn by a
+            # restore (one made before activation cleared discard intent): an
+            # ordinary deactivation now must not revive it.
+            db.executemany("""DELETE FROM custom_discards WHERE (pack_id=?1 OR media_pack_id=?1)
+                              AND pack_id IN (SELECT pack_id FROM selections WHERE enabled=1)""", ids)
             db.executemany("UPDATE selections SET enabled=0 WHERE pack_id=?", ids)
+            if discard is not None:
+                db.execute("INSERT OR REPLACE INTO custom_discards VALUES (?,?,?,?)",
+                           (discard["lecture_id"], discard["pack_id"], discard["media_pack_id"], time.time()))
             self.compose(self.active(db))
             self._write_lock(db)
         # Immutable releases remain readable for active players and feedback.
