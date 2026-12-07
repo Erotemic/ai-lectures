@@ -69,6 +69,34 @@ def write_json(path, value):
     path.write_bytes(canonical(value) + b"\n")
 
 
+def write_json_durable(path, value):
+    """Replace a journal/receipt atomically and flush it to stable storage."""
+    import os
+    from uuid import uuid4
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
+    try:
+        with temporary.open("xb") as stream:
+            stream.write(canonical(value) + b"\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    try:
+        directory = os.open(path.parent, os.O_RDONLY)
+    except OSError:
+        return  # Platforms without directory handles (Windows).
+    try:
+        os.fsync(directory)
+    except OSError:
+        pass
+    finally:
+        os.close(directory)
+
+
 def name(value):
     if not isinstance(value, str) or not NAME.fullmatch(value):
         raise ValueError("Invalid pack or variant name")

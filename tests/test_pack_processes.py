@@ -120,3 +120,87 @@ store.compose = interrupted
         if child.poll() is None:
             child.kill()
         child.communicate(timeout=15)
+
+
+def revision_setup(tmp_path):
+    root = tmp_path / "library"
+    first = tmp_path / "first"
+    export_release(source_pack(), first)
+    store = PackStore(root)
+    base = store.install(first)
+    revision = tmp_path / "revision"
+    updated = export_release(source_pack(text="A revised interval."), revision, parent=base["release"])
+    return store, base, revision, updated
+
+
+def test_failure_after_move_before_commit_restores_staging(tmp_path, monkeypatch):
+    store, base, revision, updated = revision_setup(tmp_path)
+    destination = store.packs / base["id"] / updated["release"]
+
+    def failing(db):
+        assert destination.is_dir()  # The bytes were in the pack tree ...
+        raise OSError("simulated failure before commit")
+    monkeypatch.setattr(store, "_write_lock", failing)
+    try:
+        store.install(revision)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("activation should have failed")
+    monkeypatch.undo()
+    # ... and are gone again: discovery cannot activate the failed release.
+    assert not destination.exists() and not list(store.packs.glob("*/.*.activating"))
+    fresh = PackStore(store.root, discovery_roots=[], interval=0)
+    fresh.snapshot()
+    assert fresh.active()[0]["release"] == base["release"]
+    store.install(revision)  # A retry converges.
+    assert store.active()[0]["release"] == updated["release"]
+
+
+def test_killed_after_move_before_commit_is_quarantined_not_activated(tmp_path):
+    store, base, revision, updated = revision_setup(tmp_path)
+    root = store.root
+    destination = root / "packs" / base["id"] / updated["release"]
+    hook = """
+def interrupted(db):
+    print('moved', flush=True)
+    sys.stdin.read(1)
+store._write_lock = interrupted
+"""
+    child = start(root, revision, hook)
+    try:
+        assert line(child) == "ready"
+        child.stdin.write("x")
+        child.stdin.flush()
+        assert line(child) == "moved"
+        assert destination.is_dir()
+        # While the activation is in flight, discovery neither waits nor uses it.
+        reader = PackStore(root, interval=0)
+        reader.snapshot()
+        assert reader.active()[0]["release"] == base["release"] and destination.is_dir()
+        child.kill()
+        child.communicate(timeout=15)
+        reader.reconcile(force=True)
+        assert reader.active()[0]["release"] == base["release"]
+        assert not destination.exists() and not list(store.packs.glob("*/.*.activating"))
+        quarantined, = (root / "recovered-activations").iterdir()
+        assert (quarantined / "pack.json").is_file()  # Retained, not deleted.
+        assert [item["action"] for item in reader.recovered_activations] == ["quarantined uncommitted activation"]
+        store.install(revision)
+        assert store.active()[0]["release"] == updated["release"]
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.communicate(timeout=15)
+
+
+def test_marker_left_after_commit_is_cleared_without_moving_media(tmp_path):
+    store, base, revision, updated = revision_setup(tmp_path)
+    store.install(revision)
+    marker = store.packs / base["id"] / f".{updated['release']}.activating"
+    marker.write_text("{}")  # Died after commit, before removing its marker.
+    reader = PackStore(store.root, interval=0)
+    reader.snapshot()
+    assert not marker.exists()
+    assert reader.active()[0]["release"] == updated["release"]
+    assert (store.packs / base["id"] / updated["release"] / "pack.json").is_file()

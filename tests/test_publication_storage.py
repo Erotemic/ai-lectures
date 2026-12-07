@@ -123,6 +123,39 @@ def test_rejected_activation_consumes_staging_and_keeps_selection(tmp_path, monk
         manager.close()
 
 
+def test_publication_failing_after_move_before_commit_retries_without_synthesis(tmp_path, monkeypatch):
+    library, _pack, _manifest, audio, config = setup_library(tmp_path, monkeypatch, text=TEXT)
+    calls = []
+
+    def sender(text, settings, dest):
+        calls.append(text)
+        shutil.copyfile(audio, dest)
+
+    manager = manager_for(library, config, sender)
+    try:
+        finished(manager, manager.prepare("music:001000", "test", blocks=[0])["id"])
+        selected = [r["release"] for r in library.store.active()]
+        releases_before = {p.name for p in library.store.packs.glob("audio-*/*")}
+
+        def failing(db):
+            raise OSError("simulated failure before commit")
+        with monkeypatch.context() as patch:
+            patch.setattr(library.store, "_write_lock", failing)
+            failed = finished(manager, manager.prepare("music:001000", "test", blocks=[1])["id"])
+        assert failed["state"] == "failed"
+        assert [r["release"] for r in library.store.active()] == selected
+        assert {p.name for p in library.store.packs.glob("audio-*/*")} == releases_before
+        library.store.reconcile(force=True)  # Discovery does not resurrect it.
+        assert [r["release"] for r in library.store.active()] == selected
+        rendered = len(calls)
+        retried = finished(manager, manager.prepare("music:001000", "test", blocks=[1])["id"])
+        assert retried["state"] == "ready" and retried["published"] in [r["release"] for r in library.store.active()]
+        assert len(calls) == rendered  # The retry reused the rendered block.
+        assert staging_leftovers(library.store.root) == []
+    finally:
+        manager.close()
+
+
 def test_activation_without_job_receipt_converges_without_synthesis(tmp_path, monkeypatch):
     """Crash after the pack store activated, before the job recorded it."""
     library, _pack, _manifest, audio, config = setup_library(tmp_path, monkeypatch, text=TEXT)

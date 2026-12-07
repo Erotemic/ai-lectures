@@ -34,6 +34,7 @@ from .core import (
     name,
     qualified,
     read_json,
+    write_json_durable,
     relative,
     text_digest,
     write_json,
@@ -347,6 +348,7 @@ class PackStore:
         self._validated = {}
         self._media_segments = lru_cache(maxsize=8)(self._load_media_segments)
         self.errors = []
+        self.recovered_activations = []
         with self.connect() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS selections (
@@ -360,8 +362,8 @@ class PackStore:
             """)
 
     @contextmanager
-    def connect(self):
-        db = sqlite3.connect(self.database, timeout=30)
+    def connect(self, *, timeout=30):
+        db = sqlite3.connect(self.database, timeout=timeout)
         db.row_factory = sqlite3.Row
         try:
             with db:
@@ -511,69 +513,129 @@ class PackStore:
             yield release
 
     def activate_install(self, release, *, expected=None):
-        """Publish already staged bytes and commit the selected release."""
+        """Publish already staged bytes and commit the selected release.
+
+        Failure semantics: the release is activated exactly when this commits.
+        Staged bytes enter the discoverable pack tree only inside the write
+        transaction and under an activation marker. On an error before the
+        commit they are moved back to the caller's staging; if the process dies
+        instead, discovery ignores the marked directory and
+        ``recover_activations`` quarantines it. A failed activation therefore
+        never becomes active later.
+        """
         manifest = release["manifest"]
         pack_id, revision = manifest["id"], manifest["release"]
         destination = self.packs / pack_id / revision
         staged = Path(release["directory"])
-        with self.connect() as db:
-            db.execute("BEGIN IMMEDIATE")
-            # Check dependencies under the same write transaction as activation,
-            # before moving staged bytes into the discoverable pack tree.
-            for dependency, required in manifest.get("dependencies", {}).items():
-                selected = db.execute(
-                    "SELECT release,enabled FROM selections WHERE pack_id=?", (dependency,)
+        marker, moved = None, False
+        try:
+            with self.connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                # Check dependencies under the same write transaction as activation,
+                # before moving staged bytes into the discoverable pack tree.
+                for dependency, required in manifest.get("dependencies", {}).items():
+                    selected = db.execute(
+                        "SELECT release,enabled FROM selections WHERE pack_id=?", (dependency,)
+                    ).fetchone()
+                    if not selected or not selected["enabled"] or selected["release"] != required:
+                        raise Conflict(f"Missing required pack release: {dependency}:{required}")
+                previous = db.execute(
+                    "SELECT * FROM selections WHERE pack_id=?", (pack_id,)
                 ).fetchone()
-                if not selected or not selected["enabled"] or selected["release"] != required:
-                    raise Conflict(f"Missing required pack release: {dependency}:{required}")
-            previous = db.execute(
-                "SELECT * FROM selections WHERE pack_id=?", (pack_id,)
-            ).fetchone()
-            if previous and previous["release"] != revision:
-                base = expected if expected is not None else manifest.get("parent")
-                if base != previous["release"]:
-                    raise Conflict(
-                        f"Stale update to {pack_id}; expected base {previous['release']}"
-                    )
-            elif expected is not None and previous is None:
-                raise Conflict("Expected base pack is not installed")
-            # Narrow admission check for newly registered data only. Do not
-            # retrofit validation rules onto already registered releases.
-            if db.execute("SELECT 1 FROM releases WHERE release=?", (revision,)).fetchone() is None:
-                for key, row in release["catalog"]["lectures"].items():
-                    for field in ("metadata", "sources"):
-                        if field in row and not isinstance(row[field], dict):
-                            raise ValueError(f"{key}: {field} must be an object")
-            db.execute(
-                "INSERT OR IGNORE INTO releases VALUES (?,?,?,?,?)",
-                (
-                    revision,
-                    pack_id,
-                    str(destination),
-                    canonical(manifest).decode(),
-                    canonical(release["catalog"]).decode(),
-                ),
-            )
-            db.execute(
-                "INSERT OR REPLACE INTO selections VALUES (?,?,1)", (pack_id, revision)
-            )
-            self.compose(self.active(db))  # Any conflict rolls back this activation.
-            # Only publish the staged directory after all selection/compose
-            # conflicts have been checked. Otherwise rejected releases become
-            # discoverable as independent filesystem candidates.
-            if staged != destination:
+                if previous and previous["release"] != revision:
+                    base = expected if expected is not None else manifest.get("parent")
+                    if base != previous["release"]:
+                        raise Conflict(
+                            f"Stale update to {pack_id}; expected base {previous['release']}"
+                        )
+                elif expected is not None and previous is None:
+                    raise Conflict("Expected base pack is not installed")
+                # Narrow admission check for newly registered data only. Do not
+                # retrofit validation rules onto already registered releases.
+                if db.execute("SELECT 1 FROM releases WHERE release=?", (revision,)).fetchone() is None:
+                    for key, row in release["catalog"]["lectures"].items():
+                        for field in ("metadata", "sources"):
+                            if field in row and not isinstance(row[field], dict):
+                                raise ValueError(f"{key}: {field} must be an object")
+                db.execute(
+                    "INSERT OR IGNORE INTO releases VALUES (?,?,?,?,?)",
+                    (
+                        revision,
+                        pack_id,
+                        str(destination),
+                        canonical(manifest).decode(),
+                        canonical(release["catalog"]).decode(),
+                    ),
+                )
+                db.execute(
+                    "INSERT OR REPLACE INTO selections VALUES (?,?,1)", (pack_id, revision)
+                )
+                self.compose(self.active(db))  # Any conflict rolls back this activation.
+                # Only publish the staged directory after all selection/compose
+                # conflicts have been checked. Otherwise rejected releases become
+                # discoverable as independent filesystem candidates.
+                if staged != destination:
+                    if destination.exists():
+                        if load_release(destination)["manifest"]["release"] != revision:
+                            raise Conflict(f"Unexpected directory at {destination}")
+                    else:
+                        marker = self._activation_marker(pack_id, revision)
+                        write_json_durable(marker, {"release": revision, "started_at": time.time()})
+                        staged.rename(destination)
+                        moved = True
+                self._write_lock(db)
+                db.execute("INSERT OR REPLACE INTO release_validation VALUES (?,?)",
+                           (revision, self._directory_signature(destination)))
+            moved = False  # Committed: the release is active.
+        except BaseException:
+            if moved:
                 try:
-                    staged.rename(destination)
+                    destination.rename(staged)
                 except OSError:
-                    if (
-                        not destination.is_dir()
-                        or load_release(destination)["manifest"]["release"] != revision
-                    ):
-                        raise
-            self._write_lock(db)
-            db.execute("INSERT OR REPLACE INTO release_validation VALUES (?,?)",
-                       (revision, self._directory_signature(destination)))
+                    marker = None  # Keep the marker; recovery quarantines the directory.
+            raise
+        finally:
+            if marker is not None:
+                marker.unlink(missing_ok=True)
         return manifest
+
+    def _activation_marker(self, pack_id, revision):
+        return self.packs / pack_id / f".{revision}.activating"
+
+    def recover_activations(self, *, timeout=0.1):
+        """Resolve activation markers left by a process that died mid-activation.
+
+        A marked release that is registered committed: drop the marker. One that
+        is not registered never activated: move it out of the pack tree to
+        ``recovered-activations/`` (retained for the operator, never deleted).
+        Runs under the activation write lock; if an activation is in flight the
+        markers are left for a later pass and discovery keeps ignoring them.
+        """
+        markers = sorted(self.packs.glob("*/.*.activating"))
+        if not markers:
+            return []
+        recovered = []
+        try:
+            with self.connect(timeout=timeout) as db:
+                db.execute("BEGIN IMMEDIATE")
+                for marker in markers:
+                    revision = marker.name[1:-len(".activating")]
+                    directory = marker.parent / revision
+                    registered = db.execute(
+                        "SELECT 1 FROM releases WHERE release=?", (revision,)
+                    ).fetchone()
+                    if directory.exists() and not registered:
+                        quarantine = self.root / "recovered-activations" / f"{revision}-{uuid4().hex[:8]}"
+                        quarantine.parent.mkdir(parents=True, exist_ok=True)
+                        directory.rename(quarantine)
+                        recovered.append(dict(action="quarantined uncommitted activation", release=revision,
+                                              path=str(quarantine.relative_to(self.root))))
+                    else:
+                        recovered.append(dict(action="cleared activation marker", release=revision))
+                    marker.unlink(missing_ok=True)
+        except sqlite3.OperationalError:
+            return []  # An activation holds the lock; retry on a later pass.
+        return recovered
 
     def remove(self, pack_id):
         self.remove_many([pack_id])
@@ -599,20 +661,32 @@ class PackStore:
         size, mtime, inode and mode still detect replaced or rewritten files.
         The legacy form (with ctime) recognizes signatures recorded earlier.
         """
-        entries = [(str(p), s.st_mtime_ns, s.st_ctime_ns, s.st_size, s.st_ino, s.st_mode)
-                   for p in sorted(Path(directory).rglob("*")) for s in [p.lstat()]]
-        current = "v2:" + digest([(path, mtime, size, ino, mode) for path, mtime, _ctime, size, ino, mode in entries])
-        return current, digest(entries)
+        entries = PackStore._stat_entries(directory)
+        return PackStore._signature_of(entries), digest(entries)
+
+    @staticmethod
+    def _stat_entries(directory):
+        return [(str(p), s.st_mtime_ns, s.st_ctime_ns, s.st_size, s.st_ino, s.st_mode)
+                for p in sorted(Path(directory).rglob("*")) for s in [p.lstat()]]
+
+    @staticmethod
+    def _signature_of(entries):
+        """The current fingerprint of ``_directory_signatures`` stat entries."""
+        return "v2:" + digest([(path, mtime, size, ino, mode) for path, mtime, _ctime, size, ino, mode in entries])
 
     @classmethod
     def _directory_signature(cls, directory):
         return cls._directory_signatures(directory)[0]
 
-    def record_validation(self, release_id, directory):
-        """Record a verified release's current stat fingerprint."""
+    def record_validation(self, release_id, directory, *, signature=None):
+        """Record a fully verified release's stat fingerprint.
+
+        Only callers that have verified every file the fingerprint covers may
+        pass ``signature``; it then certifies exactly those observed entries.
+        """
         with self.connect() as db:
             db.execute("INSERT OR REPLACE INTO release_validation SELECT release,? FROM releases WHERE release=?",
-                       (self._directory_signature(directory), release_id))
+                       (signature or self._directory_signature(directory), release_id))
 
     def _candidate(self, directory):
         signature, legacy = self._directory_signatures(directory)
@@ -645,6 +719,7 @@ class PackStore:
                 return
             self._last_scan = now
             errors, candidates = [], {}
+            self.recovered_activations += self.recover_activations()
             for root in self.discovery_roots:
                 # Fixed supported depths; never descend into arbitrary media trees.
                 paths = [
@@ -657,6 +732,8 @@ class PackStore:
                         p.startswith(".") for p in path.relative_to(root).parts
                     ):
                         continue
+                    if path.parent.with_name(f".{path.parent.name}.activating").exists():
+                        continue  # Mid-activation, or awaiting recovery: never a candidate.
                     try:
                         release = self._candidate(path.parent)
                         candidates.setdefault(release["manifest"]["id"], {})[

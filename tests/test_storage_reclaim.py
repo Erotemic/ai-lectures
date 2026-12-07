@@ -64,7 +64,7 @@ def test_plan_links_verified_duplicates_and_removes_only_registered_staging(tmp_
     plan = plan_reclaim(store, workers=2)
     summary = plan["summary"]
     assert summary["link_operations"] >= 1 and summary["staging_directories"] == 2
-    assert summary["findings"] == 0
+    assert summary["findings"] == 0 and summary["reclaimable_allocated_bytes"] > 0
     reasons = {item["path"]: item["reason"] for item in plan["retained"]}
     assert "exports/curated" in reasons and f"exports/{orphan.name}" in reasons
     media = lambda measured: {k: measured["logical_bytes"][k] for k in ("packs", "exports")}
@@ -91,6 +91,8 @@ def test_plan_links_verified_duplicates_and_removes_only_registered_staging(tmp_
     assert sorted(p.name for p in (store.root / "exports").iterdir()) == sorted(["curated", orphan.name])
     after = usage(store.root)
     assert after["unique_bytes"] < before_usage["unique_bytes"]
+    assert after["allocated_bytes"] < before_usage["allocated_bytes"]
+    assert after["logical_bytes"]["packs"] == before_usage["logical_bytes"]["packs"]
     # Identities, catalog and media serving are unchanged ...
     assert snapshot_view(store) == before_view
     for release in releases:
@@ -115,7 +117,7 @@ def test_corrupt_files_are_reported_and_never_linked(tmp_path):
     assert all(not op["path"].endswith("narrator-a/000.wav") and not op["keeper"].endswith(f"{releases[0]}/artifacts/narrator-a/000.wav")
                for op in plan["operations"]["links"])
     # The staging copy of the damaged release is retained: its installed copy did not verify.
-    assert any(item["reason"] == "installed copy did not verify" for item in plan["retained"])
+    assert any(item["reason"].startswith("differs from the installed release") for item in plan["retained"])
     apply_reclaim(store, plan["plan_id"])
     assert damaged.read_bytes() == bytes(data)  # Not silently repaired.
 
@@ -147,20 +149,150 @@ def test_apply_requires_stopped_readers_and_a_known_plan(tmp_path):
         apply_reclaim(store, "0" * 64)
 
 
-def test_recovery_removes_temporary_links_and_verified_trash(tmp_path):
+def link_items(plan, release):
+    return [op for op in plan["operations"]["links"] if op["release"] == release]
+
+
+def test_installed_copy_corrupted_after_preview_keeps_staging(tmp_path):
     store, releases, _orphan = old_style_library(tmp_path)
     plan = plan_reclaim(store)
+    item = next(item for item in plan["operations"]["staging"] if item["release"] == releases[0])
+    installed = store.packs / PACK_ID / releases[0] / "artifacts/narrator-a/000.wav"
+    data = bytearray(installed.read_bytes())
+    data[-1] ^= 0xFF
+    installed.write_bytes(bytes(data))  # In place, after the preview.
+    receipt = apply_reclaim(store, plan["plan_id"])
+    assert (store.root / item["path"]).is_dir()
+    assert any(entry["path"] == item["path"] for entry in receipt["skipped"])
+
+
+def test_release_changed_after_preview_is_neither_linked_nor_certified(tmp_path):
+    from ailectures.packs import load_release
+
+    store, releases, _orphan = old_style_library(tmp_path)
+    plan = plan_reclaim(store)
+    changed = plan["operations"]["links"][0]["release"]
+    directory = store.packs / PACK_ID / changed
+    catalog = directory / "catalog.json"
+    catalog.write_text(catalog.read_text().replace("}", " }", 1))
+    with store.connect() as db:
+        before = db.execute("SELECT signature FROM release_validation WHERE release=?", (changed,)).fetchone()[0]
+    receipt = apply_reclaim(store, plan["plan_id"])
+    assert any(entry["release"] == changed for entry in receipt["uncertified"])
+    for item in link_items(plan, changed):
+        assert (store.root / item["path"]).stat().st_ino == item["identity"][1]
+    with store.connect() as db:
+        after = db.execute("SELECT signature FROM release_validation WHERE release=?", (changed,)).fetchone()[0]
+    assert after == before
+    with pytest.raises(ValueError):
+        load_release(directory)
+    with pytest.raises(ValueError):  # Cached validation agrees with direct validation.
+        PackStore(store.root, discover=False)._candidate(directory)
+
+
+def test_release_changed_while_linking_is_left_for_revalidation(tmp_path, monkeypatch):
+    store, releases, _orphan = old_style_library(tmp_path)
+    plan = plan_reclaim(store)
+    changed = plan["operations"]["links"][0]["release"]
+    catalog = store.packs / PACK_ID / changed / "catalog.json"
+    real_link = os.link
+
+    def link_then_edit(source, destination):
+        real_link(source, destination)
+        if not catalog.read_text().startswith(" "):
+            catalog.write_text(" " + catalog.read_text())
+    monkeypatch.setattr(os, "link", link_then_edit)
+    receipt = apply_reclaim(store, plan["plan_id"])
+    monkeypatch.undo()
+    assert receipt["linked"] >= 1
+    assert any(entry["release"] == changed for entry in receipt["uncertified"])
+    with pytest.raises(ValueError):
+        PackStore(store.root, discover=False)._candidate(store.packs / PACK_ID / changed)
+
+
+def test_staging_with_unique_or_differing_files_is_retained(tmp_path):
+    store, releases, _orphan = old_style_library(tmp_path)
+    stagings = {read_release(path): path for path in (store.root / "exports").glob(f"{PACK_ID}-*")}
+    unique = stagings[releases[0]]
+    (unique / "artifacts" / "unpublished.wav").write_bytes(b"only copy")
+    differing = stagings[releases[1]]
+    (differing / "notes.txt").write_text("staging note")
+    (store.packs / PACK_ID / releases[1] / "notes.txt").write_text("installed note")
+    plan = plan_reclaim(store)
+    reasons = {item["path"]: item["reason"] for item in plan["retained"]}
+    assert "does not" in reasons[f"exports/{unique.name}"]
+    assert "differs" in reasons[f"exports/{differing.name}"]
+    assert plan["operations"]["staging"] == []
+    apply_reclaim(store, plan["plan_id"])
+    assert (unique / "artifacts" / "unpublished.wav").read_bytes() == b"only copy"
+    assert differing.is_dir()
+
+
+def read_release(path):
+    return json.loads((path / "pack.json").read_text())["release"]
+
+
+def interrupted(store, plan):
+    """A durable receipt and a staging copy quarantined, partly deleted."""
+    from ailectures.core import write_json_durable
+
     ticket = uuid4().hex
-    leftover = store.packs / PACK_ID / releases[1] / "artifacts" / f".000.wav.reclaim-{ticket}"
-    os.link(store.packs / PACK_ID / releases[0] / "catalog.json", leftover)
-    from ailectures.core import write_json
-    write_json(store.state / "reclaim-receipts" / f"{ticket}.json", {"id": ticket, "plan_id": plan["plan_id"]})
+    write_json_durable(store.state / "reclaim-receipts" / f"{ticket}.json",
+                       {"id": ticket, "plan_id": plan["plan_id"], "state": "running",
+                        "staging": [{"path": item["path"], "state": "quarantining"} for item in plan["operations"]["staging"]]})
     trash = store.root / "exports" / f".reclaim-trash-{ticket}"
-    shutil.move(store.root / plan["operations"]["staging"][0]["path"], trash / "moved")
+    trash.mkdir()
+    for item in plan["operations"]["staging"]:
+        (store.root / item["path"]).rename(trash / os.path.basename(item["path"]))
+    return ticket, trash
+
+
+def test_recovery_reverifies_before_deleting_quarantined_staging(tmp_path):
+    store, releases, _orphan = old_style_library(tmp_path)
+    plan = plan_reclaim(store)
+    ticket, trash = interrupted(store, plan)
+    good, bad = (next(i for i in plan["operations"]["staging"] if i["release"] == r) for r in releases)
+    (trash / os.path.basename(good["path"]) / "catalog.json").unlink()  # Deletion was under way.
+    shutil.rmtree(store.packs / PACK_ID / releases[1] / "artifacts")  # Survivor gone.
     recovered = recover_reclaim(store)
-    assert not leftover.exists() and not trash.exists()
-    assert {item["action"] for item in recovered} == {"removed temporary link", "removed verified staging copies"}
+    actions = {item["path"]: item["action"] for item in recovered}
+    assert actions[os.path.basename(good["path"])] == "removed verified staging copy"
+    assert actions[bad["path"]] == "restored unverified staging"
+    assert (store.root / bad["path"] / "pack.json").is_file() and not trash.exists()
+    receipt = json.loads((store.state / "reclaim-receipts" / f"{ticket}.json").read_text())
+    assert {r["path"]: r["state"] for r in receipt["staging"]} == {good["path"]: "removed", bad["path"]: "restored"}
+    # A trash directory without a receipt is never deleted.
     unknown = store.root / "exports" / ".reclaim-trash-unknown"
     unknown.mkdir()
     with pytest.raises(ValueError, match="Unrecognized"):
         recover_reclaim(store)
+
+
+def test_recovery_removes_only_verified_temporary_links(tmp_path):
+    from ailectures.core import write_json_durable
+
+    store, releases, _orphan = old_style_library(tmp_path)
+    plan = plan_reclaim(store)
+    ticket = uuid4().hex
+    write_json_durable(store.state / "reclaim-receipts" / f"{ticket}.json", {"id": ticket, "plan_id": plan["plan_id"]})
+    item = plan["operations"]["links"][0]
+    target = store.root / item["path"]
+    verified = target.with_name(f".{target.name}.reclaim-{ticket}")
+    os.link(store.root / item["keeper"], verified)
+    other = store.packs / PACK_ID / releases[1] / f".notes.txt.reclaim-{ticket}"
+    other.write_bytes(b"not a keeper")
+    recovered = recover_reclaim(store)
+    assert not verified.exists() and other.read_bytes() == b"not a keeper"
+    assert {item["action"] for item in recovered} == {"removed temporary link", "retained unverified temporary link"}
+
+
+def test_plans_from_the_previous_schema_are_refused(tmp_path):
+    from ailectures.core import digest, write_json
+
+    store, _releases, _orphan = old_style_library(tmp_path)
+    operations = {"links": [], "staging": []}
+    plan_id = digest(operations)
+    write_json(store.state / "reclaim-plans" / f"{plan_id}.json",
+               {"schema": "storage-reclaim-v1", "plan_id": plan_id, "operations": operations})
+    with pytest.raises(ValueError, match="fresh preview"):
+        apply_reclaim(store, plan_id)

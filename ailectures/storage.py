@@ -83,8 +83,12 @@ def storage_summary(store):
         state_bytes=logical["state"],
         build_cache_bytes=logical["build-cache"],
         exports_bytes=logical["exports"],
-        # Bytes actually allocated once per file across these areas.
+        # Physical measures, each distinct inode counted once across these
+        # areas: its size (unique) and its allocated blocks (allocated).
+        # Reclaimable bytes are only known from a reclaim/GC preview.
         unique_bytes=measured["unique_bytes"],
+        allocated_bytes=measured["allocated_bytes"],
+        area_bytes=measured["areas"],
     )
 
 

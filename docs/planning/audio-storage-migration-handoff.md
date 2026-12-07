@@ -1,5 +1,11 @@
 # Audio storage migration: agent handoff
 
+> **Status (7 December 2026).** A first `reclaim` tool was applied to both
+> roots; review then found safety defects in it, now fixed in `reclaim` v2.
+> The applied run was audited read-only with no integrity issues found: see
+> [storage-reclaim-audit-2026-12-07.md](storage-reclaim-audit-2026-12-07.md).
+> No further migration has been applied.
+
 ## Objective and constraints
 
 Reduce physical duplication of existing generated audio and make incremental
