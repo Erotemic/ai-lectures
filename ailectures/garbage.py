@@ -13,6 +13,9 @@ from .voice_profiles import profile_cache_key
 from .source_snapshots import SCHEMA, expand_snapshot
 
 
+ABANDONED_STAGING = ('.publish-', '.install-', '.import-', '.custom-reader-', '.export-')
+
+
 def readonly(path):
     db = sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)
     db.row_factory = sqlite3.Row
@@ -179,6 +182,13 @@ def garbage_plan(library, *, keep_days=30, keep_text_versions=2, report_progress
                 if manifest.get('kind')=='media' and manifest.get('release') in stale_releases:
                     consider(path,'export-copy')
             except (OSError,ValueError,KeyError): pass
+    # Temporary staging is removed by its owner on success or failure; only a
+    # crash leaves it behind. Never a user export or a registered release.
+    for parent in (library.store.root, library.store.root/'exports'):
+        if parent.is_dir():
+            for path in sorted(parent.iterdir()):
+                if path.name.startswith(ABANDONED_STAGING):
+                    consider(path, 'abandoned-staging')
     groups = {}
     for job in scan_stage(jobs, report_progress, 'generation', len(jobs)):
         spec = json.loads(job['specification'])

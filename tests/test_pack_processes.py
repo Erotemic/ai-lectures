@@ -107,9 +107,9 @@ store.compose = interrupted
         child.kill()
         child.communicate(timeout=15)
         assert PackStore(root).active()[0]["release"] == base["release"]
-        assert (
-            root / "packs" / base["id"] / updated["release"] / "catalog.json"
-        ).is_file()
+        # Staged bytes become discoverable only after selection checks pass,
+        # so a killed activation leaves no unregistered release candidate.
+        assert not (root / "packs" / base["id"] / updated["release"]).exists()
         store.install(revision)
         assert store.active()[0]["release"] == updated["release"]
         assert (

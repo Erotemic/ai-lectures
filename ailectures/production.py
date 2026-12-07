@@ -17,6 +17,7 @@ from urllib.parse import urlparse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
+import tempfile
 import threading
 from uuid import uuid4
 
@@ -1943,9 +1944,11 @@ class GenerationManager:
                         )
                         for segment in existing["segments"]:
                             if segments[segment["index"]]["path"] == segment["path"]:
-                                files.setdefault(
-                                    segment["path"],
-                                    Path(previous["directory"]) / segment["path"],
+                                # Content-addressed path: same bytes. Prefer the
+                                # immutable published copy (hard-linked) over
+                                # the mutable speech-cache copy.
+                                files[segment["path"]] = (
+                                    Path(previous["directory"]) / segment["path"]
                                 )
                         rec["segments"] = [
                             segments[index] for index in sorted(segments)
@@ -1974,28 +1977,35 @@ class GenerationManager:
             courses={},
             relationships=[],
         )
-        directory = self.library.store.root / "exports" / (pack_id + "-" + uuid4().hex)
         from .custom_reader import media_dependencies
 
         dependencies = media_dependencies(snapshot["lectures"][row["id"]])
-        export_release(
-            pack,
-            directory,
-            parent=previous["release"] if previous else None,
-            media=recordings,
-            kind="media",
-            dependencies=dependencies,
-        )
-        with self.library.store.stage_install(directory) as staged:
-            def activate():
-                self._require_current_transcript(row)
-                try:
-                    return self.library.store.activate_install(staged)["release"]
-                except Conflict:
+        # Publication staging is disposable and never a user export: a hidden
+        # directory in the library root (ignored by pack discovery) that is
+        # moved into install staging and removed on success or failure.
+        # Unchanged blocks are hard links to the earlier immutable release, so
+        # incremental publication stores each block's bytes once.
+        with tempfile.TemporaryDirectory(prefix=".publish-", dir=self.library.store.root) as temporary:
+            directory = Path(temporary) / "release"
+            export_release(
+                pack,
+                directory,
+                parent=previous["release"] if previous else None,
+                media=recordings,
+                kind="media",
+                dependencies=dependencies,
+                link_from=[self.library.store.packs],
+            )
+            with self.library.store.stage_install(directory, move=True) as staged:
+                def activate():
                     self._require_current_transcript(row)
-                    raise
+                    try:
+                        return self.library.store.activate_install(staged)["release"]
+                    except Conflict:
+                        self._require_current_transcript(row)
+                        raise
 
-            yield activate
+                yield activate
 
     def clear_voice_cache(self, lecture_id, profile, voice, *, revision=None, spoken_sha256=None):
         from dkvis.presentation.tts import load_profiles

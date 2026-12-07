@@ -189,8 +189,29 @@ def load_release(directory):
     return dict(manifest=manifest, catalog=catalog, directory=directory, checksums=sums)
 
 
+def place_file(source, target, link_from=()):
+    """Copy ``source``, or hard-link it when it lies in an immutable release.
+
+    ``link_from`` names release directories whose files are never rewritten in
+    place. Mutable speech caches are always copied, so later cache writes or
+    clearing cannot affect published bytes. Falls back to a copy when a link
+    is impossible (another filesystem, link limits, permissions).
+    """
+    source = Path(source)
+    if link_from and not source.is_symlink():
+        resolved = source.resolve()
+        if any(resolved.is_relative_to(Path(root).resolve()) for root in link_from):
+            try:
+                os.link(resolved, target)
+                return "linked"
+            except OSError:
+                pass
+    shutil.copyfile(source, target)
+    return "copied"
+
+
 def export_release(
-    pack, destination, *, parent=None, dependencies=None, media=None, kind="source"
+    pack, destination, *, parent=None, dependencies=None, media=None, kind="source", link_from=()
 ):
     """Export a source pack plus explicitly selected recordings; never scan caches."""
     destination = Path(destination)
@@ -225,7 +246,7 @@ def export_release(
                             "Two recordings claim different bytes for the same path"
                         )
                 else:
-                    shutil.copyfile(source, target)
+                    place_file(source, target, link_from)
         for path, data in pack.get("extra_files", {}).items():
             target = contained(stage, path)
             if target.exists():
@@ -452,8 +473,14 @@ class PackStore:
             return self.activate_install(release, expected=expected)
 
     @contextmanager
-    def stage_install(self, source):
-        """Prepare complete bytes in a hidden directory, without activating them."""
+    def stage_install(self, source, *, move=False):
+        """Prepare complete bytes in a hidden directory, without activating them.
+
+        ``move`` is for a caller-owned, disposable export (production
+        publication): it is renamed into staging instead of copied, and is
+        consumed whether or not activation follows. User-supplied packs are
+        always copied and left untouched.
+        """
         source = Path(source).resolve()
         if source.is_file():
             with tempfile.TemporaryDirectory(
@@ -473,7 +500,12 @@ class PackStore:
                 prefix=".install-", dir=self.root
             ) as temporary:
                 staged = Path(temporary) / "release"
-                shutil.copytree(source, staged, symlinks=True)
+                try:
+                    if not move:
+                        raise OSError
+                    source.rename(staged)
+                except OSError:
+                    shutil.copytree(source, staged, symlinks=True)
                 yield load_release(staged)  # Detect edits while copying.
         else:
             yield release
@@ -557,22 +589,47 @@ class PackStore:
         # Immutable releases remain readable for active players and feedback.
 
     @staticmethod
-    def _directory_signature(directory):
-        paths = sorted(Path(directory).rglob("*"))
-        return digest([(str(p), s.st_mtime_ns, s.st_ctime_ns, s.st_size, s.st_ino, s.st_mode)
-                       for p in paths for s in [p.lstat()]])
+    def _directory_signatures(directory):
+        """Stat-based release fingerprints: (current, legacy).
+
+        The current ``v2:`` form omits ctime. Adding a hard link to an
+        immutable file elsewhere (incremental publication, deduplication)
+        changes only the shared inode's ctime and link count, so it must not
+        force a full checksum revalidation of every release sharing it. Path,
+        size, mtime, inode and mode still detect replaced or rewritten files.
+        The legacy form (with ctime) recognizes signatures recorded earlier.
+        """
+        entries = [(str(p), s.st_mtime_ns, s.st_ctime_ns, s.st_size, s.st_ino, s.st_mode)
+                   for p in sorted(Path(directory).rglob("*")) for s in [p.lstat()]]
+        current = "v2:" + digest([(path, mtime, size, ino, mode) for path, mtime, _ctime, size, ino, mode in entries])
+        return current, digest(entries)
+
+    @classmethod
+    def _directory_signature(cls, directory):
+        return cls._directory_signatures(directory)[0]
+
+    def record_validation(self, release_id, directory):
+        """Record a verified release's current stat fingerprint."""
+        with self.connect() as db:
+            db.execute("INSERT OR REPLACE INTO release_validation SELECT release,? FROM releases WHERE release=?",
+                       (self._directory_signature(directory), release_id))
 
     def _candidate(self, directory):
-        signature = self._directory_signature(directory)
+        signature, legacy = self._directory_signatures(directory)
         key = str(directory)
         if key not in self._validated or self._validated[key][0] != signature:
             cached = None
             with self.connect() as db:
-                registered = db.execute("""SELECT r.* FROM releases r JOIN release_validation v
-                    ON r.release=v.release WHERE r.release=? AND v.signature=?""", (Path(directory).name, signature)).fetchone()
+                registered = db.execute("""SELECT r.*, v.signature AS validated FROM releases r JOIN release_validation v
+                    ON r.release=v.release WHERE r.release=? AND v.signature IN (?,?)""",
+                    (Path(directory).name, signature, legacy)).fetchone()
                 if registered and Path(directory).resolve() == Path(self.release_row(registered)["directory"]):
                     cached = dict(manifest=json.loads(registered["manifest"]), catalog=json.loads(registered["catalog"]),
                                   directory=Path(directory), checksums=read_json(Path(directory) / "checksums.json"))
+                    if registered["validated"] != signature:
+                        # Upgrade an unchanged legacy fingerprint without rehashing.
+                        db.execute("UPDATE release_validation SET signature=? WHERE release=?",
+                                   (signature, registered["release"]))
             if cached is None:
                 cached = load_release(directory)
                 with self.connect() as db:
