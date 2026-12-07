@@ -359,6 +359,8 @@ class PackStore:
                 CREATE TABLE IF NOT EXISTS release_aliases (
                     original TEXT PRIMARY KEY, replacement TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS release_validation (release TEXT PRIMARY KEY, signature TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS retirements (
+                    pack_id TEXT PRIMARY KEY, release TEXT NOT NULL, retired_at REAL NOT NULL);
             """)
 
     @contextmanager
@@ -570,6 +572,7 @@ class PackStore:
                 db.execute(
                     "INSERT OR REPLACE INTO selections VALUES (?,?,1)", (pack_id, revision)
                 )
+                db.execute("DELETE FROM retirements WHERE pack_id=?", (pack_id,))
                 self.compose(self.active(db))  # Any conflict rolls back this activation.
                 # Only publish the staged directory after all selection/compose
                 # conflicts have been checked. Otherwise rejected releases become
@@ -645,6 +648,10 @@ class PackStore:
         ids = [(name(pack_id),) for pack_id in dict.fromkeys(pack_ids)]
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            # When each pack stopped being active: retention starts here.
+            db.executemany("""INSERT OR IGNORE INTO retirements
+                SELECT pack_id, release, ? FROM selections WHERE pack_id=? AND enabled=1""",
+                [(time.time(), pack_id) for pack_id, in ids])
             db.executemany("UPDATE selections SET enabled=0 WHERE pack_id=?", ids)
             self.compose(self.active(db))
             self._write_lock(db)

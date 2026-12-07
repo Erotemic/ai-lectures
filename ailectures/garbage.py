@@ -189,11 +189,12 @@ def garbage_plan(library, *, keep_days=30, keep_text_versions=2, report_progress
             for path in sorted(parent.iterdir()):
                 if path.name.startswith(ABANDONED_STAGING):
                     consider(path, 'abandoned-staging')
+    discarded = discarded_readings(library, protected, cutoff, candidates, retained)
     groups = {}
     for job in scan_stage(jobs, report_progress, 'generation', len(jobs)):
         spec = json.loads(job['specification'])
         row = spec.get('row',{})
-        old = row.get('id') in hashes and row.get('spoken_sha256') not in hashes[row['id']]
+        old = (row.get('id') in hashes and row.get('spoken_sha256') not in hashes[row['id']]) or row.get('id') in discarded
         terminal = job['state'] not in {'queued','running'}
         if old and terminal: consider(library.store.root/'build-cache/generation'/job['id'],'generation-cache')
         if row.get('id') and 'configuration' in spec:
@@ -207,10 +208,72 @@ def garbage_plan(library, *, keep_days=30, keep_text_versions=2, report_progress
     candidates.sort(key=lambda row:row['path'])
     policy = dict(keep_days=keep_days,keep_text_versions=keep_text_versions)
     return dict(schema_version=1,policy=policy,plan_id=digest(dict(policy=policy,candidates=candidates)),
-                candidates=candidates,bytes=sum(row['bytes'] for row in candidates),retained_recent=retained,
+                candidates=candidates,bytes=sum(row['bytes'] for row in candidates),
+                reclaimable_bytes=reclaimable_bytes(library.store.root, candidates),retained_recent=retained,
                 active_jobs=len(active),protected_releases=len(protected),
                 notes=['Only stale, known lecture speech is eligible. Current and recent text, referenced historical audio, source packs, and mixed/shared speech caches are retained.',
                        'Apply requires stopped readers/exporters and no queued or running preparation jobs. No files have been removed by this preview.'])
+
+
+def discarded_readings(library, protected, cutoff, candidates, retained):
+    """Discarded custom readings past retention become candidates as a whole.
+
+    Retention runs from the recorded discard time, not from when the audio
+    was made. A reading discarded before discard times were recorded, one
+    referenced by listener history, or one discarded within the retention
+    period is retained and reported. Explicit exports are never candidates.
+    """
+    from .custom_reader import DRAFT_NAMESPACE
+    eligible = set()
+    with library.store.connect() as db:
+        rows = db.execute("""SELECT s.pack_id, t.retired_at FROM selections s
+            LEFT JOIN retirements t ON t.pack_id=s.pack_id
+            WHERE s.enabled=0 AND s.pack_id LIKE 'custom-reader-%' ORDER BY s.pack_id""").fetchall()
+        for pack_id, retired_at in rows:
+            if not DRAFT_NAMESPACE.fullmatch(pack_id):
+                continue
+            lecture_id = pack_id + ':000000'
+            packs = (pack_id, 'audio-' + digest(lecture_id)[:24])
+            releases = db.execute("SELECT release, pack_id FROM releases WHERE pack_id IN (?,?) ORDER BY release",
+                                  packs).fetchall()
+            record = dict(kind='discarded-reading', lecture_id=lecture_id, releases=len(releases))
+            if retired_at is None:
+                retained.append(dict(record, reason='Discard time unknown (discarded before it was recorded)'))
+            elif retired_at >= cutoff:
+                retained.append(dict(record, reason='Discarded within retention period'))
+            elif protected.intersection(release for release, _pack in releases):
+                retained.append(dict(record, reason='Referenced by listener history, a job or a retained snapshot'))
+            else:
+                found = []
+                try:
+                    for release, pack in releases:
+                        path = library.store.packs / pack / release
+                        if path.is_dir():
+                            found.append(dict(kind='discarded-release', path=str(path.relative_to(library.store.root)),
+                                              release=release, pack_id=pack, lecture_id=lecture_id,
+                                              **directory_facts(path)))
+                except (OSError, ValueError) as exc:
+                    retained.append(dict(record, reason=f'Could not inspect its releases: {exc}'))
+                    continue
+                eligible.add(lecture_id)
+                candidates.extend(found)
+    return eligible
+
+
+def reclaimable_bytes(root, candidates):
+    """Allocated bytes freed only if every name of an inode is a candidate."""
+    names, sizes = {}, {}
+    for item in candidates:
+        for path in (Path(root)/item['path']).rglob('*'):
+            try:
+                stat = path.lstat()
+            except OSError:
+                continue
+            if path.is_file() and not path.is_symlink():
+                key = (stat.st_dev, stat.st_ino)
+                names[key] = names.get(key, 0) + 1
+                sizes[key] = (stat.st_nlink, getattr(stat, 'st_blocks', stat.st_size // 512) * 512)
+    return sum(allocated for key, (nlink, allocated) in sizes.items() if names[key] >= nlink)
 
 
 def recover_garbage(library):
@@ -257,8 +320,9 @@ def collect_garbage(library, plan_id, **policy):
                     if directory_facts(source)['fingerprint'] != item['fingerprint']: raise Conflict('Audio changed since cleanup preview')
                     destination = trash/str(index)
                     source.rename(destination); moved.append((source,destination))
-                    if item['kind']=='media-release':
+                    if item['kind'] in ('media-release', 'discarded-release'):
                         db.execute('DELETE FROM selections WHERE release=?',(item['release'],))
+                        db.execute('DELETE FROM retirements WHERE release=?',(item['release'],))
                         db.execute('DELETE FROM releases WHERE release=?',(item['release'],))
                 db.execute('INSERT INTO gc_runs VALUES (?)',(ticket,))
                 library.store.compose(library.store.active(db))
