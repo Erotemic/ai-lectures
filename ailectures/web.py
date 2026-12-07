@@ -9,6 +9,7 @@ import logging
 import re
 import sqlite3
 import threading
+import time
 from collections import OrderedDict
 from contextlib import asynccontextmanager
 from copy import deepcopy
@@ -173,6 +174,8 @@ def create_app(
     cleanup_previews = {}
     cleanup_task = None
     reconciliation_error = None
+    reconciliation_state = dict(last_attempt=None, last_success=None, consecutive_failures=0)
+    custom_status = None
 
     def production():
         if playback_disabled():
@@ -216,7 +219,7 @@ def create_app(
     async def document(request):
         if request.url.path == "/" and "deck" in request.query_params and legacy:
             return RedirectResponse("/presentations?" + request.url.query)
-        return assets.document(workspace=prefix, custom_reader=not playback_only or _custom_workspace)
+        return assets.document(workspace=prefix, custom_reader=custom_app is not None or _custom_workspace)
 
     async def favicon(request):
         return RedirectResponse("/library-assets/favicon.svg")
@@ -508,6 +511,23 @@ def create_app(
                                  "slide_companions": library.repository is not None or slide_companion_service is not None},
             })
         return JSONResponse(document, headers=headers)
+
+    def health(request):
+        import sys
+        from .health import workspace_health
+
+        capacity = sys.modules.get("dkvis.presentation.speech_capacity")  # Loaded only if synthesis ran.
+        snapshot = library.snapshot(copy=False)
+        result = workspace_health(
+            library.store,
+            reconciliation=dict(reconciliation_state, error=reconciliation_error,
+                                discovery=library.store.discover, fixed_catalog=fixed_catalog),
+            catalog_errors=snapshot["errors"],
+            custom=custom_status,
+            speech=capacity.snapshot() if capacity else [],
+        )
+        result.update(workspace="custom" if _custom_workspace else "official", playback_only=playback_disabled())
+        return JSONResponse(result, headers={"Cache-Control": "no-store"})
 
     def storage(request):
         from .storage import storage_summary
@@ -1565,6 +1585,7 @@ def create_app(
     async def reconcile():
         nonlocal reconciliation_error
         while True:
+            reconciliation_state["last_attempt"] = time.time()
             try:
                 if library.store.discover:
                     await run_in_threadpool(library.store.reconcile)
@@ -1582,24 +1603,42 @@ def create_app(
                 if reconciliation_error != warning:
                     logger.exception("%s workspace reconciliation failed", prefix or "Official")
                 reconciliation_error = warning
+                reconciliation_state["consecutive_failures"] += 1
             else:
                 if reconciliation_error is not None:
                     logger.info("%s workspace reconciliation recovered", prefix or "Official")
                 reconciliation_error = None
+                reconciliation_state.update(last_success=time.time(), consecutive_failures=0)
             await asyncio.sleep(max(0.05, interval))
 
     custom_app = None
     if not _custom_workspace and not playback_only:
         from .custom_reader import workspace_root
 
+        from .health import container_layer
+
         draft_root = workspace_root(root, custom_reader_root)
         if any(Path(p).resolve().is_relative_to(draft_root) for p in discovery_roots):
             raise ValueError("Official discovery roots must not include custom reader storage")
-        custom_app = create_app(
-            draft_root, repository=repository, interval=interval, tts_config=tts_config,
-            tts_profile=tts_profile, tts_endpoint=tts_endpoint,
-            _custom_workspace=True, _configuration_state=library.store.state, _assets=assets,
-        )
+        custom_status = dict(enabled=True, root=str(draft_root), configured=custom_reader_root is not None,
+                             ephemeral=container_layer(draft_root), warning=None)
+        if custom_status["ephemeral"] and custom_reader_root is None:
+            # Never silently keep custom readings on a container's image layer.
+            custom_status.update(enabled=False, warning=(
+                f"Custom reader disabled: its default root {draft_root} is on the container's "
+                "ephemeral layer. Mount a persistent volume and set --custom-reader-root "
+                "(or custom_reader_root in the server TOML)."))
+            logger.warning(custom_status["warning"])
+        else:
+            if custom_status["ephemeral"]:
+                custom_status["warning"] = (f"Custom reader root {draft_root} is on the container's "
+                                            "ephemeral layer; readings are lost when the container is recreated")
+                logger.warning(custom_status["warning"])
+            custom_app = create_app(
+                draft_root, repository=repository, interval=interval, tts_config=tts_config,
+                tts_profile=tts_profile, tts_endpoint=tts_endpoint,
+                _custom_workspace=True, _configuration_state=library.store.state, _assets=assets,
+            )
 
     @asynccontextmanager
     async def lifespan(app):
@@ -1666,6 +1705,7 @@ def create_app(
         Route("/api/library/word-cloud", word_cloud),
         Route("/api/library/word-cloud/find", word_cloud_find),
         Route("/api/library/storage", storage),
+        Route("/api/library/health", health),
         Route("/api/library/deployment", deployment, methods=["POST"]),
         Route("/api/library/storage/gc", garbage_preview, methods=["GET", "POST"]),
         Route("/api/library/storage/gc/{preview_id}", garbage_preview_status),
@@ -1754,7 +1794,7 @@ def create_app(
     if _custom_workspace:
         allowed_pages = {"/", "/lectures/{namespace}/{local_id}", "/lectures", "/listening", "/production"}
         allowed_api = {
-            "/api/library/catalog", "/api/library/lectures/{lecture_id}",
+            "/api/library/catalog", "/api/library/health", "/api/library/lectures/{lecture_id}",
             "/api/library/lectures/{lecture_id}/transcript.txt",
             "/api/library/media/{release}/{recording}/{index:int}",
             "/api/library/exports", "/api/library/exports/{export_id}",

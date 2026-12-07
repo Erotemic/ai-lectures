@@ -17,3 +17,12 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      # The image serves --playback-only, which has no custom reader. If you
+      # enable custom readings, give them their own persistent volume and pass
+      # --custom-reader-root /library-custom-reader; without one the server
+      # refuses to place them on the container's ephemeral layer.
+      # - type: bind
+      #   source: ${AILECTURES_CUSTOM_LIBRARY:-./library-data-custom-reader}
+      #   target: /library-custom-reader
+      #   bind:
+      #     create_host_path: false
