@@ -42,6 +42,9 @@ class Library:
         self._sources = {}
         self._lock = threading.RLock()
         self._snapshot_key = None
+        # Reads rescan authored sources when due. A server with a background
+        # loop turns this off; refresh_in_background() then owns the rescan.
+        self.refresh_sources_on_read = True
         with self.store.connect() as db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS source_snapshots (release TEXT PRIMARY KEY, catalog TEXT NOT NULL)"
@@ -64,13 +67,18 @@ class Library:
 
     def snapshot(self, *, refresh=False, copy=True):
         """Reuse unchanged compositions; copy=False is for read-only callers."""
+        return self._current(refresh=refresh, copy=copy)
+
+    def _current(self, *, refresh=False, copy=True):
         with self._lock:
             if refresh:
                 self.store.reconcile(force=True)
             installed = self.store.snapshot(copy=False)
             if self.repository and (
-                refresh or self.repository.change_token != self._source_token
-                or time.monotonic() - self._source_checked >= self._source_interval
+                refresh or self._source_checked == -float("inf")
+                or (self.refresh_sources_on_read and (
+                    self.repository.change_token != self._source_token
+                    or time.monotonic() - self._source_checked >= self._source_interval))
             ):
                 self._sources = self.repository.snapshot(copy=False)
                 self._source_token = self.repository.change_token
@@ -93,6 +101,25 @@ class Library:
                 self._snapshot_cache = self._compose(installed, self._sources, cleared)
                 self._snapshot_key = key
             return deepcopy(self._snapshot_cache) if copy else self._snapshot_cache
+
+    def refresh_in_background(self):
+        """Discovery, source rescan and composition, off the request path.
+
+        Filesystem discovery and the authored-source scan run without holding
+        the snapshot lock; only adopting their results and composing does.
+        Publications made through the store are seen by the next read anyway
+        (selections are read on every snapshot); this keeps the composition
+        warm so a read rarely has to build it.
+        """
+        if self.store.discover:
+            self.store.reconcile()
+        if self.repository and self._source_checked != -float("inf"):
+            sources = self.repository.snapshot(copy=False)
+            with self._lock:
+                self._sources = sources
+                self._source_token = self.repository.change_token
+                self._source_checked = time.monotonic()
+        return self._current(copy=False)
 
     def _compose(self, installed, sources, cleared=()):
         # Copy the containers this composition edits. Nested source text,
@@ -196,6 +223,16 @@ class Library:
                 "sources": [p["release"] for p in result["packs"]],
             }
         )
+        # Authored content only (installed sources, repository files, packs);
+        # publishing or clearing audio leaves it unchanged, so clients can keep
+        # content they already loaded and update audio facts alone.
+        if getattr(self, "_digested_token", self) is not self._source_token:
+            self._token_digest = digest(self._source_token)
+            self._digested_token = self._source_token
+        result["content_generation"] = digest({
+            "installed": installed.get("source_generation", installed["generation"]),
+            "sources": [self._token_digest, sorted(sources)],
+        })
         # A source release plus independently installed media is a composed view.
         # Retain that view so feedback can resolve its selected recording even
         # though the original source-only catalog did not contain the add-on.

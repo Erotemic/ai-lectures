@@ -337,7 +337,7 @@ def collect_garbage(library, plan_id, **policy):
                         db.execute('DELETE FROM selections WHERE release=?',(item['release'],))
                         db.execute('DELETE FROM releases WHERE release=?',(item['release'],))
                 db.execute('INSERT INTO gc_runs VALUES (?)',(ticket,))
-                library.store.compose(library.store.active(db))
+                library.store._compose_selected(db)
                 library.store._write_lock(db)
         except BaseException:
             for source,destination in reversed(moved): destination.rename(source)

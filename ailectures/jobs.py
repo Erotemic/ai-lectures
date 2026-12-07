@@ -85,6 +85,25 @@ class JobStore:
                 )
             ]
 
+    FINISHED = ("ready", "cancelled")
+
+    def list_current(self):
+        """Jobs that are not finished: active ones and those needing attention."""
+        with self.connect() as db:
+            return [self.decode(row) for row in db.execute(
+                "SELECT * FROM jobs WHERE state NOT IN ('ready','cancelled','cleared') ORDER BY created_at,id")]
+
+    def list_finished(self, limit, offset=0):
+        """The newest finished jobs, decoding only the requested page."""
+        with self.connect() as db:
+            total = db.execute("SELECT count(*) FROM jobs WHERE state IN ('ready','cancelled')").fetchone()[0]
+            ids = [row[0] for row in db.execute(
+                "SELECT id FROM jobs WHERE state IN ('ready','cancelled') ORDER BY updated_at DESC, id LIMIT ? OFFSET ?",
+                (limit, offset))] if limit else []
+            rows = {row["id"]: self.decode(row) for row in db.execute(
+                f"SELECT * FROM jobs WHERE id IN ({','.join('?' * len(ids))})", ids)} if ids else {}
+        return [rows[job_id] for job_id in ids if job_id in rows], total
+
     def active_audio(self):
         """Read queue coverage without loading transcripts or block inventories."""
         with self.connect() as db:

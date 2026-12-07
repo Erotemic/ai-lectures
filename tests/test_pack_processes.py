@@ -91,7 +91,7 @@ def test_killed_activation_keeps_old_selection_and_complete_files_retry(tmp_path
     )
     # compose runs after writing the new selection, inside its SQLite transaction.
     hook = """
-def interrupted(rows):
+def interrupted(rows, **_options):
     print('before-commit', flush=True)
     sys.stdin.read(1)
 store.compose = interrupted

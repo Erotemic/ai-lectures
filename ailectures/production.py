@@ -1794,6 +1794,15 @@ class GenerationManager:
             if record["state"] != "cleared"
         ]
 
+    def current(self):
+        """Unfinished jobs in full: the part of the queue that changes."""
+        return [self._public(record) for record in self.jobs.list_current()]
+
+    def finished(self, limit, offset=0):
+        """A page of finished history, newest first, and its total."""
+        records, total = self.jobs.list_finished(limit, offset)
+        return [self._public(record) for record in records], total
+
     def active_audio(self):
         return self.jobs.active_audio()
 

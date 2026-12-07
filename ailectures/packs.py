@@ -353,7 +353,17 @@ class PackStore:
         self.pins = {name(k): checksum(v) for k, v in (pins or {}).items()}
         self.excluded = {name(k) for k in excluded}
         self._last_scan = -float("inf")
-        self._lock = threading.RLock()
+        self._lock = threading.RLock()  # Snapshot cache.
+        # Discovery has its own lock, always taken before (never inside) the
+        # snapshot lock, so reads are not blocked behind a filesystem scan.
+        self._reconcile_lock = threading.RLock()
+        # Ordinary reads discover new filesystem candidates themselves. A server
+        # with a background reconciliation loop turns this off so that no
+        # interactive request pays for discovery and validation.
+        self.reconcile_on_read = True
+        # Parsed catalogs by release. Releases are immutable, so a catalog is
+        # parsed once while active rather than on every recomposition.
+        self._parsed = {}
         self._validated = {}
         self._media_segments = lru_cache(maxsize=8)(self._load_media_segments)
         self.errors = []
@@ -400,6 +410,26 @@ class PackStore:
         row["directory"] = str(self.packs / row["pack_id"] / row["release"])
         return row
 
+    def _catalog(self, row, read_catalog):
+        """The parsed catalog of an immutable release (shared; never mutated)."""
+        release = row["release"]
+        catalog = self._parsed.get(release)
+        if catalog is None:
+            catalog = json.loads(read_catalog(release) if read_catalog else row["catalog"])
+            for lecture in catalog["lectures"].values():
+                lecture["origin"] = {"pack": row["pack_id"], "release": release}
+                for rec in lecture.get("recordings", []):
+                    rec["_release"] = release
+            self._parsed[release] = catalog
+        return catalog
+
+    def _compose_selected(self, db):
+        """Validate the current selections (inside the caller's transaction)."""
+        rows = list(db.execute("""SELECT r.release,r.pack_id,r.manifest FROM releases r
+            JOIN selections s ON r.release=s.release WHERE s.enabled=1 ORDER BY r.pack_id"""))
+        return self.compose(rows, read_catalog=lambda release: db.execute(
+            "SELECT catalog FROM releases WHERE release=?", (release,)).fetchone()[0])
+
     def compose(self, rows, *, read_catalog=None):
         result = dict(
             lectures={},
@@ -410,22 +440,22 @@ class PackStore:
             conflicts=[],
         )
         active_releases = {r["pack_id"]: r["release"] for r in rows}
+        media_packs = set()
         source_ids = set()
         ambiguous_media = set()
         for row in sorted(
             rows, key=lambda r: json.loads(r["manifest"]).get("kind") == "media"
         ):
             manifest = json.loads(row["manifest"])
-            catalog = json.loads(read_catalog(row["release"]) if read_catalog else row["catalog"])
+            catalog = self._catalog(row, read_catalog)
             is_media = manifest.get("kind") == "media"
+            if is_media:
+                media_packs.add(row["pack_id"])
             for key, expected in manifest.get("dependencies", {}).items():
                 if active_releases.get(key) != expected:
                     raise Conflict(f"Missing required pack release: {key}:{expected}")
             result["packs"].append(manifest)
             for key, lecture in catalog["lectures"].items():
-                lecture["origin"] = {"pack": row["pack_id"], "release": row["release"]}
-                for rec in lecture.get("recordings", []):
-                    rec["_release"] = row["release"]
                 if is_media:
                     result["media_revisions"].setdefault(key, []).append(lecture)
                     if key in ambiguous_media:
@@ -445,7 +475,7 @@ class PackStore:
                     by_id.update({r["id"]: r for r in lecture["recordings"]})
                     previous["recordings"] = list(by_id.values())
                 else:
-                    result["lectures"][key] = lecture
+                    result["lectures"][key] = dict(lecture)  # Merging edits the copy.
                 if not is_media:
                     source_ids.add(key)
             for key, course in catalog["courses"].items():
@@ -462,11 +492,14 @@ class PackStore:
                     raise Conflict(f"Conflicting lecture alias: {alias}")
                 identities[alias] = key
         result["generation"] = digest(sorted(active_releases.items()))
+        # Everything but published audio: unchanged when only media releases change.
+        result["source_generation"] = digest(sorted(
+            (pack, release) for pack, release in active_releases.items() if pack not in media_packs))
         return result
 
     def _write_lock(self, db):
         """Diagnostic export only. SQLite transactions are the activation authority."""
-        active = self.active(db)
+        active = db.execute("SELECT pack_id, release FROM selections WHERE enabled=1 ORDER BY pack_id").fetchall()
         temporary = self.root / (".library-lock-" + uuid4().hex)
         try:
             write_json(
@@ -584,7 +617,7 @@ class PackStore:
                 # discard: a later ordinary deactivation is not a discard.
                 db.execute("DELETE FROM custom_discards WHERE pack_id=? OR media_pack_id=?",
                            (pack_id, pack_id))
-                self.compose(self.active(db))  # Any conflict rolls back this activation.
+                self._compose_selected(db)  # Any conflict rolls back this activation.
                 # Only publish the staged directory after all selection/compose
                 # conflicts have been checked. Otherwise rejected releases become
                 # discoverable as independent filesystem candidates.
@@ -673,7 +706,7 @@ class PackStore:
             if discard is not None:
                 db.execute("INSERT OR REPLACE INTO custom_discards VALUES (?,?,?,?)",
                            (discard["lecture_id"], discard["pack_id"], discard["media_pack_id"], time.time()))
-            self.compose(self.active(db))
+            self._compose_selected(db)
             self._write_lock(db)
         # Immutable releases remain readable for active players and feedback.
 
@@ -740,7 +773,7 @@ class PackStore:
         return self._validated[key][1]
 
     def reconcile(self, *, force=False):
-        with self._lock:
+        with self._reconcile_lock:
             now = time.monotonic()
             if not force and now - self._last_scan < self.interval:
                 return
@@ -827,9 +860,9 @@ class PackStore:
             self.errors = errors
 
     def snapshot(self, *, copy=True):
+        if self.discover and self.reconcile_on_read:
+            self.reconcile()
         with self._lock:
-            if self.discover:
-                self.reconcile()
             with self.connect() as db:
                 key = tuple(tuple(row) for row in db.execute("SELECT pack_id,release FROM selections WHERE enabled=1 ORDER BY pack_id"))
             if key != getattr(self, "_snapshot_key", None):
@@ -845,6 +878,9 @@ class PackStore:
 
                     self._snapshot_cache = self.compose(rows, read_catalog=read_catalog)
                     self._snapshot_key = tuple((row["pack_id"], row["release"]) for row in rows)
+                active = {row["release"] for row in rows}
+                for release in [r for r in self._parsed if r not in active]:
+                    self._parsed.pop(release, None)
             return deepcopy(self._snapshot_cache) if copy else self._snapshot_cache
 
     def _lookup_release(self, release_id):

@@ -1,6 +1,7 @@
 """Read-only catalog reuse keeps navigation cheap without delaying source updates."""
 
 import gzip
+import time
 import json
 from pathlib import Path
 
@@ -83,7 +84,12 @@ def test_catalog_revalidation_and_one_snapshot_per_lecture_request(
         assert client.get("/api/library/lectures/music:001000").status_code == 200
         assert len(calls) == 1
         manuscript.write_text(manuscript.read_text().replace("octave", "fifth"))
-        current = client.get("/api/library/catalog", headers={"If-None-Match": tag})
+        # Reads do not rescan sources; background reconciliation finds the edit.
+        for _attempt in range(200):
+            current = client.get("/api/library/catalog", headers={"If-None-Match": tag})
+            if current.status_code == 200:
+                break
+            time.sleep(0.02)
         assert current.status_code == 200 and current.headers["etag"] != tag
 
 

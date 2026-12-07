@@ -134,8 +134,11 @@ def create_app(
     _custom_workspace=False,
     _configuration_state=None,
     _assets=None,
+    _timings=None,
 ):
     prefix = "/custom-reader" if _custom_workspace else ""
+    from .request_timings import RequestTimings, TimingRecorder
+    timings = _timings or TimingRecorder()  # One recorder per server; the custom mount shares it.
     from .workspaces import CUSTOM_READER, OFFICIAL, mark_workspace, workspace_kind
     if _custom_workspace:
         mark_workspace(root, CUSTOM_READER)
@@ -253,11 +256,47 @@ def create_app(
             return RedirectResponse("/collections/" + quote(course, safe=""))
         return RedirectResponse("/")
 
+    word_counts = {}
+    authored_fields = {}
+    DISCOVERY_INPUTS = ("metadata", "places", "periods", "tags", "creators", "tag_paths", "chronology")
+    DESCRIPTION_INPUTS = ("metadata", "outline", "source", "description", "description_basis", "title")
+
+    def from_authored(function, row, inputs):
+        """Memoize a pure function of a row's authored fields.
+
+        Composition shares those field objects unchanged while their release
+        or source is active, so a publication that changes only recordings
+        reuses every result. The key pins the objects, so ids are not reused.
+        Results are shared: callers must not mutate them.
+        """
+        values = tuple(row.get(field) for field in inputs)
+        key = (function.__name__, tuple(map(id, values)))
+        cached = authored_fields.get(key)
+        if cached is not None and all(a is b for a, b in zip(cached[0], values)):
+            return cached[1]
+        if len(authored_fields) > 50000:
+            authored_fields.clear()
+        result = function(row)
+        authored_fields[key] = (values, result)
+        return result
+
+    def word_count(text):
+        """Words in an immutable transcript string, counted once while it is shared."""
+        cached = word_counts.get(id(text))
+        if cached is not None and cached[0] is text:
+            return cached[1]
+        if len(word_counts) > 50000:
+            word_counts.clear()
+        count = len(text.split())
+        word_counts[id(text)] = (text, count)
+        return count
+
     def annotate(row, *, summary=False):
-        words = len(row["transcript"].split())
+        words = word_count(row["transcript"])
         recordings = row.get("recordings", [])
         chronology = chronology_for(row)
-        discovery = {**discovery_fields(row), **description_fields(row)}
+        discovery = {**from_authored(discovery_fields, row, DISCOVERY_INPUTS),
+                     **from_authored(description_fields, row, DESCRIPTION_INPUTS)}
         # Catalog cards do not need a copy of every source record and claim.
         row = deepcopy(
             {
@@ -327,8 +366,7 @@ def create_app(
         row["estimated_minutes"] = round(row["words"] / 145, 1)
         return row
 
-    def catalog(request):
-        refresh = request.query_params.get("refresh") == "1" and not _custom_workspace
+    def catalog_scope(request):
         view = request.query_params.get("view", "full")
         if view == "collection":
             selector = qualified(request.query_params.get("id"))
@@ -346,8 +384,12 @@ def create_app(
             selector = None
         else:
             raise ValueError("Unknown catalog view")
-        scope = (view, selector)
-        snapshot = library.snapshot(refresh=refresh, copy=False)
+        return view, selector
+
+    def catalog_entry(scope, *, refresh=False, if_none_match=None, gzip_body=False, snapshot=None):
+        """The cached response for one catalog scope (None when not modified)."""
+        if snapshot is None:
+            snapshot = library.snapshot(refresh=refresh, copy=False)
         if reconciliation_state["error"]:
             snapshot = dict(snapshot, errors=[*snapshot["errors"], reconciliation_state["error"]])
         with catalog_lock:
@@ -364,8 +406,8 @@ def create_app(
                 catalog_scopes.clear()
             etag = 'W/"' + digest([key, scope]) + '"'
             headers = {"Cache-Control": "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
-            if request.headers.get("if-none-match") == etag:
-                return Response(status_code=304, headers=headers)
+            if if_none_match == etag:
+                return None, headers
             if scope not in catalog_scopes:
                 # Retain the shared navigation and full views plus a few recently
                 # visited collections. Arbitrary scope keys cannot grow the cache.
@@ -375,16 +417,29 @@ def create_app(
                 catalog_scopes[scope] = {"response": catalog_response(snapshot, headers, visual_generation, *scope)}
             entry = catalog_scopes[scope]
             catalog_scopes.move_to_end(scope)
-            response = entry["response"]
-            if len(response.body) < 1024 or not accepts_gzip(request.headers.get("accept-encoding", "")):
-                return response
-            if "gzip" not in entry:
+            if gzip_body and "gzip" not in entry and len(entry["response"].body) >= 1024:
                 entry["gzip"] = Response(
-                    gzip.compress(response.body, compresslevel=3, mtime=0),
+                    gzip.compress(entry["response"].body, compresslevel=3, mtime=0),
                     media_type="application/json",
                     headers={**headers, "Content-Encoding": "gzip"},
                 )
+            return entry, headers
+
+    def warm_catalog(snapshot):
+        """Build the navigation catalog in the background after a change."""
+        catalog_entry(("navigation", None), gzip_body=True, snapshot=snapshot)
+
+    def catalog(request):
+        refresh = request.query_params.get("refresh") == "1" and not _custom_workspace
+        scope = catalog_scope(request)
+        wants_gzip = accepts_gzip(request.headers.get("accept-encoding", ""))
+        entry, headers = catalog_entry(scope, refresh=refresh, if_none_match=request.headers.get("if-none-match"),
+                                       gzip_body=wants_gzip)
+        if entry is None:
+            return Response(status_code=304, headers=headers)
+        if wants_gzip and "gzip" in entry:
             return entry["gzip"]
+        return entry["response"]
 
     async def word_cloud(request):
         from .word_cloud import cloud_data, render_svg
@@ -434,9 +489,9 @@ def create_app(
         if "search" not in catalog_cache:
             index = {}
             for key, row in snapshot["lectures"].items():
-                discovery = discovery_fields(row)
+                discovery = from_authored(discovery_fields, row, DISCOVERY_INPUTS)
                 tags = dict.fromkeys(discovery["tags"] + [tag for path in discovery["tag_paths"] for tag in path])
-                description = description_fields(row).get("description") or ""
+                description = from_authored(description_fields, row, DESCRIPTION_INPUTS).get("description") or ""
                 outline = row.get("outline")
                 index[key] = " ".join((
                     row["title"], key, key.rsplit(":", 1)[-1], " ".join(tags), description,
@@ -488,7 +543,7 @@ def create_app(
             if view == "navigation":
                 fields = ("id", "title", "kind", "deck", "spoken_sha256", "section")
                 summary = {key: row[key] for key in fields if key in row}
-                summary["estimated_minutes"] = round(len(row["transcript"].split()) / 145, 1)
+                summary["estimated_minutes"] = round(word_count(row["transcript"]) / 145, 1)
             else:
                 summary = annotate(row, summary=True)
                 if reason := row.get("metadata", {}).get("short_format_reason"):
@@ -504,6 +559,8 @@ def create_app(
             items.append(summary)
         document = {
             "generation": snapshot["generation"],
+            # Unchanged when only published audio changed (see catalog-view.mjs).
+            "content_generation": snapshot.get("content_generation", snapshot["generation"]),
             "visual_generation": visual_generation,
             "lectures": items,
             "courses": collections,
@@ -540,7 +597,8 @@ def create_app(
             custom=custom_status,
             speech=capacity.snapshot() if capacity else [],
         )
-        result.update(workspace="custom" if _custom_workspace else "official", playback_only=playback_disabled())
+        result.update(workspace="custom" if _custom_workspace else "official", playback_only=playback_disabled(),
+                      request_timings=timings.snapshot())
         return JSONResponse(result, headers={"Cache-Control": "no-store"})
 
     def storage(request):
@@ -1584,6 +1642,24 @@ def create_app(
     def jobs(request):
         if playback_disabled():
             return JSONResponse({"jobs": []})
+        if request.query_params.get("scope") == "current":
+            # The Production poll: unfinished jobs in full, finished history
+            # counted, and only the requested page of it decoded.
+            limit = int(request.query_params.get("history", 0))
+            if not 0 <= limit <= 500:
+                raise ValueError("history must be between 0 and 500")
+            if _custom_workspace:  # Small, and filtered to readings that still exist.
+                current = library.snapshot(copy=False)["lectures"]
+                records = [r for r in production().list() if r["lecture_id"] in current]
+                finished = sorted((r for r in records if r["state"] in ("ready", "cancelled")),
+                                  key=lambda r: (-r["updated_at"], r["id"]))
+                unfinished = [r for r in records if r["state"] not in ("ready", "cancelled")]
+                history, total = finished[:limit], len(finished)
+            else:
+                unfinished = production().current()
+                history, total = production().finished(limit)
+            return JSONResponse({"jobs": with_request_status(unfinished), "history": with_request_status(history),
+                                 "history_total": total})
         lecture_id = request.query_params.get("lecture_id")
         records = (production().active_audio() if request.query_params.get("active") == "1"
                    else production().list(qualified(lecture_id) if lecture_id else None))
@@ -1662,8 +1738,14 @@ def create_app(
         while True:
             reconciliation_state["last_attempt"] = time.time()
             try:
-                if library.store.discover:
-                    await run_in_threadpool(library.store.reconcile)
+                # Discovery, source rescans and composition run here, never on
+                # an interactive read (see lifespan).
+                snapshot = await run_in_threadpool(library.refresh_in_background)
+                await run_in_threadpool(warm_catalog, snapshot)
+                # After the first cycle the loop owns discovery and source
+                # rescans; until then reads still find what is on disk.
+                library.store.reconcile_on_read = False
+                library.refresh_sources_on_read = False
                 if producer is None and not playback_disabled():
                     from .jobs import JobStore
                     if await run_in_threadpool(JobStore.has_pending, library.store.state):
@@ -1712,6 +1794,7 @@ def create_app(
                 draft_root, repository=repository, interval=interval, tts_config=tts_config,
                 tts_profile=tts_profile, tts_endpoint=tts_endpoint,
                 _custom_workspace=True, _configuration_state=library.store.state, _assets=assets,
+                _timings=timings,
             )
 
     @asynccontextmanager
@@ -1903,7 +1986,9 @@ def create_app(
     app = Starlette(
         routes=routes,
         lifespan=lifespan,
-        middleware=[Middleware(SameOriginActions)],
+        # The official app measures every request, including the custom mount.
+        middleware=[*([] if _custom_workspace else [Middleware(RequestTimings, recorder=timings)]),
+                    Middleware(SameOriginActions)],
         exception_handlers={
             ValueError: error,
             KeyError: error,

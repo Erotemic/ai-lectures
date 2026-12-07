@@ -47,6 +47,9 @@ class ReadOnlyStore(PackStore):
         self.discovery_roots = [self.packs]
         self.recovered_activations = []
         self._lock = threading.RLock()
+        self._reconcile_lock = threading.RLock()
+        self.reconcile_on_read = False
+        self._parsed = {}
         self._validated = {}
         self.errors = []
 
