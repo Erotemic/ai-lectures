@@ -1469,6 +1469,7 @@ def create_app(
         """Classify jobs once against the current library for every client."""
         lectures = library.snapshot(copy=False)["lectures"]
         return [dict(record, status=request_status(record, lectures.get(record["lecture_id"])))
+                if "lecture_id" in record and "state" in record else record
                 for record in records]
 
     async def job(request):
