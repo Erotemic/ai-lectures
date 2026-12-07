@@ -68,3 +68,11 @@ def test_container_layer_detection_uses_the_nearest_mount(tmp_path, monkeypatch)
     assert health.container_layer(tmp_path / "elsewhere")
     monkeypatch.setattr(health, "_mounts", lambda: [("/", "ext4")])
     assert not health.container_layer(tmp_path / "elsewhere")
+
+
+def test_custom_workspace_tests_do_not_depend_on_the_host_filesystem(tmp_path):
+    # The suite-wide fixture fixes the mount table; even on an overlay CI
+    # runner the default custom root is used.
+    assert not health.container_layer(tmp_path / "library-custom-reader")
+    app = create_app(tmp_path / "library")
+    assert app.state.custom_reader is not None
