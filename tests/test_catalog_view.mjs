@@ -55,4 +55,9 @@ assert.deepEqual(patched.packs, full.packs);
 assert.equal(patched.lectures[0].description, "First");
 assert.deepEqual(patched.lectures[1].audio_status, { availability: "complete" });
 assert.equal(full.lectures[1].audio_status.availability, "missing");  // Inputs are not modified.
+// Lectures and collections the navigation view no longer lists were removed.
+const withdrawn = mergeCatalog({ ...published, courses: [] },
+  { ...full, lectures: [...full.lectures, { id: "stories:001000" }], courses: [{ id: "stories:main" }] }, fullView);
+assert.deepEqual(withdrawn.lectures.map(row => row.id), ["music:001000", "music:002000"]);
+assert.deepEqual(withdrawn.courses, []);
 console.log("catalog view ok");

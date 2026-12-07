@@ -57,8 +57,15 @@ export function audioChanges(previous, next) {
 export function mergeCatalog(navigation, details, view = null) {
   const current = new Map(navigation.lectures.map(row => [row.id, row]));
   if (view === fullView) {
-    // The full view: its own top-level data, with current audio facts.
-    return { ...details, lectures: details.lectures.map(row => withCurrentAudio(row, current.get(row.id))) };
+    // The full view: its own top-level data, with current audio facts. The
+    // navigation view lists every lecture and collection, so rows it no
+    // longer has were removed and are not kept.
+    const collections = new Set(navigation.courses.map(row => row.id));
+    return {
+      ...details,
+      lectures: details.lectures.filter(row => current.has(row.id)).map(row => withCurrentAudio(row, current.get(row.id))),
+      courses: details.courses.filter(row => collections.has(row.id)),
+    };
   }
   function merge(base, selected, patch) {
     const richer = new Map(selected.map(row => [row.id, row]));

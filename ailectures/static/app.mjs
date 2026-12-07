@@ -29,6 +29,7 @@ import { dateAxes, chronologyLine } from "./chronology.mjs";
 import { recentListening } from "./listening-history.mjs";
 import { topicLinks } from "./topics.mjs";
 import { bulkAudioControl, refreshBulkAudioCounts } from "./narration.mjs";
+import { expandedSections, restoreSections } from "./section-state.mjs";
 import {
   legacyPositions,
   approximateLegacyPosition,
@@ -105,8 +106,28 @@ const ready = row => hasCompleteAudio(row);
 const badgeText = row => ({"not-applicable": "Presentation", complete: "Ready to play",
   partial: "Partial audio", stale: "Audio needs an update", missing: "Transcript available"})[audioAvailability(row)];
 const badge = (row) => el("span", { class: "badge", "data-audio-badge": row.id, text: badgeText(row) });
-// A publication changes only audio facts: update their indicators in place,
-// leaving the rest of the page (scroll, filters, focus, playback) untouched.
+// A publication changes only audio facts: update their indicators in place
+// at once, then reconcile the active catalog view (filter membership,
+// readiness and result counts, graph labels, row handlers) from the catalog
+// already in memory. Nothing is refetched; scroll, filters, focus, expanded
+// sections and playback are kept. Frequent publications share one re-render.
+const catalogPage = path => !(customReader && path === "/") &&
+  (["/", "/collections", "/courses", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||
+    /^\/(collections|courses)(\/|$)/.test(path));
+let audioReconcile = null, lastTyped = 0;
+document.addEventListener("input", () => { lastTyped = performance.now(); }, true);
+function adoptAudioChanges(ids) {
+  updateAudioIndicators(ids);
+  if (!ids.length || !catalogPage(pagePath())) return;
+  const path = pagePath();
+  const reconcile = () => {
+    // Filters are kept in the URL, so they survive; wait out active typing.
+    if (performance.now() - lastTyped < 1500) { audioReconcile = setTimeout(reconcile, 1500); return; }
+    audioReconcile = null;
+    if (pagePath() === path) rerenderPreservingState().catch(error => message(error.message));
+  };
+  audioReconcile ||= setTimeout(reconcile, 1500);
+}
 function updateAudioIndicators(ids) {
   const main = $("main");
   for (const id of ids) {
@@ -1559,12 +1580,18 @@ async function rerenderPreservingState() {
     : active?.matches("a[href]") ? `a[href="${CSS.escape(active.getAttribute("href"))}"]` : null;
   const selection = active?.matches("input[type=search], textarea") ? [active.selectionStart, active.selectionEnd] : null;
   const scroll = window.scrollY;
+  const expanded = expandedSections($("main"));
   await render();
   if (token !== navigationToken || destination !== location.href) return;
+  restoreSections($("main"), expanded);
   const restored = selector && document.querySelector(selector);
   restored?.focus({ preventScroll: true });
   if (restored && selection) restored.setSelectionRange(...selection);
   window.scrollTo(0, scroll);
+  // Opening a section can fill nested ones from its toggle handler.
+  await new Promise(resolve => setTimeout(resolve));
+  if (token !== navigationToken || destination !== location.href) return;
+  if (restoreSections($("main"), expanded)) window.scrollTo(0, scroll);
 }
 async function init() {
   if (customReader) {
@@ -1612,7 +1639,7 @@ async function init() {
       const changed = await revalidation;
       timing("catalog-revalidated");
       if (changed === "content") await rerenderPreservingState();
-      else if (changed?.audio) updateAudioIndicators(changed.audio);
+      else if (changed?.audio) adoptAudioChanges(changed.audio);
     } catch (error) { message(error.message); }
   }
   listenersSynced.then(async (error) => {
@@ -1639,13 +1666,10 @@ async function init() {
         await (await import("./custom-reader.mjs")).refreshCustomHistory($("main"));
       }
       if (changed && path === "/packs") refreshBulkAudioCounts($("main"));
-      const catalogPage = !(customReader && path === "/") &&
-        (["/", "/collections", "/courses", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||
-          /^\/(collections|courses)(\/|$)/.test(path));
-      // Authored changes rebuild catalog pages; a publication only updates
-      // audio indicators in place (statistics are recounted).
-      if (catalogPage && (changed === "content" || (changed && path === "/stats"))) await rerenderPreservingState();
-      else if (changed?.audio) updateAudioIndicators(changed.audio);
+      // Authored changes rebuild catalog pages at once; a publication updates
+      // audio indicators and reconciles the view shortly after.
+      if (catalogPage(path) && changed === "content") await rerenderPreservingState();
+      else if (changed?.audio) adoptAudioChanges(changed.audio);
       if (
         changed &&
         path.startsWith("/lectures/") &&

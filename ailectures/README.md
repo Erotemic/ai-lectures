@@ -32,7 +32,8 @@ lecture and collection titles as you type, with full-text search one Enter away.
 It uses the catalog already loaded; recent visits are kept on this device for
 each workspace. The browser also keeps the last catalog of each workspace, so the
 library opens without waiting for the server and then checks it for changes;
-newly published audio updates status labels in place.
+newly published audio updates status labels in place, and lists, counts and
+filters catch up a moment later without losing your place.
 **Generate all audio** shows how many lectures need recordings for the whole
 library, a category, a collection, a section or session, a pack, or a filtered
 lecture list. Open it and choose a voice profile to see complete, partial, and
