@@ -51,19 +51,46 @@ function backendLine(backend) {
   return el("li", { text: `${backend.backend}: ${parts.join(" · ")}` });
 }
 
-export async function renderHealth(target, { detailed = false } = {}) {
-  const report = await api("/api/library/health");
-  if (!target.isConnected) return report;
-  const model = healthModel(report);
+// One view's refresh history. A failed refresh keeps the last successful
+// report but marks it stale and records the failure; nothing is hidden.
+export function nextHealthState(state, outcome, now = Date.now() / 1000) {
+  if (outcome.report)
+    return { report: outcome.report, receivedAt: now, error: null, failedAt: null, failures: 0 };
+  const error = outcome.error?.message || String(outcome.error ?? "unknown error");
+  return { ...(state || {}), error, failedAt: now, failures: (state?.failures || 0) + 1 };
+}
+
+export function healthHeadline(state, now = Date.now() / 1000) {
+  if (!state?.report)
+    return state?.error
+      ? { stale: true, text: `Server health unavailable: ${state.error}` }
+      : { stale: false, text: "Checking server health…" };
+  const status = healthModel(state.report, now).degraded ? "Needs attention" : "Healthy";
+  if (!state.error) return { stale: false, text: status };
+  const attempts = state.failures === 1 ? "" : ` (${state.failures} attempts)`;
+  return {
+    stale: true,
+    text: `Health refresh failed${attempts}: ${state.error}. Showing the last report, ` +
+      `received ${seconds(Math.max(0, now - state.receivedAt))} ago, which may be out of date: ${status}.`,
+  };
+}
+
+function draw(target, state, detailed) {
+  const headline = healthHeadline(state);
+  if (!state?.report) {
+    target.replaceChildren(
+      el("h2", { text: "Server health" }),
+      el("p", { role: "status", class: headline.stale ? "notice" : "muted", text: headline.text }),
+    );
+    return;
+  }
+  const model = healthModel(state.report);
   const jobs = Object.entries(model.jobs)
     .map(([state, count]) => `${count} ${state}`)
     .join(", ");
   target.replaceChildren(
     el("h2", { text: "Server health" }),
-    el("p", {
-      role: "status",
-      text: model.degraded ? "Needs attention" : "Healthy",
-    }),
+    el("p", { role: "status", class: headline.stale ? "notice" : "", text: headline.text }),
     model.warnings.length
       ? el("ul", { class: "notice" }, ...model.warnings.map((text) => el("li", { text })))
       : null,
@@ -85,5 +112,22 @@ export async function renderHealth(target, { detailed = false } = {}) {
         })
       : null,
   );
-  return report;
+}
+
+// A health panel that survives re-rendering of its page: refresh(target)
+// fetches, folds the outcome into its state, and draws into the target.
+export function healthView({ detailed = false, fetch = () => api("/api/library/health") } = {}) {
+  let state = null;
+  return {
+    get state() { return state; },
+    async refresh(target) {
+      try {
+        state = nextHealthState(state, { report: await fetch() });
+      } catch (error) {
+        state = nextHealthState(state, { error });
+      }
+      if (target?.isConnected) draw(target, state, detailed);
+      return state;
+    },
+  };
 }

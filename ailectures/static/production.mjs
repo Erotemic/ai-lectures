@@ -1,4 +1,4 @@
-import { renderHealth } from "./operational-health.mjs";
+import { healthView } from "./operational-health.mjs";
 import { earlierTranscript, activeJob, preparationState, renderedRequestCoverage } from "./audio-status.mjs";
 import { customReader, api, post, el, store, lectureURL } from "./api.mjs";
 import { NarrationControls } from "./narration.mjs";
@@ -220,7 +220,9 @@ export class ProductionPanel {
   }
   async showHealth() {
     const target = this.root?.isConnected && this.root.querySelector("#operational-health");
-    if (target) await renderHealth(target).catch(() => {});
+    // Failures are shown (with the last report marked stale), not swallowed.
+    this.health ||= healthView();
+    if (target) await this.health.refresh(target);
   }
   async refreshHealth() {
     await this.showHealth();

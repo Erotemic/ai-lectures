@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { healthModel } from "../ailectures/static/operational-health.mjs";
+import { healthHeadline, healthModel, healthView, nextHealthState } from "../ailectures/static/operational-health.mjs";
 
 // Shape served by /api/library/health; the view adds no state of its own.
 const report = {
@@ -37,4 +37,34 @@ const quiet = healthModel({ status: "ok", reconciliation: {} }, 0);
 assert.equal(quiet.degraded, false);
 assert.equal(quiet.lastSuccessAge, null);
 assert.deepEqual(quiet.backends, []);
+
+// A failed refresh keeps the last good report, marks it stale and exposes
+// the failure; the next success clears both.
+let responses = [report, new Error("HTTP 502"), new Error("HTTP 503"), { status: "ok" }];
+const view = healthView({
+  fetch: async () => {
+    const next = responses.shift();
+    if (next instanceof Error) throw next;
+    return next;
+  },
+});
+let state = await view.refresh();
+assert.equal(state.report, report);
+assert.equal(healthHeadline(state, state.receivedAt).stale, false);
+state = await view.refresh();
+assert.equal(state.report, report);             // Last success preserved ...
+assert.equal(state.error, "HTTP 502");           // ... failure exposed ...
+assert.equal(healthHeadline(state).stale, true); // ... and marked stale.
+state = await view.refresh();
+assert.equal(state.failures, 2);
+assert.equal(state.error, "HTTP 503");
+state = await view.refresh();
+assert.equal(state.error, null);
+assert.equal(state.failures, 0);
+assert.equal(healthHeadline(state).stale, false);
+
+// A first refresh that fails reports the failure rather than nothing.
+const failedFirst = nextHealthState(null, { error: new Error("offline") }, 5);
+assert.equal(failedFirst.report, undefined);
+assert.equal(healthHeadline(failedFirst, 5).stale, true);
 console.log("operational health model ok");
