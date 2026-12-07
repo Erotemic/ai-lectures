@@ -18,6 +18,19 @@ from test_content_packs import media_for, source_pack
 PACK_ID = "audio-" + "a" * 24
 
 
+def distinct(media):
+    """Give a fixture recording its own bytes (fixtures share silent audio)."""
+    from ailectures.core import file_digest
+    from ailectures.packs import recording_id
+
+    key, recording, files = media
+    (path, source), = files.items()
+    source.write_bytes(source.read_bytes() + b"\x00distinct")
+    recording["segments"][0]["sha256"] = file_digest(source)
+    recording["id"] = recording_id(recording)
+    return key, recording, files
+
+
 def old_style_library(tmp_path):
     root = tmp_path / "library"
     store = PackStore(root)
@@ -25,7 +38,7 @@ def old_style_library(tmp_path):
     export_release(pack, tmp_path / "source")
     store.install(tmp_path / "source")
     media = dict(pack, id=PACK_ID, courses={})
-    first, second = media_for(pack, tmp_path, variant="narrator-a"), media_for(pack, tmp_path, variant="narrator-b")
+    first, second = media_for(pack, tmp_path, variant="narrator-a"), distinct(media_for(pack, tmp_path, variant="narrator-b"))
     releases, parent = [], None
     for recordings in ([first], [first, second]):
         staging = root / "exports" / f"{PACK_ID}-{uuid4().hex}"
@@ -57,9 +70,20 @@ def test_plan_links_verified_duplicates_and_removes_only_registered_staging(tmp_
     media = lambda measured: {k: measured["logical_bytes"][k] for k in ("packs", "exports")}
     assert media(usage(store.root)) == media(before_usage)  # The preview only saved its plan.
 
+    # Libraries validated before the v2 fingerprint hold legacy (ctime) ones.
+    with store.connect() as db:
+        for release in releases:
+            legacy = PackStore._directory_signatures(store.packs / PACK_ID / release)[1]
+            db.execute("UPDATE release_validation SET signature=? WHERE release=?", (legacy, release))
     receipt = apply_reclaim(store, plan["plan_id"])
     assert receipt["state"] == "complete" and receipt["skipped"] == []
     assert receipt["removed_staging"] == 2
+    # No release is rehashed at the next startup, including keepers' releases.
+    import ailectures.packs as packs
+    with monkeypatch.context() as patch:
+        patch.setattr(packs, "load_release", lambda directory: pytest.fail(f"rehashed {directory}"))
+        for release in releases:
+            PackStore(store.root)._candidate(store.packs / PACK_ID / release)
     first_dir, second_dir = (store.packs / PACK_ID / release for release in releases)
     shared = "artifacts/narrator-a/000.wav"
     assert (first_dir / shared).stat().st_ino == (second_dir / shared).stat().st_ino
@@ -74,11 +98,6 @@ def test_plan_links_verified_duplicates_and_removes_only_registered_staging(tmp_
         recording = json.loads(fresh._lookup_release(release)["catalog"])["lectures"]["music:001000"]["recordings"][0]
         path, segment = fresh.media_file(release, recording["id"], 0)
         assert "playback_warning" not in segment
-    # ... and no release is rehashed at the next startup.
-    import ailectures.packs as packs
-    monkeypatch.setattr(packs, "load_release", lambda directory: pytest.fail(f"rehashed {directory}"))
-    for release in releases:
-        PackStore(store.root)._candidate(store.packs / PACK_ID / release)
     # A second application is a no-op.
     again = apply_reclaim(store, plan["plan_id"])
     assert again["linked"] == 0 and again["removed_staging"] == 0

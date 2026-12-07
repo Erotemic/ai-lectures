@@ -203,6 +203,24 @@ def recover_reclaim(store):
     return recovered
 
 
+def _upgrade_fingerprints(store):
+    """Convert unchanged legacy (ctime) fingerprints before linking.
+
+    A new link changes the ctime of the file it shares, which would make a
+    legacy fingerprint of any release holding a keeper stale and force a full
+    rehash at the next startup. Upgrading first needs no hashing.
+    """
+    with store.connect() as db:
+        stored = dict(db.execute("SELECT release, signature FROM release_validation"))
+    for release, pack_id, directory in _releases(store):
+        signature = stored.get(release)
+        if signature and not signature.startswith("v2:"):
+            current, legacy = store._directory_signatures(directory)
+            if signature == legacy:
+                with store.connect() as db:
+                    db.execute("UPDATE release_validation SET signature=? WHERE release=?", (current, release))
+
+
 def apply_reclaim(store, plan_id, *, report_progress=None):
     with media_lock(store.root, exclusive=True):
         recover_reclaim(store)
@@ -217,6 +235,7 @@ def apply_reclaim(store, plan_id, *, report_progress=None):
         receipt = dict(id=ticket, plan_id=plan_id, started_at=time.time(), linked=0, skipped=[],
                        removed_staging=0, state="running")
         write_json(_receipt_path(store, ticket), receipt)
+        _upgrade_fingerprints(store)
         touched = set()
         links = plan["operations"]["links"]
         for done, item in enumerate(links, 1):
