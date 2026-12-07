@@ -69,6 +69,46 @@ def test_content_generation_ignores_published_audio(tmp_path):
     assert library.snapshot(copy=False)["content_generation"] != before["content_generation"]
 
 
+
+def test_standalone_media_packs_change_content_and_publications_do_not(tmp_path):
+    # A media pack that is the only provider of its lectures and collections
+    # is authored content: installing or removing it changes the identity
+    # clients use to keep loaded details; a new audio release does not.
+    library = Library(tmp_path / "library", discover=False)
+    empty = library.snapshot(copy=False)["content_generation"]
+    standalone = source_pack("stories")
+    standalone["id"] = "stories-audio"
+    first = export_release(standalone, tmp_path / "audio-a", kind="media",
+                           media=[media_for(standalone, tmp_path, variant="narrator-a")])
+    library.store.install(tmp_path / "audio-a")
+    installed = library.snapshot(copy=False)
+    assert "stories:001000" in installed["lectures"] and "stories:main" in installed["courses"]
+    assert installed["content_generation"] != empty
+    export_release(standalone, tmp_path / "audio-b", kind="media", parent=first["release"],
+                   media=[media_for(standalone, tmp_path, variant="narrator-b")])
+    library.store.install(tmp_path / "audio-b")
+    republished = library.snapshot(copy=False)
+    assert republished["generation"] != installed["generation"]
+    assert republished["content_generation"] == installed["content_generation"]
+    library.store.remove("stories-audio")
+    removed = library.snapshot(copy=False)
+    assert "stories:001000" not in removed["lectures"]
+    assert removed["content_generation"] == empty
+
+
+def test_published_audio_for_source_lectures_keeps_content_generation(tmp_path):
+    library, pack, _base = library_with_audio(tmp_path)
+    before = library.snapshot(copy=False)
+    parent = next(p["release"] for p in before["packs"] if p["id"] == "music-audio")
+    addon = deepcopy(pack)
+    addon["id"], addon["courses"] = "music-audio", {}
+    export_release(addon, tmp_path / "audio-b", media=[media_for(addon, tmp_path, variant="narrator-b")],
+                   kind="media", parent=parent)
+    library.store.install(tmp_path / "audio-b")
+    after = library.snapshot(copy=False)
+    assert after["generation"] != before["generation"]
+    assert after["content_generation"] == before["content_generation"]
+
 def test_reads_leave_discovery_and_source_scans_to_the_background(tmp_path, monkeypatch):
     incoming = tmp_path / "incoming"
     incoming.mkdir()

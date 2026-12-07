@@ -443,6 +443,7 @@ class PackStore:
         media_packs = set()
         source_ids = set()
         ambiguous_media = set()
+        media_courses, media_relationships = {}, []
         for row in sorted(
             rows, key=lambda r: json.loads(r["manifest"]).get("kind") == "media"
         ):
@@ -483,6 +484,9 @@ class PackStore:
                     raise Conflict(f"Conflicting course: {key}")
                 result["courses"][key] = course
             result["relationships"].extend(catalog["relationships"])
+            if is_media:
+                media_courses.update(catalog["courses"])
+                media_relationships.extend(catalog["relationships"])
         result["conflicts"] = sorted(ambiguous_media)
         identities = {}
         for key, row in result["lectures"].items():
@@ -492,9 +496,21 @@ class PackStore:
                     raise Conflict(f"Conflicting lecture alias: {alias}")
                 identities[alias] = key
         result["generation"] = digest(sorted(active_releases.items()))
-        # Everything but published audio: unchanged when only media releases change.
-        result["source_generation"] = digest(sorted(
-            (pack, release) for pack, release in active_releases.items() if pack not in media_packs))
+        # The effective authored content, unchanged when only published audio
+        # changes. A source release fixes its content; media packs count for
+        # what they contribute: lectures no source provides (by authored
+        # revision, which excludes recordings), courses, relationships and
+        # lectures withheld as ambiguous. Standalone media packs therefore
+        # change it when installed or removed; a publication does not.
+        result["content_generation"] = digest({
+            "sources": sorted((pack, release) for pack, release in active_releases.items()
+                              if pack not in media_packs),
+            "media_lectures": sorted((key, row["revision"]) for key, row in result["lectures"].items()
+                                     if key not in source_ids),
+            "media_courses": sorted(media_courses.items()),
+            "media_relationships": media_relationships,
+            "conflicts": result["conflicts"],
+        })
         return result
 
     def _write_lock(self, db):

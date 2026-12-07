@@ -230,7 +230,7 @@ class Library:
             self._token_digest = digest(self._source_token)
             self._digested_token = self._source_token
         result["content_generation"] = digest({
-            "installed": installed.get("source_generation", installed["generation"]),
+            "installed": installed.get("content_generation", installed["generation"]),
             "sources": [self._token_digest, sorted(sources)],
         })
         # A source release plus independently installed media is a composed view.
