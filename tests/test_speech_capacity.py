@@ -180,6 +180,23 @@ def test_two_workspaces_and_concurrent_jobs_share_one_backend_limit(tmp_path, mo
         diagnostics = {item["backend"]: item for item in speech_capacity.snapshot()}
         # Finished jobs closed their engines, withdrawing their declarations.
         assert diagnostics[f"http://127.0.0.1:{port}"]["limit"] is None
+        # Recorded service time excludes the backend admission wait.
+        import sqlite3
+        rows = []
+        for library, _config in roots:
+            for database in library.store.root.rglob("generation-times.sqlite3"):
+                with sqlite3.connect(database) as db:
+                    rows += db.execute("SELECT seconds, wait_seconds, synthesis_seconds, postprocess_seconds "
+                                       "FROM completed").fetchall()
+        assert len(rows) == len(calls)
+        assert all(abs(seconds - (synthesis + post)) < 1e-6 and synthesis >= 0.2 for seconds, _w, synthesis, post in rows)
+        by_kind = diagnostics[f"http://127.0.0.1:{port}"]["by_kind"]
+        # Each row's admission wait is the gate's own measurement (whether or
+        # not scheduling made these jobs contend), not part of service time.
+        recorded_wait = sum(wait for _s, wait, _y, _p in rows)
+        assert all(wait >= 0 for _s, wait, _y, _p in rows)
+        assert abs(recorded_wait - sum(values["wait_seconds"] for values in by_kind.values())) < 0.001 * (len(rows) + 1)
+        assert sum(values["held_seconds"] for values in by_kind.values()) >= 0.2 * len(calls)
     finally:
         for manager in managers:
             manager.close()
@@ -239,3 +256,39 @@ def test_queue_promotes_a_started_task_still_waiting_for_capacity():
     finally:
         release.set()
         queue.close() if hasattr(queue, "close") else None
+
+
+def test_metrics_history_gains_breakdown_columns_and_estimates_service_time(tmp_path):
+    import sqlite3
+    from dkvis.presentation.audio_metrics import AudioMetrics
+
+    path = tmp_path / "generation-times.sqlite3"
+    with sqlite3.connect(path) as db:  # A history written before the split.
+        db.execute("CREATE TABLE completed (config_hash TEXT NOT NULL, words INTEGER NOT NULL, "
+                   "seconds REAL NOT NULL, recorded_at REAL NOT NULL)")
+        db.execute("INSERT INTO completed VALUES ('k', 10, 9.0, ?)", (time.time() - 10,))
+    metrics = AudioMetrics(tmp_path)
+    metrics.record("k", 10, 3.0, wait_seconds=30.0, synthesis_seconds=2.5, postprocess_seconds=0.5)
+    assert metrics.breakdown("k") == dict(samples=1, unsplit_samples=1, wait_seconds=30.0,
+                                          synthesis_seconds=2.5, postprocess_seconds=0.5)
+    assert metrics.estimate("k")["sample_count"] == 2  # Wait never enters service time.
+
+
+def test_queue_reports_service_time_without_admission_wait():
+    from dkvis.presentation.audio_jobs import SpeechQueue
+
+    queue = SpeechQueue(workers=1, limit=4)
+    release = threading.Event()
+
+    def work(task):
+        task.progress["admission_wait_seconds"] = 100.0
+        release.wait(5)
+    try:
+        task = queue.submit("block", work, kind="cache", lecture_id="x", page=0, words=10, config_key="c")
+        wait_until(lambda: task.started_at is not None and task.progress)
+        time.sleep(0.05)
+        described = queue.describe(task, seconds_per_word=0.6)
+        assert described["service_seconds"] == 0 and described["elapsed_seconds"] >= 0
+    finally:
+        release.set()
+        queue.close()

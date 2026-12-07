@@ -152,6 +152,9 @@ class SpeechQueue:
                                                   if row[2] == task.key), None)
             if task.started_at is not None:
                 result['elapsed_seconds'] = round(max(0, (task.finished_at or time.monotonic()) - task.started_at), 1)
+                # Time spent waiting for backend admission is not service time.
+                waited = task.progress.get('admission_wait_seconds', 0) if task.progress else 0
+                result['service_seconds'] = round(max(0, result['elapsed_seconds'] - waited), 1)
             if task.progress:
                 result['progress'] = dict(task.progress)
             if seconds_per_word is not None and result['state'] in ('queued', 'rendering', 'canceling'):
@@ -163,6 +166,7 @@ class SpeechQueue:
                 if upstream_state == 'queued' and result['state'] == 'rendering':
                     result['estimate_source'] = 'waiting_for_gpu'
                     return result
+                elapsed = result.get('service_seconds', elapsed)
                 synthesis_elapsed = task.progress.get('elapsed_seconds', elapsed)
                 completed = max(0, min(task.words, task.progress.get('completed_words', 0)))
                 remaining = (task.words - completed) * seconds_per_word

@@ -20,8 +20,10 @@ interactive demand cannot starve background work indefinitely, then by
 arrival. A request's class is read while it waits, so a background block
 the listener asks for is promoted even after its worker reached the gate.
 A cancelled request leaves the wait queue; a released slot is always
-returned, including after failures. ``snapshot`` reports admissions, waits
-and promotions per class.
+returned, including after failures. ``slot`` yields the request's admission
+wait and, after release, how long it held the slot (synthesis), so callers
+can keep backend queueing out of synthesis-time measurements. ``snapshot``
+reports admissions, promotions, waits and slot hold time per class.
 """
 from __future__ import annotations
 
@@ -148,7 +150,8 @@ class BackendGate:
                 self._condition.notify_all()
             kind = waiter.kind
             waited = time.monotonic() - waiter.arrived
-            metrics = self._metrics.setdefault(kind, dict(admitted=0, promoted=0, wait_seconds=0.0, max_wait_seconds=0.0))
+            metrics = self._metrics.setdefault(kind, dict(admitted=0, promoted=0, wait_seconds=0.0, max_wait_seconds=0.0,
+                                                           held_seconds=0.0))
             metrics['admitted'] += 1
             metrics['promoted'] += PRIORITY[kind] < PRIORITY[initial]
             metrics['wait_seconds'] += waited
@@ -157,13 +160,19 @@ class BackendGate:
             self.admitted += 1
         if progress is not None:
             progress.pop('capacity', None)
+            progress['admission_wait_seconds'] = round(waited, 3)
             if marked:
                 progress.pop('upstream_state', None)
+        admission = dict(kind=kind, wait_seconds=waited, held_seconds=None)
+        admitted = time.monotonic()
         try:
-            yield
+            yield admission
         finally:
+            held = time.monotonic() - admitted
+            admission['held_seconds'] = held
             with self._condition:
                 self._active[kind] -= 1
+                metrics['held_seconds'] += held
                 self._condition.notify_all()
 
     def snapshot(self):
@@ -181,7 +190,8 @@ class BackendGate:
                         waiting=waiting, admitted=self.admitted,
                         oldest_wait_seconds=round(max((now - w.arrived for w in self._waiters), default=0.0), 3),
                         by_kind={kind: dict(values, wait_seconds=round(values['wait_seconds'], 3),
-                                            max_wait_seconds=round(values['max_wait_seconds'], 3))
+                                            max_wait_seconds=round(values['max_wait_seconds'], 3),
+                                            held_seconds=round(values['held_seconds'], 3))
                                  for kind, values in sorted(self._metrics.items())})
 
 

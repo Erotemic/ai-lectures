@@ -30,15 +30,27 @@ class AudioMetrics:
                            'seconds REAL NOT NULL, recorded_at REAL NOT NULL)')
         connection.execute('CREATE INDEX IF NOT EXISTS by_config ON completed'
                            '(config_hash, recorded_at DESC)')
+        columns = {row[1] for row in connection.execute('PRAGMA table_info(completed)')}
+        for column in ('wait_seconds', 'synthesis_seconds', 'postprocess_seconds'):
+            if column not in columns:  # Older histories gain optional columns.
+                connection.execute(f'ALTER TABLE completed ADD COLUMN {column} REAL')
         return connection
 
-    def record(self, config_hash, words, seconds):
+    def record(self, config_hash, words, seconds, *, wait_seconds=None, synthesis_seconds=None,
+               postprocess_seconds=None):
+        """Record service time (synthesis plus post-processing) for ETAs.
+
+        Backend admission wait is stored separately and never counted as
+        service time; rows from before the split have no breakdown.
+        """
         if words < 1 or not 0 < seconds < 36000:
             return
         try:
             with self._connection() as connection:
-                connection.execute('INSERT INTO completed VALUES (?, ?, ?, ?)',
-                                   (config_hash, words, seconds, time.time()))
+                connection.execute('INSERT INTO completed (config_hash, words, seconds, recorded_at, wait_seconds, '
+                                   'synthesis_seconds, postprocess_seconds) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                                   (config_hash, words, seconds, time.time(), wait_seconds,
+                                    synthesis_seconds, postprocess_seconds))
                 # Keep bounded history for local use.
                 connection.execute('DELETE FROM completed WHERE rowid IN ('
                                    'SELECT rowid FROM completed WHERE recorded_at < ?)',
@@ -59,3 +71,19 @@ class AudioMetrics:
         # median to withstand retries and occasional slow generations.
         return dict(seconds_per_word=median(samples) if samples else .6,
                     sample_count=len(samples), source='observed' if samples else 'initial')
+
+    def breakdown(self, config_hash=None, *, limit=200):
+        """Totals of recent admission wait, synthesis and post-processing."""
+        where, args = ('WHERE config_hash=?', (config_hash,)) if config_hash else ('', ())
+        try:
+            with self._connection() as connection:
+                rows = connection.execute(
+                    'SELECT wait_seconds, synthesis_seconds, postprocess_seconds FROM completed '
+                    f'{where} ORDER BY recorded_at DESC LIMIT ?', (*args, limit)).fetchall()
+        except (OSError, sqlite3.Error):
+            rows = []
+        split = [row for row in rows if row[1] is not None]
+        return dict(samples=len(split), unsplit_samples=len(rows) - len(split),
+                    wait_seconds=round(sum(r[0] or 0 for r in split), 3),
+                    synthesis_seconds=round(sum(r[1] for r in split), 3),
+                    postprocess_seconds=round(sum(r[2] or 0 for r in split), 3))

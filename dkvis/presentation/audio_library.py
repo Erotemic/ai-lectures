@@ -869,12 +869,11 @@ class AudioLectureLibrary:
         task.check_cancelled()
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary = target.with_name(f'.{target.stem}-{uuid4().hex}.tmp')
-        started = time.monotonic()
         try:
             parts = self._target_delivery.get(str(target))
             # Hold a backend slot only for synthesis, not for post-processing.
             with self._capacity.slot(lambda: getattr(task, 'kind', 'playback'), cancelled=task.check_cancelled,
-                                     progress=getattr(task, 'progress', None)):
+                                     progress=getattr(task, 'progress', None)) as admission:
                 if parts and self.title_handling and self._native_sender:
                     from dkvis.presentation.title_audio import render_title_page
                     render_title_page(self, parts, settings, temporary, task)
@@ -882,6 +881,7 @@ class AudioLectureLibrary:
                     self._send_server_paragraph_speech(text, settings, temporary, task=task)
                 else:
                     self._sender(text, settings, temporary)
+            processing = time.monotonic()
             task.check_cancelled()
             if self.page_processor:
                 self.page_processor(temporary, self.output_format, task)
@@ -889,10 +889,16 @@ class AudioLectureLibrary:
                 raise SpeechServiceError('Speech endpoint returned incomplete audio')
             temporary_timing = temporary.with_name(temporary.name + '.timings.json')
             task.check_cancelled()
+            # Service time excludes waiting for backend admission; the parts
+            # are recorded separately for diagnostics. Recorded before the page
+            # becomes visible, so an observer of a ready page sees its timing.
+            synthesis, postprocess = admission['held_seconds'], time.monotonic() - processing
+            self._metrics.record(task.config_key, task.words, synthesis + postprocess,
+                                 wait_seconds=admission['wait_seconds'], synthesis_seconds=synthesis,
+                                 postprocess_seconds=postprocess)
             if temporary_timing.is_file():
                 os.replace(temporary_timing, target.with_name(target.name + '.timings.json'))
             os.replace(temporary, target)
-            self._metrics.record(task.config_key, task.words, time.monotonic() - started)
         finally:
             temporary.unlink(missing_ok=True)
             temporary.with_name(temporary.name + '.timings.json').unlink(missing_ok=True)
