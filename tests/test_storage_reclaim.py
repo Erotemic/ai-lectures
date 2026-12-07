@@ -296,3 +296,50 @@ def test_plans_from_the_previous_schema_are_refused(tmp_path):
                {"schema": "storage-reclaim-v1", "plan_id": plan_id, "operations": operations})
     with pytest.raises(ValueError, match="fresh preview"):
         apply_reclaim(store, plan_id)
+
+
+def test_keeper_rewritten_in_place_with_restored_mtime_is_never_propagated(tmp_path):
+    from ailectures.core import file_digest
+
+    store, releases, _orphan = old_style_library(tmp_path)
+    plan = plan_reclaim(store)
+    item = plan["operations"]["links"][0]
+    keeper, target = store.root / item["keeper"], store.root / item["path"]
+    good = target.read_bytes()
+    stat = keeper.stat()
+    data = bytearray(keeper.read_bytes())
+    data[-1] ^= 0xFF
+    with keeper.open("r+b") as stream:  # Same inode and size ...
+        stream.write(bytes(data))
+    os.utime(keeper, ns=(stat.st_atime_ns, stat.st_mtime_ns))  # ... and mtime.
+    assert keeper.stat().st_ino == stat.st_ino and keeper.stat().st_size == stat.st_size
+    receipt = apply_reclaim(store, plan["plan_id"])
+    assert target.read_bytes() == good and target.stat().st_ino != keeper.stat().st_ino
+    assert any(entry["path"] == item["path"] for entry in receipt["skipped"])
+    assert any(f["path"] == item["keeper"] for f in receipt["findings"])
+    keeper_release = item["keeper"].split("/")[2]
+    with pytest.raises(ValueError):  # Its cached validation no longer vouches for it.
+        PackStore(store.root, discover=False)._candidate(store.packs / PACK_ID / keeper_release)
+    # The target's release still validates, cached and directly.
+    from ailectures.packs import load_release
+    load_release(store.packs / PACK_ID / item["release"])
+    PackStore(store.root, discover=False)._candidate(store.packs / PACK_ID / item["release"])
+    assert file_digest(target) == item["sha256"]
+
+
+def test_target_rewritten_in_place_is_not_replaced_or_certified(tmp_path):
+    store, releases, _orphan = old_style_library(tmp_path)
+    plan = plan_reclaim(store)
+    item = plan["operations"]["links"][0]
+    target = store.root / item["path"]
+    stat = target.stat()
+    data = bytearray(target.read_bytes())
+    data[-1] ^= 0xFF
+    with target.open("r+b") as stream:
+        stream.write(bytes(data))
+    os.utime(target, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    receipt = apply_reclaim(store, plan["plan_id"])
+    assert target.read_bytes() == bytes(data)  # Reported, not repaired or replaced.
+    assert any(entry["release"] == item["release"] for entry in receipt["uncertified"])
+    with pytest.raises(ValueError):
+        PackStore(store.root, discover=False)._candidate(store.packs / PACK_ID / item["release"])

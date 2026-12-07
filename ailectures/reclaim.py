@@ -9,7 +9,10 @@ Two operations, both limited to one library root (never across workspaces):
   recording IDs, and media URLs are unchanged. A release is linked only if
   its whole directory is still exactly what its last full validation
   certified, and its fingerprint is refreshed only if nothing but the linked
-  names changed meanwhile.
+  names changed meanwhile. Apply hashes every keeper and target again before
+  replacing a name: a stat identity is not evidence of content. A release
+  found holding wrong bytes is not linked into, and its cached validation is
+  cleared so the next startup checks it fully.
 * Remove leftover production publication staging (``exports/audio-<pack>-<uuid>``)
   only with positive evidence for every file: each regular file has a
   counterpart at the same path in the registered, installed release with
@@ -406,6 +409,24 @@ def apply_reclaim(store, plan_id, *, report_progress=None):
         by_release = defaultdict(list)
         for item in plan["operations"]["links"]:
             by_release[item["release"]].append(item)
+        # Stat identity is not evidence of content at the destructive boundary:
+        # an in-place rewrite can keep size and restore mtime. Every keeper and
+        # target is hashed again here (each keeper inode once per run).
+        fresh, damaged, reported = {}, set(), set()
+
+        def keeper_digest(path):
+            stat = path.lstat()
+            key = (stat.st_dev, stat.st_ino)
+            if key not in fresh:
+                fresh[key] = _hash(path)
+            return fresh[key]
+
+        def mismatch(relative, actual, release_id):
+            damaged.add(release_id)
+            if relative not in reported:
+                reported.add(relative)
+                receipt.setdefault("findings", []).append(
+                    dict(path=relative, issue="bytes no longer match the declared checksum", actual=actual))
         done = 0
         for release, items in sorted(by_release.items()):
             directory = store.packs / pack_of.get(release, "-") / release
@@ -435,6 +456,16 @@ def apply_reclaim(store, plan_id, *, report_progress=None):
                 if keeper_now != item["keeper_identity"] or target_now != item["identity"]:
                     receipt["skipped"].append(dict(path=item["path"], reason="changed since verification"))
                     continue
+                actual = keeper_digest(keeper)
+                if actual != item["sha256"]:
+                    mismatch(item["keeper"], actual, Path(item["keeper"]).parts[2])
+                    receipt["skipped"].append(dict(path=item["path"], reason="keeper bytes changed since verification"))
+                    continue
+                actual = _hash(target)
+                if actual != item["sha256"]:
+                    mismatch(item["path"], actual, release)
+                    receipt["skipped"].append(dict(path=item["path"], reason="bytes changed since verification"))
+                    continue
                 temporary = target.with_name(f".{target.name}.reclaim-{ticket}")
                 try:
                     os.link(keeper, temporary)
@@ -458,10 +489,18 @@ def apply_reclaim(store, plan_id, *, report_progress=None):
                 parent = str(Path(path).parent)
                 if parent in expected and parent in observed:
                     expected[parent] = observed[parent][:2] + expected[parent][2:]
-            if observed == expected:
+            if observed == expected and release not in damaged:
                 store.record_validation(release, directory, signature=store._signature_of(after))
             elif linked:
                 receipt["uncertified"].append(dict(release=release, reason="changed during reclaim; left for revalidation"))
+        # A release found holding wrong bytes loses its cached validation, so the
+        # next startup hashes it fully instead of trusting its stat fingerprint.
+        # Nothing is repaired; the damaged file is reported and left in place.
+        if damaged:
+            with store.connect() as db:
+                db.executemany("DELETE FROM release_validation WHERE release=?", [(r,) for r in sorted(damaged)])
+            receipt["uncertified"].extend(dict(release=r, reason="bytes no longer match declared checksums; "
+                                               "validation cleared for a full check") for r in sorted(damaged))
         receipt["phase"] = "staging"
         write_json_durable(journal, receipt)
         trash = root / "exports" / f".reclaim-trash-{ticket}"
