@@ -1,42 +1,53 @@
-"""Discarded custom readings: retained for the retention period, then explicit GC."""
+"""Discarded custom readings: retained for the retention period, then explicit GC.
+
+Ownership is the root's recorded workspace kind and intent is the discard
+record; a custom reading promoted into the official library keeps official
+retention.
+"""
 import json
 import time
 
-from ailectures.custom_reader import create_draft, discard_draft
+import pytest
+
+from ailectures.custom_reader import DISCARDS, create_draft, discard_draft
 from ailectures.garbage import collect_garbage, garbage_plan
 from ailectures.library import Library
 from ailectures.state import ListenerState
+from ailectures.workspaces import CUSTOM_READER, OFFICIAL, mark_workspace, workspace_kind
 
 DAY = 86400
 
 
-def age_retirement(library, pack_id, days):
+def age_discard(library, lecture_id, days):
     with library.store.connect() as db:
-        db.execute("UPDATE retirements SET retired_at=? WHERE pack_id=?", (time.time() - days * DAY, pack_id))
+        db.execute("UPDATE custom_discards SET discarded_at=? WHERE lecture_id=?", (time.time() - days * DAY, lecture_id))
+
+
+def release_of(library, pack_id):
+    with library.store.connect() as db:
+        release, = db.execute("SELECT release FROM releases WHERE pack_id=?", (pack_id,)).fetchone()
+    return release, library.store.packs / pack_id / release
 
 
 def discarded(library, text):
     draft = create_draft(library, text)
     discard_draft(library, draft["id"])
-    with library.store.connect() as db:
-        release, = db.execute("SELECT release FROM releases WHERE pack_id=?", (draft["pack_id"],)).fetchone()
-    return draft, release, library.store.packs / draft["pack_id"] / release
+    return (draft, *release_of(library, draft["pack_id"]))
 
 
 def test_discarded_reading_is_retained_then_collected_explicitly(tmp_path):
     library = Library(tmp_path / "readings", discover=False)
     kept = create_draft(library, "A reading the listener keeps.")
+    assert workspace_kind(library.store.root) == CUSTOM_READER
     draft, release, directory = discarded(library, "A reading the listener discarded.")
-    with library.store.connect() as db:
-        retired_at, = db.execute("SELECT retired_at FROM retirements WHERE pack_id=?", (draft["pack_id"],)).fetchone()
-    assert time.time() - retired_at < 60
 
     plan = garbage_plan(library)
+    assert plan["workspace"] == CUSTOM_READER and plan["lifecycle"]["discarded_custom_readings"]
     assert plan["candidates"] == []
     assert any(item.get("lecture_id") == draft["id"] and item["reason"] == "Discarded within retention period"
                for item in plan["retained_recent"])
 
-    age_retirement(library, draft["pack_id"], 31)
+    age_discard(library, draft["id"], 31)
     plan = garbage_plan(library)
     candidate, = plan["candidates"]
     assert candidate["kind"] == "discarded-release" and candidate["release"] == release
@@ -45,32 +56,65 @@ def test_discarded_reading_is_retained_then_collected_explicitly(tmp_path):
     assert not directory.exists()
     with library.store.connect() as db:
         assert db.execute("SELECT 1 FROM releases WHERE release=?", (release,)).fetchone() is None
-        assert db.execute("SELECT 1 FROM retirements WHERE pack_id=?", (draft["pack_id"],)).fetchone() is None
     assert set(library.snapshot()["lectures"]) == {kept["id"]}
 
 
-def test_unknown_discard_time_and_listener_references_are_retained(tmp_path):
+def test_promoted_reading_in_the_official_library_keeps_official_retention(tmp_path):
+    custom = Library(tmp_path / "readings", discover=False)
+    draft = create_draft(custom, "A reading promoted into the official library.")
+    _release, directory = release_of(custom, draft["pack_id"])
+    official = Library(tmp_path / "library", discover=False)
+    mark_workspace(official.store.root, OFFICIAL)
+    official.store.install(directory)  # Explicit promotion (portable import).
+    official.store.remove(draft["pack_id"])
+    with official.store.connect() as db:
+        # Even a discard-shaped record does not make official content collectable.
+        db.execute(DISCARDS)
+        db.execute("INSERT INTO custom_discards VALUES (?,?,?,?)",
+                   (draft["id"], draft["pack_id"], "audio-x", time.time() - 365 * DAY))
+    plan = garbage_plan(official, keep_days=0)
+    assert plan["workspace"] == OFFICIAL and not plan["lifecycle"]["discarded_custom_readings"]
+    assert not any(item.get("pack_id") == draft["pack_id"] for item in plan["candidates"])
+    assert (official.store.packs / draft["pack_id"]).is_dir()
+    with pytest.raises(ValueError, match="custom reader workspace"):
+        discard_draft(official, draft["id"])
+
+
+def test_missing_discard_records_and_references_are_retained(tmp_path):
     library = Library(tmp_path / "readings", discover=False)
-    legacy, _release, legacy_dir = discarded(library, "Discarded before discard times were recorded.")
+    legacy, _release, legacy_dir = discarded(library, "Discarded before discard records existed.")
     with library.store.connect() as db:
-        db.execute("DELETE FROM retirements WHERE pack_id=?", (legacy["pack_id"],))
+        db.execute("DELETE FROM custom_discards WHERE lecture_id=?", (legacy["id"],))
     heard, heard_release, heard_dir = discarded(library, "Discarded after someone listened.")
-    age_retirement(library, heard["pack_id"], 365)
+    age_discard(library, heard["id"], 365)
     state = ListenerState(library.store.state)
     who = state.create_profile("Listener")["id"]
     with state.connect() as db:
         db.execute("INSERT INTO progress VALUES (?,?,?,?)", (who, heard["id"], 1, json.dumps({"release": heard_release})))
-    plan = garbage_plan(library)
+    plan = garbage_plan(library, keep_days=0)
     assert plan["candidates"] == []
     reasons = {item["lecture_id"]: item["reason"] for item in plan["retained_recent"] if "lecture_id" in item}
-    assert reasons[legacy["id"]].startswith("Discard time unknown")
+    assert reasons[legacy["id"]].startswith("No discard record")
     assert reasons[heard["id"]].startswith("Referenced by listener history")
     assert legacy_dir.is_dir() and heard_dir.is_dir()
 
 
-def test_reactivated_pack_has_no_retirement(tmp_path):
+def test_restored_reading_is_not_collected(tmp_path):
     library = Library(tmp_path / "readings", discover=False)
     draft, _release, directory = discarded(library, "Discarded, then restored.")
+    age_discard(library, draft["id"], 365)
     library.store.install(directory)  # Explicit restore of the same release.
-    with library.store.connect() as db:
-        assert db.execute("SELECT 1 FROM retirements WHERE pack_id=?", (draft["pack_id"],)).fetchone() is None
+    plan = garbage_plan(library, keep_days=0)
+    assert not any(item.get("lecture_id") == draft["id"] for item in plan["candidates"])
+
+
+def test_workspace_markers_cannot_be_reinterpreted(tmp_path):
+    from ailectures.web import create_app
+
+    root = tmp_path / "library"
+    create_app(root, custom_reader_root=tmp_path / "readings")
+    assert workspace_kind(root) == OFFICIAL and workspace_kind(tmp_path / "readings") == CUSTOM_READER
+    with pytest.raises(ValueError, match="custom reader workspace"):
+        create_app(tmp_path / "readings", custom_reader_root=tmp_path / "other")
+    with pytest.raises(ValueError):
+        mark_workspace(root, CUSTOM_READER)

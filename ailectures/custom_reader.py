@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import re
 import tempfile
+import time
 from uuid import uuid4
 
 from .audio_status import published_status
@@ -88,6 +89,9 @@ def create_draft(library, text, title=None):
     if not title:
         first = " ".join(text.splitlines()[0].split())
         title = first[:100].rstrip() + ("…" if len(first) > 100 else "")
+    from .workspaces import CUSTOM_READER, mark_workspace
+
+    mark_workspace(library.store.root, CUSTOM_READER)
     namespace = "custom-reader-" + uuid4().hex
     key = namespace + ":000000"
     row = dict(id=key, namespace=namespace, title=title, kind="audio",
@@ -105,14 +109,30 @@ def create_draft(library, text, title=None):
     return {"id": key, "pack_id": namespace, "title": title}
 
 
+DISCARDS = """CREATE TABLE IF NOT EXISTS custom_discards (
+    lecture_id TEXT PRIMARY KEY, pack_id TEXT NOT NULL, media_pack_id TEXT NOT NULL,
+    discarded_at REAL NOT NULL)"""
+
+
 @media_operation
 def discard_draft(library, lecture_id):
+    from .workspaces import CUSTOM_READER, workspace_kind
+
+    if workspace_kind(library.store.root) != CUSTOM_READER:
+        raise ValueError("Readings can only be discarded in the custom reader workspace")
     row = library.snapshot(copy=False)["lectures"].get(lecture_id)
     if not row or not is_draft(row):
         raise KeyError("No active custom reader draft with this identity")
     # Disable both selections in one transaction. Draft audio releases require
     # the source release, so concurrent publication cannot resurrect a draft.
-    library.store.remove_many([draft_pack_id(row), "audio-" + digest(lecture_id)[:24]])
+    pack_id, media_pack_id = draft_pack_id(row), "audio-" + digest(lecture_id)[:24]
+    library.store.remove_many([pack_id, media_pack_id])
+    # Explicit discard intent and time: the only basis for later collection.
+    # If this is interrupted, the reading is simply retained.
+    with library.store.connect() as db:
+        db.execute(DISCARDS)
+        db.execute("INSERT OR REPLACE INTO custom_discards VALUES (?,?,?,?)",
+                   (lecture_id, pack_id, media_pack_id, time.time()))
     return {"id": lecture_id, "discarded": True}
 
 

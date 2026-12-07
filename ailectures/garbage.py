@@ -206,8 +206,12 @@ def garbage_plan(library, *, keep_days=30, keep_text_versions=2, report_progress
     if report_progress is not None:
         report_progress('finalizing', 0, None)
     candidates.sort(key=lambda row:row['path'])
+    from .workspaces import CUSTOM_READER, workspace_kind
+    workspace = workspace_kind(library.store.root)
     policy = dict(keep_days=keep_days,keep_text_versions=keep_text_versions)
-    return dict(schema_version=1,policy=policy,plan_id=digest(dict(policy=policy,candidates=candidates)),
+    return dict(schema_version=1,policy=policy,workspace=workspace,
+                lifecycle=dict(stale_speech=True, abandoned_staging=True,
+                               discarded_custom_readings=workspace == CUSTOM_READER),plan_id=digest(dict(policy=policy,candidates=candidates)),
                 candidates=candidates,bytes=sum(row['bytes'] for row in candidates),
                 reclaimable_bytes=reclaimable_bytes(library.store.root, candidates),retained_recent=retained,
                 active_jobs=len(active),protected_releases=len(protected),
@@ -216,30 +220,41 @@ def garbage_plan(library, *, keep_days=30, keep_text_versions=2, report_progress
 
 
 def discarded_readings(library, protected, cutoff, candidates, retained):
-    """Discarded custom readings past retention become candidates as a whole.
+    """Readings explicitly discarded in a custom workspace, past retention.
 
-    Retention runs from the recorded discard time, not from when the audio
-    was made. A reading discarded before discard times were recorded, one
-    referenced by listener history, or one discarded within the retention
-    period is retained and reported. Explicit exports are never candidates.
+    Ownership is the root's recorded workspace kind and intent is the discard
+    record written by ``discard_draft``; pack namespaces are not evidence (a
+    custom reading installed in the official library is official content).
+    A reading becomes a candidate as a whole only once the retention period has
+    passed since its discard, while still inactive and unreferenced. Readings
+    discarded before discard records existed, or referenced by listener
+    history, a job or a retained snapshot, are retained and reported. Explicit
+    exports are never candidates.
     """
-    from .custom_reader import DRAFT_NAMESPACE
+    from .custom_reader import DISCARDS
+    from .workspaces import CUSTOM_READER, workspace_kind
+    if workspace_kind(library.store.root) != CUSTOM_READER:
+        return set()
     eligible = set()
     with library.store.connect() as db:
-        rows = db.execute("""SELECT s.pack_id, t.retired_at FROM selections s
-            LEFT JOIN retirements t ON t.pack_id=s.pack_id
-            WHERE s.enabled=0 AND s.pack_id LIKE 'custom-reader-%' ORDER BY s.pack_id""").fetchall()
-        for pack_id, retired_at in rows:
-            if not DRAFT_NAMESPACE.fullmatch(pack_id):
-                continue
-            lecture_id = pack_id + ':000000'
-            packs = (pack_id, 'audio-' + digest(lecture_id)[:24])
+        db.execute(DISCARDS)
+        discards = db.execute("SELECT lecture_id, pack_id, media_pack_id, discarded_at FROM custom_discards "
+                              "ORDER BY lecture_id").fetchall()
+        recorded = {pack_id for _l, pack_id, _m, _t in discards}
+        for (pack_id,) in db.execute("SELECT pack_id FROM selections WHERE enabled=0 AND pack_id LIKE 'custom-reader-%' "
+                                     "ORDER BY pack_id"):
+            if pack_id not in recorded:
+                retained.append(dict(kind='discarded-reading', lecture_id=pack_id + ':000000',
+                                     reason='No discard record (inactive before discard records existed)'))
+        for lecture_id, pack_id, media_pack_id, discarded_at in discards:
+            active = db.execute("SELECT 1 FROM selections WHERE pack_id IN (?,?) AND enabled=1",
+                                (pack_id, media_pack_id)).fetchone()
             releases = db.execute("SELECT release, pack_id FROM releases WHERE pack_id IN (?,?) ORDER BY release",
-                                  packs).fetchall()
+                                  (pack_id, media_pack_id)).fetchall()
             record = dict(kind='discarded-reading', lecture_id=lecture_id, releases=len(releases))
-            if retired_at is None:
-                retained.append(dict(record, reason='Discard time unknown (discarded before it was recorded)'))
-            elif retired_at >= cutoff:
+            if active:
+                retained.append(dict(record, reason='Active again since its discard'))
+            elif discarded_at >= cutoff:
                 retained.append(dict(record, reason='Discarded within retention period'))
             elif protected.intersection(release for release, _pack in releases):
                 retained.append(dict(record, reason='Referenced by listener history, a job or a retained snapshot'))
@@ -322,7 +337,6 @@ def collect_garbage(library, plan_id, **policy):
                     source.rename(destination); moved.append((source,destination))
                     if item['kind'] in ('media-release', 'discarded-release'):
                         db.execute('DELETE FROM selections WHERE release=?',(item['release'],))
-                        db.execute('DELETE FROM retirements WHERE release=?',(item['release'],))
                         db.execute('DELETE FROM releases WHERE release=?',(item['release'],))
                 db.execute('INSERT INTO gc_runs VALUES (?)',(ticket,))
                 library.store.compose(library.store.active(db))

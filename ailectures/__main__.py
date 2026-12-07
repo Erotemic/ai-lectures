@@ -437,7 +437,14 @@ def main(argv=None):
         elif args.command == "gc":
             from .garbage import garbage_plan, collect_garbage
             from .library import Library
-            library = Library(args.library,repository=repository)
+            from .workspaces import CUSTOM_READER, workspace_kind
+            if workspace_kind(args.library) == CUSTOM_READER:
+                # A custom workspace never composes repository or discovered sources.
+                if args.repository:
+                    raise ValueError("--repository does not apply to a custom reader workspace")
+                library = Library(args.library, discover=False)
+            else:
+                library = Library(args.library,repository=repository)
             policy = dict(keep_days=args.keep_days,keep_text_versions=args.keep_text_versions)
             result = collect_garbage(library,args.apply,**policy) if args.apply else garbage_plan(library,**policy)
             print(json.dumps(result,indent=2))

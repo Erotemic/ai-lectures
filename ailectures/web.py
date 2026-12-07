@@ -136,6 +136,16 @@ def create_app(
     _assets=None,
 ):
     prefix = "/custom-reader" if _custom_workspace else ""
+    from .workspaces import CUSTOM_READER, OFFICIAL, mark_workspace, workspace_kind
+    if _custom_workspace:
+        mark_workspace(root, CUSTOM_READER)
+    elif workspace_kind(root) != OFFICIAL:
+        raise ValueError(f"{root} is a custom reader workspace; serve the official library root instead")
+    else:
+        try:
+            mark_workspace(root, OFFICIAL)
+        except OSError:
+            pass  # A read-only installed library stays unmarked (treated as official).
     fixed_catalog = playback_only and not (repository or discovery_roots or pins or excluded)
     fixed_visuals = fixed_catalog and visual_root is None
     library = Library(
