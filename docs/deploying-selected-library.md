@@ -240,6 +240,28 @@ custom workspace's root and persistence. `status` is `degraded` whenever `warnin
 progress is written directly by each request; there is no server-side sync backlog
 to report.
 
+## Response times
+
+Every response carries `Server-Timing: app;dur=<ms>` (server time until the
+response starts; streaming audio is not counted), visible in the browser's
+network panel. `request_timings` in the health report lists each endpoint's
+median, 95th-percentile and slowest server time over its recent requests since
+the server started, by endpoint name only (no lecture identities or search
+text). **Settings → Server health → Response times** shows those figures with
+this page load's own browser measurements: when the library first rendered,
+whether its catalog came from this device or the server, when the catalog was
+revalidated and listener state synchronized, and the slowest API requests with
+their server time. From a terminal:
+
+```bash
+curl -s http://HOST:PORT/api/library/health | python -m json.tool | sed -n '/request_timings/,$p'
+```
+
+`python tools/catalog_read_benchmark.py --library library-data --repository .`
+times the catalog read paths on a temporary copy of the active catalog (read-only
+for the library), including requests after simulated publications and the
+Production job poll.
+
 # Ogg Opus for new recordings
 
 New audio generated through the web UI defaults to **Ogg Opus**, with no command,

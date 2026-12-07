@@ -603,10 +603,17 @@ reader UI assets are local.
 
 ## Live discovery and revisions
 
-The server polls for completed releases every two seconds and also offers an
-explicit Refresh action. Requests reconcile against the same committed catalog;
-multiple server processes share SQLite activation state. No content change
-requires restarting the server. Changing server or renderer code still does.
+The server polls for completed releases every two seconds (`--poll-interval`)
+and also offers an explicit Refresh action. Filesystem discovery, repository
+rescans and catalog composition run in that background loop, not in ordinary
+page requests; until its first cycle completes after start-up, requests still
+discover what is on disk. Publications committed through the pack store (by
+this server, another server process or the CLI) are visible to the next request,
+because every read checks the committed selections; a dropped-in release
+directory or an edited manuscript appears within one poll interval, or at once
+with Refresh. Multiple server processes share SQLite activation state. No
+content change requires restarting the server. Changing server or renderer code
+still does.
 
 Repository discovery checks file signatures and reuses parsed pack snapshots in
 ignored `.content-state/` storage, including after a restart. Editing a pack

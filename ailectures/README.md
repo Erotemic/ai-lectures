@@ -26,6 +26,13 @@ Collections provide title/ID search, section and session jumps, and expandable
 contents. Each indexed lecture has one home collection and playback order.
 Return links preserve the search used to open a lecture. Resources & connections
 provides references and links to related collections.
+**Ctrl K** (⌘ K), or the header's Search button, opens **Go to**: unfinished
+lectures to continue, recently visited lectures and collections, favorites, and
+lecture and collection titles as you type, with full-text search one Enter away.
+It uses the catalog already loaded; recent visits are kept on this device for
+each workspace. The browser also keeps the last catalog of each workspace, so the
+library opens without waiting for the server and then checks it for changes;
+newly published audio updates status labels in place.
 **Generate all audio** shows how many lectures need recordings for the whole
 library, a category, a collection, a section or session, a pack, or a filtered
 lecture list. Open it and choose a voice profile to see complete, partial, and

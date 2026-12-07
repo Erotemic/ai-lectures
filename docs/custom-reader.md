@@ -75,6 +75,11 @@ discard (see [cleanup](deploying-selected-library.md#clean-up-stale-audio)).
 Restoring an earlier release of the reading withdraws its discard record. A
 reading exported and installed in the official library follows official retention.
 
+Each browser keeps the custom workspace's last navigation catalog (reading titles
+and audio status, not transcripts) and its recent visits on that device, separate
+from the official library's, so the tab opens without waiting for the server; the
+next successful load replaces it, including after a discard.
+
 This is a local/server-shared workspace, not an access-controlled private vault.
 Anyone allowed to use the reader server can open saved custom readings. When
 rendering, text is sent to the configured speech backend. No content is sent to

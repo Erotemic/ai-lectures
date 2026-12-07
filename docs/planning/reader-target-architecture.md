@@ -480,3 +480,52 @@ workspace special case (replaced by CLI-wide scoping).
   option because the image runs `--playback-only`. There is no server-side
   listener sync backlog to report.
 - **Discard is not secure deletion** (see `docs/custom-reader.md`).
+
+## 13. User-visible responsiveness (final campaign, 7 December 2026)
+
+Opening the application took several seconds on a library of about 2,400
+lectures and 1,335 active media releases while bulk production published audio.
+The causes were work and waits on the interactive path, not missing loading
+indicators. Each item below removes work or a blocking dependency; tests are
+named. This closes the reader architecture plan.
+
+| # | Issue | Disposition |
+| --- | --- | --- |
+| 1 | Reads triggered discovery, source rescans and full recomposition | Releases are immutable, so the pack store parses each active release's catalog once (`_parsed`, evicted when inactive) instead of re-parsing all of them (133 MB of JSON in the real library) after every publication; activation validates selections without reading every catalog's text, and the diagnostic lock file no longer loads catalogs. Filesystem discovery and repository rescans run in the server's background loop (taken under a separate lock, so reads never wait behind a scan), which also pre-composes and pre-builds the navigation catalog; reads only check committed selections, so publications through the store are visible at once. Explicit refresh still scans synchronously; until the loop's first cycle, reads discover as before. Per-lecture discovery/description facts and word counts are reused while their authored inputs are unchanged (`tests/test_interactive_reads.py`, `tests/test_catalog_cache.py`). |
+| 2 | First render waited for listener synchronization | The library renders with this device's saved progress; listener state synchronizes in parallel, and pages that show progress re-render (preserving state) only if it changed, never interrupting a playing lecture. |
+| 3 | Production and Settings fetched the full catalog | They, and the learning map, learning plan and metadata audit, use the compact navigation catalog (`tests/test_catalog_view.mjs`). |
+| 4 | No reuse of the catalog across reloads | The last navigation catalog of each workspace is kept in IndexedDB on the device (keyed by workspace and client asset version), rendered first, and revalidated with the page's existing preload request (ETag). |
+| 5 | One published clip invalidated every loaded detail and rebuilt whole pages | Catalogs carry `content_generation`, unchanged when only media releases or cleared recordings change. Loaded details stay valid and take current audio facts from the navigation rows; audio badges, compact labels and bulk-audio counts update in place, leaving scroll, filters, focus and playback alone. Authored changes still re-render with state restored (`tests/test_catalog_view.mjs`, `tests/test_interactive_reads.py`). |
+| 6 | Every Production poll decoded all historical jobs | The poll requests unfinished jobs in full and the finished-history count; history pages are fetched only while the history is open (`scope=current&history=N`; `tests/test_interactive_reads.py`, `tests/test_production_jobs.mjs`). |
+| 7 | Global navigation | Ctrl/⌘ K opens **Go to**: continue listening, recent visits, favorites and ranked title search over the loaded catalog, with full-text search as an action (`tests/test_quick_open.mjs`). |
+
+**Measurements.** Taken on this development machine with
+`tools/catalog_read_benchmark.py` and an equivalent script on a temporary copy
+of the real library's active catalog (read-only for the library), not on the
+running server; numbers vary by machine and load. Old and new code were run back
+to back on the same copy:
+
+| Path | Before | After |
+| --- | --- | --- |
+| Library snapshot after one media selection change | 2,743 ms | 253 ms |
+| Navigation catalog request after a media change (reads still rescanning sources) | 3,045 ms | 200 ms |
+| Same, with background reconciliation owning rescans, before / after its warm-up | — | ≈ 230 / ≈ 100 ms (the loop also pre-builds the response) |
+| Navigation catalog unchanged / revalidated (304) | 26 ms / — | 18 ms / 7 ms |
+| Production job poll (2,490 jobs, 118 MB of specifications) | 846 ms, 3.3 MB JSON | 46 ms, 65 KB (history page on demand: 33 ms) |
+
+The first composition after a server start still costs about 2.5–4 s (parsing
+the active catalogs once); the background loop's first cycle pays it, and a
+browser with a kept catalog does not wait for it. Actual page-load and request
+timings on the deployment are visible in Settings → Server health → Response
+times, the health report's `request_timings` and `Server-Timing` headers
+(`docs/deploying-selected-library.md#response-times`). No measured improvement
+on the live server is claimed here.
+
+**Limitations kept intentionally.** Source snapshots for composed views are
+still written when a publication changes a view (no storage format change);
+`source_snapshots` holds about 4.2 GB of such views in the real library, a
+retention question for a future storage pass. Library composition (≈ 150–350 ms)
+still runs on a read if a publication lands between background cycles. The full
+catalog remains about 10 MB for pages that need every lecture's details. Clip
+repair and jump-to-text belong to the separate audio-quality overlay and were
+not changed.
