@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { contentTotals, libraryStats } from "../ailectures/static/stats-model.mjs";
 
+// Catalog rows carry the server's published-audio projection.
+const served = (availability, ...narrations) => ({ availability, narrations });
+
 const lectures = [
   { id: "a:one", words: 145, categories: ["Math", "Science", "Math"], audiences: ["Adults"],
-    origin: { pack: "a" }, recordings: [{ complete: true }, { complete: true }, { complete: false }],
+    origin: { pack: "a" }, audio_status: served("complete", { complete: true }, { complete: true }, { complete: false }),
     companions: [{ stale: true }, { stale: false }] },
-  { id: "a:two", words: 290, categories: ["Math"], origin: { pack: "a" }, recordings: [{ complete: false }],
+  { id: "a:two", words: 290, categories: ["Math"], origin: { pack: "a" }, audio_status: served("partial", { complete: false }),
     companions: [{ stale: true }] },
   { id: "b:three", words: 435, categories: ["Science"], origin: { pack: "b" } },
 ];
@@ -42,7 +45,7 @@ assert.equal(contentTotals([{ id: "bad", words: Infinity }, { id: "bad2", words:
 assert.equal(libraryStats({ lectures: [{ id: "unknown:one" }] }).packRows[0].lectures, 1);
 // Refresh changes availability without changing the content counts.
 const updated = structuredClone(catalog);
-updated.lectures[1].recordings.push({ complete: true });
+updated.lectures[1].audio_status.narrations.push({ complete: true });
 const next = libraryStats(updated);
 assert.equal(next.complete, 2);
 assert.equal(next.lectures, stats.lectures);

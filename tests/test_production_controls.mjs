@@ -90,13 +90,13 @@ const profiles = [
   { id: 'voice-b', revision: 'revision-b', label: 'Voice B', available: true },
 ];
 const [a, b] = profiles;
-const recording = profile => ({
-  complete: true, generator: { profile: profile.id, profile_revision: profile.revision },
-});
+// Catalog rows carry the server's published-audio projection.
+const narration = profile => ({ complete: true, profile: profile.id, profile_revision: profile.revision });
+const served = (...narrations) => ({ availability: 'complete', narrations });
 const audioRows = [
-  { id: 'sample:001000', recordings: [recording(a), recording(b)] },
-  { id: 'sample:002000', recordings: [recording(a)] },
-  { id: 'sample:003000', recordings: [recording(a)] },
+  { id: 'sample:001000', audio_status: served(narration(a), narration(b)) },
+  { id: 'sample:002000', audio_status: served(narration(a)) },
+  { id: 'sample:003000', audio_status: served(narration(a)) },
 ].map(row => ({ ...row, kind: 'audio', spoken_sha256: row.id }));
 const queued = [{
   id: 'already-queued',

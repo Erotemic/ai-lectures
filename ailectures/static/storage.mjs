@@ -1,4 +1,4 @@
-import { hasCompleteAudio, currentRecordings } from "./audio-status.mjs";
+import { hasCompleteAudio, publishedNarrations } from "./audio-status.mjs";
 import { api, clock, el, post } from "./api.mjs";
 
 const shellQuote = value => "'" + value.replaceAll("'", "'\\''") + "'";
@@ -117,7 +117,7 @@ export async function showStorage(panel, cards, catalog) {
         // and the release inventory below describe physical stored releases.
         const count = rows.length;
         const ready = rows.filter(row => hasCompleteAudio(row)).length;
-        const narrators = new Set(rows.flatMap(row => currentRecordings(row).map(r => r.variant))).size;
+        const narrators = new Set(rows.flatMap(row => publishedNarrations(row).map(r => r.variant))).size;
         card.querySelector("[data-coverage]").textContent =
           `${count} current library lectures · ${ready} with complete audio · ${narrators} narrators${!pack.source && stored ? " · " + bytes(stored.bytes) : ""}`;
       }

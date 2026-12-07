@@ -1,4 +1,4 @@
-import { currentRecordings } from "./audio-status.mjs";
+import { publishedNarrations } from "./audio-status.mjs";
 import { tagLabels } from "./tag-model.mjs";
 import { creatorLine } from "./creators.mjs";
 import { el, getStored, store, randomId } from "./api.mjs";
@@ -304,7 +304,7 @@ export class CatalogBrowser {
       document.title = heading.textContent + " · AI Lectures";
       const available = (row) =>
         !state.audio ||
-        (state.audio === "ready" ? this.ready(row) : currentRecordings(row).length);
+        (state.audio === "ready" ? this.ready(row) : publishedNarrations(row).length);
       const filtered = data.courses.filter(
         (c) =>
           (!state.category || c.categories?.includes(state.category)) &&

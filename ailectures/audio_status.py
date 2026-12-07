@@ -24,18 +24,96 @@ def matches_preparation(item, settings=None):
 
 
 def current_recordings(row, settings=None):
-    return [r for r in row.get('recordings', []) if same_transcript(row, r)
+    # Job playback rows carry unpublished ``_job`` pseudo-recordings.
+    return [r for r in row.get('recordings', []) if not r.get('_job') and same_transcript(row, r)
             and matches_preparation(r.get('generator') or {}, settings)]
 
 
 def has_complete_audio(row, settings=None):
-    return any(r['complete'] for r in current_recordings(row, settings))
+    return availability(published_status(row), settings) == 'complete'
+
+
+def narration(recording):
+    """Compact, matchable description of one current published recording."""
+    generator = recording.get('generator') or {}
+    return {
+        'variant': recording['variant'], 'recording_id': recording['id'],
+        'complete': bool(recording['complete']),
+        'blocks': len(recording['segments']), 'total': len(recording['pages']),
+        'profile': generator.get('profile'), 'profile_revision': generator.get('profile_revision'),
+        'voice': generator.get('voice'),
+        'speed': generator.get('speed', generator.get('speech_speed', 1)),
+    }
+
+
+def availability(status, settings=None):
+    """Classify a published-status projection, optionally for one recipe.
+
+    ``not-applicable`` is a presentation without narration, ``complete`` and
+    ``partial`` describe current published recordings, and ``stale`` means
+    only recordings of an earlier transcript exist. Jobs never contribute.
+    """
+    if status['availability'] == 'not-applicable':
+        return 'not-applicable'
+    narrations = [item for item in status['narrations'] if matches_preparation(item, settings)]
+    if any(item['complete'] for item in narrations):
+        return 'complete'
+    if narrations:
+        return 'partial'
+    return 'stale' if status.get('earlier_release') else 'missing'
+
+
+def published_status(row, earlier_release=None):
+    """Canonical published-audio projection served with catalog and detail rows.
+
+    Derived from the composed library only, so it shares the catalog
+    generation. Production intent and cache observations are separate.
+    """
+    if row.get('kind') == 'presentation':
+        return {'availability': 'not-applicable', 'narrations': []}
+    status = {'narrations': [narration(r) for r in current_recordings(row)]}
+    if earlier_release:
+        status['earlier_release'] = earlier_release
+    status['availability'] = availability({**status, 'availability': None})
+    return status
 
 
 def has_published_blocks(row, variant, blocks=None):
     return any(r['variant'] == variant and (r['complete'] if blocks is None else
                set(blocks).issubset(segment['index'] for segment in r['segments']))
                for r in current_recordings(row))
+
+
+ACTIVE_REQUEST_STATES = frozenset({'queued', 'running'})
+
+
+def request_phase(job):
+    """Production phase of one durable request; never a publication receipt.
+
+    ``publishing`` means every requested block was observed rendered while the
+    request is still running; ``request-complete`` may describe a partial
+    lecture. Running requests without an observed inventory are ``rendering``.
+    """
+    state = job['state']
+    if state == 'ready':
+        return 'request-complete'
+    if state != 'running':
+        return state
+    inventory = job.get('inventory') or {}
+    states, requested = inventory.get('states') or [], job.get('requested_blocks')
+    if inventory.get('total') and (
+            inventory.get('ready') == inventory['total'] if requested is None
+            else all(0 <= index < len(states) and states[index] == 'ready' for index in requested)):
+        return 'publishing'
+    return 'rendering'
+
+
+def request_status(job, row):
+    """Classify a request against the current library row (or ``None``)."""
+    transcript = ('unknown' if not row or not row.get('spoken_sha256') or not job.get('spoken_sha256')
+                  else 'current' if same_transcript(row, job) else 'earlier')
+    return {'phase': request_phase(job), 'transcript': transcript,
+            'active': job['state'] in ACTIVE_REQUEST_STATES}
 
 
 def require_audio_input(row, *, revision=None, spoken_sha256=None):

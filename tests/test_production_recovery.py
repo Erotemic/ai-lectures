@@ -179,8 +179,18 @@ def test_source_revision_reuses_unchanged_pages_and_metadata_only_reuses_all(
             current = client.get(endpoint).json()
             assert current["recordings"] == []
             assert current["earlier_audio_release"] == initial["published"]
+            stale = {"availability": "stale", "narrations": [], "earlier_release": initial["published"]}
+            assert current["audio_status"] == stale
+            catalog = client.get("/api/library/catalog", params={"view": "navigation"}).json()
+            assert next(row for row in catalog["lectures"] if row["id"] == "music:001000")["audio_status"] == stale
             old = client.get(endpoint, params={"release": initial["published"]}).json()
             assert old["transcript"] == text
+            # A historical reading is classified against its own transcript.
+            assert old["audio_status"]["availability"] == "complete"
+            jobs = client.get("/api/library/production/jobs").json()["jobs"]
+            assert next(job for job in jobs if job["id"] == initial["id"])["status"] == {
+                "phase": "request-complete", "transcript": "earlier", "active": False}
+            assert client.get("/api/library/production/jobs/" + initial["id"]).json()["status"]["transcript"] == "earlier"
             assert client.get(old["recordings"][0]["segments"][0]["url"]).status_code == 200
             retry = client.post("/api/library/production/jobs/" + initial["id"] + "/retry")
             assert retry.status_code == 409

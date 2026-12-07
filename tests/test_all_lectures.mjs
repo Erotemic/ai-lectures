@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { allLectureRows } from "../ailectures/static/all-lectures-model.mjs";
 import { collectionReturnPath } from "../ailectures/static/browse-model.mjs";
 
+// Catalog rows carry the server's published-audio projection.
+const served = (availability, ...narrations) => ({ availability, narrations });
+
 const rows = [
   { id: "one:z", title: "Zebra", namespace: "one", origin: {pack: "first"}, categories: ["History"], words: 290,
-    tags: ["Place: London"], creators: [{name: "A writer"}], description: "Discusses memory and testimony.", recordings: [{complete: true}, {complete:false}], chronology: {work: {start: 1901}} },
+    tags: ["Place: London"], creators: [{name: "A writer"}], description: "Discusses memory and testimony.", audio_status: served("complete", {complete: true}, {complete: false}), chronology: {work: {start: 1901}} },
   { id: "two:a", title: "Alpha", namespace: "two", categories: ["History"], words: 145,
-    tags: ["Place: London"], recordings: [{complete: false}], chronology: {work:{start:-500}} },
-  { id: "one:unindexed", title: "Outside every collection", namespace: "one", categories: ["Science"], words: 435, recordings: [] },
+    tags: ["Place: London"], audio_status: served("partial", {complete: false}), chronology: {work:{start:-500}} },
+  { id: "one:unindexed", title: "Outside every collection", namespace: "one", categories: ["Science"], words: 435, audio_status: served("missing") },
 ];
 const before = JSON.stringify(rows);
 assert.deepEqual(allLectureRows(rows).map(row => row.id), ["two:a", "one:unindexed", "one:z"]);

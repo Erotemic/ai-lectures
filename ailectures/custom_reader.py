@@ -9,7 +9,7 @@ import re
 import tempfile
 from uuid import uuid4
 
-from .audio_status import current_recordings, has_complete_audio
+from .audio_status import published_status
 from .core import digest, lecture_revision, text_digest
 from .maintenance import media_operation
 from .packs import export_release
@@ -54,12 +54,13 @@ def history(library):
         if not is_draft(row):
             continue
         words = len(row["transcript"].split())
-        recordings = current_recordings(row)
+        status = published_status(row)
         rows.append(dict(id=row["id"], pack_id=draft_pack_id(row), title=row["title"],
                          created_at=row["metadata"]["custom_reader"]["created_at"],
                          words=words, estimated_minutes=round(words / 145, 1),
-                         complete=has_complete_audio(row), recordings=len(recordings),
-                         partial=bool(recordings) and not has_complete_audio(row),
+                         complete=status["availability"] == "complete",
+                         recordings=len(status["narrations"]),
+                         partial=status["availability"] == "partial", audio_status=status,
                          active_jobs=len(active.get((row["id"], row["spoken_sha256"]), []))))
     return sorted(rows, key=lambda row: (row["created_at"], row["id"]), reverse=True)
 

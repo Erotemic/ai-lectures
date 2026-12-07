@@ -32,7 +32,7 @@ from starlette.routing import Mount, Route
 
 from .core import Conflict, checksum, finite, qualified, digest
 from .library import Library
-from .audio_status import has_complete_audio, matches_preparation
+from .audio_status import has_complete_audio, matches_preparation, published_status, request_status
 from .state import ListenerState, utcnow
 from .organization import categories as category_labels, collection_metadata
 from .companions import available_companions
@@ -472,20 +472,16 @@ def create_app(
                 fields = ("id", "title", "kind", "deck", "spoken_sha256", "section")
                 summary = {key: row[key] for key in fields if key in row}
                 summary["estimated_minutes"] = round(len(row["transcript"].split()) / 145, 1)
-                recordings = row["recordings"]
-                if playback_only:
-                    summary["recordings"] = [{"complete": any(rec["complete"] for rec in recordings)}] if recordings else []
-                else:
-                    summary["recordings"] = [
-                        {key: rec[key] for key in ("complete", "generator", "spoken_sha256") if key in rec}
-                        for rec in recordings
-                    ]
             else:
                 summary = annotate(row, summary=True)
                 if reason := row.get("metadata", {}).get("short_format_reason"):
                     summary["short_format_reason"] = reason
-            if earlier := snapshot["earlier_audio"].get(row["id"]):
+            earlier = snapshot["earlier_audio"].get(row["id"])
+            if earlier:
                 summary["earlier_audio_release"] = earlier
+            # Published audio facts have one server definition; clients must
+            # not reclassify recordings themselves (docs/audio-status.md).
+            summary["audio_status"] = published_status(row, earlier)
             summary.update(grouping[row["id"]])
             summary["collection_id"] = snapshot["lecture_homes"].get(row["id"])
             items.append(summary)
@@ -701,8 +697,10 @@ def create_app(
             policy = preferences.read()
             payload["prepared_narrators"] = [prepared_preferences(rec, policy) for rec in row["recordings"]]
         payload["collection_id"] = snapshot["lecture_homes"].get(key)
-        if not release and (earlier := snapshot["earlier_audio"].get(key)):
+        earlier = None if release else snapshot["earlier_audio"].get(key)
+        if earlier:
             payload["earlier_audio_release"] = earlier
+        payload["audio_status"] = published_status(row, earlier)
         headers = {"Cache-Control": "no-store", "Vary": "Accept-Encoding"}
         response = JSONResponse(payload, headers=headers)
         if len(response.body) >= 1024 and accepts_gzip(request.headers.get("accept-encoding", "")):
@@ -1035,8 +1033,10 @@ def create_app(
         row = await run_in_threadpool(
             configured_production().playback, job_id
         )
+        payload = annotate(library.remember_playback(row))
+        payload["audio_status"] = published_status(row)
         return JSONResponse(
-            annotate(library.remember_playback(row)),
+            payload,
             headers={"Cache-Control": "no-store"},
         )
 
@@ -1423,6 +1423,7 @@ def create_app(
                 **({"revision": payload.get("revision"), "spoken_sha256": payload.get("spoken_sha256")} if single else {}),
                 **queue_options,
             )
+            jobs = with_request_status(jobs)
             return JSONResponse(jobs[0] if single else {"jobs": jobs}, status_code=202)
         if payload.get("course_id") or payload.get("lecture_ids"):
             if payload.get("blocks") is not None or payload.get("base_recording_id"):
@@ -1447,7 +1448,7 @@ def create_app(
                 speed=payload.get("speed", 1),
                 **queue_options,
             )
-            return JSONResponse({"jobs": result}, status_code=202)
+            return JSONResponse({"jobs": with_request_status(result)}, status_code=202)
         result = await run_in_threadpool(
             production().prepare,
             qualified(payload["lecture_id"]),
@@ -1462,7 +1463,13 @@ def create_app(
                 else {}
             ),
         )
-        return JSONResponse(result, status_code=202)
+        return JSONResponse(with_request_status([result])[0], status_code=202)
+
+    def with_request_status(records):
+        """Classify jobs once against the current library for every client."""
+        lectures = library.snapshot(copy=False)["lectures"]
+        return [dict(record, status=request_status(record, lectures.get(record["lecture_id"])))
+                for record in records]
 
     async def job(request):
         job_id = accessible_job_id(request)
@@ -1472,9 +1479,8 @@ def create_app(
                     production().cancel, job_id
                 )
             )
-        return JSONResponse(
-            await run_in_threadpool(production().status, job_id)
-        )
+        record = await run_in_threadpool(production().status, job_id)
+        return JSONResponse(with_request_status([record])[0])
 
     def jobs(request):
         if playback_disabled():
@@ -1485,7 +1491,7 @@ def create_app(
         if _custom_workspace:
             current = library.snapshot(copy=False)["lectures"]
             records = [record for record in records if record["lecture_id"] in current]
-        return JSONResponse({"jobs": records})
+        return JSONResponse({"jobs": with_request_status(records)})
 
     def cancel_jobs(request):
         return JSONResponse(production().cancel_all())

@@ -1,0 +1,679 @@
+{
+ "_comment": "Cross-layer audio availability contract: ailectures/audio_status.py produces \"status\" from \"row\"; static/audio-status.mjs consumes it. Expected availabilities are hand-written. See docs/audio-status.md.",
+ "settings": {
+  "default": null,
+  "saved": {
+   "profile": "narrator",
+   "profile_revision": "rev-1"
+  },
+  "saved_new_revision": {
+   "profile": "narrator",
+   "profile_revision": "rev-2"
+  },
+  "legacy": {
+   "profile": "kokoro",
+   "voice": "af_heart",
+   "speed": 1.1
+  },
+  "legacy_other_speed": {
+   "profile": "kokoro",
+   "voice": "af_heart",
+   "speed": 1
+  }
+ },
+ "cases": [
+  {
+   "name": "no recordings",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": []
+   },
+   "earlier_release": null,
+   "status": {
+    "narrations": [],
+    "availability": "missing"
+   },
+   "availability": {
+    "default": "missing",
+    "saved": "missing"
+   }
+  },
+  {
+   "name": "earlier transcript only",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": [
+     {
+      "id": "rec-a",
+      "variant": "a",
+      "label": "a",
+      "spoken_sha256": "earlier",
+      "complete": true,
+      "pages": [
+       "Page 0.",
+       "Page 1."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       },
+       {
+        "index": 1,
+        "path": "a/1.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {
+       "profile": "narrator",
+       "profile_revision": "rev-1",
+       "voice": "narrator"
+      }
+     }
+    ]
+   },
+   "earlier_release": "release-old",
+   "status": {
+    "narrations": [],
+    "earlier_release": "release-old",
+    "availability": "stale"
+   },
+   "availability": {
+    "default": "stale",
+    "saved": "stale"
+   }
+  },
+  {
+   "name": "earlier recording without earlier release",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": [
+     {
+      "id": "rec-a",
+      "variant": "a",
+      "label": "a",
+      "spoken_sha256": "earlier",
+      "complete": true,
+      "pages": [
+       "Page 0.",
+       "Page 1."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       },
+       {
+        "index": 1,
+        "path": "a/1.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {}
+     }
+    ]
+   },
+   "earlier_release": null,
+   "status": {
+    "narrations": [],
+    "availability": "missing"
+   },
+   "availability": {
+    "default": "missing"
+   }
+  },
+  {
+   "name": "recording without speech hash is not trusted",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": [
+     {
+      "id": "rec-a",
+      "variant": "a",
+      "label": "a",
+      "spoken_sha256": null,
+      "complete": true,
+      "pages": [
+       "Page 0.",
+       "Page 1."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       },
+       {
+        "index": 1,
+        "path": "a/1.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {}
+     }
+    ]
+   },
+   "earlier_release": null,
+   "status": {
+    "narrations": [],
+    "availability": "missing"
+   },
+   "availability": {
+    "default": "missing"
+   }
+  },
+  {
+   "name": "unpublished job pseudo-recording",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": [
+     {
+      "id": "rec-a",
+      "variant": "a",
+      "label": "a",
+      "spoken_sha256": "spoken",
+      "complete": true,
+      "pages": [
+       "Page 0.",
+       "Page 1."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       },
+       {
+        "index": 1,
+        "path": "a/1.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {
+       "profile": "narrator",
+       "profile_revision": "rev-1",
+       "voice": "narrator"
+      },
+      "_job": "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
+     }
+    ]
+   },
+   "earlier_release": null,
+   "status": {
+    "narrations": [],
+    "availability": "missing"
+   },
+   "availability": {
+    "default": "missing",
+    "saved": "missing"
+   }
+  },
+  {
+   "name": "complete saved recording",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": [
+     {
+      "id": "rec-a",
+      "variant": "a",
+      "label": "a",
+      "spoken_sha256": "spoken",
+      "complete": true,
+      "pages": [
+       "Page 0.",
+       "Page 1."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       },
+       {
+        "index": 1,
+        "path": "a/1.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {
+       "profile": "narrator",
+       "profile_revision": "rev-1",
+       "voice": "narrator"
+      }
+     }
+    ]
+   },
+   "earlier_release": null,
+   "status": {
+    "narrations": [
+     {
+      "variant": "a",
+      "recording_id": "rec-a",
+      "complete": true,
+      "blocks": 2,
+      "total": 2,
+      "profile": "narrator",
+      "profile_revision": "rev-1",
+      "voice": "narrator",
+      "speed": 1
+     }
+    ],
+    "availability": "complete"
+   },
+   "availability": {
+    "default": "complete",
+    "saved": "complete",
+    "saved_new_revision": "missing",
+    "legacy": "missing"
+   }
+  },
+  {
+   "name": "partial saved, complete legacy",
+   "row": {
+    "id": "t:001000",
+    "kind": "audio",
+    "spoken_sha256": "spoken",
+    "recordings": [
+     {
+      "id": "rec-a",
+      "variant": "a",
+      "label": "a",
+      "spoken_sha256": "spoken",
+      "complete": false,
+      "pages": [
+       "Page 0.",
+       "Page 1.",
+       "Page 2."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {
+       "profile": "narrator",
+       "profile_revision": "rev-1",
+       "voice": "narrator"
+      }
+     },
+     {
+      "id": "rec-b",
+      "variant": "b",
+      "label": "b",
+      "spoken_sha256": "spoken",
+      "complete": true,
+      "pages": [
+       "Page 0.",
+       "Page 1."
+      ],
+      "segments": [
+       {
+        "index": 0,
+        "path": "a/0.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       },
+       {
+        "index": 1,
+        "path": "a/1.ogg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "duration": 1.0,
+        "media_type": "audio/ogg"
+       }
+      ],
+      "generator": {
+       "profile": "kokoro",
+       "voice": "af_heart",
+       "speech_speed": 1.1
+      }
+     }
+    ]
+   },
+   "earlier_release": "release-old",
+   "status": {
+    "narrations": [
+     {
+      "variant": "a",
+      "recording_id": "rec-a",
+      "complete": false,
+      "blocks": 1,
+      "total": 3,
+      "profile": "narrator",
+      "profile_revision": "rev-1",
+      "voice": "narrator",
+      "speed": 1
+     },
+     {
+      "variant": "b",
+      "recording_id": "rec-b",
+      "complete": true,
+      "blocks": 2,
+      "total": 2,
+      "profile": "kokoro",
+      "profile_revision": null,
+      "voice": "af_heart",
+      "speed": 1.1
+     }
+    ],
+    "earlier_release": "release-old",
+    "availability": "complete"
+   },
+   "availability": {
+    "default": "complete",
+    "saved": "partial",
+    "legacy": "complete",
+    "legacy_other_speed": "stale"
+   }
+  },
+  {
+   "name": "presentation",
+   "row": {
+    "id": "t:001000",
+    "kind": "presentation",
+    "spoken_sha256": "spoken",
+    "recordings": []
+   },
+   "earlier_release": null,
+   "status": {
+    "availability": "not-applicable",
+    "narrations": []
+   },
+   "availability": {
+    "default": "not-applicable",
+    "saved": "not-applicable"
+   }
+  }
+ ],
+ "requests": [
+  {
+   "name": "queued whole lecture",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "queued",
+    "requested_blocks": null,
+    "inventory": null
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "queued",
+    "transcript": "current",
+    "active": true
+   }
+  },
+  {
+   "name": "running without observed inventory",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "running",
+    "requested_blocks": null,
+    "inventory": null
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "rendering",
+    "transcript": "current",
+    "active": true
+   }
+  },
+  {
+   "name": "running, all blocks rendered: publication pending",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "running",
+    "requested_blocks": null,
+    "inventory": {
+     "states": [
+      "ready",
+      "ready"
+     ],
+     "ready": 2,
+     "total": 2
+    }
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "publishing",
+    "transcript": "current",
+    "active": true
+   }
+  },
+  {
+   "name": "running, one requested block rendered",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "running",
+    "requested_blocks": [
+     1
+    ],
+    "inventory": {
+     "states": [
+      "missing",
+      "ready"
+     ],
+     "ready": 1,
+     "total": 2
+    }
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "publishing",
+    "transcript": "current",
+    "active": true
+   }
+  },
+  {
+   "name": "running, requested block outside observed inventory",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "running",
+    "requested_blocks": [
+     2
+    ],
+    "inventory": {
+     "states": [
+      "ready",
+      "ready"
+     ],
+     "ready": 2,
+     "total": 2
+    }
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "rendering",
+    "transcript": "current",
+    "active": true
+   }
+  },
+  {
+   "name": "running, partially rendered",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "running",
+    "requested_blocks": null,
+    "inventory": {
+     "states": [
+      "ready",
+      "rendering"
+     ],
+     "ready": 1,
+     "total": 2
+    }
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "rendering",
+    "transcript": "current",
+    "active": true
+   }
+  },
+  {
+   "name": "completed partial request",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "ready",
+    "requested_blocks": [
+     0
+    ],
+    "inventory": null
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "request-complete",
+    "transcript": "current",
+    "active": false
+   }
+  },
+  {
+   "name": "request for an earlier transcript",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "earlier",
+    "state": "running",
+    "requested_blocks": null,
+    "inventory": null
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "rendering",
+    "transcript": "earlier",
+    "active": true
+   }
+  },
+  {
+   "name": "superseded",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "earlier",
+    "state": "superseded",
+    "requested_blocks": null,
+    "inventory": null
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "superseded",
+    "transcript": "earlier",
+    "active": false
+   }
+  },
+  {
+   "name": "failed, lecture no longer in library",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "failed",
+    "requested_blocks": null,
+    "inventory": null
+   },
+   "row": null,
+   "status": {
+    "phase": "failed",
+    "transcript": "unknown",
+    "active": false
+   }
+  },
+  {
+   "name": "cancelled",
+   "job": {
+    "id": "j",
+    "lecture_id": "t:001000",
+    "spoken_sha256": "spoken",
+    "state": "cancelled",
+    "requested_blocks": null,
+    "inventory": null
+   },
+   "row": {
+    "id": "t:001000",
+    "spoken_sha256": "spoken"
+   },
+   "status": {
+    "phase": "cancelled",
+    "transcript": "current",
+    "active": false
+   }
+  }
+ ]
+}

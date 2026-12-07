@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {narratorInventory, resumeTarget, voiceGroups, lectureGenerations, LectureAudio, blockWindow, coversBlocks, preferredNarrator} from '../ailectures/static/lecture-audio.mjs';
 import {Player} from '../ailectures/static/player.mjs';
 
-const installed = {id:'other-recording',variant:'other',complete:true,pages:['One.','Two.'],segments:[{index:0,duration:2},{index:1,duration:3}]};
+const installed = {id:'other-recording',variant:'other',spoken_sha256:'spoken',complete:true,pages:['One.','Two.'],segments:[{index:0,duration:2},{index:1,duration:3}]};
 const row = {id:'stories:001000',revision:'current',spoken_sha256:'spoken',recordings:[installed],title:'Story',origin:{release:'source'}};
 const choice = {profile:'kokoro',voice:'af_alloy',speed:1,variant:'selected'};
 assert.equal(resumeTarget(row,{spoken_sha256:'older',anchor_word:3},['One.','Two.']),null);
@@ -235,7 +235,7 @@ assert.equal(matchesPreparation({profile:'legacy',voice:'am_echo',speed:1},{prof
 console.log('Collection generation tracks saved recipe revisions and legacy voice settings independently.');
 
 const voice = {profile:'voice-one',profile_revision:'revision-a'};
-const recorded = {complete:true,generator:voice};
+const recorded = {complete:true,generator:voice,spoken_sha256:'spoken'};
 const first = {...row,kind:'audio',recordings:[recorded,recorded]};
 const second = {...first,id:'stories:002000',recordings:[recorded]};
 const third = {...first,id:'stories:003000',recordings:[
