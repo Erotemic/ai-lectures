@@ -20,6 +20,10 @@ def test_lecture_controls_pass_narrator_and_course_batches_skip_non_audio(tmp_pa
             return dict(profiles=[], tools_available=True)
 
         def prepare(self, key, profile, **settings):
+            from ailectures.audio_status import require_audio_input
+
+            require_audio_input(pack["lectures"][key], revision=settings.get("revision"),
+                                spoken_sha256=settings.get("spoken_sha256"))
             self.requests.append((key, profile, settings))
             return dict(id="requested")
 
@@ -60,7 +64,7 @@ def test_lecture_controls_pass_narrator_and_course_batches_skip_non_audio(tmp_pa
         assert producer.requests[-1] == (
             "music:001000",
             "narrator-b",
-            dict(voice="af_heart", speed=1.1),
+            dict(voice="af_heart", speed=1.1, revision=selection["revision"], spoken_sha256=None),
         )
         assert (
             client.post(

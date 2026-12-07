@@ -46,7 +46,7 @@ ANALYSIS_DIRECTORY = ROOT / 'content' / 'analysis'
 NUMERICAL_ANALYSIS_DIRECTORY = ROOT / 'content' / 'numerical-analysis'
 EXTRACTOR = SOURCE_DIRECTORY / 'extract_narration.py'
 AUDIO_PAGE = Path(__file__).with_name('audio_library.html')
-LECTURE_NAME = re.compile(r'^(\d{6})-.*\.md$')
+LECTURE_NAME = re.compile(r'^(\d{6})-.*\.(?:md|txt)$')
 VOICE_PATTERN = re.compile(r'^[A-Za-z0-9_.+\-]{1,80}$')
 # A pagination revision changes the text of synthesized pages and the reader's
 # per-page duration measurements. Include the version in both cache identities.
@@ -74,6 +74,8 @@ class SpeechSettings:
 
 def narration_extractor(path: Path):
     """Call the canonical spoken-region extractor, including future refinements."""
+    if path.suffix == '.txt':
+        return path.read_text(encoding='utf-8').strip()
     from ailectures.core import extract
     return extract(path).strip()
 
@@ -307,7 +309,7 @@ class AudioLectureLibrary:
     def _lecture_path(self, lecture_id):
         if not re.fullmatch(r'\d{6}', lecture_id):
             raise KeyError(lecture_id)
-        matches = [path for path in self.sources.glob(f'{lecture_id}-*.md') if LECTURE_NAME.fullmatch(path.name)]
+        matches = [path for path in self.sources.glob(f'{lecture_id}-*') if path.is_file() and LECTURE_NAME.fullmatch(path.name)]
         if len(matches) != 1:
             raise KeyError(lecture_id)
         return matches[0]
@@ -315,7 +317,7 @@ class AudioLectureLibrary:
     def _record(self, path, include_pages):
         spoken = narration_extractor(path)
         pages = split_pages(spoken, max_chars=self.page_chars)
-        heading = path.read_text(encoding='utf-8').splitlines()[0]
+        heading = path.read_text(encoding='utf-8').splitlines()[0] if path.suffix == '.md' else ''
         title = heading.removeprefix('# ').strip() if heading.startswith('# ') else path.stem[7:].replace('-', ' ').title()
         # Lecture number is already displayed separately in the reader.
         title = re.sub(r'^\d{6}\s*[—–-]\s*', '', title)
@@ -326,7 +328,7 @@ class AudioLectureLibrary:
                       source_modified=path.stat().st_mtime,
                       estimated_minutes=round(len(spoken.split()) / 145, 1))
         if include_pages:
-            if self.title_handling:
+            if self.title_handling and path.suffix == '.md':
                 from ailectures.narration import page_delivery
                 delivery = page_delivery(path.read_text(encoding='utf-8'), spoken, tuple(pages))
                 for index, parts in enumerate(delivery): self._page_delivery[(path.name[:6],index)] = (pages[index],parts)

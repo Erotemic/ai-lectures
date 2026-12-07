@@ -1,5 +1,5 @@
 import { earlierTranscript, activeJob, preparationState } from "./audio-status.mjs";
-import { api, post, el, store, lectureURL } from "./api.mjs";
+import { customReader, api, post, el, store, lectureURL } from "./api.mjs";
 import { NarrationControls } from "./narration.mjs";
 import { blockGrid, generationStatus } from "./audio-blocks.mjs";
 const $ = (id) => document.getElementById(id);
@@ -165,7 +165,7 @@ export class ProductionPanel {
     const registerMessage = el("p", { role: "status" });
     setup.append(...[
       form,
-      profiles.schema === "voice-profiles-v1" ? el("a", { href: "/settings#voice-profiles", "data-nav": "", text: "Create or edit a voice profile" }) : this.button("Refresh available voices", () =>
+      profiles.schema === "voice-profiles-v1" ? el("a", { href: "/settings#voice-profiles", ...(!customReader ? { "data-nav": "" } : {}), text: "Create or edit a voice profile" }) : this.button("Refresh available voices", () =>
         narrator.loadVoices(true, narrator.settings().voice),
       ),
       profiles.schema === "voice-profiles-v1" ? null : el(

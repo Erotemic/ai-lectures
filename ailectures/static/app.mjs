@@ -3,6 +3,7 @@ import { ReactionState, reactionControls, migrateReactions } from "./reactions.m
 import { creatorLine } from "./creators.mjs";
 import {
   randomId,
+  customReader, workspaceURL, pagePath, workspacePrefix,
   api,
   post,
   el,
@@ -68,7 +69,7 @@ const message = (text) => {
 };
 const link = (text, href) =>
   el("a", {
-    href,
+    href: workspaceURL(href),
     ...(["/presentations", "/learning-paths"].some((prefix) =>
       href.startsWith(prefix),
     )
@@ -101,13 +102,13 @@ const ready = row => hasCompleteAudio(row);
 const badgeText = row => ({"not-applicable": "Presentation", complete: "Ready to play",
   partial: "Partial audio", stale: "Audio needs an update", missing: "Transcript available"})[audioAvailability(row)];
 const badge = (row) => el("span", { class: "badge", text: badgeText(row) });
-const courseLink = (course) => "/collections/" + encodeURIComponent(course.id);
+const courseLink = (course) => customReader ? workspaceURL("/") : "/collections/" + encodeURIComponent(course.id);
 const lectureLink = (id, course = null) => {
   if (byId(id)?.kind === "presentation") return "/presentations?deck=" + encodeURIComponent(byId(id).deck);
   const params = new URLSearchParams();
   const current = new URLSearchParams(location.search);
   const returnTo = collectionReturnPath(current.get("return"), course, location.origin);
-  if (course && returnTo && location.pathname.startsWith("/lectures/") && course === byId(id)?.collection_id)
+  if (course && returnTo && pagePath().startsWith("/lectures/") && course === byId(id)?.collection_id)
     params.set("return", returnTo);
   return lectureURL(id) + (params.size ? "?" + params : "");
 };
@@ -215,7 +216,7 @@ const player = new Player({
       const id = playingQueueEntry.id;
       return listeningQueue.advance(id, automatic).then(updatePlaybackRoute);
     }
-    if (!player.row) return;
+    if (!player.row || customReader) return;
     const { course, next } = followingLecture(catalog.courses, byId(player.row.id)?.collection_id, player.row.id);
     if (!course) return;
     if (next && byId(next)) {
@@ -309,7 +310,7 @@ async function updatePlaybackRoute() {
     queued = true;
     track.hidden = false;
     track.textContent = "Listening queue";
-    track.href = "/listening#listening-queue";
+    track.href = workspaceURL("/listening#listening-queue");
   }
   const previousRow = byId(previousId);
   $("previous-lecture").disabled = !previousRow;
@@ -435,7 +436,7 @@ const browser = new CatalogBrowser({
   enqueue: enqueueEntries,
   updateCatalog: (control) => {
     clearTimeout(searchLoad);
-    const wanted = catalogView(location.pathname, location.search);
+    const wanted = catalogView(pagePath(), location.search);
     if (currentCatalogView === fullView || wanted === currentCatalogView) return false;
     const label = control?.getAttribute("aria-label");
     const selection = control?.matches("input[type=search]") ? [control.selectionStart, control.selectionEnd] : null;
@@ -479,7 +480,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     location.href = "/presentations?deck=" + encodeURIComponent(row.deck);
     return;
   }
-  const currentCourse = requested.collection_id;
+  const currentCourse = customReader ? null : requested.collection_id;
   const position = player.row?.id === id && player.row.spoken_sha256 === row.spoken_sha256
     ? player.position() : null;
   if (lectureAudio && lectureAudio !== player.lectureController) lectureAudio.dispose();
@@ -517,15 +518,15 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
   const details = el("div", {},
     course ? el("p", { class: "muted" }, "Collection · ",
       link(course.series_title || course.title, courseLink(course))) : null,
-    el("p", { class: "muted" }, "Content pack · ",
+    customReader ? el("p", { class: "muted", text: "Custom workspace reading · not in official content packs" }) : el("p", { class: "muted" }, "Content pack · ",
       link(pack?.title || packId, "/lectures?" + new URLSearchParams({ pack: packId }))),
     topicLinks(row.tags, link, 8),
   );
-  const about = el("details", { class: "lecture-about" }, el("summary", { text: "About this lecture" }));
+  const about = el("details", { class: "lecture-about" }, el("summary", { text: customReader ? "About this reading" : "About this lecture" }));
   const top = el(
     "div",
     { class: "lecture-header" },
-    returnTo.split(/[?#]/)[0] === "/stats" ? link("← Content stats", returnTo)
+    customReader ? link("← Custom reader", "/") : returnTo.split(/[?#]/)[0] === "/stats" ? link("← Content stats", returnTo)
       : returnTo.split(/[?#]/)[0] === "/topic-graph" ? link("← Topic graph", returnTo)
       : returnTo.split(/[?#]/)[0] === "/metadata-audit" ? link("← Metadata review", returnTo)
       : returnTo.split("?")[0] === "/lectures" ? link("← All lectures", returnTo)
@@ -762,13 +763,13 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
   };
   refreshTranscript();
   const side = el("aside", { class: "sidebar" });
-  side.append(feedbackForm(row));
+  if (!customReader) side.append(feedbackForm(row));
   const transcriptLink = el("a", {
     href:
-      "/api/library/lectures/" +
+      workspaceURL("/api/library/lectures/" +
       encodeURIComponent(id) +
       "/transcript.txt?release=" +
-      row.origin.release,
+      row.origin.release),
     text: "Plain text transcript",
     target: "_blank",
   });
@@ -778,7 +779,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
       {},
       transcriptLink,
       el("p", {}, el("a", {
-        href: "/api/library/lectures/" + encodeURIComponent(row.id) + "?" + new URLSearchParams({ release: row.origin.release }),
+        href: workspaceURL("/api/library/lectures/" + encodeURIComponent(row.id) + "?" + new URLSearchParams({ release: row.origin.release })),
         text: "Raw lecture data (JSON)", target: "_blank", rel: "noopener noreferrer",
       })),
       el(
@@ -791,6 +792,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
       ),
     ),
   );
+  if (!customReader) {
   side.append(el("p", {}, link("Explore related lectures", "/learning-map?" + new URLSearchParams({ lecture: id }))));
   side.append(el("p", {}, link("Plan prerequisites & learning order", "/learning-plan?" + new URLSearchParams({ goal: id, ...(currentCourse ? { collection: currentCourse } : {}) }))));
   const resources = (
@@ -809,6 +811,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
       resource.reason ? el("p", { class: "muted", text: resource.reason }) : null)))
       : el("p", { class: "muted", text: "Open the reading page for the lecture’s full source records and notes." })));
 
+  }
   side.append(
     el(
       "details",
@@ -830,7 +833,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
   );
   const sidebarOpen = getStored("lecture-sidebar-open", window.matchMedia("(min-width: 761px)").matches);
   const tools = el("details", { class: "lecture-tools", open: sidebarOpen },
-    el("summary", { text: "Lecture tools & feedback" }), side);
+    el("summary", { text: customReader ? "Reading tools" : "Lecture tools & feedback" }), side);
   const layout = el("div", { class: "lecture-layout" + (sidebarOpen ? "" : " sidebar-collapsed") }, tools, text);
   let previousOpen = tools.open;
   tools.addEventListener("toggle", () => {
@@ -951,7 +954,7 @@ function listeningPage() {
     description("Your latest saved place in each lecture, including completed lectures, most recent first."));
   let oldPositions = [];
   try {
-    oldPositions = legacyPositions(localStorage).filter(
+    oldPositions = (customReader ? [] : legacyPositions(localStorage)).filter(
       (position) => !progress[position.lecture_id],
     );
   } catch {}
@@ -1018,7 +1021,7 @@ function listeningPage() {
   main.append(queuePanel);
   listeningQueue.render(queuePanel);
   if (profile) {
-    main.append(
+    if (!customReader) main.append(
       button("Export listener history", async () =>
         downloadJSON(
           await api("/api/listeners/" + profile + "/export"),
@@ -1051,6 +1054,7 @@ function listeningPage() {
       }),
     );
   }
+  if (!customReader) {
   const input = el("input", {
     type: "file",
     accept: ".json",
@@ -1081,6 +1085,7 @@ function listeningPage() {
       el("label", {}, "Import listener history", input),
     ),
   );
+  }
 }
 function packsPage(deploymentControls, showStorage) {
   const main = $("main");
@@ -1242,6 +1247,8 @@ function rememberScroll() {
   scrollPositions.set(activeEntry, window.scrollY);
 }
 async function navigate(path, autoplay = false, focusSelector = null) {
+  path = workspaceURL(path);
+  if (!customReader && path.startsWith("/custom-reader/")) { location.assign(path); return; }
   showLibraryMenu(false);
   rememberScroll();
   const entry = randomId();
@@ -1289,7 +1296,7 @@ window.addEventListener("popstate", async (event) => {
   activeEntry = entryId(event.state);
   const scroll = scrollPositions.get(activeEntry) ?? event.state?.scroll ?? 0;
   const token = ++navigationToken;
-  if (renderedLectureURL === location.pathname + location.search) {
+  if (renderedLectureURL === pagePath() + location.search) {
     if (!revealAnchor()) window.scrollTo(0, scroll);
     return;
   }
@@ -1302,8 +1309,9 @@ window.addEventListener("hashchange", () => revealAnchor());
 history.scrollRestoration = "manual";
 window.addEventListener("scroll", rememberScroll, { passive: true });
 function findLibrary() {
+  if (customReader) return navigate("/", false, "#custom-reader-text");
   const query = new URLSearchParams(location.search);
-  const search = location.pathname === "/" && [...query.keys()].every((key) => key === "q")
+  const search = pagePath() === "/" && [...query.keys()].every((key) => key === "q")
     && document.querySelector("main .library-search");
   if (search) search.focus();
   else return navigate("/", false, ".library-search");
@@ -1323,12 +1331,14 @@ document.addEventListener("keydown", (event) => {
 });
 async function render(autoplay = false) {
   const token = ++renderToken;
-  const path = location.pathname;
+  const path = pagePath();
   renderedLectureURL = null;
   message("");
   for (const a of document.querySelectorAll(".site-header nav a")) {
     const href = a.getAttribute("href");
-    let current = href === path ? "page" : "false";
+    if (customReader && href === "/custom-reader/") { a.setAttribute("aria-current", path === "/" ? "page" : "location"); continue; }
+    const localHref = customReader && href.startsWith(workspacePrefix + "/") ? href.slice(workspacePrefix.length) : href;
+    let current = localHref === path && !(customReader && href === "/") ? "page" : "false";
     if (href === "/" && /^\/(collections|courses)(\/|$)/.test(path))
       current = ["/collections", "/courses"].includes(path) ? "page" : "location";
     if (href === "/lectures" && path.startsWith("/lectures/"))
@@ -1341,7 +1351,7 @@ async function render(autoplay = false) {
     const needed = catalogDetails.has(fullView) ? fullView : requested;
     if (needed !== navigationView && !catalogDetails.has(needed)) message("Loading library details…");
     const [view, next] = await Promise.all([load && loadPageModule(load, token), loadCatalog(needed)]);
-    if (token !== renderToken || requested !== catalogView(location.pathname, location.search) || (load && !view)) return;
+    if (token !== renderToken || requested !== catalogView(pagePath(), location.search) || (load && !view)) return;
     useCatalog(next, needed);
     message("");
     if (path === "/lectures") view.renderAllLectures($("main"), catalog, { item: (row, axis) => browser.item(row, null, axis), link, reactions, byId });
@@ -1365,7 +1375,7 @@ async function render(autoplay = false) {
     }
     else if (path === "/word-cloud") view.renderWordCloud($("main"), catalog, { link });
     else if (path === "/stats") view.renderStats($("main"), catalog, { link, refresh: async () => {
-      try { await refresh(true); if (location.pathname === "/stats") await render(); }
+      try { await refresh(true); if (pagePath() === "/stats") await render(); }
       catch (error) { message(error.message); }
     } });
     else if (path === "/feedback")
@@ -1383,7 +1393,10 @@ async function render(autoplay = false) {
       production ||= new view.ProductionPanel({ catalog: () => catalog, link, button, message });
       await production.render($("main"));
     }
-    else browse();
+    else if (customReader && path === "/") {
+      const custom = await loadPageModule(() => import("./custom-reader.mjs"), token);
+      if (custom && token === renderToken) await custom.renderCustomReader($("main"), {navigate, message, refresh, player});
+    } else browse();
     if (token !== renderToken) return;
     if (path.startsWith("/lectures/")) renderedLectureURL = path + location.search;
     document.title = ($("main").querySelector("h1")?.textContent || "Library") + " · AI Lectures";
@@ -1422,7 +1435,7 @@ async function loadCatalog(view) {
 
 async function refresh(force = false) {
   const response = await fetch(
-    "/api/library/catalog" + navigationView + (force ? "&refresh=1" : ""),
+    workspaceURL("/api/library/catalog" + navigationView + (force ? "&refresh=1" : "")),
     {
       cache: force || catalogTag ? "no-store" : "default",
       headers: !force && catalogTag ? { "If-None-Match": catalogTag } : {},
@@ -1446,6 +1459,21 @@ async function refresh(force = false) {
   return changed;
 }
 async function init() {
+  if (customReader) {
+    // Deliberately reload when crossing the storage boundary. Within the
+    // workspace, keep the same persistent player and SPA navigation.
+    const primary = document.querySelector(".primary-nav");
+    primary.replaceChildren(
+      el("a", {href: "/", text: "Library"}),
+      el("a", {href: workspaceURL("/"), "data-nav": "", text: "Custom reader"}),
+      el("a", {href: workspaceURL("/listening"), "data-nav": "", text: "History"}),
+    );
+    document.querySelector(".brand").removeAttribute("data-nav");
+    document.querySelector("#library-menu nav").replaceChildren(
+      link("Custom production", "/production"), el("a", {href: "/settings", text: "Shared voice settings"}));
+    $("find-library").hidden = true;
+    $("continue-course").checked = false;
+  }
   const results = await Promise.allSettled([refresh(), loadListeners()]);
   await render();
   for (const result of results)
@@ -1457,10 +1485,14 @@ async function init() {
     polling = true;
     try {
       const changed = await refresh();
-      const path = location.pathname;
+      const path = pagePath();
+      if (customReader && path === "/") {
+        // Refresh the history only; never overwrite unsaved pasted text.
+        await (await import("./custom-reader.mjs")).refreshCustomHistory($("main"));
+      }
       if (changed && path === "/packs") refreshBulkAudioCounts($("main"));
       if (
-        changed &&
+        changed && !(customReader && path === "/") &&
         (["/", "/collections", "/courses", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||
           /^\/(collections|courses)(\/|$)/.test(path))
       ) {
@@ -1515,7 +1547,7 @@ async function init() {
             const changed = JSON.stringify(merged) !== JSON.stringify(progress);
             progress = merged;
             persistProgress();
-            if (changed && location.pathname === "/listening") render();
+            if (changed && pagePath() === "/listening") render();
           }
         }
       }

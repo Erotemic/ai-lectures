@@ -89,6 +89,7 @@ export class Player {
       if (this.recording) this.blockCache.prefetch(this.recording,this.index);
     };
     this.audio.onended = () => {
+      if (!this.recording) return;
       this.save(this.index === this.recording.pages.length - 1);
       if (this.index < this.recording.pages.length - 1) {
         if (this.continueBlocks && !this.continueBlocks()) return;
@@ -130,6 +131,25 @@ export class Player {
       this.lectureController.cancelPlayback();
     } else if (this.audio.paused) this.play(this.index, this.audio.currentTime);
     else this.audio.pause();
+  }
+  clear() {
+    // Invalidate any outstanding loads and controller callbacks before
+    // removing a reading from the active player.
+    this.lectureController?.dispose();
+    this.lectureController = null;
+    this.requestMissing = null;
+    this.onBlockPlay = null;
+    this.continueBlocks = null;
+    this.loadToken++;
+    this.audio.onloadedmetadata = null;
+    this.audio.pause();
+    this.audio.removeAttribute("src");
+    this.audio.load();
+    this.blockCache.close();
+    this.row = this.recording = this.course = null;
+    this.ready = this.started = this.resumeAvailable = this.revealed = false;
+    this.index = 0;
+    document.getElementById("player").hidden = true;
   }
   open(row, progress = null, preferred = null, course = this.course ?? null) {
     if (
@@ -253,7 +273,7 @@ export class Player {
     document.getElementById("playing-note").textContent =
       this.recording.label || this.recording.variant;
     // Surface advisory metadata without delaying media loading or requiring TTS.
-    if (globalThis.window?.fetch && segment.url?.startsWith("/api/library/"))
+    if (globalThis.window?.fetch && /^(?:\/custom-reader)?\/api\/library\//.test(segment.url || ""))
       window.fetch(segment.url, { method: "HEAD", cache: "no-store" }).then((response) => {
         const warning = response.headers.get("X-Playback-Warning");
         if (token === this.loadToken && warning) this.message(warning);

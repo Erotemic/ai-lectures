@@ -44,12 +44,16 @@ class LibraryAssets(StaticFiles):
             for name, data in self.files.items() if len(data) >= 1024
         }
 
-    def document(self):
+    def document(self, *, workspace="", custom_reader=True):
         html = (
             self.files["index.html"]
             .decode("utf-8")
             .replace("/library-assets/", f"/library-assets/{self.version}/")
         )
+        if workspace:
+            html = html.replace('href="/api/library/catalog?', f'href="{workspace}/api/library/catalog?')
+        if not custom_reader:
+            html = html.replace('<a href="/custom-reader/" id="custom-reader-tab">Custom reader</a>', "")
         return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
     async def get_response(self, path, scope):

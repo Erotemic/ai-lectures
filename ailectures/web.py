@@ -103,22 +103,27 @@ def create_app(
     visual_root=None,
     pins=None,
     excluded=(),
+    custom_reader_root=None,
+    _custom_workspace=False,
+    _configuration_state=None,
+    _assets=None,
 ):
+    prefix = "/custom-reader" if _custom_workspace else ""
     fixed_catalog = playback_only and not (repository or discovery_roots or pins or excluded)
     fixed_visuals = fixed_catalog and visual_root is None
     library = Library(
         root,
-        repository=repository,
-        discovery_roots=discovery_roots,
+        repository=None if _custom_workspace else repository,
+        discovery_roots=() if _custom_workspace else discovery_roots,
         interval=interval,
         pins=pins,
         excluded=excluded,
-        discover=not fixed_catalog,
+        discover=not fixed_catalog and not _custom_workspace,
         source_interval=interval,
     )
     from .settings import ServerSettings, voice_identity
 
-    preferences = ServerSettings(library.store.state)
+    preferences = ServerSettings(_configuration_state or library.store.state)
 
     def playback_disabled():
         return playback_only or preferences.read()["playback_only"]
@@ -132,7 +137,7 @@ def create_app(
     producer = generation_manager
     producer_lock = threading.Lock()
     slide_service = slide_companion_service
-    assets = LibraryAssets(directory=STATIC)
+    assets = _assets or LibraryAssets(directory=STATIC)
     visuals = VisualStore.for_library(library, visual_root)
     catalog_cache = {}
     catalog_scopes = OrderedDict()
@@ -162,8 +167,16 @@ def create_app(
                     repository=repository,
                     profile=tts_profile,
                     endpoint=tts_endpoint,
+                    configuration_state=_configuration_state,
                 )
             return producer
+
+    def stop_production():
+        if producer is not None:
+            producer.cancel_all()
+        elif (library.store.state / "production.sqlite3").exists():
+            from .jobs import JobStore
+            JobStore(library.store.state).cancel_all()
 
     def slides():
         nonlocal slide_service
@@ -181,7 +194,7 @@ def create_app(
     async def document(request):
         if request.url.path == "/" and "deck" in request.query_params and legacy:
             return RedirectResponse("/presentations?" + request.url.query)
-        return assets.document()
+        return assets.document(workspace=prefix, custom_reader=not playback_only or _custom_workspace)
 
     async def favicon(request):
         return RedirectResponse("/library-assets/favicon.svg")
@@ -220,8 +233,9 @@ def create_app(
         if not summary:
             from .narration import transcript_headings
 
-            row["transcript_headings"] = transcript_headings(
-                row.get("source"), row["transcript"]
+            row["transcript_headings"] = (
+                [] if row.get("source_format") == "plain-text" else
+                transcript_headings(row.get("source"), row["transcript"])
             )
             if "visuals" in row:
                 declared_cover, placements = lecture_figures(row)
@@ -262,12 +276,12 @@ def create_app(
                 release = rec.pop("_release", origin["release"])
                 for segment in rec["segments"]:
                     segment["url"] = (
-                        f"/api/library/media/{segment.pop('_release')}/{segment.pop('_recording')}/{segment['index']}"
+                        f"{prefix}/api/library/media/{segment.pop('_release')}/{segment.pop('_recording')}/{segment['index']}"
                         if segment.get("_release")
                         else (
-                            f"/api/library/production/jobs/{rec['_job']}/media/{segment['index']}/{segment['sha256']}"
+                            f"{prefix}/api/library/production/jobs/{rec['_job']}/media/{segment['index']}/{segment['sha256']}"
                             if rec.get("_job")
-                            else f"/api/library/media/{release}/{rec['id']}/{segment['index']}"
+                            else f"{prefix}/api/library/media/{release}/{rec['id']}/{segment['index']}"
                         )
                     )
         row["words"] = words
@@ -275,7 +289,7 @@ def create_app(
         return row
 
     def catalog(request):
-        refresh = request.query_params.get("refresh") == "1"
+        refresh = request.query_params.get("refresh") == "1" and not _custom_workspace
         view = request.query_params.get("view", "full")
         if view == "collection":
             selector = qualified(request.query_params.get("id"))
@@ -606,7 +620,7 @@ def create_app(
         require_local_action(request)
         payload = await body(request)
         result = await run_in_threadpool(export_pack, library, payload["pack_id"], source_only=payload.get("source_only", False))
-        return JSONResponse(dict(result, url="/api/library/exports/" + result["id"]), status_code=201)
+        return JSONResponse(dict(result, url=prefix + "/api/library/exports/" + result["id"]), status_code=201)
 
     def exported_pack(request):
         from .exports import export_file
@@ -651,6 +665,8 @@ def create_app(
     def lecture(request):
         key = qualified(request.path_params["lecture_id"])
         snapshot = library.snapshot(copy=False)
+        if _custom_workspace and key not in snapshot["lectures"]:
+            raise KeyError("This custom reading was discarded or does not exist")
         if key not in snapshot["lectures"]:
             key = snapshot.get("aliases", {}).get(key, key)
         release = request.query_params.get("release")
@@ -676,6 +692,8 @@ def create_app(
 
     def transcript(request):
         key = qualified(request.path_params["lecture_id"])
+        if _custom_workspace and key not in library.snapshot(copy=False)["lectures"]:
+            raise KeyError("This custom reading was discarded or does not exist")
         release = request.query_params.get("release")
         row = (
             library.historical(release, key)
@@ -935,6 +953,8 @@ def create_app(
 
     def production_narrators(request):
         key = qualified(request.query_params["lecture_id"])
+        if _custom_workspace and key not in library.snapshot(copy=False)["lectures"]:
+            raise KeyError("This custom reading was discarded or does not exist")
         release = request.query_params.get("release")
         row = (
             library.historical(checksum(release), key)
@@ -1116,14 +1136,10 @@ def create_app(
         await run_in_threadpool(
             preferences.save, document, expected=payload["revision"]
         )
-        if (
-            playback_disabled()
-            and not current["playback_only"]
-            and producer is not None
-        ):
-            for job in producer.list():
-                if job["state"] in {"queued", "running"}:
-                    await run_in_threadpool(producer.cancel, job["id"])
+        if playback_disabled() and not current["playback_only"]:
+            await run_in_threadpool(stop_production)
+            if custom_app is not None:
+                await run_in_threadpool(custom_app.state.stop_production)
         elif not playback_disabled():
             # Resuming configured serving makes durable queued work eligible again.
             await run_in_threadpool(configured_production().tick)
@@ -1438,12 +1454,13 @@ def create_app(
     def jobs(request):
         if playback_disabled():
             return JSONResponse({"jobs": []})
-        if request.query_params.get("active") == "1":
-            return JSONResponse({"jobs": production().active_audio()})
         lecture_id = request.query_params.get("lecture_id")
-        return JSONResponse(
-            {"jobs": production().list(qualified(lecture_id) if lecture_id else None)}
-        )
+        records = (production().active_audio() if request.query_params.get("active") == "1"
+                   else production().list(qualified(lecture_id) if lecture_id else None))
+        if _custom_workspace:
+            current = library.snapshot(copy=False)["lectures"]
+            records = [record for record in records if record["lecture_id"] in current]
+        return JSONResponse({"jobs": records})
 
     def cancel_jobs(request):
         require_local_action(request)
@@ -1454,6 +1471,37 @@ def create_app(
             await run_in_threadpool(production().retry, request.path_params["job_id"]),
             status_code=202,
         )
+
+    async def custom_readings(request):
+        from .custom_reader import create_draft, history
+        if request.method == "GET":
+            return JSONResponse({"readings": await run_in_threadpool(history, library)},
+                                headers={"Cache-Control": "no-store"})
+        require_local_action(request)
+        if playback_disabled():
+            raise HTTPException(403, "Creating custom readings is disabled in playback-only mode")
+        payload = await body(request)
+        result = await run_in_threadpool(create_draft, library, payload.get("text"), payload.get("title"))
+        return JSONResponse(result, status_code=201, headers={"Cache-Control": "no-store"})
+
+    async def custom_discard(request):
+        from .custom_reader import discard_draft
+        require_local_action(request)
+        key = qualified(request.path_params["lecture_id"])
+        result = await run_in_threadpool(discard_draft, library, key)
+        # The pack dependency prevents a late publish from restoring the draft.
+        # Cancel its requests, without kicking unrelated work during discard.
+        if producer is not None:
+            for job in producer.active_audio():
+                if job["lecture_id"] == key:
+                    await run_in_threadpool(producer.cancel, job["id"])
+        elif (library.store.state / "production.sqlite3").exists():
+            from .jobs import JobStore
+            queue = JobStore(library.store.state)
+            for job in queue.active_audio():
+                if job["lecture_id"] == key:
+                    await run_in_threadpool(queue.cancel, job["id"])
+        return JSONResponse(result, headers={"Cache-Control": "no-store"})
 
     async def body(request):
         raw = await request.body()
@@ -1485,7 +1533,8 @@ def create_app(
     async def reconcile():
         while True:
             try:
-                await run_in_threadpool(library.store.reconcile)
+                if library.store.discover:
+                    await run_in_threadpool(library.store.reconcile)
                 if producer is None and not playback_disabled():
                     from .jobs import JobStore
                     if await run_in_threadpool(JobStore.has_pending, library.store.state):
@@ -1495,6 +1544,19 @@ def create_app(
             except (OSError, ValueError, sqlite3.Error) as exc:
                 library.store.errors = [str(exc)]
             await asyncio.sleep(max(0.05, interval))
+
+    custom_app = None
+    if not _custom_workspace and not playback_only:
+        from .custom_reader import workspace_root
+
+        draft_root = workspace_root(root, custom_reader_root)
+        if any(Path(p).resolve().is_relative_to(draft_root) for p in discovery_roots):
+            raise ValueError("Official discovery roots must not include custom reader storage")
+        custom_app = create_app(
+            draft_root, repository=repository, interval=interval, tts_config=tts_config,
+            tts_profile=tts_profile, tts_endpoint=tts_endpoint,
+            _custom_workspace=True, _configuration_state=library.store.state, _assets=assets,
+        )
 
     @asynccontextmanager
     async def lifespan(app):
@@ -1511,7 +1573,11 @@ def create_app(
                     production()
             task = None if fixed_catalog else asyncio.create_task(reconcile())
             try:
-                yield
+                if custom_app is not None:
+                    async with custom_app.router.lifespan_context(custom_app):
+                        yield
+                else:
+                    yield
             finally:
                 if task:
                     task.cancel()
@@ -1642,6 +1708,31 @@ def create_app(
         Route("/api/library/production/jobs/{job_id}", job, methods=["GET", "DELETE"]),
         Mount("/library-assets", assets),
     ]
+    if _custom_workspace:
+        allowed_pages = {"/", "/lectures/{namespace}/{local_id}", "/lectures", "/listening", "/production"}
+        allowed_api = {
+            "/api/library/catalog", "/api/library/lectures/{lecture_id}",
+            "/api/library/lectures/{lecture_id}/transcript.txt",
+            "/api/library/media/{release}/{recording}/{index:int}",
+            "/api/library/exports", "/api/library/exports/{export_id}",
+            "/api/library/production", "/api/library/production/narrators",
+            "/api/library/production/voices", "/api/library/production/prepare",
+            "/api/library/production/clear-cache", "/api/library/production/jobs",
+            "/api/library/production/jobs/{job_id}", "/api/library/production/jobs/{job_id}/retry",
+            "/api/library/production/jobs/{job_id}/playback",
+            "/api/library/production/jobs/{job_id}/media/{index:int}/{sha256}",
+            "/api/library/voice-profiles/backends/{backend_id}/health",
+            "/api/listeners", "/api/listeners/{profile}/progress",
+            "/api/listeners/{profile}/queue", "/api/listeners/{profile}/reactions",
+            "/api/library/reactions",
+        }
+        routes = [route for route in routes if route.path in allowed_pages | allowed_api]
+        routes += [
+            Route("/api/library/custom-readings", custom_readings, methods=["GET", "POST"]),
+            Route("/api/library/custom-readings/{lecture_id}", custom_discard, methods=["DELETE"]),
+        ]
+    elif custom_app is not None:
+        routes.append(Mount("/custom-reader", app=custom_app))
     if legacy:
         routes.append(Mount("/", legacy))
     app = Starlette(
@@ -1657,4 +1748,6 @@ def create_app(
     )
     app.state.library = library
     app.state.listeners = listeners
+    app.state.custom_reader = custom_app
+    app.state.stop_production = stop_production
     return app

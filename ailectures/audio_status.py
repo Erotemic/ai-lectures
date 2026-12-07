@@ -66,7 +66,7 @@ def render_target(spec):
     title_enabled = (saved['recipe'].get('title_enabled', False) if saved else
                      spec['configuration']['settings'].get('reader_title_policy') == TITLE_POLICY)
     spans = []
-    if title_enabled and isinstance(source := row.get('source'), str):
+    if title_enabled and row.get('source_format') != 'plain-text' and isinstance(source := row.get('source'), str):
         try:
             if extract_text(source).strip() == row['transcript'].strip():
                 spans = title_spans(source, row['transcript'])

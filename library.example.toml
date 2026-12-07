@@ -12,6 +12,10 @@ playback_only = false
 # loaded lazily when serving a source checkout without this override.
 # tts_config = "tts.local.toml"
 
+# Optional separate root for the Custom reader tab (default: sibling of --library).
+# Must not overlap the official library or its discovery roots.
+# custom_reader_root = "library-custom-reader"
+
 # Optional exact release selections. Omit to follow valid successor releases.
 [pins]
 # music-theory = "<64-character release SHA-256>"

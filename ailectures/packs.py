@@ -484,17 +484,25 @@ class PackStore:
         pack_id, revision = manifest["id"], manifest["release"]
         destination = self.packs / pack_id / revision
         staged = Path(release["directory"])
-        if staged != destination:
-            try:
-                staged.rename(destination)
-            except OSError:
-                if (
-                    not destination.is_dir()
-                    or load_release(destination)["manifest"]["release"] != revision
-                ):
-                    raise
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            # Check dependencies under the same write transaction as activation,
+            # before moving staged bytes into the discoverable pack tree.
+            for dependency, required in manifest.get("dependencies", {}).items():
+                selected = db.execute(
+                    "SELECT release,enabled FROM selections WHERE pack_id=?", (dependency,)
+                ).fetchone()
+                if not selected or not selected["enabled"] or selected["release"] != required:
+                    raise Conflict(f"Missing required pack release: {dependency}:{required}")
+            if staged != destination:
+                try:
+                    staged.rename(destination)
+                except OSError:
+                    if (
+                        not destination.is_dir()
+                        or load_release(destination)["manifest"]["release"] != revision
+                    ):
+                        raise
             previous = db.execute(
                 "SELECT * FROM selections WHERE pack_id=?", (pack_id,)
             ).fetchone()
@@ -526,10 +534,14 @@ class PackStore:
         return manifest
 
     def remove(self, pack_id):
-        name(pack_id)
+        self.remove_many([pack_id])
+
+    def remove_many(self, pack_ids):
+        # A source and its dependent releases can be retired atomically.
+        ids = [(name(pack_id),) for pack_id in dict.fromkeys(pack_ids)]
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            db.execute("UPDATE selections SET enabled=0 WHERE pack_id=?", (pack_id,))
+            db.executemany("UPDATE selections SET enabled=0 WHERE pack_id=?", ids)
             self.compose(self.active(db))
             self._write_lock(db)
         # Immutable releases remain readable for active players and feedback.

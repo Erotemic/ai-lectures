@@ -31,6 +31,27 @@ class PreparationTranscriptChanged(Conflict):
     """The frozen job is for a transcript that is no longer current."""
 
 
+def materialize_speech_source(directory, row, *, title_handling):
+    """Adapt a canonical transcript to the engine's native source formats."""
+    from .core import BEGIN, END, extract_text
+
+    if row.get("source_format") == "plain-text":
+        path = directory / "000000-reading.txt"
+        source = row["transcript"]
+    else:
+        path = directory / "000000-lecture.md"
+        source = f"# Lecture\n{BEGIN}\n{row['transcript']}\n{END}\n"
+        authored = row.get("source")
+        if title_handling and isinstance(authored, str):
+            try:
+                if extract_text(authored).strip() == row["transcript"].strip():
+                    source = authored
+            except ValueError:
+                pass
+    path.write_text(source, encoding="utf-8")
+    return path
+
+
 def audio_duration(path):
     result = subprocess.run(
         [
@@ -135,10 +156,13 @@ class GenerationManager:
         max_active_jobs=2,
         retry_delay=5,
         lease_seconds=60,
+        configuration_state=None,
     ):
         from .settings import ServerSettings
 
-        self.preferences = ServerSettings(library.store.state)
+        # Voice configuration is shared; job and speech storage belongs to the library.
+        self.configuration_state = Path(configuration_state) if configuration_state else library.store.state
+        self.preferences = ServerSettings(self.configuration_state)
         self.library = library
         self.config = config
         self.repository = Path(repository) if repository else None
@@ -194,7 +218,7 @@ class GenerationManager:
         from .voice_profiles import RenderProfiles
 
         if not hasattr(self, "_render_profiles"):
-            self._render_profiles = RenderProfiles(self.library.store.state)
+            self._render_profiles = RenderProfiles(self.configuration_state)
         return self._render_profiles
 
     def sync_saved_profiles(self):
@@ -847,21 +871,7 @@ class GenerationManager:
         )
         sources = directory / "source"
         sources.mkdir(parents=True, exist_ok=True)
-        source = (
-            "# Lecture\n<!-- BEGIN SPOKEN LECTURE -->\n"
-            + spec["row"]["transcript"]
-            + "\n<!-- END SPOKEN LECTURE -->\n"
-        )
-        from .core import extract_text
-
-        authored = spec["row"].get("source")
-        if isinstance(authored, str):
-            try:
-                if extract_text(authored).strip() == spec["row"]["transcript"].strip():
-                    source = authored
-            except ValueError:
-                pass
-        (sources / "000000-lecture.md").write_text(source)
+        materialize_speech_source(sources, spec["row"], title_handling=True)
         cache = (
             self.library.store.root
             / "build-cache"
@@ -1029,7 +1039,7 @@ class GenerationManager:
             from .voices import VoiceStore
 
             self._voice_store = VoiceStore(
-                self.library.store.state,
+                self.configuration_state,
                 legacy=(
                     self.repository / "audio-cache" / "registered-voices.json"
                     if self.repository
@@ -1417,16 +1427,7 @@ class GenerationManager:
         )
         sources = directory / "source"
         sources.mkdir(parents=True, exist_ok=True)
-        source = "# Lecture\n<!-- BEGIN SPOKEN LECTURE -->\n" + spec["row"]["transcript"] + "\n<!-- END SPOKEN LECTURE -->\n"
-        if title_handling:
-            from .core import extract_text
-            authored = spec['row'].get('source')
-            if isinstance(authored,str):
-                try:
-                    if extract_text(authored).strip() == spec['row']['transcript'].strip(): source = authored
-                except ValueError:
-                    pass
-        (sources / "000000-lecture.md").write_text(source)
+        materialize_speech_source(sources, spec["row"], title_handling=title_handling)
         # Source revisions share request-addressed pages when speech inputs agree.
         cache = (
             self.library.store.root
@@ -1974,17 +1975,25 @@ class GenerationManager:
             relationships=[],
         )
         directory = self.library.store.root / "exports" / (pack_id + "-" + uuid4().hex)
+        from .custom_reader import media_dependencies
+
+        dependencies = media_dependencies(snapshot["lectures"][row["id"]])
         export_release(
             pack,
             directory,
             parent=previous["release"] if previous else None,
             media=recordings,
             kind="media",
+            dependencies=dependencies,
         )
         with self.library.store.stage_install(directory) as staged:
             def activate():
                 self._require_current_transcript(row)
-                return self.library.store.activate_install(staged)["release"]
+                try:
+                    return self.library.store.activate_install(staged)["release"]
+                except Conflict:
+                    self._require_current_transcript(row)
+                    raise
 
             yield activate
 

@@ -1,5 +1,14 @@
+// A workspace changes the library authority, not the reader implementation.
+export const workspacePrefix = globalThis.location?.pathname?.startsWith("/custom-reader/") ? "/custom-reader" : "";
+export const customReader = Boolean(workspacePrefix);
+export const pagePath = () => globalThis.location.pathname.slice(workspacePrefix.length) || "/";
+export function workspaceURL(path) {
+  return workspacePrefix && path.startsWith("/") && !path.startsWith("//") &&
+    !path.startsWith(workspacePrefix + "/") ? workspacePrefix + path : path;
+}
+const storagePrefix = "ailectures:" + (customReader ? "custom-reader:" : "");
 export async function api(path, options = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(workspaceURL(path), {
     cache: "no-store",
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
@@ -19,14 +28,14 @@ export const post = (path, data) =>
   api(path, { method: "POST", body: JSON.stringify(data) });
 export const getStored = (key, fallback = null) => {
   try {
-    return JSON.parse(localStorage.getItem("ailectures:" + key)) ?? fallback;
+    return JSON.parse(localStorage.getItem(storagePrefix + key)) ?? fallback;
   } catch {
     return fallback;
   }
 };
 export const store = (key, value) => {
   try {
-    localStorage.setItem("ailectures:" + key, JSON.stringify(value));
+    localStorage.setItem(storagePrefix + key, JSON.stringify(value));
   } catch {}
 };
 export function randomId() {
@@ -59,7 +68,7 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 export const lectureURL = (id) =>
-  "/lectures/" + id.split(":").map(encodeURIComponent).join("/");
+  workspaceURL("/lectures/" + id.split(":").map(encodeURIComponent).join("/"));
 export const clock = (seconds) => {
   seconds = Math.max(0, Math.floor(seconds || 0));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;

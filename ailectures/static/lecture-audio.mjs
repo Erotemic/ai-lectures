@@ -106,7 +106,7 @@ export function preferredNarrator(
 ) {
   const rememberedChoice = choices.find((choice) => choice.key === remembered || choice.aliases?.includes(remembered));
   return (
-    (targetVariant && choices.find(choice => choice.variant === targetVariant || choice.key === "recording:" + targetVariant)) ||
+    (targetVariant && choices.find(choice => choice.variant === targetVariant || choice.key === targetVariant || choice.key === "recording:" + targetVariant)) ||
     choices.find(
       (choice) => choice.recording_id && choice.recording_id === recordingId,
     ) ||

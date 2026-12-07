@@ -31,6 +31,7 @@ def main(argv=None):
         type=Path,
         help="library.toml with pack_roots and optional tts_config",
     )
+    serve.add_argument("--custom-reader-root", type=Path, help="Separate durable root for pasted readings (default: sibling of the official library)")
     serve.add_argument("--pack-root", action="append", type=Path, default=[])
     serve.add_argument("--visual-root", type=Path, help="Directory containing separately stored illustrations")
     serve.add_argument("--poll-interval", type=float, default=2)
@@ -286,6 +287,9 @@ def main(argv=None):
                     config_base / config["visual_root"] if config.get("visual_root") else None
                 ),
                 legacy_factory=legacy_factory,
+                custom_reader_root=args.custom_reader_root or (
+                    config_base / config["custom_reader_root"] if config.get("custom_reader_root") else None
+                ),
             )
             print(f"AI Lectures: http://{args.host}:{args.port}/", flush=True)
             with quiet_catalog_polls():
