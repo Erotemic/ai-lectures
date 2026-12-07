@@ -239,9 +239,12 @@ waiting for a slot reports that it is waiting for the backend. The gate is local
 to one process: a separate CLI generation run or an external client of the same
 server is not counted. A block that the listener asks for while it is already
 queued or waiting for a slot as background work is promoted to interactive
-priority in place. `GET /api/library/production` and the health report show each
-backend's `speech_capacity`: limit, active and waiting requests by kind, the oldest
-current wait, and per kind the admissions, promotions, total and maximum wait.
+priority in place. The health report (`GET /api/library/health`, shown on the
+Production and Settings pages) lists each backend's limit, active and waiting
+requests by kind, the oldest current wait, and per kind the admissions, promotions,
+total and maximum admission wait and total slot hold (synthesis) time. Generation
+history used for time estimates records synthesis plus post-processing as service
+time, with the admission wait stored separately and never counted toward it.
 
 ## Local state and connections
 

@@ -110,12 +110,21 @@ removed by their owner on success or failure. Only a crash leaves one behind; th
 stale-audio preview lists those older than the retention period as
 `abandoned-staging`.
 
-Discarded custom readings (in the custom workspace's root) become candidates only
-after the retention period has passed since the recorded discard time, as a whole:
-their source and media releases (`discarded-release`), their finished job caches
-and speech caches used only by them. A reading discarded before discard times were
-recorded, or one referenced by listener progress or feedback, is retained and
-reported. Explicit exports are never candidates. The preview reports logical
+Each library root records its kind in `state/workspace.json`: the server marks the
+official root and the custom-reader root it serves, and saving a custom reading
+marks its root. The preview reports `workspace` and which `lifecycle` rules apply.
+Only in a custom-reader workspace, and only for readings with an explicit discard
+record (written by **Discard**), does a discarded reading become a candidate, as a
+whole and only after the retention period has passed since that discard: its source
+and media releases (`discarded-release`), finished job caches and speech caches used
+only by it. Readings inactive without a discard record (for example discarded
+before records existed), active again, or referenced by listener progress or
+feedback, a job or a retained snapshot are retained and reported. Pack namespaces
+are not ownership: a custom reading exported and installed in the official library
+is official content and keeps official retention. Explicit exports are never
+candidates. For a custom root, run the CLI against that root
+(`gc --library CUSTOM_ROOT`, no `--repository`); an unmarked root is treated as
+official until the server or a saved reading marks it. The preview reports logical
 `bytes` and `reclaimable_bytes`, the allocated bytes freed because every name of a
 file is a candidate (hard-linked media shared with a retained release is not).
 
@@ -153,9 +162,14 @@ bytes do not match its declared checksum (reported as a finding, never linked or
 repaired). Speech caches in `build-cache/` and files in other workspaces are not
 touched.
 
-Applying requires the reader and export/preparation commands to be stopped. It
-links into a release only if the release directory is exactly what its last full
-validation certified, and refreshes that release's validation fingerprint only if
+Applying requires the reader and export/preparation commands to be stopped. Just
+before replacing a name it hashes the keeper and the target again: a stat identity
+(size, mtime, inode) is not evidence of content, since an in-place rewrite can keep
+all three. A mismatch is reported in the receipt's `findings`, nothing is linked to
+or from the damaged file, and its release's cached validation is cleared so the next
+startup checks it fully (ordinary startup still uses the inexpensive stat
+fingerprint). It links into a release only if the release directory is exactly what
+its last full validation certified, and refreshes that release's validation fingerprint only if
 nothing but the linked names changed meanwhile; otherwise the release is left for
 normal (hashing) revalidation and listed under `uncertified`. Before removing a
 staging directory it rehashes both copies of every file under the exclusive lock.
@@ -186,15 +200,32 @@ deleting it) and clears the marker; a marker whose release did commit is simply
 cleared. The health report lists quarantined directories until an operator removes
 them.
 
+## Read-only integrity audit
+
+```bash
+python -m ailectures --library library-data integrity-audit --output audit.json \
+    [--baseline earlier-audit.json] [--fdupes fdupes-output.txt] [--pre-apply-listing list.txt]
+```
+
+It writes only `--output` (which must be outside the library root): SQLite is
+opened read-only and files are only read. It validates every registered release
+directly (hashing each distinct inode once), reports any release that cached
+validation would accept but direct validation rejects, compares identities with a
+baseline, lists reclaim receipts, checks evidence for staging removed by applied
+reclaim plans, and measures logical, unique and allocated bytes. Paths in the output
+are relative to the library root. The 7 December 2026 evidence is in
+`docs/planning/evidence/`.
+
 # Operational health
 
-`GET /api/library/health` (and `/custom-reader/api/library/health`) reports one
+`GET /api/library/health` (and `/custom-reader/api/library/health`), summarized on
+the Production page and in Settings, reports one
 workspace's last reconciliation attempt and success, consecutive failures and the
 current warning, pack discovery errors, recovered/quarantined activations,
 preparation job counts and failures in the last 24 hours (truncated error messages;
 no transcript text), speech backend capacity (limit, active and waiting requests by
-priority, admissions, promotions and waits), and the custom workspace's root and
-persistence. `status` is `degraded` whenever `warnings` is not empty. Listener
+priority; admissions, promotions, admission waits and slot hold time), and the
+custom workspace's root and persistence. `status` is `degraded` whenever `warnings` is not empty. Listener
 progress is written directly by each request; there is no server-side sync backlog
 to report.
 

@@ -67,10 +67,12 @@ job playback/control return not found. Previously downloaded or browser-cached
 bytes cannot be recalled. Explicit exports remain independently downloadable.
 To erase the entire custom workspace, stop the server and remove that separate
 root (and any independently retained exports/backups); do not remove the official
-root. Per-reading secure erasure is not implemented. The discard time is recorded;
+root. Per-reading secure erasure is not implemented. Discard records the reading
+and its time in the custom workspace (marked as such in `state/workspace.json`);
 the explicit `gc` preview/apply for the custom root can remove a discarded
-reading's releases and caches once the retention period has passed (see
-[cleanup](deploying-selected-library.md#clean-up-stale-audio)).
+reading's releases and caches once the retention period has passed since the
+discard (see [cleanup](deploying-selected-library.md#clean-up-stale-audio)). A
+reading exported and installed in the official library follows official retention.
 
 This is a local/server-shared workspace, not an access-controlled private vault.
 Anyone allowed to use the reader server can open saved custom readings. When
