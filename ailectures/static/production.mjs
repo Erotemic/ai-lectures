@@ -375,14 +375,18 @@ export class ProductionPanel {
     expand();
     return entry;
   }
-  drawJobs(target, jobs) {
-    const { active, attention, history } = partitionJobs(jobs);
+  // jobs: unfinished jobs; finished: { rows, total } (only the page in view).
+  drawJobs(target, jobs, finished = null) {
+    const partitioned = partitionJobs(jobs);
+    const { active, attention } = partitioned;
+    const history = finished ? finished.rows : partitioned.history;
+    const historyTotal = finished ? finished.total : history.length;
     target.replaceChildren(
       el("h2", { text: "Preparation jobs" }),
       el("div", { class: "actions" },
         el("p", {
           class: "muted",
-          text: `${active.length} active · ${attention.length} need attention · ${history.length} finished`,
+          text: `${active.length} active · ${attention.length} need attention · ${historyTotal} finished`,
         }),
         active.length ? el("button", {
           type: "button",
@@ -410,19 +414,26 @@ export class ProductionPanel {
           el("div", { class: "grid" }, ...attention.map((job) => this.jobCard(job))),
         ),
       );
-    if (!history.length) return;
-    const finished = el("details", {
+    if (!historyTotal) return;
+    const finishedJobs = el("details", {
       class: "section",
       "data-job-history": "",
       open: this.historyOpen,
     });
-    finished.append(el("summary", { text: `Finished history (${history.length})` }));
+    finishedJobs.append(el("summary", { text: `Finished history (${historyTotal})` }));
     const entries = el("div");
+    // History is fetched only while open, one page at a time (see showJobs).
+    const loaded = Math.min(historyTotal, this.historyLimit);
     const showHistory = () => {
+      if (finished && (this.historyRequested || 0) < loaded) {
+        entries.replaceChildren(el("p", { class: "muted", text: "Loading finished jobs…" }));
+        this.showJobs().catch((error) => this.message(error.message));
+        return;
+      }
       entries.replaceChildren(
         ...history.slice(0, this.historyLimit).map((job) => this.historyEntry(job)),
       );
-      if (history.length > this.historyLimit)
+      if (historyTotal > this.historyLimit)
         entries.append(
           this.button("Show more finished jobs", () => {
             this.historyLimit += 20;
@@ -430,31 +441,37 @@ export class ProductionPanel {
           }),
         );
     };
-    finished.addEventListener("toggle", () => {
-      if (!finished.isConnected) return;
-      this.historyOpen = finished.open;
-      if (finished.open) showHistory();
+    finishedJobs.addEventListener("toggle", () => {
+      if (!finishedJobs.isConnected) return;
+      this.historyOpen = finishedJobs.open;
+      if (finishedJobs.open) showHistory();
     });
-    finished.append(entries);
+    finishedJobs.append(entries);
     if (this.historyOpen) showHistory();
-    target.append(finished);
+    target.append(finishedJobs);
   }
   async showJobs() {
     const target = this.root?.isConnected && this.root.querySelector("#jobs");
     if (!target) return;
     const token = (this.jobsToken = (this.jobsToken || 0) + 1);
-    const jobs = (await api("/api/library/production/jobs")).jobs;
+    // Unfinished jobs every poll; finished history only while it is open.
+    const requested = this.historyOpen ? this.historyLimit : 0;
+    const data = await api("/api/library/production/jobs?" + new URLSearchParams({
+      scope: "current", history: requested }));
+    const jobs = data.jobs;
+    const finished = data.history ? { rows: data.history, total: data.history_total } : null;
     if (!target.isConnected || token !== this.jobsToken) return;
+    this.historyRequested = requested;
     // Unchanged polls leave open details, keyboard focus, and scroll intact.
     const signature = JSON.stringify([
-      jobs,
+      jobs, finished,
       [...this.cancelling],
       [...this.cancelErrors],
       this.cancellingAll,
       jobs.filter((job) => this.earlierTranscript(job)).map((job) => job.id),
     ]);
     if (this.jobsTarget === target && this.jobsSignature === signature) return;
-    this.drawJobs(target, jobs);
+    this.drawJobs(target, jobs, finished);
     this.jobsTarget = target;
     this.jobsSignature = signature;
   }

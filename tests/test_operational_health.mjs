@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { healthHeadline, healthModel, healthView, nextHealthState } from "../ailectures/static/operational-health.mjs";
+import { healthHeadline, healthModel, healthView, nextHealthState, pageLoadTimings } from "../ailectures/static/operational-health.mjs";
 
 // Shape served by /api/library/health; the view adds no state of its own.
 const report = {
@@ -67,4 +67,23 @@ assert.equal(healthHeadline(state).stale, false);
 const failedFirst = nextHealthState(null, { error: new Error("offline") }, 5);
 assert.equal(failedFirst.report, undefined);
 assert.equal(healthHeadline(failedFirst, 5).stale, true);
+
+// Server endpoint timings pass through; page-load timings read the browser's
+// own measurements (marks and API resource entries with Server-Timing).
+assert.deepEqual(healthModel({ request_timings: { endpoints: [{ endpoint: "GET catalog", p95_ms: 9 }] } }).endpoints,
+  [{ endpoint: "GET catalog", p95_ms: 9 }]);
+const entries = {
+  mark: [{ name: "library:first-render", startTime: 412.4 }, { name: "other", startTime: 1 }],
+  resource: [
+    { name: "http://x/library-assets/app.mjs", duration: 900 },
+    { name: "http://x/api/library/catalog?view=navigation", duration: 120.6, transferSize: 5000,
+      serverTiming: [{ name: "app", duration: 14 }] },
+    { name: "http://x/custom-reader/api/listeners", duration: 30 },
+  ],
+};
+const timings = pageLoadTimings({ getEntriesByType: (type) => entries[type] || [] });
+assert.deepEqual(timings.milestones, [{ name: "first-render", ms: 412 }]);
+assert.deepEqual(timings.requests.map((r) => [r.path, r.ms, r.server_ms]),
+  [["/api/library/catalog", 121, 14], ["/custom-reader/api/listeners", 30, null]]);
+assert.deepEqual(pageLoadTimings(undefined), { milestones: [], requests: [] });
 console.log("operational health model ok");

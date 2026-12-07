@@ -19,7 +19,10 @@ import { transcriptBlocks, recordingTranscriptParts, words } from "./transcript.
 import { visualFigure } from "./visuals.mjs";
 import { CatalogBrowser, revealAnchor } from "./browse.mjs";
 import { collectionReturnPath, lecturePackId } from "./browse-model.mjs";
-import { catalogView, sameCatalog, mergeCatalog, navigationView, fullView } from "./catalog-view.mjs";
+import { catalogView, sameCatalog, sameContent, mergeCatalog, audioChanges, navigationView, fullView } from "./catalog-view.mjs";
+import { compactAudioLabel } from "./all-lecture-views.mjs";
+import { readCachedCatalog, saveCachedCatalog } from "./catalog-cache.mjs";
+import { openQuickOpen, quickOpenSections, recentVisits, recordVisit } from "./quick-open.mjs";
 import { followingLecture, precedingLecture } from "./playback-route.mjs";
 import { migrateLearningState } from "./learning-state.mjs";
 import { dateAxes, chronologyLine } from "./chronology.mjs";
@@ -101,7 +104,19 @@ const byId = (id) => lectureIndex.get(id);
 const ready = row => hasCompleteAudio(row);
 const badgeText = row => ({"not-applicable": "Presentation", complete: "Ready to play",
   partial: "Partial audio", stale: "Audio needs an update", missing: "Transcript available"})[audioAvailability(row)];
-const badge = (row) => el("span", { class: "badge", text: badgeText(row) });
+const badge = (row) => el("span", { class: "badge", "data-audio-badge": row.id, text: badgeText(row) });
+// A publication changes only audio facts: update their indicators in place,
+// leaving the rest of the page (scroll, filters, focus, playback) untouched.
+function updateAudioIndicators(ids) {
+  const main = $("main");
+  for (const id of ids) {
+    const row = byId(id);
+    if (!row) continue;
+    for (const node of main.querySelectorAll(`[data-audio-badge="${CSS.escape(id)}"]`)) node.replaceWith(badge(row));
+    for (const node of main.querySelectorAll(`[data-audio-label="${CSS.escape(id)}"]`)) node.replaceWith(compactAudioLabel(row));
+  }
+  refreshBulkAudioCounts(main);
+}
 const courseLink = (course) => customReader ? workspaceURL("/") : "/collections/" + encodeURIComponent(course.id);
 const lectureLink = (id, course = null) => {
   if (byId(id)?.kind === "presentation") return "/presentations?deck=" + encodeURIComponent(byId(id).deck);
@@ -1331,25 +1346,36 @@ window.addEventListener("popstate", async (event) => {
 window.addEventListener("hashchange", () => revealAnchor());
 history.scrollRestoration = "manual";
 window.addEventListener("scroll", rememberScroll, { passive: true });
-function findLibrary() {
-  if (customReader) return navigate("/", false, "#custom-reader-text");
-  const query = new URLSearchParams(location.search);
-  const search = pagePath() === "/" && [...query.keys()].every((key) => key === "q")
-    && document.querySelector("main .library-search");
-  if (search) search.focus();
-  else return navigate("/", false, ".library-search");
+// Go to any lecture, collection, recent page, favorite or unfinished lecture,
+// using the compact catalog already loaded (no request).
+function quickOpen() {
+  showLibraryMenu(false);
+  const rows = navigationCatalog || catalog;
+  openQuickOpen({
+    navigate: (path) => path.startsWith("/presentations") ? location.assign(path) : navigate(path),
+    sections: (query) => quickOpenSections(query, {
+      lectures: rows.lectures, courses: rows.courses, progress,
+      favorite: (id) => reactions.value(id, "favorite"),
+      visits: recentVisits(),
+      paths: {
+        lecture: (id) => lectureLink(id),
+        collection: (id) => courseLink({ id }),
+        search: (term) => customReader ? "/" : "/?" + new URLSearchParams({ q: term }),
+      },
+    }),
+  });
 }
-$("find-library").addEventListener("click", findLibrary);
+$("find-library").addEventListener("click", quickOpen);
 document.addEventListener("keydown", (event) => {
   if (document.querySelector("dialog[open]")) return;
   if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
     event.preventDefault();
-    findLibrary();
+    quickOpen();
   } else if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey &&
     !event.target.closest("input, textarea, select, [contenteditable]")) {
     event.preventDefault();
     const search = document.querySelector("#collection-search, .library-search");
-    if (search) search.focus(); else findLibrary();
+    if (search) search.focus(); else quickOpen();
   }
 });
 async function render(autoplay = false) {
@@ -1422,7 +1448,10 @@ async function render(autoplay = false) {
     } else browse();
     if (token !== renderToken) return;
     if (path.startsWith("/lectures/")) renderedLectureURL = path + location.search;
-    document.title = ($("main").querySelector("h1")?.textContent || "Library") + " · AI Lectures";
+    const heading = $("main").querySelector("h1")?.textContent;
+    document.title = (heading || "Library") + " · AI Lectures";
+    if (heading && (path.startsWith("/lectures/") || /^\/(collections|courses)\//.test(path)))
+      recordVisit({ path: location.pathname, title: heading, kind: path.startsWith("/lectures/") ? "lecture" : "collection" });
     updatePlaybackRoute().catch((error) => { if (token === renderToken) message(error.message); });
   } catch (e) {
     if (token === renderToken) message(e.message);
@@ -1440,8 +1469,8 @@ async function loadCatalog(view) {
   if (!catalogDetails.has(view)) {
     const pending = (async () => {
       const details = await api("/api/library/catalog" + view, { cache: "default" });
-      if (!sameCatalog(navigationCatalog, details)) await refresh();
-      if (!sameCatalog(navigationCatalog, details)) throw Error("The library changed while loading. Open this page again to retry.");
+      if (!sameContent(navigationCatalog, details)) await refresh();
+      if (!sameContent(navigationCatalog, details)) throw Error("The library changed while loading. Open this page again to retry.");
       return details;
     })();
     catalogDetails.set(view, pending);
@@ -1452,8 +1481,10 @@ async function loadCatalog(view) {
     pending.catch(() => { if (catalogDetails.get(view) === pending) catalogDetails.delete(view); });
   }
   const details = await catalogDetails.get(view);
-  if (!sameCatalog(navigationCatalog, details)) throw Error("The library changed while loading. Open this page again to retry.");
-  return view === fullView ? details : mergeCatalog(navigationCatalog, details);
+  if (!sameContent(navigationCatalog, details)) throw Error("The library changed while loading. Open this page again to retry.");
+  // Loaded details stay valid across publications; audio facts come from
+  // the current navigation rows.
+  return mergeCatalog(navigationCatalog, details, view);
 }
 
 async function refresh(force = false) {
@@ -1471,15 +1502,69 @@ async function refresh(force = false) {
       next.error || `Catalog request failed (${response.status})`,
     );
   catalogTag = response.headers.get("ETag");
-  const changed = !sameCatalog(navigationCatalog, next)
-    || JSON.stringify(navigationCatalog?.errors) !== JSON.stringify(next.errors);
+  return adoptNavigation(next, catalogTag);
+}
+/**
+ * Adopt a navigation catalog. Returns false (unchanged), "content" (authored
+ * content changed: pages re-render) or { audio: ids } (only published audio
+ * changed: loaded details are kept and indicators update in place).
+ */
+async function adoptNavigation(next, tag) {
+  const previous = navigationCatalog;
+  const errorsChanged = JSON.stringify(previous?.errors) !== JSON.stringify(next.errors);
   navigationCatalog = next;
-  if (changed) {
-    catalogDetails.clear();
-    useCatalog(next, navigationView);
-    updatePlaybackRoute();
+  if (sameCatalog(previous, next) && !errorsChanged) return false;
+  rememberCatalog(next, tag);
+  if (previous && !errorsChanged && sameContent(previous, next)) {
+    const view = currentCatalogView;
+    const details = view === navigationView ? null : await catalogDetails.get(view)?.catch(() => null);
+    if (view === navigationView || details) {
+      if (navigationCatalog !== next) return false;  // A newer catalog arrived meanwhile.
+      useCatalog(view === navigationView ? next : mergeCatalog(next, details, view), view);
+      updatePlaybackRoute();
+      return { audio: audioChanges(previous, next) };
+    }
   }
-  return changed;
+  catalogDetails.clear();
+  useCatalog(next, navigationView);
+  updatePlaybackRoute();
+  return "content";
+}
+// Keep the latest navigation catalog on this device for the next start.
+// Publications can change it every few seconds, so writes are coalesced.
+let rememberedCatalog = null, rememberTimer = null;
+function rememberCatalog(next) {
+  rememberedCatalog = next;
+  rememberTimer ||= setTimeout(saveRememberedCatalog, 15000);
+}
+function saveRememberedCatalog() {
+  clearTimeout(rememberTimer);
+  rememberTimer = null;
+  if (rememberedCatalog) saveCachedCatalog(workspacePrefix, rememberedCatalog);
+  rememberedCatalog = null;
+}
+window.addEventListener("pagehide", saveRememberedCatalog);
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveRememberedCatalog(); });
+const timing = (name) => performance.mark?.("library:" + name);
+
+// Re-render the current page, restoring focus, text selection and scroll.
+async function rerenderPreservingState() {
+  const token = navigationToken;
+  const destination = location.href;
+  const active = document.activeElement;
+  const selector = active?.id ? "#" + CSS.escape(active.id)
+    : active?.matches(".library-search") ? ".library-search"
+    : active?.hasAttribute("aria-label") ? `[aria-label="${CSS.escape(active.getAttribute("aria-label"))}"]`
+    : active?.matches("summary") && active.parentElement.id ? `#${CSS.escape(active.parentElement.id)} > summary`
+    : active?.matches("a[href]") ? `a[href="${CSS.escape(active.getAttribute("href"))}"]` : null;
+  const selection = active?.matches("input[type=search], textarea") ? [active.selectionStart, active.selectionEnd] : null;
+  const scroll = window.scrollY;
+  await render();
+  if (token !== navigationToken || destination !== location.href) return;
+  const restored = selector && document.querySelector(selector);
+  restored?.focus({ preventScroll: true });
+  if (restored && selection) restored.setSelectionRange(...selection);
+  window.scrollTo(0, scroll);
 }
 async function init() {
   if (customReader) {
@@ -1497,11 +1582,50 @@ async function init() {
     $("find-library").hidden = true;
     $("continue-course").checked = false;
   }
-  const results = await Promise.allSettled([refresh(), loadListeners()]);
+  // Render the usable library as early as possible: from the catalog kept on
+  // this device (revalidated right after) or the first server response, with
+  // this device's saved progress. Listener state synchronizes meanwhile.
+  timing("init");
+  progress = getStored("progress:" + contextKey(), {});
+  const shownProgress = () => JSON.stringify(progress);
+  let renderedProgress = shownProgress();
+  const listenersSynced = loadListeners().then(() => null, (error) => error);
+  const cached = await readCachedCatalog(workspacePrefix);
+  let revalidation = null, startError = null;
+  if (cached) {
+    navigationCatalog = cached.catalog;
+    useCatalog(cached.catalog, navigationView);
+    timing("catalog-from-device");
+    revalidation = refresh();
+  } else {
+    try { await refresh(); } catch (error) { startError = error; }
+    timing("catalog-from-server");
+    if (navigationCatalog) saveRememberedCatalog();
+  }
+  renderedProgress = shownProgress();
   await render();
-  for (const result of results)
-    if (result.status === "rejected") message(result.reason.message);
+  timing("first-render");
+  if (startError) message(startError.message);
   if (location.hash) revealAnchor();
+  if (revalidation) {
+    try {
+      const changed = await revalidation;
+      timing("catalog-revalidated");
+      if (changed === "content") await rerenderPreservingState();
+      else if (changed?.audio) updateAudioIndicators(changed.audio);
+    } catch (error) { message(error.message); }
+  }
+  listenersSynced.then(async (error) => {
+    timing("listeners-synced");
+    if (error) { message(error.message); return; }
+    // Synchronized progress differs from this device's copy: refresh the
+    // pages that show it, unless a lecture is already playing.
+    const path = pagePath();
+    if (shownProgress() === renderedProgress || (path.startsWith("/lectures/") && !$("audio").paused)) return;
+    renderedProgress = shownProgress();
+    if (path === "/" || path === "/listening" || path.startsWith("/lectures/") || /^\/(collections|courses)(\/|$)/.test(path))
+      await rerenderPreservingState();
+  });
   let polling = false;
   let pollWarning = null;
   async function poll() {
@@ -1515,28 +1639,14 @@ async function init() {
         await (await import("./custom-reader.mjs")).refreshCustomHistory($("main"));
       }
       if (changed && path === "/packs") refreshBulkAudioCounts($("main"));
-      if (
-        changed && !(customReader && path === "/") &&
+      const catalogPage = !(customReader && path === "/") &&
         (["/", "/collections", "/courses", "/lectures", "/listening", "/stats", "/topic-graph"].includes(path) ||
-          /^\/(collections|courses)(\/|$)/.test(path))
-      ) {
-        const token = navigationToken;
-        const destination = location.href;
-        const active = document.activeElement;
-        const selector = active?.id ? "#" + CSS.escape(active.id)
-          : active?.matches(".library-search") ? ".library-search"
-          : active?.hasAttribute("aria-label") ? `[aria-label="${CSS.escape(active.getAttribute("aria-label"))}"]`
-          : active?.matches("summary") && active.parentElement.id ? `#${CSS.escape(active.parentElement.id)} > summary`
-          : active?.matches("a[href]") ? `a[href="${CSS.escape(active.getAttribute("href"))}"]` : null;
-        const selection = active?.matches("input[type=search], textarea") ? [active.selectionStart, active.selectionEnd] : null;
-        const scroll = window.scrollY;
-        await render();
-        if (token !== navigationToken || destination !== location.href) return;
-        const restored = selector && document.querySelector(selector);
-        restored?.focus({ preventScroll: true });
-        if (restored && selection) restored.setSelectionRange(...selection);
-        window.scrollTo(0, scroll);
-      } else if (
+          /^\/(collections|courses)(\/|$)/.test(path));
+      // Authored changes rebuild catalog pages; a publication only updates
+      // audio indicators in place (statistics are recounted).
+      if (catalogPage && (changed === "content" || (changed && path === "/stats"))) await rerenderPreservingState();
+      else if (changed?.audio) updateAudioIndicators(changed.audio);
+      if (
         changed &&
         path.startsWith("/lectures/") &&
         lectureAudio &&

@@ -32,7 +32,32 @@ export function healthModel(report, now = Date.now() / 1000) {
     quarantined: report.catalog?.quarantined_activations || [],
     backends,
     custom: report.custom_workspace || null,
+    // Server time per endpoint since the server started (recent window).
+    endpoints: report.request_timings?.endpoints || [],
   };
+}
+
+/**
+ * This page load as the browser measured it: library milestones (ms since
+ * navigation start) and the slowest API requests, with the server's own time
+ * from its Server-Timing header when the browser exposes it.
+ */
+export function pageLoadTimings(performance = globalThis.performance, limit = 8) {
+  if (!performance?.getEntriesByType) return { milestones: [], requests: [] };
+  const milestones = performance.getEntriesByType("mark")
+    .filter((entry) => entry.name.startsWith("library:"))
+    .map((entry) => ({ name: entry.name.slice(8), ms: Math.round(entry.startTime) }));
+  const requests = performance.getEntriesByType("resource")
+    .filter((entry) => new URL(entry.name, "http://local").pathname.includes("/api/"))
+    .map((entry) => ({
+      path: new URL(entry.name, "http://local").pathname,
+      ms: Math.round(entry.duration),
+      server_ms: entry.serverTiming?.find((timing) => timing.name === "app")?.duration ?? null,
+      bytes: entry.transferSize || 0,
+    }))
+    .sort((a, b) => b.ms - a.ms)
+    .slice(0, limit);
+  return { milestones, requests };
 }
 
 const seconds = (value) => (value < 10 ? value.toFixed(1) : Math.round(value)) + " s";
@@ -111,7 +136,28 @@ function draw(target, state, detailed) {
           text: `Custom reader storage: ${model.custom.root}${model.custom.enabled ? "" : " (disabled)"}`,
         })
       : null,
+    detailed ? timingDetails(model) : null,
   );
+}
+
+function timingDetails(model) {
+  const page = pageLoadTimings();
+  const ms = (value) => `${Math.round(value).toLocaleString()} ms`;
+  return el("details", { class: "timing-details" },
+    el("summary", { text: "Response times" }),
+    page.milestones.length
+      ? el("p", { class: "muted", text: "This page load: " + page.milestones.map((m) => `${m.name.replaceAll("-", " ")} at ${ms(m.ms)}`).join(" · ") })
+      : null,
+    page.requests.length
+      ? el("ul", { class: "muted" }, ...page.requests.map((r) => el("li", {
+          text: `${r.path}: ${ms(r.ms)}${r.server_ms == null ? "" : ` (server ${ms(r.server_ms)})`}`,
+        })))
+      : null,
+    model.endpoints.length
+      ? el("ul", { class: "muted" }, ...model.endpoints.slice(0, 10).map((e) => el("li", {
+          text: `Server ${e.endpoint}: median ${ms(e.p50_ms)}, 95th percentile ${ms(e.p95_ms)}, slowest ${ms(e.max_ms)} (${e.requests.toLocaleString()} requests)`,
+        })))
+      : null);
 }
 
 // A health panel that survives re-rendering of its page: refresh(target)

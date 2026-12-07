@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { catalogView, fullView, mergeCatalog, navigationView, sameCatalog } from "../ailectures/static/catalog-view.mjs";
+import { audioChanges, catalogView, fullView, mergeCatalog, navigationView, sameCatalog, sameContent } from "../ailectures/static/catalog-view.mjs";
 
 assert.equal(catalogView("/", ""), navigationView);
 assert.equal(catalogView("/lectures/music/001000", "?release=historical"), navigationView);
@@ -27,3 +27,32 @@ assert.deepEqual([...merged.search.matches], ["music:002000"]);
 assert.equal(navigation.lectures[1].description, undefined);
 assert.equal(sameCatalog(navigation, scoped), true);
 assert.equal(sameCatalog(navigation, { ...scoped, visual_generation: "new art" }), false);
+
+// Compact routes never wait for the full catalog.
+for (const path of ["/production", "/settings", "/learning-map", "/learning-plan", "/metadata-audit"])
+  assert.equal(catalogView(path, ""), navigationView);
+
+// A publication changes audio facts but not content: details loaded earlier
+// stay usable and take the current audio facts from the navigation rows.
+const published = {
+  ...navigation, generation: "two", content_generation: "content",
+  lectures: [{ id: "music:001000" }, { id: "music:002000", audio_status: { availability: "complete" } }],
+};
+const before = { ...scoped, content_generation: "content", lectures: [{ ...scoped.lectures[0], audio_status: { availability: "missing" } }] };
+assert.equal(sameCatalog(published, before), false);
+assert.equal(sameContent(published, before), true);
+assert.equal(sameContent(published, { ...before, content_generation: "edited" }), false);
+const current = mergeCatalog(published, before);
+assert.equal(current.lectures[1].description, "An overtone");
+assert.deepEqual(current.lectures[1].audio_status, { availability: "complete" });
+assert.deepEqual(audioChanges({ lectures: [{ id: "music:002000" }, { id: "music:001000" }] }, published), ["music:002000"]);
+
+// The full view keeps its own top-level data and is patched the same way.
+const full = { generation: "one", content_generation: "content", packs: [{ id: "music", title: "Music" }],
+  lectures: [{ id: "music:001000", description: "First" }, { id: "music:002000", audio_status: { availability: "missing" } }], courses: [] };
+const patched = mergeCatalog(published, full, fullView);
+assert.deepEqual(patched.packs, full.packs);
+assert.equal(patched.lectures[0].description, "First");
+assert.deepEqual(patched.lectures[1].audio_status, { availability: "complete" });
+assert.equal(full.lectures[1].audio_status.availability, "missing");  // Inputs are not modified.
+console.log("catalog view ok");
