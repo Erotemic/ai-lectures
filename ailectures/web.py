@@ -964,9 +964,11 @@ def create_app(
                     "error": "Playback-only server: existing recordings are available; generation and cache clearing are disabled.",
                 }
             )
-        return JSONResponse(
-            production().profile_catalog(probe=request.query_params.get("probe", "1") != "0")
-        )
+        from dkvis.presentation.speech_capacity import snapshot as speech_capacity
+
+        catalog = production().profile_catalog(probe=request.query_params.get("probe", "1") != "0")
+        # Process-local admission per backend (shared by both workspaces).
+        return JSONResponse({**catalog, "speech_capacity": speech_capacity()})
 
     def production_narrators(request):
         key = qualified(request.query_params["lecture_id"])

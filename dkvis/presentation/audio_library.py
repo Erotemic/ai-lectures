@@ -268,6 +268,10 @@ class AudioLectureLibrary:
         self._sender = sender or self._send_speech
         self._native_sender = sender is None
         self.workers = workers
+        # Synthesis slots are shared by every engine using this backend.
+        from dkvis.presentation.speech_capacity import gate
+        self._capacity = gate(self.endpoint)
+        self._capacity.declare(self, workers)
         self._queue = SpeechQueue(workers=workers, limit=max(8, workers + 1))
         self._metrics = AudioMetrics(self.cache)
         self._preparations = PreparationManager(max_inflight=max(3, workers))
@@ -293,6 +297,7 @@ class AudioLectureLibrary:
                         error=f'{type(exc).__name__}: {exc}')
 
     def close(self):
+        self._capacity.withdraw(self)
         self._preparations.close()
         self._queue.close()
 
@@ -867,13 +872,16 @@ class AudioLectureLibrary:
         started = time.monotonic()
         try:
             parts = self._target_delivery.get(str(target))
-            if parts and self.title_handling and self._native_sender:
-                from dkvis.presentation.title_audio import render_title_page
-                render_title_page(self, parts, settings, temporary, task)
-            elif self._native_sender and self.server_long_form:
-                self._send_server_paragraph_speech(text, settings, temporary, task=task)
-            else:
-                self._sender(text, settings, temporary)
+            # Hold a backend slot only for synthesis, not for post-processing.
+            with self._capacity.slot(getattr(task, 'kind', 'playback'), cancelled=task.check_cancelled,
+                                     progress=getattr(task, 'progress', None)):
+                if parts and self.title_handling and self._native_sender:
+                    from dkvis.presentation.title_audio import render_title_page
+                    render_title_page(self, parts, settings, temporary, task)
+                elif self._native_sender and self.server_long_form:
+                    self._send_server_paragraph_speech(text, settings, temporary, task=task)
+                else:
+                    self._sender(text, settings, temporary)
             task.check_cancelled()
             if self.page_processor:
                 self.page_processor(temporary, self.output_format, task)

@@ -22,8 +22,9 @@ state), `build-cache/`, and `exports/`. The custom workspace does not discover
 repository tracks, external packs or loose files. Only voice configuration is
 shared: server preferences, saved voice recipes and registered voice metadata
 remain in official `state/`, with no custom transcript or recording payload.
-The two production managers share the configured speech service but have
-independent durable job queues and concurrency limits. In-process playback and
+The two production managers have independent durable job queues and job
+leases, but share one in-process synthesis limit per speech backend (see
+[voice profiles](voice-profiles.md#parallel-generation)). In-process playback and
 API URLs are scoped by workspace; the browser uses a separate storage prefix.
 Switching workspaces reloads the page rather than leaving an official player
 attached to custom endpoints. Inside a workspace the normal persistent player

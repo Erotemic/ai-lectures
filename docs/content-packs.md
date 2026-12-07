@@ -816,7 +816,9 @@ Unchanged background polls preserve the current view and open details. Repeating
 an identical preparation reuses its existing job and matching audio.
 
 Pending work resumes automatically after a restart. Worker leases bound concurrent
-preparations across processes. Selected-block requests have one reserved slot
+preparations across processes; within one server process, all preparations and
+both workspaces share a per-backend synthesis limit
+([parallel generation](voice-profiles.md#parallel-generation)). Selected-block requests have one reserved slot
 alongside background whole-lecture work. Completed request-addressed pages in
 `build-cache/speech/` are reused. Changing one passage can reuse unchanged pages;
 a bibliography-only edit reuses all unchanged speech. Backend failures use bounded

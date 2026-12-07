@@ -227,6 +227,19 @@ This is operational scheduling, so changing capacity does not create an audio
 revision or invalidate recordings. A server without usable capacity discovery
 starts with one worker. Counts are cached briefly and applied as engines open.
 
+Synthesis capacity belongs to the speech server, not to a job, voice profile or
+workspace. Every reader engine in the server process (saved and legacy
+narrators, interactive block requests, voice previews, official and custom
+workspaces) takes a slot from one admission gate per backend (`scheme://host:port`)
+for each synthesis call. Cache hits take no slot. The limit is the largest worker
+count of a live engine for that backend, or `DKVIS_SPEECH_BACKEND_CONCURRENCY`
+(1–64) when set. Waiting requests are admitted interactive first, then background
+caching, then prefetch, with aging so background work is not starved; a request
+waiting for a slot reports that it is waiting for the backend. The gate is local
+to one process: a separate CLI generation run or an external client of the same
+server is not counted. `GET /api/library/production` reports each backend's
+`speech_capacity` (limit, active and waiting requests by kind).
+
 ## Local state and connections
 
 On first use, configured TTS entries import once from `tts.toml` plus its ignored
