@@ -1,8 +1,9 @@
 import { renderHealth } from "./operational-health.mjs";
-import { earlierTranscript, activeJob, preparationState } from "./audio-status.mjs";
+import { earlierTranscript, activeJob, preparationState, renderedRequestCoverage } from "./audio-status.mjs";
 import { customReader, api, post, el, store, lectureURL } from "./api.mjs";
 import { NarrationControls } from "./narration.mjs";
 import { blockGrid, generationStatus } from "./audio-blocks.mjs";
+import {AudioAuditControl} from "./audio-repair.mjs";
 const $ = (id) => document.getElementById(id);
 const title = (text) => el("h1", { text });
 const description = (text) => el("p", { class: "intro", text });
@@ -47,6 +48,7 @@ export class ProductionPanel {
   async render(target) {
     const main = el("section");
     const setup = el("div");
+    const audit = new AudioAuditControl({global: true, onQueued: () => this.showJobs()});
     this.root = main;
     target.replaceChildren(main);
     main.replaceChildren(
@@ -54,7 +56,7 @@ export class ProductionPanel {
       description(
         "Prepared recordings play independently of TTS. Generate missing recordings when a configured backend is available.",
       ),
-      setup,
+      setup, audit.root,
       el("section", { id: "jobs", class: "section" }),
       el("section", { id: "operational-health", class: "section" }),
     );
@@ -62,6 +64,7 @@ export class ProductionPanel {
     this.showHealth();
     const profiles = await api("/api/library/production?probe=0");
     if (!main.isConnected) return;
+    audit.setScope({}, Boolean(profiles.tools_available));
     if (!profiles.profiles.length) {
       setup.append(
         el("div", {
@@ -246,6 +249,7 @@ export class ProductionPanel {
   jobCard(job) {
     const id = job.id;
     const inv = job.inventory;
+    const coverage = renderedRequestCoverage(job);
     const earlier = this.earlierTranscript(job);
     return el(
       "article",
@@ -256,7 +260,7 @@ export class ProductionPanel {
         this.link(this.jobTitle(job), lectureURL(job.lecture_id) + (job.variant ? "?" + new URLSearchParams({narrator: job.variant}) : "")),
       ),
       el("p", {
-        text: this.jobNarrator(job),
+        text: (job.repair ? "Clip repair · " : "") + this.jobNarrator(job),
       }),
       earlier ? el("p", { class: "notice", text: "This job used an earlier transcript." }) : null,
       el("p", {
@@ -269,12 +273,12 @@ export class ProductionPanel {
       }),
       el("p", {
         text: job.published
-          ? `Request published · ${inv.ready} / ${inv.total || "?"} blocks rendered at completion`
-          : `${preparationState(job)} · ${inv.ready} / ${inv.total || "?"} blocks rendered (last observed)`,
+          ? `Request published · ${coverage.ready} / ${coverage.total || "?"} ${coverage.label} rendered at completion`
+          : `${preparationState(job)} · ${coverage.ready} / ${coverage.total || "?"} ${coverage.label} rendered (last observed)`,
       }),
       el("progress", {
-        value: inv.ready,
-        max: Math.max(1, inv.total),
+        value: coverage.ready,
+        max: Math.max(1, coverage.total),
         "aria-label": "Prepared passages",
       }),
       job.error ? el("p", { class: "notice", text: job.error }) : null,

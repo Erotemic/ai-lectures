@@ -124,6 +124,22 @@ export class Player {
       ? "Cancel playback" : this.audio.paused ? (this.started || this.resumeAvailable ? "Resume" : "Play") : "Pause";
     if (control.textContent !== label) control.textContent = label;
     this.lectureController?.syncPlayback?.();
+    const jump = document.getElementById("jump-to-text");
+    if (jump) jump.disabled = !this.recording;
+    const repair = document.getElementById("repair-playing-clip");
+    if (repair) repair.hidden = !this.recording?.generator?.profile_revision || Boolean(this.recording?._job) ||
+      !this.recording?.segments.some(s => s.index === this.index);
+  }
+  revealCurrentText() {
+    const root = document.querySelector(".transcript[data-recording]");
+    if (!this.recording || root?.dataset.recording !== this.recording.id || root.dataset.lecture !== this.row?.id)
+      return false;
+    this.update();
+    const passage = root.querySelector(`.passage[data-index="${this.index}"]`);
+    const target = passage?.querySelector(".speech-segment.active") || passage;
+    if (!target) return false;
+    target.scrollIntoView({block: "center"});
+    return true;
   }
   toggle() {
     if (!this.row) return;

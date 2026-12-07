@@ -52,7 +52,7 @@ export const audioAvailability = (row, settings = null) => classify(publishedSta
 export const hasCompleteAudio = (row, settings = null) => audioAvailability(row, settings) === "complete";
 
 export function matchesJob(row, job, choice) {
-  return Boolean(choice?.variant && job?.lecture_id === row.id && sameTranscript(row, job) &&
+  return Boolean(!job?.repair && choice?.variant && job?.lecture_id === row.id && sameTranscript(row, job) &&
     job.variant === choice.variant &&
     (!choice.profile_revision || job.profile_revision === choice.profile_revision) &&
     (choice.speed === undefined || job.speed === choice.speed));
@@ -77,7 +77,18 @@ export function requestPhase(job) {
     : job.requested_blocks.every(index => states[index] === "ready")) ? "publishing" : "rendering";
 }
 
-const PHASE_LABELS = { "request-complete": "Request complete", superseded: "Superseded transcript",
+// Repair progress is relative to the selected clips, not to the full recording.
+export function renderedRequestCoverage(job) {
+  const inventory = job.inventory || {};
+  if (job.repair) {
+    const blocks = job.repair.blocks;
+    return {ready: blocks.filter(index => inventory.states?.[index] === "ready").length,
+      total: blocks.length, label: "selected clips"};
+  }
+  return {ready: inventory.ready || 0, total: inventory.total || 0, label: "blocks"};
+}
+
+const PHASE_LABELS = { "request-complete": "Request complete", superseded: "Superseded request",
   publishing: "Publishing", rendering: "running" };
 export function preparationState(job) {
   const phase = requestPhase(job);

@@ -829,24 +829,61 @@ class GenerationManager:
     def _saved_job_id(spec):
         return render_target(spec)
 
-    def queue_saved_repair(self, lecture_id, recording, *, snapshot):
-        from .audio_audit import REPAIR_CACHE_PREFIX
+    def queue_saved_repair(self, lecture_id, recording, *, blocks, snapshot):
+        from .audio_audit import repairable_recording
 
+        recording = repairable_recording(snapshot, lecture_id, recording["id"], recording["_release"])
+        segments = {s["index"]: s for s in recording["segments"]}
+        if (not isinstance(blocks, list) or not blocks or
+                any(type(index) is not int or index not in segments for index in blocks)):
+            raise ValueError("Select published audio blocks to regenerate")
+        blocks = sorted(set(blocks))
         generator = recording["generator"]
         (_, spec), = self.saved_requests(
-            [lecture_id], generator["profile"],
+            [lecture_id], generator["profile"], blocks=blocks,
             profile_revision=generator["profile_revision"], snapshot=snapshot,
         )
         if self.variant(spec) != recording["variant"]:
             raise ValueError("The saved recipe would produce a different recording variant")
-        spec["cache_epoch"] = REPAIR_CACHE_PREFIX + uuid4().hex
+        # Keep the normal cache epoch and recipe identity unchanged. A repair
+        # has its own durable request/cache namespace and optional seed.
+        recipe = spec["voice_profile"]["recipe"]
+        request = recipe["config"].get("request", {})
+        nonce = uuid4().hex
+        seed = None
+        if recipe["capabilities"]["adapter"] == "breeze-tts2" or "seed" in request:
+            seed = int(nonce[:8], 16) & 0x7fffffff
+            used_seeds = {request.get("seed"), *(segments[index].get("repair", {}).get("seed") for index in blocks)}
+            while seed in used_seeds:
+                seed = (seed + 1) & 0x7fffffff
+        spec["repair"] = dict(recording=recording["id"], recipe=recording["recipe"],
+                              blocks=blocks, nonce=nonce, seed=seed)
         job_id = self._saved_job_id(spec)
-        return self.jobs.enqueue([(job_id, spec)], fresh_cache=True)[0]
+        return self.jobs.enqueue([(job_id, spec)], blocks=blocks)[0]
+
+    @staticmethod
+    def _saved_cache_key(spec):
+        from .voice_profiles import profile_cache_key
+        epoch = spec.get("cache_epoch")
+        if repair := spec.get("repair"):
+            epoch = "clip-repair-" + repair["nonce"]
+        return profile_cache_key(spec["row"]["id"], spec["voice_profile"], epoch)
+
+    def repair_blocks(self, lecture_id, recording_id, blocks, *, spoken_sha256):
+        from .audio_audit import repairable_recording
+        snapshot = self.library.snapshot(copy=False)
+        row = snapshot["lectures"][lecture_id]
+        if not spoken_sha256:
+            raise ValueError("Supply the current spoken transcript identity")
+        require_audio_input(row, spoken_sha256=spoken_sha256)
+        recording = repairable_recording(snapshot, lecture_id, recording_id)
+        job_id = self.queue_saved_repair(lecture_id, recording, blocks=blocks, snapshot=snapshot)
+        self.tick()
+        return self._public(self.jobs.get(job_id))
 
     def _open_saved(self, record, *, start=True):
         from .audio_audit import REPAIR_CACHE_PREFIX, signal_problem
         from .render_recipe import compile_recipe, page_processor
-        from .voice_profiles import profile_cache_key
         from dkvis.presentation.audio_library import AudioLectureLibrary
 
         spec = record["specification"]
@@ -877,12 +914,12 @@ class GenerationManager:
             self.library.store.root
             / "build-cache"
             / "speech"
-            / profile_cache_key(spec["row"]["id"], saved, spec.get("cache_epoch"))
+            / self._saved_cache_key(spec)
         )
         cache.mkdir(parents=True, exist_ok=True)
         factory = self.engine_factory or AudioLectureLibrary
         process_page = page_processor(saved["recipe"])
-        if (spec.get("cache_epoch") or "").startswith(REPAIR_CACHE_PREFIX):
+        if spec.get("repair") or (spec.get("cache_epoch") or "").startswith(REPAIR_CACHE_PREFIX):
             original_process_page = process_page
 
             def process_page(path, output_format, task):
@@ -904,6 +941,21 @@ class GenerationManager:
             page_processor=process_page,
         )
         settings = engine.settings(saved["recipe"]["config"]["voice"], speed)
+        if repair := spec.get("repair"):
+            # Verify the unmodified engine's exact page request keys before
+            # overriding the seed. A changed pipeline or pagination cannot be
+            # mistaken for a compatible single-block repair.
+            try:
+                detail = engine.detail("000000")
+                keys = [engine._target_from_text("000000", i, settings, text)[2]
+                        for i, text in enumerate(detail["pages"])]
+                if digest({"request_keys": keys}) != repair["recipe"]:
+                    raise ValueError("The original rendering recipe is no longer reproducible")
+                if repair["seed"] is not None:
+                    engine.request_settings = {**engine.request_settings, "seed": repair["seed"]}
+            except Exception:
+                engine.close()
+                raise
         job = dict(
             engine=engine,
             settings=settings,
@@ -914,6 +966,7 @@ class GenerationManager:
             whole_lecture=False,
             base_recording=None,
             voice_profile=saved,
+            repair=spec.get("repair"),
         )
         return job
 
@@ -1569,6 +1622,8 @@ class GenerationManager:
         """Read completed blocks while preparation continues; never enqueue work."""
         with self._lock:
             record = self.jobs.get(job_id)
+            if record["specification"].get("repair"):
+                raise ValueError("Repair audio becomes playable when the replacement is published")
             active = self._jobs.get(job_id)
             job = active or self._open(record, start=False)
             try:
@@ -1606,10 +1661,9 @@ class GenerationManager:
     def playback_file(self, job_id, index, sha):
         # A previously issued playback URL identifies bytes, not today's TTS
         # connection or rendering defaults. Read those bytes without an engine.
-        from .voice_profiles import profile_cache_key
         record = self.jobs.get(job_id)
         spec = record["specification"]
-        key = (profile_cache_key(spec["row"]["id"], spec["voice_profile"], spec.get("cache_epoch"))
+        key = (self._saved_cache_key(spec)
                if spec.get("voice_profile") else speech_cache_key(spec["row"]["id"], {
                    **spec["configuration"], **({"cache_epoch": spec["cache_epoch"]} if spec.get("cache_epoch") else {}),
                }))
@@ -1644,6 +1698,8 @@ class GenerationManager:
         with self._lock:
             record = self.jobs.get(job_id)
             job = self._jobs.get(job_id)
+            if (repair := record["specification"].get("repair")) and index not in repair["blocks"]:
+                raise ValueError("This repair targets different audio blocks")
             if job and record["state"] == "running" and record["owner"] == self.owner:
                 if index >= len(job["engine"].detail("000000")["pages"]):
                     raise ValueError("Unknown audio block")
@@ -1721,6 +1777,7 @@ class GenerationManager:
             "error": record["error"],
             "published": record["published"],
             "requested_blocks": record["requested_blocks"],
+            **({"repair": {"blocks": spec["repair"]["blocks"], "seed": spec["repair"]["seed"]}} if spec.get("repair") else {}),
             "inventory": record["inventory"]
             or {
                 "ready": 0,
@@ -1919,6 +1976,38 @@ class GenerationManager:
         previous = next(
             (r for r in self.library.store.active() if r["pack_id"] == pack_id), None
         )
+        repair = job.get("repair")
+        if repair:
+            # The exact recording is the optimistic precondition. Other
+            # narrators may have published meanwhile, but another change to
+            # this recording must not be overwritten by a stale repair.
+            current = [r for r in snapshot["lectures"][row["id"]]["recordings"]
+                       if r["variant"] == rec["variant"]]
+            already = next((r for r in current if all(any(
+                s["index"] == index and s.get("repair", {}).get("request") == repair["nonce"]
+                for s in r["segments"]) for index in repair["blocks"])), None)
+            if already is not None:
+                yield lambda: already["_release"]
+                return
+            base = next((r for r in current if r["id"] == repair["recording"]), None)
+            if base is None or previous is None or base["_release"] != previous["release"]:
+                raise PreparationTranscriptChanged("The recording changed during repair; reopen it and select the blocks again")
+            if base["pages"] != rec["pages"] or base["recipe"] != repair["recipe"]:
+                raise ValueError("The original recording has incompatible page boundaries or recipe")
+            from .audio_audit import signal_problem
+            replacements = {s["index"]: s for s in rec["segments"] if s["index"] in repair["blocks"]}
+            if set(replacements) != set(repair["blocks"]):
+                raise ValueError("Not all requested repair blocks were rendered")
+            for segment in replacements.values():
+                if problem := signal_problem(files[segment["path"]]):
+                    raise ValueError(f"Regenerated audio failed its signal check: {problem['issue']}")
+                segment["repair"] = dict(request=repair["nonce"], seed=repair["seed"],
+                                         previous_recording=base["id"])
+            rec = deepcopy({key: value for key, value in base.items() if key != "_release"})
+            rec["segments"] = [replacements.get(s["index"], s) for s in rec["segments"]]
+            files = {s["path"]: (files[s["path"]] if s["index"] in replacements else
+                                 Path(previous["directory"]) / s["path"]) for s in rec["segments"]}
+            rec["id"] = recording_id(rec)
         recordings = [(row["id"], rec, files)]
         if previous:
             old = deepcopy(json.loads(previous["catalog"])["lectures"].get(row["id"]))
@@ -1931,7 +2020,8 @@ class GenerationManager:
             if same_transcript(row, old):
                 for existing in old["recordings"]:
                     if (
-                        existing["variant"] == rec["variant"]
+                        not repair
+                        and existing["variant"] == rec["variant"]
                         and existing["recipe"] == rec["recipe"]
                         and existing["pages"] == rec["pages"]
                     ):
@@ -1943,6 +2033,10 @@ class GenerationManager:
                             {segment["index"]: segment for segment in rec["segments"]}
                         )
                         for segment in existing["segments"]:
+                            # An explicit repair remains authoritative over an
+                            # older ordinary cache hit for this same recipe.
+                            if segment.get("repair"):
+                                segments[segment["index"]] = segment
                             if segments[segment["index"]]["path"] == segment["path"]:
                                 # Content-addressed path: same bytes. Prefer the
                                 # immutable published copy (hard-linked) over
@@ -1954,6 +2048,10 @@ class GenerationManager:
                             segments[index] for index in sorted(segments)
                         ]
                         rec["complete"] = len(segments) == len(rec["pages"])
+                        used = {segment["path"] for segment in rec["segments"]}
+                        for path in list(files):
+                            if path not in used:
+                                del files[path]
                         rec["id"] = recording_id(rec)
                 if any(existing["id"] == rec["id"] for existing in old["recordings"]):
                     yield lambda: previous["release"]

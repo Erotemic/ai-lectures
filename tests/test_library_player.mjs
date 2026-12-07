@@ -107,3 +107,21 @@ new Player(callbacks);
 assert.equal(speedValue, '0.75');
 assert.equal(audio.defaultPlaybackRate, 0.75);
 console.log('Normal-speed default, invalid preference recovery and chosen playback rates passed');
+
+// Locating the spoken text scrolls only; it must not alter the media or seek.
+let scrolled = 0, updated = 0;
+const currentSentence = {scrollIntoView(options) { assert.equal(options.block, 'center'); scrolled++; }};
+const passage = {querySelector(selector) { assert.equal(selector, '.speech-segment.active'); return currentSentence; }};
+const transcript = {dataset: {recording: recording.id, lecture: row.id}, querySelector(selector) {
+  assert.equal(selector, '.passage[data-index="1"]'); return passage;
+}};
+const locating = Object.create(Player.prototype);
+Object.assign(locating, {row, recording, index: 1, audio: {currentTime: 7, paused: false}, update() {updated++;}});
+document.querySelector = () => transcript;
+assert.equal(locating.revealCurrentText(), true);
+assert.equal(scrolled, 1); assert.equal(updated, 1);
+assert.deepEqual(locating.audio, {currentTime: 7, paused: false});
+transcript.dataset.recording = 'other';
+assert.equal(locating.revealCurrentText(), false);
+assert.equal(scrolled, 1);
+console.log('Jump to current spoken text preserves playback and checks recording identity');

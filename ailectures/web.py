@@ -183,6 +183,9 @@ def create_app(
     cloud_lock = threading.Lock()
     cleanup_previews = {}
     cleanup_task = None
+    audio_audit_run = None
+    audio_audit_task = None
+    audio_audit_stop = threading.Event()
     # The single record of background reconciliation, read by the catalog
     # (as an operational warning) and the health projection.
     reconciliation_state = dict(last_attempt=None, last_success=None, consecutive_failures=0, error=None)
@@ -655,6 +658,70 @@ def create_app(
         else:
             preview = cleanup_previews[next(reversed(cleanup_previews))]
         return JSONResponse(preview, status_code=202, headers={"Cache-Control": "no-store"})
+
+    async def audio_audit_start(request):
+        from .audio_audit import audit_audio
+
+        nonlocal audio_audit_run, audio_audit_task
+        payload = await body(request)
+        lecture_id = qualified(payload["lecture_id"]) if payload.get("lecture_id") else None
+        recording_id = checksum(payload["recording_id"]) if payload.get("recording_id") else None
+        if recording_id and not lecture_id:
+            raise ValueError("Select a lecture for the recording audit")
+        if lecture_id:
+            require_active_custom_lecture(lecture_id)
+        scope = dict(lecture_id=lecture_id, recording_id=recording_id)
+        if audio_audit_task is not None and not audio_audit_task.done():
+            if audio_audit_run["scope"] != scope:
+                raise Conflict("An audio audit is already running in this workspace")
+            return JSONResponse(audit_view(), status_code=202, headers={"Cache-Control": "no-store"})
+        audio_audit_stop.clear()
+        run = audio_audit_run = dict(id=uuid4().hex, state="running", scope=scope,
+                                     progress=dict(checked=0, total=None))
+        loop = asyncio.get_running_loop()
+
+        def report_progress(checked, total):
+            if checked in {0, total} or checked % 8 == 0:
+                loop.call_soon_threadsafe(run.update, {"progress": dict(checked=checked, total=total)})
+
+        async def scan():
+            try:
+                report = await run_in_threadpool(audit_audio, library, [lecture_id] if lecture_id else (),
+                    recording_id=recording_id, report_progress=report_progress, cancelled=audio_audit_stop.is_set)
+            except Exception as exc:
+                logger.exception("Audio audit failed")
+                run.update(state="failed", error=str(exc))
+            else:
+                run.update(state="cancelled" if report["cancelled"] else "complete", report=report)
+
+        audio_audit_task = asyncio.create_task(scan())
+        return JSONResponse(audit_view(), status_code=202, headers={"Cache-Control": "no-store"})
+
+    def audit_view():
+        if audio_audit_run is None:
+            raise KeyError("No current audio audit")
+        if _custom_workspace:
+            scope = audio_audit_run["scope"]
+            current = library.snapshot(copy=False)["lectures"]
+            if scope["lecture_id"] and scope["lecture_id"] not in current:
+                raise KeyError("This custom reading was discarded or does not exist")
+            if report := audio_audit_run.get("report"):
+                return {**audio_audit_run, "report": {**report, "findings": [
+                    f for f in report["findings"] if f["lecture"] in current]}}
+        return audio_audit_run
+
+    async def audio_audit_status(request):
+        if audio_audit_run is None or request.path_params["audit_id"] != audio_audit_run["id"]:
+            raise KeyError("This audio audit has expired. Start another scan.")
+        return JSONResponse(audit_view(), headers={"Cache-Control": "no-store"})
+
+    async def repair_audio(request):
+        payload = await body(request)
+        key = qualified(payload["lecture_id"])
+        require_active_custom_lecture(key)
+        result = await run_in_threadpool(production().repair_blocks, key,
+            checksum(payload["recording_id"]), payload["blocks"], spoken_sha256=payload.get("spoken_sha256"))
+        return JSONResponse(with_request_status([result])[0], status_code=202)
 
     async def garbage_preview_status(request):
         preview = cleanup_previews.get(request.path_params["preview_id"])
@@ -1676,6 +1743,9 @@ def create_app(
                         pass
                 if cleanup_task is not None:
                     await cleanup_task
+                if audio_audit_task is not None:
+                    audio_audit_stop.set()
+                    await audio_audit_task
                 if producer is not None:
                     await run_in_threadpool(producer.close)
                 if legacy:
@@ -1780,6 +1850,9 @@ def create_app(
         Route(
             "/api/library/production/clear-cache", clear_voice_cache, methods=["POST"]
         ),
+        Route("/api/library/audio-audit", audio_audit_start, methods=["POST"]),
+        Route("/api/library/audio-audit/{audit_id}", audio_audit_status),
+        Route("/api/library/production/repair", repair_audio, methods=["POST"]),
         Route("/api/library/production/prepare", prepare, methods=["POST"]),
         Route("/api/library/production/jobs", jobs),
         Route("/api/library/production/jobs", cancel_jobs, methods=["DELETE"]),
@@ -1807,6 +1880,8 @@ def create_app(
             "/api/library/exports", "/api/library/exports/{export_id}",
             "/api/library/production", "/api/library/production/narrators",
             "/api/library/production/voices", "/api/library/production/prepare",
+            "/api/library/audio-audit", "/api/library/audio-audit/{audit_id}",
+            "/api/library/production/repair",
             "/api/library/production/clear-cache", "/api/library/production/jobs",
             "/api/library/production/jobs/{job_id}", "/api/library/production/jobs/{job_id}/retry",
             "/api/library/production/jobs/{job_id}/playback",

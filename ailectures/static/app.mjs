@@ -272,6 +272,28 @@ $("previous-lecture").onclick = async () => {
 $("next-lecture").onclick = () => Promise.resolve(player.next()).catch((error) => message(error.message));
 $("skip-back").onclick = () => player.seekBy(-15);
 $("skip-forward").onclick = () => player.seekBy(15);
+$("jump-to-text").onclick = async () => {
+  try {
+    if (!player.recording || player.revealCurrentText()) return;
+    const row = player.row;
+    const current = byId(row.id);
+    const href = current && sameTranscript(row, current) ? lectureLink(row.id, player.course)
+      : recordingLink(row.id, player.course, row.origin.release);
+    // Navigate without changing playback, even if a different profile is now
+    // preferred or the currently playing recording is historical.
+    await navigate(href, "locate");
+    if (player.row?.id === row.id && !player.revealCurrentText()) message("The current spoken text could not be located.");
+  } catch (error) { message(error.message); }
+};
+$("repair-playing-clip").onclick = async () => {
+  const row = player.row, recording = player.recording, index = player.index;
+  if (!recording || !window.confirm(`Regenerate clip ${index + 1} in ${recording.label || recording.variant}? The existing audio is kept until a valid replacement is published.`)) return;
+  try {
+    const {repairBlocks} = await import("./audio-repair.mjs");
+    await repairBlocks(row, recording, [index]);
+    message(`Clip ${index + 1} repair queued. See Production for progress.`);
+  } catch (error) { message(error.message); }
+};
 let playbackRouteToken = 0;
 async function updatePlaybackRoute() {
   const token = ++playbackRouteToken;
@@ -493,6 +515,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     course: currentCourse,
     archived: Boolean(release && byId(id)?.spoken_sha256 !== row.spoken_sha256),
     historical: Boolean(release),
+    preservePlayback: autoplay === "locate",
     targetVariant: new URLSearchParams(location.search).get("narrator"),
     active: () => token === renderToken,
     onChange: () => refreshTranscript(),
@@ -678,7 +701,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
           class: "passage" + (player.index === index ? " active" : ""),
           "data-index": index,
         });
-        const parts = recordingTranscriptParts(row, recording, index);
+        const parts = recordingTranscriptParts(player.row, recording, index);
         parts.forEach((part, partIndex) => {
           const heading =
             part.kind === "heading"
@@ -848,7 +871,7 @@ async function lecturePage(id, autoplay = false, token = ++renderToken) {
     layout,
   );
   player.update();
-  if (autoplay) {
+  if (autoplay && autoplay !== "locate") {
     await audio.ready;
     if (token === renderToken) {
       const restart = Boolean(playingQueueEntry || autoplay === "prepared" || progress[id]?.completed);

@@ -1,7 +1,8 @@
 import { api, post, el, getStored, store } from "./api.mjs";
 import { timeAtWord } from "./transcript.mjs";
+import {AudioAuditControl, canRepair, repairBlocks} from "./audio-repair.mjs";
 import { sameTranscript, earlierTranscript, activeJob, terminalJob, currentRecordings,
-  matchesJob, selectJob, preparationState } from "./audio-status.mjs";
+  matchesJob, selectJob, preparationState, renderedRequestCoverage } from "./audio-status.mjs";
 import {
   blockGrid,
   recordingStates,
@@ -147,8 +148,9 @@ export class LectureAudio {
     course = null,
     targetVariant = null,
     historical = false,
+    preservePlayback = false,
   }) {
-    Object.assign(this, { row, player, progress, onChange, onActivate, message, archived, active, course, targetVariant, historical });
+    Object.assign(this, { row, player, progress, onChange, onActivate, message, archived, active, course, targetVariant, historical, preservePlayback });
     this.jobs = [];
     this.recentlyStopped = new Set();
     this.stopping = new Set();
@@ -161,6 +163,19 @@ export class LectureAudio {
       "aria-live": "polite",
     });
     this.blocks = el("div");
+    this.repairSelect = el("select", {"aria-label": "Published clip to regenerate"});
+    this.repairStatus = el("p", {role: "status", class: "muted"});
+    this.repairButton = el("button", {type: "button", text: "Regenerate selected clip", onclick: () => this.regenerateClip()});
+    this.repairPlay = el("button", {type: "button", text: "Play selected published clip", onclick: () => {
+      const index = Number(this.repairSelect.value);
+      if (this.inventory.recording?.segments.some(s => s.index === index)) {
+        this.choose(false, true);
+        this.playPublishedBlock(index, 0);
+      }
+    }});
+    this.repairControls = el("div", {class: "actions", hidden: true},
+      el("label", {}, "Published clip", this.repairSelect), this.repairButton, this.repairPlay, this.repairStatus);
+    this.audioAudit = new AudioAuditControl({onQueued: () => this.poll()});
     this.generations = el("section", {
       "aria-label": "Generation for this lecture",
     });
@@ -268,7 +283,7 @@ export class LectureAudio {
         el("label", { class: "check" }, this.continueBlocks, "Continue to next blocks"),
         el("label", {}, "Blocks ahead", this.ahead)),
       el("p", { class: "muted", text: "Continuous playback and two blocks ahead are on by default. Turn off continuation to study one passage. Lookahead generates missing upcoming blocks; prepared audio is reused." }),
-      this.generations, this.blocks,
+      this.generations, this.blocks, this.repairControls, this.audioAudit.root,
       this.speechSettings,
     );
     this.voiceLabelText = document.createTextNode("Voice for playback and generation");
@@ -434,7 +449,7 @@ export class LectureAudio {
       this.player.row.revision !== this.row.revision ||
       (!remember && this.player.audio?.paused === false &&
         this.player.recording?.id !== choice?.recording_id));
-    if (different && this.player.revealed !== false && !activate) {
+    if ((different && this.player.revealed !== false || this.preservePlayback && this.player.recording && !remember) && !activate) {
       this.resume ||= this.progress;
       this.target = resumeTarget(this.row, this.resume, this.pages);
       this.onChange?.();
@@ -496,7 +511,9 @@ export class LectureAudio {
     const useChoice = key => {this.voiceOptions(key);this.select.value=key;this.choose();};
     this.generationNotice.replaceChildren();
     if (this.transcriptChanged) this.generationNotice.append("A newer spoken transcript is available. Open it before generating or clearing audio. ");
-    const otherJobs = this.jobs.filter(job => job.lecture_id === this.row.id && sameTranscript(this.row, job) && activeJob(job) && !matchesJob(this.row, job, this.choice));
+    const repairs = this.jobs.filter(job => job.repair && sameTranscript(this.row, job) && activeJob(job));
+    if (repairs.length) this.generationNotice.append(`${repairs.length} clip repair ${repairs.length === 1 ? "is" : "jobs are"} active. Published audio remains available until replacement. `);
+    const otherJobs = this.jobs.filter(job => !job.repair && job.lecture_id === this.row.id && sameTranscript(this.row, job) && activeJob(job) && !matchesJob(this.row, job, this.choice));
     if (otherJobs.length) this.generationNotice.append(`${otherJobs.length} other generation ${otherJobs.length === 1 ? "job is" : "jobs are"} active for this transcript. The block counts below describe only the selected voice. `);
     if (this.targetVariant && !this.choices.some(c => c.variant === this.targetVariant || c.key === "recording:" + this.targetVariant))
       this.generationNotice.append("The linked job's exact narration recipe is not selectable here. Its status is listed below. ");
@@ -566,12 +583,49 @@ export class LectureAudio {
         }),
       ),
     );
+    this.updateRepairControls(inventory.recording);
     this.generationList();
     this.syncPlayback();
     this.player.syncControls?.();
     if (this.pending)
       document.getElementById("playing-note").textContent =
         this.status.textContent;
+  }
+  updateRepairControls(recording) {
+    const current = recording && !this.historical && !this.archived && !this.transcriptChanged;
+    const allowed = current && this.data.tools_available && canRepair(recording);
+    this.audioAudit.setScope(current ? {lecture_id: this.row.id, recording_id: recording.id} : null, Boolean(allowed));
+    this.repairControls.hidden = !allowed;
+    if (!allowed) return;
+    if (this.repairRecording !== recording.id) {
+      const previous = this.repairVariant === recording.variant ? this.repairSelect.value : null;
+      this.repairRecording = recording.id;
+      this.repairVariant = recording.variant;
+      this.repairSelect.replaceChildren(...recording.segments.map(s => el("option", {
+        value: s.index, text: `Clip ${s.index + 1} · ${recording.pages[s.index].slice(0, 65)}${s.repair ? " · regenerated" : ""}`,
+      })));
+      if (previous !== null && recording.segments.some(s => String(s.index) === previous)) this.repairSelect.value = previous;
+      else if (this.player.row?.id === this.row.id && this.player.recording?.id === recording.id &&
+          recording.segments.some(s => s.index === this.player.index)) this.repairSelect.value = String(this.player.index);
+      this.repairStatus.textContent = recording.segments.some(s => s.repair && String(s.index) === this.repairSelect.value)
+        ? "A regenerated clip is published. Play the selected published clip to hear the current version." : "";
+    }
+    this.repairPlay.disabled = !recording.segments.length;
+    this.repairButton.disabled = this.repairSubmitting || !recording.segments.length ||
+      this.jobs.some(job => job.repair && activeJob(job) && job.variant === recording.variant);
+  }
+  async regenerateClip() {
+    const recording = this.inventory.recording;
+    if (!canRepair(recording) || this.repairSubmitting || !this.repairSelect.value) return;
+    const index = Number(this.repairSelect.value);
+    this.repairSubmitting = true;
+    this.repairButton.disabled = true;
+    try {
+      await repairBlocks(this.row, recording, [index]);
+      this.repairStatus.textContent = `Clip ${index + 1} repair queued. Existing audio is retained until publication.`;
+      await this.poll();
+    } catch (error) { this.repairStatus.textContent = error.message; }
+    finally { this.repairSubmitting = false; if (!this.disposed) this.render(); }
   }
   voiceOptions(selected = this.select.value) {
     const groups = voiceGroups(
@@ -649,13 +703,14 @@ export class LectureAudio {
           this.choices.find((choice) => choice.variant === job.variant)
             ?.label || `${job.profile} · ${job.voice}`;
         const active = ["queued", "running"].includes(job.state);
+        const coverage = renderedRequestCoverage(job);
         return el(
           "div",
           { class: "generation-item", "data-job": job.id },
-          el("strong", { text: label }),
+          el("strong", { text: (job.repair ? "Clip repair · " : "") + label }),
           el("p", {
             class: "muted",
-            text: `${job.profile_revision ? "Recipe " + job.profile_revision.slice(0, 8) : (job.speed || 1) + "× speech"} · ${preparationState(job)} · ${job.requested_blocks ? (job.requested_blocks.length === 1 ? "block " + (job.requested_blocks[0] + 1) + " requested" : job.requested_blocks.length + " blocks requested") : "whole lecture"} · ${job.inventory.ready}/${job.inventory.total || "?"} blocks rendered (last observed)${earlierTranscript(this.row, job) ? " · earlier transcript" : ""}`,
+            text: `${job.profile_revision ? "Recipe " + job.profile_revision.slice(0, 8) : (job.speed || 1) + "× speech"} · ${preparationState(job)} · ${job.requested_blocks ? (job.requested_blocks.length === 1 ? "block " + (job.requested_blocks[0] + 1) + " requested" : job.requested_blocks.length + " blocks requested") : "whole lecture"} · ${coverage.ready}/${coverage.total || "?"} ${coverage.label} rendered (last observed)${earlierTranscript(this.row, job) ? " · earlier transcript" : ""}`,
           }),
           job.error ? el("p", { class: "notice", text: job.error }) : null,
           ...(active ? job.inventory.queue || [] : []).slice(0, 1).map((item) =>

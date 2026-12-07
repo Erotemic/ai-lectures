@@ -309,3 +309,15 @@ await refreshController.require(1,0.25);
 assert.equal(refreshOpened.length,1);
 assert.deepEqual(playedPublished,[[1,0.25]]);
 console.log('Shared freshness, published coverage, active-job precedence and noninterrupting publication refresh passed');
+
+// A repair is an independent request, never ordinary missing-block production.
+assert.equal(narratorInventory(choice,row,[{...pending,repair:{blocks:[0]}}],['One.','Two.']).job,undefined);
+const locating = Object.create(LectureAudio.prototype);
+const currentRecording = {...installed,id:'playing-older-recording'};
+Object.assign(locating,{row,choices:[{...choice,key:'selected',recording_id:installed.id}],select:{value:'selected'},
+  pages:installed.pages,epoch:0, data:{tools_available:true}, preservePlayback:true,
+  player:{row,recording:currentRecording,audio:{paused:true},open(){throw new Error('Locate replaced playback');}},
+  onChange(){},render(){}});
+locating.choose(false);
+assert.equal(locating.player.recording,currentRecording);
+console.log('Returning to current text preserves the pinned recording; repair jobs are not playback jobs');

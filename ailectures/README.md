@@ -57,7 +57,18 @@ full listening-history links.
 
 ### Audit published audio
 
-Run `audio-audit` with FFmpeg on `PATH`. It checks the currently visible
+The persistent player's **Text** button locates the current sentence (using
+existing timing interpolation) without seeking, changing the narrator, or
+restarting playback. It opens the earlier text when playing an older transcript.
+
+Open **Audio quality audit** on the Production page to scan the workspace, or
+under **Audio blocks & generation** to scan the selected current recording.
+The audit is read-only and reports progress; one scan per workspace runs at a
+time. Its latest result is held in memory, not a second durable audio catalog.
+Download the JSON report if you want to retain it. The official and custom
+reader roots are scanned separately.
+
+Alternatively run `audio-audit` with FFmpeg on `PATH`. It checks the currently visible
 recordings and lists silent, near-silent, missing, undecodable, or changed
 blocks. Near silence means a decoded RMS level at or below −55 dBFS. The
 measurement flags low signal levels and cannot verify the spoken words.
@@ -67,12 +78,25 @@ python -m ailectures --library library-data audio-audit
 python -m ailectures --library library-data audio-audit --lecture music-theory:001000 --json
 ```
 
-Add `--queue-repairs` to regenerate affected reader-produced recordings with
-their saved voice recipes. The reader's production worker regenerates the
-whole affected recording from a fresh cache and checks the new audio before
-publication. The existing release stays available during generation and remains
-in history after replacement. The report identifies recordings that need manual
-repair, such as imported audio without its original rendering recipe.
+Add `--queue-repairs` to regenerate only flagged published clips. In the
+browser, use **Regenerate selected clip** in the lecture's audio tools, the
+repair action on a finding, or **Regenerate this clip** in the player's More →
+Current audio block controls. A manual repair can address pronunciation or
+other speech defects the automatic signal audit cannot detect.
+
+Repairs use the exact saved voice recipe and page boundaries. The repair job has
+a unique cache namespace and a new seed for Breeze or an explicitly seeded
+backend. Other backends get a fresh request, without an assumed seed field.
+The profile, normal cache epoch, and unaffected clips do not change. The new
+clip is signal-checked and published as an immutable recording revision with
+per-clip repair provenance. Ordinary cache hits cannot overwrite a repaired
+clip. A stale recording selection is rejected rather than silently repaired.
+The existing release stays available during generation and remains in history;
+ongoing playback keeps its pinned recording until explicitly changed. Use
+**Play selected published clip** after publication to hear the replacement.
+Imported recordings, legacy recordings without a saved recipe, unavailable
+recipes, and historical (not current) recordings require manual repair. A
+fresh seed is not a guarantee that the speech model will fix a semantic error.
 
 ### Illustrations
 

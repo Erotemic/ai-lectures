@@ -147,7 +147,7 @@ def main(argv=None):
     audio_audit.add_argument("--lecture", action="append", default=[], help="Qualified lecture ID, repeat to scan several")
     audio_audit.add_argument("--workers", type=int, default=4, help="Parallel FFmpeg decoders (default: %(default)s)")
     audio_audit.add_argument("--json", action="store_true")
-    audio_audit.add_argument("--queue-repairs", action="store_true", help="Queue fresh audio for affected saved-profile recordings")
+    audio_audit.add_argument("--queue-repairs", action="store_true", help="Queue fresh audio only for flagged blocks in saved-profile recordings")
     audio_audit.add_argument("--tts-config", type=Path)
     backup = commands.add_parser("backup")
     backup.add_argument("output", type=Path)

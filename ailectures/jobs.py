@@ -193,6 +193,16 @@ class JobStore:
                 job_id = self._resolve_target(db, job_id, specification)
                 accepted.append(job_id)
                 scope = self.cache_scope(specification)
+                if repair := specification.get("repair"):
+                    if blocks != repair["blocks"]:
+                        raise ValueError("A repair can request only its original selected blocks")
+                    for other in db.execute("""SELECT id,specification FROM jobs
+                            WHERE state IN ('queued','running') AND id != ?
+                            AND json_extract(specification, '$.row.id') = ?
+                            AND json_extract(specification, '$.repair') IS NOT NULL""",
+                            (job_id, specification["row"]["id"])):
+                        if self.cache_scope(json.loads(other["specification"])) == scope:
+                            raise ValueError("Another repair is already active for this recording")
                 if fresh_cache:
                     new_epoch = specification.get("cache_epoch")
                     if not scope or not new_epoch:

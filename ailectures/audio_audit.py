@@ -56,7 +56,7 @@ def check_block(file_key):
     return signal_problem(path)
 
 
-def audit_audio(library, lectures=(), *, workers=4, report_progress=None):
+def audit_audio(library, lectures=(), *, recording_id=None, workers=4, report_progress=None, cancelled=None):
     if not shutil.which("ffmpeg"):
         raise ValueError("Audio audit requires FFmpeg on PATH")
     if not 1 <= workers <= 16:
@@ -68,6 +68,8 @@ def audit_audio(library, lectures=(), *, workers=4, report_progress=None):
     blocks = defaultdict(list)
     for key in keys:
         for recording in rows[key]["recordings"]:
+            if recording_id is not None and recording["id"] != recording_id:
+                continue
             release = recording["_release"]
             directory = library.store.packs / releases[release] / release
             generator = recording.get("generator", {})
@@ -75,43 +77,71 @@ def audit_audio(library, lectures=(), *, workers=4, report_progress=None):
                 relative = segment["path"]
                 blocks[directory, relative, segment["sha256"]].append({
                     "lecture": key, "recording": recording["id"], "release": release,
+                    "spoken_sha256": rows[key]["spoken_sha256"], "variant": recording["variant"],
                     "label": recording["label"], "profile": generator.get("profile"),
+                    "repairable": bool(generator.get("profile") and generator.get("profile_revision")
+                                       and releases[release] == "audio-" + digest(key)[:24]),
                     "profile_revision": generator.get("profile_revision"),
                     "block": segment["index"], "path": str((directory / relative).relative_to(library.store.root)),
                 })
 
+    if recording_id is not None and not blocks:
+        raise ValueError("The selected recording has no current published blocks")
     total = len(blocks)
     if report_progress is not None:
         report_progress(0, total)
     findings = []
+    checked = 0
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        for checked, (owners, problem) in enumerate(zip(blocks.values(), executor.map(check_block, blocks)), 1):
-            if problem:
-                findings.extend({**owner, **problem} for owner in owners)
-            if report_progress is not None:
-                report_progress(checked, total)
-    return {"files_checked": total, "threshold_dbfs": SILENCE_DBFS, "findings": findings}
+        # Bound in-flight decoder work, including when the server shuts down.
+        keys = list(blocks)
+        for offset in range(0, len(keys), workers * 2):
+            if cancelled is not None and cancelled():
+                break
+            batch = keys[offset:offset + workers * 2]
+            for key, problem in zip(batch, executor.map(check_block, batch)):
+                checked += 1
+                if problem:
+                    findings.extend({**owner, **problem} for owner in blocks[key])
+                if report_progress is not None:
+                    report_progress(checked, total)
+    return {"files_checked": checked, "files_total": total, "threshold_dbfs": SILENCE_DBFS,
+            "cancelled": checked < total, "findings": findings}
+
+
+def repairable_recording(snapshot, lecture, recording_id, release=None):
+    """Only current reader-managed media with a saved rendering recipe.
+
+    Imported recordings are not silently overwritten, even if they have a
+    familiar profile label. A changed recording must be explicitly reselected.
+    """
+    row = snapshot["lectures"][lecture]
+    recording = next((rec for rec in row["recordings"] if rec["id"] == recording_id
+                      and (release is None or rec["_release"] == release)), None)
+    if recording is None:
+        raise ValueError("The recording changed; reopen the current recording")
+    generator = recording.get("generator", {})
+    pack = next((p for p in snapshot["packs"] if p["release"] == recording["_release"]), {})
+    if not generator.get("profile_revision") or not generator.get("profile"):
+        raise ValueError("No saved rendering recipe for this recording")
+    if pack.get("kind") != "media" or pack.get("id") != "audio-" + digest(lecture)[:24]:
+        raise ValueError("This recording is managed by an installed pack")
+    return recording
 
 
 def queue_repairs(manager, findings):
-    """Regenerate each affected reader-produced recording from its saved recipe."""
+    """Queue only flagged blocks; never invalidate a whole profile cache."""
     snapshot = manager.library.snapshot(copy=False)
-    releases = {pack["release"]: pack for pack in snapshot["packs"]}
     queued, skipped = [], []
-    unique = {(item["lecture"], item["recording"], item["release"]): item for item in findings}
-    for (lecture, recording_id, release), item in unique.items():
-        report = {"lecture": lecture, "recording": recording_id, "release": release}
-        row = snapshot["lectures"].get(lecture, {})
-        recording = next((rec for rec in row.get("recordings", ()) if rec["id"] == recording_id and rec["_release"] == release), None)
-        pack = releases.get(release, {})
+    groups = defaultdict(set)
+    for item in findings:
+        groups[item["lecture"], item["recording"], item["release"]].add(item["block"])
+    for (lecture, recording_id, release), blocks in groups.items():
+        report = {"lecture": lecture, "recording": recording_id, "release": release,
+                  "blocks": sorted(blocks)}
         try:
-            if not item["profile_revision"] or not item["profile"]:
-                raise ValueError("No saved rendering recipe for this recording")
-            if recording is None:
-                raise ValueError("The recording changed during the audit")
-            if pack.get("kind") != "media" or pack["id"] != "audio-" + digest(lecture)[:24]:
-                raise ValueError("This recording is managed by an installed pack")
-            job_id = manager.queue_saved_repair(lecture, recording, snapshot=snapshot)
+            recording = repairable_recording(snapshot, lecture, recording_id, release)
+            job_id = manager.queue_saved_repair(lecture, recording, blocks=sorted(blocks), snapshot=snapshot)
             queued.append({**report, "job": job_id})
         except (KeyError, ValueError) as exc:
             skipped.append({**report, "reason": str(exc)})
