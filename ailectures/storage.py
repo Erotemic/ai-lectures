@@ -64,19 +64,27 @@ def storage_summary(store):
                 ),
             )
         )
-    packs_bytes = tree_bytes(store.packs)
+    from .reclaim import usage
+
+    measured = usage(store.root)
+    logical = measured["logical_bytes"]
+    packs_bytes = logical["packs"]
     active = sum(row["bytes"] for row in releases if row["active"])
     retained = sum(row["bytes"] for row in releases if not row["active"])
     return dict(
         library_root=str(store.root),
         releases=releases,
+        # Per-release and area sizes are logical: hard-linked immutable
+        # media is counted in every release that contains it.
         active_bytes=active,
         retained_bytes=retained,
         unregistered_bytes=max(0, packs_bytes - active - retained),
         packs_bytes=packs_bytes,
-        state_bytes=tree_bytes(store.state),
-        build_cache_bytes=tree_bytes(store.root / "build-cache"),
-        exports_bytes=tree_bytes(store.root / "exports"),
+        state_bytes=logical["state"],
+        build_cache_bytes=logical["build-cache"],
+        exports_bytes=logical["exports"],
+        # Bytes actually allocated once per file across these areas.
+        unique_bytes=measured["unique_bytes"],
     )
 
 

@@ -105,6 +105,49 @@ Keep an independent backup before intentionally deleting history. This tool does
 not sweep arbitrary legacy `audio-cache/`, private voice stores, or unrecognized
 folders.
 
+Staging directories (`.publish-*`, `.install-*`, `.import-*` and similar) are
+removed by their owner on success or failure. Only a crash leaves one behind; the
+stale-audio preview lists those older than the retention period as
+`abandoned-staging`.
+
+## Duplicate published media and leftover publication staging
+
+New publications stage in a hidden directory, move it into the pack store and
+hard-link blocks unchanged since the previous release, so each block's bytes are
+stored once per workspace. Libraries published before this change hold a full
+copy of every earlier block in each release, plus a leftover staging copy of each
+release in `exports/audio-<pack>-<uuid>/`. `reclaim` recovers that space within
+one library root (run it separately for the custom workspace's root):
+
+```bash
+python -m ailectures --library library-data reclaim            # read-only preview
+python -m ailectures --library library-data reclaim --apply PLAN_ID
+python -m ailectures --library library-data reclaim --recover  # after an interruption
+```
+
+The preview hashes every distinct release file and compares it with the checksum
+its release declares (expect it to read every published byte once), then saves
+`state/reclaim-plans/PLAN_ID.json`. It plans:
+
+- hard links replacing byte-identical copies of verified immutable release files
+  under `packs/`. Paths, manifests, checksums, release and recording IDs and media
+  URLs are unchanged;
+- removal of publication staging whose release is installed with exactly the same
+  declared files, all verified.
+
+It retains, and lists, staging whose release never activated (it may be the only
+copy of unpublished audio), hand-made bundles and export tickets in `exports/`,
+and any file whose bytes do not match its declared checksum (reported as a
+finding, never linked or repaired). Speech caches in `build-cache/` and files in
+other workspaces are not touched. Applying requires the reader and
+export/preparation commands to be stopped; it rechecks each file's identity,
+skips anything changed since the preview, records progress in
+`state/reclaim-receipts/` and can be rerun. It refreshes the affected releases'
+validation fingerprints, so the next startup does not rehash them. `storage`
+reports `unique_bytes` (allocated once per file) beside the logical per-release
+and per-area sizes. Copy hard-linked libraries with a tool that preserves hard
+links (for example `rsync -H`) or the copy will be larger, though still correct.
+
 # Ogg Opus for new recordings
 
 New audio generated through the web UI defaults to **Ogg Opus**, with no command,

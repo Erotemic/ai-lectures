@@ -433,3 +433,18 @@ When a proposed change conflicts with an existing documented contract, identify
 and resolve the conflict explicitly, test compatibility, and update the relevant
 documentation. Do not silently reinterpret an old release or mark an aspirational
 architecture as complete.
+
+## 12. Implementation status (7 December 2026)
+
+Recorded against the checkout, not as a claim that every invariant above is
+closed. Each slice has focused tests named here.
+
+| Slice | State | Evidence and remaining work |
+| --- | --- | --- |
+| A | Done | `tests/test_identity_compatibility.py` freezes spoken hashes, revisions, pagination, page cache keys, profile revisions/cache keys, scopes, variants, recording/release and job IDs; media identities match source `57f86521`; older job IDs are reused. |
+| B | Done by the December 7 overlays | Verified in `tests/test_non_migrating_safety.py`. |
+| C | Done for catalog, detail, job playback, preparation and Production | `audio_status` and job `status` projections; cross-layer fixture `tests/audio_status_contract.json`. Stats and storage views read the same projection client-side. |
+| D | Done (process-local) | `dkvis/presentation/speech_capacity.py`; `tests/test_speech_capacity.py`. Not coordinated across separate processes (CLI generation) or external clients. |
+| E | Done without a new intent table | Publication stages in a hidden, disposable directory, moves it into install staging and links unchanged blocks from the earlier immutable release. The pack store's selection is the receipt: a retry after activation without a job receipt republishes nothing and needs no synthesis (`tests/test_publication_storage.py`, `tests/test_pack_processes.py`). Abandoned staging is a GC candidate. Validation fingerprints (`v2:`) ignore ctime so links do not force rehashing; legacy fingerprints upgrade without rehashing. |
+| F | Tool done; see the storage handoff for the applied run | `ailectures reclaim` (verified, journaled, restartable; `tests/test_storage_reclaim.py`); `storage` reports `unique_bytes`. `build-cache/` speech files identical to published media are deliberately not linked (mutable cache). |
+| G | Partial | CLI storage operations are scoped by `--library`. Open: the container's default custom root (`/library-custom-reader`) is on the ephemeral layer; harmless while the image runs `--playback-only`, but needs a volume before enabling custom readings there. No consolidated operational health projection yet. |

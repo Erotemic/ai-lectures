@@ -460,6 +460,8 @@ Authored files in the repository remain a separate backup concern. Preserve them
 with Git or the source ZIP workflow; export their packs when moving to a reader
 without the checkout. Unregistered/staged candidates and duplicate `exports/`
 are not included in a library backup. Keep those separately when needed.
+Published blocks unchanged between releases of one lecture's audio are hard links
+to the same file; see [reclaiming duplicate media](deploying-selected-library.md#duplicate-published-media-and-leftover-publication-staging).
 
 Removing a pack disables discovery and retains media required by old playback,
 feedback, and history. Automatic media deletion stays disabled. Explicit stale-audio previews and offline collection,

@@ -119,6 +119,13 @@ def main(argv=None):
     bundle.add_argument("--output", type=Path)
     bundle.add_argument("--preview", action="store_true")
     bundle.add_argument("--require-complete", action="store_true", help="Refuse an export if any selected lecture lacks complete published audio")
+    reclaim = commands.add_parser(
+        "reclaim", help="Preview verified hard-linking of duplicate published media and removal of "
+                        "leftover publication staging in this library root; explicit plan ID required to apply")
+    reclaim.add_argument("--apply", metavar="PLAN_ID")
+    reclaim.add_argument("--recover", action="store_true", help="Finish an interrupted reclaim run")
+    reclaim.add_argument("--workers", type=int, default=4, help="Parallel checksum readers (1-16)")
+    reclaim.add_argument("--details", action="store_true", help="Print every planned operation, not only the summary")
     commands.add_parser("gc-recover", help="Recover an interrupted offline audio cleanup")
     gc = commands.add_parser("gc", help="Preview stale audio; explicit plan ID required to delete")
     gc.add_argument("--installed-only", action="store_true")
@@ -399,6 +406,29 @@ def main(argv=None):
                     if not args.output: raise ValueError("Specify --output BUNDLE.zip, or use --preview")
                     result = export_deployment(library,selection,args.output,require_complete=args.require_complete,visual_root=args.visual_root)
             print(json.dumps(result,indent=2))
+        elif args.command == "reclaim":
+            from .reclaim import apply_reclaim, plan_reclaim, recover_reclaim
+
+            if not 1 <= args.workers <= 16:
+                raise ValueError("Set --workers between 1 and 16")
+            store = PackStore(args.library, discover=False)
+
+            def progress(stage, done, total):
+                print(f"Reclaim {stage}: {done}/{total}", file=sys.stderr, flush=True)
+            if args.recover:
+                with media_lock(args.library, exclusive=True):
+                    result = recover_reclaim(store)
+            elif args.apply:
+                result = apply_reclaim(store, args.apply, report_progress=progress)
+            else:
+                with media_lock(args.library):
+                    result = plan_reclaim(store, workers=args.workers, report_progress=progress)
+                if not args.details:
+                    result = {key: value for key, value in result.items() if key != "operations"}
+                    result["findings"] = result["findings"][:50]
+                    result["retained"] = result["retained"][:50]
+                    result["plan_file"] = str(store.state / "reclaim-plans" / f"{result['plan_id']}.json")
+            print(json.dumps(result, indent=2))
         elif args.command == "gc-recover":
             from .garbage import recover_garbage
             from .library import Library
