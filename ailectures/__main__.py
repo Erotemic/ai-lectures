@@ -181,8 +181,21 @@ def main(argv=None):
     add_commands(commands)
     args = parser.parse_args(argv)
     repository = getattr(args, "repository", None)
-    if repository is None and not getattr(args,"installed_only",False) and any((Path.cwd() / name).is_dir() for name in ("content", "draft-stages")):
+    # Workspace scope, applied once for every command: a custom reader root
+    # never composes repository or discovered sources (as its server does).
+    from .workspaces import CUSTOM_READER, workspace_kind
+    custom_root = workspace_kind(args.library) == CUSTOM_READER
+    if custom_root and repository is not None:
+        parser.exit(1, "--repository does not apply to a custom reader workspace\n")
+    if repository is None and not custom_root and not getattr(args,"installed_only",False) and any((Path.cwd() / name).is_dir() for name in ("content", "draft-stages")):
         repository = Path.cwd()
+
+    def open_library():
+        from .library import Library
+        return Library(args.library, repository=repository, discover=not custom_root)
+
+    def open_store():
+        return PackStore(args.library, discover=not custom_root)
     from contextlib import ExitStack
     from .maintenance import media_lock
     leases = ExitStack()
@@ -201,7 +214,7 @@ def main(argv=None):
             else:
                 from .library import Library
 
-                rows = list(Library(args.library).snapshot(copy=False)["lectures"].values())
+                rows = list(open_library().snapshot(copy=False)["lectures"].values())
             if args.find_only and not args.find:
                 raise ValueError("--find-only requires --find")
             if args.find_only and args.svg:
@@ -318,7 +331,7 @@ def main(argv=None):
         elif args.command in {"voices", "queue"}:
             from .library import Library
             from .production import GenerationManager
-            manager = GenerationManager(Library(args.library, repository=repository), config=args.tts_config, repository=repository)
+            manager = GenerationManager(open_library(), config=args.tts_config, repository=repository)
             try:
                 if args.command == "voices":
                     profiles = manager.profile_catalog()["profiles"]
@@ -354,7 +367,7 @@ def main(argv=None):
             from .library import Library
             from .production import GenerationManager
 
-            library = Library(args.library, repository=repository)
+            library = open_library()
             snapshot = library.snapshot(copy=False)
             selection = list(args.lecture)
             if args.course:
@@ -406,7 +419,7 @@ def main(argv=None):
             from .library import Library
             from .maintenance import media_lock
             selection = read_json(args.selection) if args.selection else dict(packs=args.pack,collections=args.collection,categories=args.category,tags=args.tag,lectures=args.lecture)
-            library = Library(args.library,repository=repository)
+            library = open_library()
             with media_lock(args.library):
                 if args.preview:
                     result = deployment_plan(library,selection)
@@ -454,18 +467,11 @@ def main(argv=None):
             from .garbage import recover_garbage
             from .library import Library
             with media_lock(args.library,exclusive=True):
-                print(json.dumps(recover_garbage(Library(args.library)),indent=2))
+                print(json.dumps(recover_garbage(open_library()),indent=2))
         elif args.command == "gc":
             from .garbage import garbage_plan, collect_garbage
             from .library import Library
-            from .workspaces import CUSTOM_READER, workspace_kind
-            if workspace_kind(args.library) == CUSTOM_READER:
-                # A custom workspace never composes repository or discovered sources.
-                if args.repository:
-                    raise ValueError("--repository does not apply to a custom reader workspace")
-                library = Library(args.library, discover=False)
-            else:
-                library = Library(args.library,repository=repository)
+            library = open_library()
             policy = dict(keep_days=args.keep_days,keep_text_versions=args.keep_text_versions)
             result = collect_garbage(library,args.apply,**policy) if args.apply else garbage_plan(library,**policy)
             print(json.dumps(result,indent=2))
@@ -484,7 +490,7 @@ def main(argv=None):
 
             with media_lock(args.library):
                 print("Audio audit: reading the current catalog", file=sys.stderr, flush=True)
-                library = Library(args.library, repository=repository)
+                library = open_library()
                 report = audit_audio(library, args.lecture, workers=args.workers, report_progress=progress)
                 if args.queue_repairs:
                     report["repairs"] = {"queued": [], "skipped": []}
@@ -514,7 +520,7 @@ def main(argv=None):
 
             print(
                 json.dumps(
-                    backup_library(PackStore(args.library), args.output), indent=2
+                    backup_library(open_store(), args.output), indent=2
                 )
             )
         elif args.command == "restore":
@@ -524,20 +530,20 @@ def main(argv=None):
         elif args.command == "storage":
             from .storage import storage_summary
 
-            print(json.dumps(storage_summary(PackStore(args.library)), indent=2))
+            print(json.dumps(storage_summary(open_store()), indent=2))
         elif args.command == "validate":
             print(json.dumps(load_release(args.path)["manifest"], indent=2))
         elif args.command == "install":
             print(
                 json.dumps(
-                    PackStore(args.library).install(args.path, expected=args.expected),
+                    open_store().install(args.path, expected=args.expected),
                     indent=2,
                 )
             )
         elif args.command == "remove":
-            PackStore(args.library).remove(args.pack_id)
+            open_store().remove(args.pack_id)
         elif args.command == "list":
-            snapshot = PackStore(args.library).snapshot()
+            snapshot = open_store().snapshot()
             print(
                 json.dumps(
                     {"packs": snapshot["packs"], "lectures": len(snapshot["lectures"])},
@@ -555,7 +561,7 @@ def main(argv=None):
                 if pack and not args.source_only and not args.audio_profile:
                     from .library import Library
 
-                    library = Library(args.library, repository=repository)
+                    library = open_library()
                     snapshot = library.snapshot()
                     for key in pack["lectures"]:
                         for recording in snapshot["lectures"][key]["recordings"]:
@@ -570,7 +576,7 @@ def main(argv=None):
                             }
                             media.append((key, public_record, files))
             if pack is None:
-                store = PackStore(args.library)
+                store = open_store()
                 selected = next(r for r in store.active() if r["pack_id"] == args.pack)
                 catalog = json.loads(selected["catalog"])
                 original = load_release(selected["directory"])

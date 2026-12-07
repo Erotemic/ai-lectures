@@ -138,3 +138,28 @@ def test_workspace_markers_cannot_be_reinterpreted(tmp_path):
     with pytest.raises(ValueError):
         mark_workspace(root, CUSTOM_READER)
 
+
+def test_cli_opens_a_custom_root_in_its_own_scope(tmp_path, monkeypatch, capsys):
+    from ailectures.__main__ import main
+    from ailectures.catalog import RepositoryCatalog
+
+    library = Library(tmp_path / "readings", discover=False)
+    create_draft(library, "A reading opened from the command line.")
+    checkout = tmp_path / "checkout"
+    (checkout / "content").mkdir(parents=True)
+    monkeypatch.chdir(checkout)  # Where the CLI would default to composing the repository.
+    with pytest.raises(SystemExit) as refused:
+        main(["--library", str(library.store.root), "gc", "--repository", str(checkout)])
+    assert refused.value.code == 1
+
+    def composed(*_args, **_kwargs):
+        raise AssertionError("a custom root composed repository sources")
+    monkeypatch.setattr(RepositoryCatalog, "__init__", composed)
+    capsys.readouterr()
+    main(["--library", str(library.store.root), "gc"])
+    assert json.loads(capsys.readouterr().out)["workspace"] == CUSTOM_READER
+    main(["--library", str(library.store.root), "list"])
+    # Commands that read lectures read the custom root's own reading.
+    capsys.readouterr()
+    main(["--library", str(library.store.root), "word-cloud", "--find", "command line", "--find-only", "--json"])
+    assert json.loads(capsys.readouterr().out)["lookup"]["lectures"] == 1
