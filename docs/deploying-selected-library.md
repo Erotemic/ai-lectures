@@ -117,14 +117,18 @@ Only in a custom-reader workspace, and only for readings with an explicit discar
 record (written by **Discard**), does a discarded reading become a candidate, as a
 whole and only after the retention period has passed since that discard: its source
 and media releases (`discarded-release`), finished job caches and speech caches used
-only by it. Readings inactive without a discard record (for example discarded
-before records existed), active again, or referenced by listener progress or
-feedback, a job or a retained snapshot are retained and reported. Pack namespaces
+only by it. The discard record is written in the same transaction as the
+deselection, and restoring either pack of the reading removes it in the
+activation transaction, so a later ordinary deactivation is not a discard.
+Readings inactive without a discard record (for example discarded before records
+existed, or restored since), or referenced by listener progress or feedback, a job
+or a retained snapshot are retained and reported. Pack namespaces
 are not ownership: a custom reading exported and installed in the official library
 is official content and keeps official retention. Explicit exports are never
-candidates. For a custom root, run the CLI against that root
-(`gc --library CUSTOM_ROOT`, no `--repository`); an unmarked root is treated as
-official until the server or a saved reading marks it. The preview reports logical
+candidates. Every CLI command opens a custom-marked root in its own scope, as
+its server does: no repository or discovered sources (an explicit `--repository`
+is refused, and the checkout is not composed by default). An unmarked root is
+treated as official until the server or a saved reading marks it. The preview reports logical
 `bytes` and `reclaimable_bytes`, the allocated bytes freed because every name of a
 file is a candidate (hard-linked media shared with a retained release is not).
 
@@ -211,15 +215,22 @@ It writes only `--output` (which must be outside the library root): SQLite is
 opened read-only and files are only read. It validates every registered release
 directly (hashing each distinct inode once), reports any release that cached
 validation would accept but direct validation rejects, compares identities with a
-baseline, lists reclaim receipts, checks evidence for staging removed by applied
-reclaim plans, and measures logical, unique and allocated bytes. Paths in the output
+baseline, and measures logical, unique and allocated bytes. For reclaim it
+reports each planned staging directory's actual outcome from the receipts
+(`removed`, `skipped` with its reason, `restored` or `interrupted` by recovery,
+`absent at apply`), merged across repeated applications of a plan, and checks
+duplicate evidence for removed directories only. Receipts written before
+per-directory records (v1) record only a count: their removals are inferred as
+planned minus skipped, accepted only when that matches the count and every such
+directory is gone, and otherwise reported as `unattributed`. Paths in the output
 are relative to the library root. The 7 December 2026 evidence is in
 `docs/planning/evidence/`.
 
 # Operational health
 
 `GET /api/library/health` (and `/custom-reader/api/library/health`), summarized on
-the Production page and in Settings, reports one
+the Production page and in Settings (a failed refresh is shown, with the last
+report kept but marked out of date), reports one
 workspace's last reconciliation attempt and success, consecutive failures and the
 current warning, pack discovery errors, recovered/quarantined activations,
 preparation job counts and failures in the last 24 hours (truncated error messages;

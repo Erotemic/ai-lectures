@@ -71,7 +71,8 @@ root. Per-reading secure erasure is not implemented. Discard records the reading
 and its time in the custom workspace (marked as such in `state/workspace.json`);
 the explicit `gc` preview/apply for the custom root can remove a discarded
 reading's releases and caches once the retention period has passed since the
-discard (see [cleanup](deploying-selected-library.md#clean-up-stale-audio)). A
+discard (see [cleanup](deploying-selected-library.md#clean-up-stale-audio)).
+Restoring an earlier release of the reading withdraws its discard record. A
 reading exported and installed in the official library follows official retention.
 
 This is a local/server-shared workspace, not an access-controlled private vault.

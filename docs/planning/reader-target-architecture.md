@@ -434,17 +434,49 @@ and resolve the conflict explicitly, test compatibility, and update the relevant
 documentation. Do not silently reinterpret an old release or mark an aspirational
 architecture as complete.
 
-## 12. Implementation status (7 December 2026, revised after second review)
+## 12. Final dispositions (7 December 2026, after the third review)
 
-Recorded against the checkout. A slice is marked done only where the named tests
-or the recorded audit demonstrate it; remaining gaps are listed, not implied.
+Every slice is closed: done where the named tests or committed audit evidence
+demonstrate it, and otherwise an explicit, intentional limitation recorded
+below. Further work on a limitation needs a new concrete consumer or
+measurement, not continuation of this plan.
 
-| Slice | State | Demonstrated evidence | Remaining |
-| --- | --- | --- | --- |
-| A | Done | `tests/test_identity_compatibility.py` freezes spoken hashes, revisions, pagination, page cache keys, profile revisions/cache keys, scopes, variants, recording/release and job IDs; older job IDs are reused. Identities of both real roots unchanged across the reclaim ([evidence](evidence/README.md)). | — |
-| B | Done by the December 7 overlays | `tests/test_non_migrating_safety.py`. | — |
-| C | Done for catalog, detail, job playback, preparation and Production | `audio_status` and job `status` projections; cross-layer fixture `tests/audio_status_contract.json` (Python and JS). Remaining `complete` reads are recording-level data, not separate predicates. | CLI status output not converted. |
-| D | Done in-process | One gate per backend; priority, aging, cancellation, two-workspace limit, promotion of a request already waiting for a slot; per-class admissions, promotions, admission wait and slot hold (synthesis) time; generation history records service time (synthesis plus post-processing) with admission wait stored separately and excluded from estimates and from in-flight service time (`tests/test_speech_capacity.py`). Backend state is reported once, by the health projection (the duplicate field in the Production profile response was removed). | Not shared with separate processes (CLI generation) or external clients. Real time-to-next-audio/throughput not yet measured against the live backend. |
-| E | Done for in-process failure and process death | Activation is the commit; staged bytes enter `packs/` only inside the write transaction under a marker; error before commit restores staging; a killed activation is quarantined to `recovered-activations/`, never activated. Tested boundaries: conflict before the move, failure and kill after the move before commit, marker after commit, activation without job receipt, rejected activation, failed publication retried with no new synthesis (`tests/test_pack_processes.py`, `tests/test_publication_storage.py`). | No separate intent table (the selection is the receipt). Pack directory rename not fsynced (power-loss durability is the filesystem's). `library.lock.json` (diagnostic) can briefly reflect an uncommitted selection. |
-| F | Tool corrected; applied run audited with a committed command | `reclaim` v2 hashes every keeper and target at the link boundary (a stat identity is not content evidence; an in-place rewrite with restored mtime is detected, never propagated, and clears the damaged release's cached validation); links only into releases matching their last full validation and recertifies only if nothing but the linked names changed; removes staging only with per-file positive evidence rehashed under the exclusive lock; durable journal; verifying recovery (`tests/test_storage_reclaim.py`, each reproduction failing on the previous code). Ordinary startup still uses the stat fingerprint. Read-only `integrity-audit` command (`tests/test_integrity_audit.py`, including a no-write check) and committed evidence: all 2606 releases validate directly, no cached/direct disagreement, every removed staging file proven a duplicate. Logical, unique, allocated and reclaimable bytes reported separately. | `build-cache/` (16 GB) duplicates intentionally untouched; reflinks not evaluated. Stat-fingerprint startup validation cannot detect an in-place rewrite that preserves size and mtime; the audit command does. |
-| G | Partial | Health projection per workspace, shown on the Production page and in Settings (`tests/test_operational_health.py`, `tests/test_operational_health.mjs`); one reconciliation record feeds both catalog warnings and health. Workspace kind recorded explicitly (`state/workspace.json`) by the server and by saving a custom reading; a root of one kind cannot be served as the other. Default custom root not used on a container's ephemeral layer; tests fix the mount table explicitly (`tests/conftest.py`), with dedicated guard tests. Discarded readings are collected only in a custom-reader workspace, only with an explicit discard record, only after retention since discard, as a whole; promoted readings in the official library keep official retention; the `gc` CLI scopes a custom root without repository sources (`tests/test_discard_lifecycle.py`). | `compose.yaml` documents (commented) the custom volume; the image runs `--playback-only`. A custom root not yet marked (never served or saved since this change) is treated as official, i.e. conservatively. No server-side listener sync backlog exists to report. CLI scoping review incomplete for other commands. |
+| Slice | Disposition | Demonstrated evidence |
+| --- | --- | --- |
+| A | Done | `tests/test_identity_compatibility.py` freezes spoken hashes, revisions, pagination, page cache keys, profile revisions/cache keys, scopes, variants, recording/release and job IDs; older job IDs are reused. Identities of both real roots unchanged across the reclaim ([evidence](evidence/README.md)). |
+| B | Done (December 7 overlays) | `tests/test_non_migrating_safety.py`. |
+| C | Done | Server `audio_status` and job `status` projections serve the catalog, detail, job playback, preparation and Production; the CLI (`prepare --skip-complete`) and deployment (`bundle`, `--require-complete`) use the same projection. Cross-layer fixture `tests/audio_status_contract.json` (Python and JS). Remaining `complete` reads are recording-level data, not separate predicates. |
+| D | Done in-process | One admission gate per backend shared by every managed consumer in the server process: priority, aging, cancellation, two-workspace limit, promotion of a waiting request; per-class admissions, promotions, admission wait and slot hold time. Generation history stores service time (synthesis plus post-processing) with admission wait separate, excluded from estimates and in-flight service time (`tests/test_speech_capacity.py`). Backend state is reported once, by the health projection. |
+| E | Done for in-process failure and process death | Activation is the commit; staged bytes enter `packs/` only inside the write transaction under a marker; error before commit restores staging; a killed activation is quarantined to `recovered-activations/`, never activated (`tests/test_pack_processes.py`, `tests/test_publication_storage.py`). |
+| F | Done; applied run audited | `reclaim` v2 hashes keeper and target at the link boundary, links only into releases matching their last full validation, removes staging only with per-file positive evidence under the exclusive lock, journals durably (recording each staging directory's outcome, including directories already absent), and recovers by reverifying (`tests/test_storage_reclaim.py`). The read-only `integrity-audit` reports per-directory outcomes from receipts, merged across repeated applications, and reads historical count-only receipts conservatively (`tests/test_integrity_audit.py`). Committed v2 evidence: all 2,606 releases validate directly, no cached/direct disagreement, identities unchanged, every removal confirmed and every removed staging file proven a duplicate. |
+| G | Done | Health projection per workspace, shown in Production and Settings; a failed refresh is shown with the last report marked stale (`tests/test_operational_health.py`, `tests/test_operational_health.mjs`). One reconciliation record feeds catalog warnings and health. Workspace kind recorded explicitly; a root of one kind cannot be served as the other; every CLI command opens a custom root in its own scope (no repository or discovered sources). Discard intent is written with the deselection and withdrawn by restoring the reading inside the activation transaction; collection requires a custom workspace, a discard record and retention since the discard; promoted readings keep official retention (`tests/test_discard_lifecycle.py`). Default custom root refused on a container's ephemeral layer; tests fix the mount table (`tests/conftest.py`). |
+
+Removed authorities and paths: the duplicate backend-capacity field in the
+Production profile response, the separate reconciliation-error variable, the
+`retirements` table (replaced by discard records), and the per-command `gc`
+workspace special case (replaced by CLI-wide scoping).
+
+### Intentional limitations
+
+- **Admission is per server process.** CLI generation and external clients of a
+  speech backend are not admitted by the server's gate. Cross-process or
+  distributed scheduling is out of scope until a measured shared deployment
+  needs it. Real time-to-next-audio and throughput have not been measured
+  against the live backend.
+- **No separate publication intent table.** The committed selection is the
+  receipt. Pack directory renames are not fsynced, so power-loss durability is
+  the filesystem's. `library.lock.json` is a diagnostic written inside the
+  activation transaction and can briefly show a selection that then rolls back.
+- **Startup validation is a stat fingerprint.** It cannot detect an in-place
+  rewrite that preserves size and mtime; the reclaim boundary hashes, and
+  `integrity-audit` verifies the whole root on demand.
+- **Storage scope.** `build-cache/` (about 16 GB) duplicates are intentionally
+  untouched; reflinks were not evaluated. No further destructive migration is
+  planned.
+- **Workspace marking is conservative.** A custom root that has not been served
+  or saved since markers were introduced is treated as official (official
+  retention, official CLI scope) until it is.
+- **Deployment.** `compose.yaml` documents the custom volume as a commented
+  option because the image runs `--playback-only`. There is no server-side
+  listener sync backlog to report.
+- **Discard is not secure deletion** (see `docs/custom-reader.md`).
