@@ -126,6 +126,14 @@ def main(argv=None):
     reclaim.add_argument("--recover", action="store_true", help="Finish an interrupted reclaim run")
     reclaim.add_argument("--workers", type=int, default=4, help="Parallel checksum readers (1-16)")
     reclaim.add_argument("--details", action="store_true", help="Print every planned operation, not only the summary")
+    audit = commands.add_parser(
+        "integrity-audit", help="Read-only: verify every registered release, identities, reclaim receipts "
+                                "and physical usage of this library root; writes only --output")
+    audit.add_argument("--output", type=Path, required=True, help="Machine-readable JSON evidence file")
+    audit.add_argument("--baseline", type=Path, help="An earlier audit output to compare identities with")
+    audit.add_argument("--fdupes", type=Path, help="fdupes -r output, as evidence for removed staging")
+    audit.add_argument("--pre-apply-listing", type=Path, help="A file listing taken before a reclaim apply")
+    audit.add_argument("--workers", type=int, default=8, help="Parallel checksum readers (1-16)")
     commands.add_parser("gc-recover", help="Recover an interrupted offline audio cleanup")
     gc = commands.add_parser("gc", help="Preview stale audio; explicit plan ID required to delete")
     gc.add_argument("--installed-only", action="store_true")
@@ -406,6 +414,19 @@ def main(argv=None):
                     if not args.output: raise ValueError("Specify --output BUNDLE.zip, or use --preview")
                     result = export_deployment(library,selection,args.output,require_complete=args.require_complete,visual_root=args.visual_root)
             print(json.dumps(result,indent=2))
+        elif args.command == "integrity-audit":
+            from .integrity_audit import audit_library, summary
+
+            if not 1 <= args.workers <= 16:
+                raise ValueError("Set --workers between 1 and 16")
+            if args.output.resolve().is_relative_to(Path(args.library).resolve()):
+                raise ValueError("Write the audit output outside the library root")
+            report = audit_library(
+                args.library, baseline=json.loads(args.baseline.read_text()) if args.baseline else None,
+                fdupes=args.fdupes, listing=args.pre_apply_listing, workers=args.workers,
+                report_progress=lambda stage, done, total: print(f"Audit {stage}: {done}/{total}", file=sys.stderr, flush=True))
+            args.output.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+            print(json.dumps(summary(report), indent=2))
         elif args.command == "reclaim":
             from .reclaim import apply_reclaim, plan_reclaim, recover_reclaim
 

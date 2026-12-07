@@ -24,8 +24,11 @@ regenerated, deleted or migrated by this audit.
 - Removed staging directories reconstructed from the v1 plans, a pre-apply file
   listing of `exports/` (audio files only, 14:14) and the operator's `fdupes -r`
   output (14:37); the apply ran at 14:56 (official) and 15:00 (custom).
-- The audit script and its JSON outputs are session scratch files, not
-  committed; the figures below are copied from them.
+- The audit is the committed, read-only `integrity-audit` command
+  (`ailectures/integrity_audit.py`, `tests/test_integrity_audit.py`). Its
+  machine-readable outputs and the pre-apply identity baselines are in
+  [evidence/](evidence/README.md), with the commands to reproduce them; a rerun
+  with the committed command matched the first (scratch) run exactly.
 
 ## Results
 
