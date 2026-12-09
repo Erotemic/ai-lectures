@@ -14,7 +14,7 @@ export function partitionJobs(jobs) {
     history = [];
   for (const job of jobs) {
     if (activeJob(job)) active.push(job);
-    else if (["ready", "cancelled"].includes(job.state)) history.push(job);
+    else if (["ready", "cancelled", "replaced"].includes(job.state)) history.push(job);
     else attention.push(job);
   }
   const newest = (a, b) =>
@@ -36,6 +36,9 @@ export class ProductionPanel {
     Object.assign(this, options);
     this.cancelling = new Set();
     this.cancelErrors = new Map();
+    this.recovering = new Set();
+    this.recoveryErrors = new Map();
+    this.recoveryStatus = "";
     this.cancellingAll = false;
     this.bulkStatus = "";
     this.historyOpen = false;
@@ -250,9 +253,18 @@ export class ProductionPanel {
   }
   jobCard(job) {
     const id = job.id;
-    const inv = job.inventory;
+    const inv = job.inventory || {};
     const coverage = renderedRequestCoverage(job);
     const earlier = this.earlierTranscript(job);
+    const staleRepair = job.repair && !earlier && ["settings_changed", "superseded"].includes(job.state);
+    const replacement = !staleRepair && ["ready", "cancelled", "failed", "settings_changed", "superseded"].includes(job.state) &&
+      (earlier || ["settings_changed", "superseded"].includes(job.state));
+    const retry = !replacement && ["failed", "cancelled"].includes(job.state);
+    const action = replacement ? "reprepare" : "retry";
+    const actionLabel = replacement
+      ? job.requested_blocks != null ? "Prepare whole current lecture"
+        : earlier ? "Prepare current transcript" : "Prepare with current settings"
+      : "Retry preparation";
     return el(
       "article",
       { class: "card", "data-job": id },
@@ -291,6 +303,9 @@ export class ProductionPanel {
             text: this.cancelErrors.get(id),
           })
         : null,
+      !activeJob(job) && inv.states?.length && job.state !== "ready" ? el("p", {
+        class: "muted", text: "Last observed block states (not live):",
+      }) : null,
       blockGrid(inv.states || []),
       ...(["queued", "running"].includes(job.state)
         ? inv.queue || []
@@ -304,20 +319,23 @@ export class ProductionPanel {
           }),
         ),
       ),
-      earlier || ["settings_changed", "superseded"].includes(job.state)
-        ? this.link(
-            earlier || job.state === "superseded" ? "Prepare current transcript" : "Prepare with current settings",
-            "/production?lecture=" + encodeURIComponent(job.lecture_id),
-          )
-        : ["failed", "cancelled"].includes(job.state)
-          ? this.button("Retry preparation", async () => {
-              await post(
-                "/api/library/production/jobs/" + id + "/retry",
-                {},
-              );
-              await this.showJobs();
-            })
-          : null,
+      job.state === "replaced" ? el("p", { class: "muted", text: "A replacement request was accepted. This request is retained as history." }) : null,
+      replacement ? el("p", {
+        class: "muted",
+        text: "Prepare the whole current lecture using this narrator's current settings. Reusable cached audio is kept.",
+      }) : null,
+      this.recoveryErrors.has(id) ? el("p", {
+        class: "notice", role: "alert", text: this.recoveryErrors.get(id),
+      }) : null,
+      replacement || retry ? el("button", {
+        type: "button", class: "primary", "data-recover-job": id,
+        "data-recover-label": actionLabel,
+        disabled: this.recovering.has(id),
+        text: this.recovering.has(id) ? "Queueing…" : actionLabel,
+        onclick: () => this.recoverJob(id, action),
+      }) : null,
+      replacement ? this.link("Choose different preparation settings", "/production?lecture=" + encodeURIComponent(job.lecture_id)) : null,
+      staleRepair ? this.link("Reopen recording and select clips again", lectureURL(job.lecture_id) + "?" + new URLSearchParams({narrator: job.variant})) : null,
       ["queued", "running"].includes(job.state)
         ? el("button", {
             type: "button",
@@ -357,7 +375,7 @@ export class ProductionPanel {
         el("strong", { text: this.jobTitle(job) }),
         el("span", {
           class: "muted",
-          text: `${this.jobNarrator(job)} · ${job.state === "ready" ? "Completed" : "Cancelled"}${this.earlierTranscript(job) ? " · Earlier transcript" : ""}`,
+          text: `${this.jobNarrator(job)} · ${job.state === "ready" ? "Completed" : job.state === "replaced" ? "Replaced" : "Cancelled"}${this.earlierTranscript(job) ? " · Earlier transcript" : ""}`,
         }),
         when,
       ),
@@ -397,6 +415,7 @@ export class ProductionPanel {
         }) : null,
       ),
       el("p", { role: "status", "data-cancel-status": "", text: this.bulkStatus }),
+      el("p", { role: "status", "data-recovery-status": "", text: this.recoveryStatus }),
       active.length
         ? el(
             "div",
@@ -467,6 +486,8 @@ export class ProductionPanel {
       jobs, finished,
       [...this.cancelling],
       [...this.cancelErrors],
+      [...this.recovering],
+      [...this.recoveryErrors],
       this.cancellingAll,
       jobs.filter((job) => this.earlierTranscript(job)).map((job) => job.id),
     ]);
@@ -474,6 +495,32 @@ export class ProductionPanel {
     this.drawJobs(target, jobs, finished);
     this.jobsTarget = target;
     this.jobsSignature = signature;
+  }
+  syncRecoveryControls() {
+    for (const button of this.root?.querySelectorAll("[data-recover-job]") || []) {
+      const pending = this.recovering.has(button.dataset.recoverJob);
+      button.disabled = pending;
+      button.textContent = pending ? "Queueing…" : button.dataset.recoverLabel;
+    }
+  }
+  async recoverJob(id, action) {
+    if (this.recovering.has(id)) return;
+    this.recovering.add(id);
+    this.recoveryErrors.delete(id);
+    this.syncRecoveryControls();
+    try {
+      const job = await post("/api/library/production/jobs/" + id + "/" + action, {});
+      this.recoveryStatus = `${this.jobTitle(job)}: preparation ${preparationState(job)}.`;
+    } catch (error) {
+      this.recoveryErrors.set(id, "Could not queue preparation: " + error.message);
+      this.recoveryStatus = "Could not queue preparation: " + error.message;
+    } finally {
+      const status = this.root?.querySelector("[data-recovery-status]");
+      if (status) status.textContent = this.recoveryStatus;
+      this.recovering.delete(id);
+      this.syncRecoveryControls();
+      await this.showJobs().catch(error => this.message(error.message));
+    }
   }
   setBulkStatus(text) {
     this.bulkStatus = text;

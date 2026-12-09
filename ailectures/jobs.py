@@ -39,6 +39,8 @@ class JobStore:
                 row[1] for row in db.execute("PRAGMA table_info(jobs)")
             }:
                 db.execute("ALTER TABLE jobs ADD COLUMN requested_blocks TEXT")
+            if "replacement_id" not in {row[1] for row in db.execute("PRAGMA table_info(jobs)")}:
+                db.execute("ALTER TABLE jobs ADD COLUMN replacement_id TEXT")
 
     @contextmanager
     def connect(self):
@@ -85,20 +87,20 @@ class JobStore:
                 )
             ]
 
-    FINISHED = ("ready", "cancelled")
+    FINISHED = ("ready", "cancelled", "replaced")
 
     def list_current(self):
         """Jobs that are not finished: active ones and those needing attention."""
         with self.connect() as db:
             return [self.decode(row) for row in db.execute(
-                "SELECT * FROM jobs WHERE state NOT IN ('ready','cancelled','cleared') ORDER BY created_at,id")]
+                "SELECT * FROM jobs WHERE state NOT IN ('ready','cancelled','replaced','cleared') ORDER BY created_at,id")]
 
     def list_finished(self, limit, offset=0):
         """The newest finished jobs, decoding only the requested page."""
         with self.connect() as db:
-            total = db.execute("SELECT count(*) FROM jobs WHERE state IN ('ready','cancelled')").fetchone()[0]
+            total = db.execute("SELECT count(*) FROM jobs WHERE state IN ('ready','cancelled','replaced')").fetchone()[0]
             ids = [row[0] for row in db.execute(
-                "SELECT id FROM jobs WHERE state IN ('ready','cancelled') ORDER BY updated_at DESC, id LIMIT ? OFFSET ?",
+                "SELECT id FROM jobs WHERE state IN ('ready','cancelled','replaced') ORDER BY updated_at DESC, id LIMIT ? OFFSET ?",
                 (limit, offset))] if limit else []
             rows = {row["id"]: self.decode(row) for row in db.execute(
                 f"SELECT * FROM jobs WHERE id IN ({','.join('?' * len(ids))})", ids)} if ids else {}
@@ -188,11 +190,24 @@ class JobStore:
         with self.connect() as db:
             return [(self._resolve_target(db, key, spec), spec) for key, spec in specifications]
 
-    def enqueue(self, specifications, *, blocks=None, requeue_ready=False, missing_published=(), fresh_cache=False, skip_active_audio=False):
+    def enqueue(self, specifications, *, blocks=None, requeue_ready=False, missing_published=(), fresh_cache=False, skip_active_audio=False, replaces=None):
         now = time.time()
         accepted = []
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            if replaces is not None:
+                checksum(replaces)
+                if len(specifications) != 1 or blocks is not None or skip_active_audio or fresh_cache:
+                    raise ValueError("A replacement prepares one whole lecture")
+                source = db.execute("SELECT * FROM jobs WHERE id=?", (replaces,)).fetchone()
+                if source is None:
+                    raise KeyError("Unknown preparation job")
+                if source["state"] == "replaced":
+                    return [source["replacement_id"]]
+                if source["state"] not in {"failed", "settings_changed", "superseded", "ready", "cancelled"}:
+                    raise ValueError("Only stopped preparations can be replaced")
+                if json.loads(source["specification"])["row"]["id"] != specifications[0][1]["row"]["id"]:
+                    raise ValueError("A replacement must prepare the same lecture")
             if skip_active_audio:
                 active = set(map(tuple, db.execute(
                     """SELECT json_extract(specification, '$.row.id'),
@@ -252,10 +267,10 @@ class JobStore:
                     raise ValueError(
                         "Preparation identity has conflicting specifications"
                     )
-                elif previous["state"] in {"failed", "cancelled", "settings_changed", "superseded"}:
+                elif previous["state"] in {"failed", "cancelled", "settings_changed", "superseded", "replaced"}:
                     db.execute(
-                        "UPDATE jobs SET state='queued',attempts=0,retry_at=0,error=NULL,owner=NULL,lease_until=NULL,published=NULL,inventory=NULL,requested_blocks=?,updated_at=? WHERE id=?",
-                        (requested, now, job_id),
+                        "UPDATE jobs SET specification=?,state='queued',attempts=0,retry_at=0,error=NULL,owner=NULL,lease_until=NULL,published=NULL,inventory=NULL,replacement_id=NULL,requested_blocks=?,updated_at=? WHERE id=?",
+                        (data if replaces is not None else previous["specification"], requested, now, job_id),
                     )
                 else:
                     old_blocks = (
@@ -278,14 +293,20 @@ class JobStore:
                     if merged != previous["requested_blocks"] or (needs_publication and previous["state"] == "ready"):
                         if previous["state"] == "ready":
                             db.execute(
-                                "UPDATE jobs SET requested_blocks=?,state='queued',attempts=0,retry_at=0,owner=NULL,lease_until=NULL,published=NULL,inventory=NULL,error=NULL,updated_at=? WHERE id=?",
-                                (merged, now, job_id),
+                                "UPDATE jobs SET specification=?,requested_blocks=?,state='queued',attempts=0,retry_at=0,owner=NULL,lease_until=NULL,published=NULL,inventory=NULL,error=NULL,updated_at=? WHERE id=?",
+                                (data if replaces is not None else previous["specification"], merged, now, job_id),
                             )
                         else:
                             db.execute(
                                 "UPDATE jobs SET requested_blocks=?,published=NULL,updated_at=? WHERE id=?",
                                 (merged, now, job_id),
                             )
+            # Retire the stopped request only after its replacement is accepted,
+            # in the same transaction. Keep published/cancelled history intact.
+            if replaces is not None and accepted[0] != replaces:
+                db.execute("""UPDATE jobs SET state='replaced',replacement_id=?,updated_at=?
+                    WHERE id=? AND state IN ('failed','settings_changed','superseded')""",
+                    (accepted[0], now, replaces))
         return accepted
 
     @staticmethod
@@ -463,7 +484,7 @@ class JobStore:
         self.get(job_id)
         with self.connect() as db:
             db.execute(
-                "UPDATE jobs SET state='cancelled',owner=NULL,lease_until=NULL,updated_at=? WHERE id=? AND state!='ready'",
+                "UPDATE jobs SET state='cancelled',owner=NULL,lease_until=NULL,updated_at=? WHERE id=? AND state NOT IN ('ready','replaced','cleared')",
                 (time.time(), job_id),
             )
 

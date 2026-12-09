@@ -754,7 +754,7 @@ class GenerationManager:
         return dict(**catalog, choices=choices, pages=pages)
 
     def prepare_saved(
-        self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, skip_active_audio=False, revision=None, spoken_sha256=None
+        self, lecture_ids, profile_id, *, profile_revision=None, blocks=None, skip_active_audio=False, revision=None, spoken_sha256=None, replaces=None
     ):
         snapshot = self.library.snapshot(copy=False)
         requests = self.saved_requests(lecture_ids, profile_id, profile_revision=profile_revision, blocks=blocks, snapshot=snapshot, revision=revision, spoken_sha256=spoken_sha256)
@@ -762,6 +762,7 @@ class GenerationManager:
             requests, blocks=sorted(set(blocks)) if blocks is not None else None,
             skip_active_audio=skip_active_audio,
             missing_published=self._missing_published(requests, snapshot, blocks),
+            replaces=replaces,
         )
         self.tick()
         return [self._public(self.jobs.get(key)) for key in accepted]
@@ -1324,6 +1325,7 @@ class GenerationManager:
         skip_active_audio=False,
         revision=None,
         spoken_sha256=None,
+        replaces=None,
     ):
         finite(speed, 0.5)
         if speed > 2 or (
@@ -1433,7 +1435,7 @@ class GenerationManager:
             }
             requests.append((render_target(specification), specification))
         accepted = self.jobs.enqueue(requests, blocks=blocks, skip_active_audio=skip_active_audio,
-                                     missing_published=self._missing_published(requests, snapshot, blocks))
+                                     missing_published=self._missing_published(requests, snapshot, blocks), replaces=replaces)
         self.tick()
         return [self._public(self.jobs.get(job_id)) for job_id in accepted]
 
@@ -1776,6 +1778,7 @@ class GenerationManager:
             "retry_at": record["retry_at"],
             "error": record["error"],
             "published": record["published"],
+            **({"replacement_id": record["replacement_id"]} if record.get("replacement_id") else {}),
             "requested_blocks": record["requested_blocks"],
             **({"repair": {"blocks": spec["repair"]["blocks"], "seed": spec["repair"]["seed"]}} if spec.get("repair") else {}),
             "inventory": record["inventory"]
@@ -1941,11 +1944,56 @@ class GenerationManager:
 
     def retry(self, job_id):
         record = self.jobs.get(job_id)
+        if record["state"] == "replaced":
+            raise ValueError("This preparation was replaced; use the replacement request")
         self._require_current_transcript(record["specification"]["row"])
         self.jobs.enqueue(
             [(job_id, record["specification"])], blocks=record["requested_blocks"]
         )
         return self.status(job_id)
+
+    def reprepare(self, job_id):
+        """Prepare current speech with the job's narrator, not its frozen inputs.
+
+        A retry is deliberately different: it retries the original recipe and
+        block indices. A replacement requests the whole current lecture, since
+        transcript or recipe changes may have changed those block boundaries.
+        """
+        record = self.jobs.get(job_id)
+        if record["state"] == "replaced":
+            return self.status(record["replacement_id"])
+        spec = record["specification"]
+        lecture_id = spec["row"]["id"]
+        row = self.library.snapshot(copy=False)["lectures"].get(lecture_id)
+        if row is None or row.get("kind") != "audio":
+            raise ValueError("This lecture is no longer available for audio preparation")
+        if record["state"] not in {"failed", "settings_changed", "superseded", "ready", "cancelled"}:
+            raise ValueError("Only stopped preparations can be replaced")
+        earlier = not same_transcript(row, spec["row"])
+        if record["state"] in {"ready", "cancelled"} and not earlier:
+            raise ValueError("This request is not for an earlier transcript")
+        if spec.get("repair") and not earlier:
+            raise ValueError("Reopen the current recording and select clips again to repair it")
+        if spec.get("voice_profile"):
+            if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+                raise ValueError("Generation requires FFmpeg tools")
+            # Resolve the current revision of the same profile. Never substitute
+            # the server default or the browser's currently selected narrator.
+            return self.prepare_saved([lecture_id], spec["voice_profile"]["id"],
+                                      replaces=job_id)[0]
+        # Legacy implicit-default jobs must keep that form when the default
+        # still matches: an explicit voice override changes the cache recipe.
+        from dkvis.presentation.tts import load_profiles
+
+        voice = self._public(record)["voice"]
+        if spec["voice"] is None:
+            preferred = self.preferences.read()["profiles"].get(spec["profile"], {}).get("default_voice")
+            config, _ = self._configuration(load_profiles(self.config), spec["profile"], None, self.endpoint)
+            current_default = preferred or os.environ.get("DKVIS_AUDIO_TTS_VOICE") or config["voice"]
+            if current_default == voice:
+                voice = None
+        return self.prepare_many([lecture_id], spec["profile"], voice=voice,
+                                 speed=spec["speed"], replaces=job_id)[0]
 
     def publish(self, job):
         with self._publication(job) as activate:

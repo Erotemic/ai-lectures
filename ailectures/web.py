@@ -1651,9 +1651,9 @@ def create_app(
             if _custom_workspace:  # Small, and filtered to readings that still exist.
                 current = library.snapshot(copy=False)["lectures"]
                 records = [r for r in production().list() if r["lecture_id"] in current]
-                finished = sorted((r for r in records if r["state"] in ("ready", "cancelled")),
+                finished = sorted((r for r in records if r["state"] in ("ready", "cancelled", "replaced")),
                                   key=lambda r: (-r["updated_at"], r["id"]))
-                unfinished = [r for r in records if r["state"] not in ("ready", "cancelled")]
+                unfinished = [r for r in records if r["state"] not in ("ready", "cancelled", "replaced")]
                 history, total = finished[:limit], len(finished)
             else:
                 unfinished = production().current()
@@ -1677,6 +1677,11 @@ def create_app(
             await run_in_threadpool(production().retry, job_id),
             status_code=202,
         )
+
+    async def reprepare_job(request):
+        job_id = accessible_job_id(request)
+        result = await run_in_threadpool(production().reprepare, job_id)
+        return JSONResponse(with_request_status([result])[0], status_code=202)
 
     async def custom_readings(request):
         from .custom_reader import create_draft, history
@@ -1951,6 +1956,7 @@ def create_app(
         Route(
             "/api/library/production/jobs/{job_id}/retry", retry_job, methods=["POST"]
         ),
+        Route("/api/library/production/jobs/{job_id}/reprepare", reprepare_job, methods=["POST"]),
         Route("/api/library/production/jobs/{job_id}", job, methods=["GET", "DELETE"]),
         Mount("/library-assets", assets),
     ]
@@ -1967,6 +1973,7 @@ def create_app(
             "/api/library/production/repair",
             "/api/library/production/clear-cache", "/api/library/production/jobs",
             "/api/library/production/jobs/{job_id}", "/api/library/production/jobs/{job_id}/retry",
+            "/api/library/production/jobs/{job_id}/reprepare",
             "/api/library/production/jobs/{job_id}/playback",
             "/api/library/production/jobs/{job_id}/media/{index:int}/{sha256}",
             "/api/library/voice-profiles/backends/{backend_id}/health",

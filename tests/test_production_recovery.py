@@ -194,9 +194,13 @@ def test_source_revision_reuses_unchanged_pages_and_metadata_only_reuses_all(
             assert client.get(old["recordings"][0]["segments"][0]["url"]).status_code == 200
             retry = client.post("/api/library/production/jobs/" + initial["id"] + "/retry")
             assert retry.status_code == 409
+            replacement = client.post("/api/library/production/jobs/" + initial["id"] + "/reprepare", json={})
+            assert replacement.status_code == 202, replacement.text
+            assert replacement.json()["id"] != initial["id"]
+            assert manager.jobs.get(initial["id"])["state"] == "ready"  # Historical published receipt.
         finally:
             client.close()
-        result = finished(manager, manager.prepare("music:001000", "test")["id"])
+        result = finished(manager, replacement.json()["id"])
         assert result["state"] == "ready" and len(calls) == 3
         assert calls[1] not in calls[2:]
         notes = deepcopy(revised)
@@ -722,4 +726,28 @@ def test_metadata_edit_while_rendering_reuses_job_and_spoken_edit_retires_it(tmp
         assert library.snapshot()['lectures'][lecture_id]['recordings'] == []
     finally:
         release.set()
+        manager.close()
+
+
+def test_reprepare_legacy_default_voice_changed_preserves_original_voice(tmp_path, monkeypatch):
+    library, _, _, audio, config = setup_library(tmp_path, monkeypatch)
+    calls = []
+
+    def sender(text, settings, dest):
+        calls.append(settings.voice)
+        shutil.copyfile(audio, dest)
+
+    manager = manager_for(library, config, sender, max_active_jobs=0)
+    try:
+        old = manager.prepare("music:001000", "test", speed=1.2)
+        assert manager.jobs.get(old["id"])["specification"]["voice"] is None
+        config.write_text(config.read_text().replace("af_alloy", "am_echo"))
+        manager.max_active_jobs = 1
+        manager.tick()
+        assert manager.jobs.get(old["id"])["state"] == "settings_changed"
+        replacement = manager.reprepare(old["id"])
+        assert replacement["voice"] == "af_alloy" and replacement["speed"] == 1.2
+        assert finished(manager, replacement["id"])["state"] == "ready"
+        assert calls == ["af_alloy"]
+    finally:
         manager.close()

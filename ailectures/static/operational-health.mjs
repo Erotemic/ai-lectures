@@ -113,7 +113,7 @@ function draw(target, state, detailed) {
   const jobs = Object.entries(model.jobs)
     .map(([state, count]) => `${count} ${state}`)
     .join(", ");
-  target.replaceChildren(
+  target.replaceChildren(...[
     el("h2", { text: "Server health" }),
     el("p", { role: "status", class: headline.stale ? "notice" : "", text: headline.text }),
     model.warnings.length
@@ -137,7 +137,7 @@ function draw(target, state, detailed) {
         })
       : null,
     detailed ? timingDetails(model) : null,
-  );
+  ].filter(Boolean));
 }
 
 function timingDetails(model) {

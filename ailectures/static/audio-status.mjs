@@ -7,7 +7,7 @@
 export const sameTranscript = (row, item) => Boolean(row?.spoken_sha256 &&
   row.spoken_sha256 === item?.spoken_sha256);
 export const activeJob = job => ["queued", "running"].includes(job?.state);
-export const terminalJob = job => ["failed", "cancelled", "settings_changed", "superseded", "cleared"].includes(job?.state);
+export const terminalJob = job => ["failed", "cancelled", "settings_changed", "superseded", "replaced", "cleared"].includes(job?.state);
 // Job records from the server carry status {phase, transcript, active}
 // classified against the current library (ailectures/audio_status.py).
 export const earlierTranscript = (row, job) => job?.status && job.status.transcript !== "unknown"
@@ -59,7 +59,7 @@ export function matchesJob(row, job, choice) {
 }
 
 export function selectJob(row, jobs, choice) {
-  return jobs.filter(job => matchesJob(row, job, choice) && job.state !== "cleared")
+  return jobs.filter(job => matchesJob(row, job, choice) && !["cleared", "replaced"].includes(job.state))
     .sort((a, b) => Number(activeJob(b)) - Number(activeJob(a)) ||
       Number(b.requested_blocks === null) - Number(a.requested_blocks === null) ||
       (b.updated_at || b.created_at || 0) - (a.updated_at || a.created_at || 0) ||
@@ -88,7 +88,7 @@ export function renderedRequestCoverage(job) {
   return {ready: inventory.ready || 0, total: inventory.total || 0, label: "blocks"};
 }
 
-const PHASE_LABELS = { "request-complete": "Request complete", superseded: "Superseded request",
+const PHASE_LABELS = { "request-complete": "Request complete", superseded: "Superseded request", replaced: "Replaced request",
   publishing: "Publishing", rendering: "running" };
 export function preparationState(job) {
   const phase = requestPhase(job);

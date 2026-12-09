@@ -405,7 +405,7 @@ def main(argv=None):
                                 flush=True,
                             )
                             previous = state
-                        if job["state"] in {"failed", "cancelled", "settings_changed", "superseded"}:
+                        if job["state"] in {"failed", "cancelled", "settings_changed", "superseded", "replaced"}:
                             raise ValueError(
                                 f'{lecture_id}: preparation {job["state"]}: {job.get("error") or ""}; rerun to reuse completed pages'
                             )

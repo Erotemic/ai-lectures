@@ -87,3 +87,12 @@ assert.deepEqual(timings.requests.map((r) => [r.path, r.ms, r.server_ms]),
   [["/api/library/catalog", 121, 14], ["/custom-reader/api/listeners", 30, null]]);
 assert.deepEqual(pageLoadTimings(undefined), { milestones: [], requests: [] });
 console.log("operational health model ok");
+
+// DOM replaceChildren stringifies null rather than omitting it. Optional
+// sections must be filtered out before rendering the quiet health report.
+globalThis.document = { createElement: () => ({ append() {}, setAttribute() {} }) };
+const target = { isConnected: true, replaceChildren(...children) {
+  assert.ok(children.every(child => child !== null && child !== undefined));
+  assert.equal(children.length, 4);
+}};
+await healthView({ fetch: async () => ({ status: "ok" }) }).refresh(target);

@@ -834,3 +834,62 @@ def test_parallel_blocks_follow_ready_breeze_replicas(
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+@pytest.mark.parametrize("already_queued", [False, True])
+def test_reprepare_stale_saved_job_keeps_profile_and_retires_old_request(tmp_path, monkeypatch, already_queued):
+    from ailectures.packs import export_release
+    from test_content_packs import source_pack
+
+    library, _, manifest, audio, config = setup_library(tmp_path, monkeypatch)
+    calls = []
+
+    def sender(text, settings, dest):
+        calls.append((text, settings.voice))
+        shutil.copyfile(audio, dest)
+
+    manager = manager_for(library, config, sender, max_active_jobs=0)
+    try:
+        _, profile = catalog_profile(manager)
+        original = manager.prepare_saved(["music:001000"], profile["id"], blocks=[0])[0]
+        # Older installations can classify the transcript conflict as a settings failure.
+        assert manager.jobs.claim("old-worker", limit=1)[0]["id"] == original["id"]
+        manager.jobs.fail(original["id"], "old-worker", "Earlier transcript", retry=False)
+        export_release(source_pack(text="The new dialogue."), tmp_path / "revised", parent=manifest["release"])
+        library.store.install(tmp_path / "revised")
+        updated = manager.save_profile(dict(id=profile["id"], expected_revision=profile["revision"],
+                                           label=profile["label"], settings={"title_pause_after": 1.2}))
+        endpoint = "/api/library/production/jobs/" + original["id"]
+        with TestClient(create_app(library.store.root, generation_manager=manager)) as client:
+            manager.saved_profile_store().archive(profile["id"])
+            rejected = client.post(endpoint + "/reprepare", json={})
+            assert rejected.status_code == 400
+            assert manager.jobs.get(original["id"])["state"] == "settings_changed"
+            manager.saved_profile_store().archive(profile["id"], archived=False)
+            # The same whole current request may already have been queued elsewhere.
+            existing = manager.prepare_saved(["music:001000"], profile["id"])[0] if already_queued else None
+            response = client.post(endpoint + "/reprepare", json={})
+            assert response.status_code == 202, response.text
+            replacement = response.json()
+            assert replacement["id"] != original["id"]
+            if existing:
+                assert replacement["id"] == existing["id"]
+            assert replacement["profile"] == profile["id"]
+            assert replacement["profile_revision"] == updated["revision"]
+            assert replacement["requested_blocks"] is None
+            assert replacement["status"]["transcript"] == "current"
+            assert replacement["state"] == "queued"
+            repeat = client.post(endpoint + "/reprepare", json={})
+            assert repeat.json()["id"] == replacement["id"]
+            snapshot = client.get("/api/library/production/jobs?scope=current&history=10").json()
+            assert [job["id"] for job in snapshot["jobs"]] == [replacement["id"]]
+            assert snapshot["history_total"] == 1
+            old = snapshot["history"][0]
+            assert old["id"] == original["id"] and old["state"] == "replaced"
+            assert old["replacement_id"] == replacement["id"]
+            assert client.post(endpoint + "/retry", json={}).status_code == 400
+            manager.max_active_jobs = 1
+            assert finished(manager, replacement["id"])["state"] == "ready"
+            assert calls == [("The new dialogue.", profile["voice"])]
+    finally:
+        manager.close()
