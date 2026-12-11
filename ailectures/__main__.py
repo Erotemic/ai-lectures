@@ -179,7 +179,19 @@ def main(argv=None):
     from .audit_cli import add_commands
 
     add_commands(commands)
+    from dkvis.presentation.narrated_slides import add_arguments as add_narrated_slides
+
+    add_narrated_slides(commands.add_parser(
+        "narrate-slides", help="Render external slides with independently supplied narration (no library import)"
+    ))
     args = parser.parse_args(argv)
+    if args.command == "narrate-slides":
+        from dkvis.presentation.narrated_slides import run_command
+
+        try:
+            return run_command(args)
+        except (ValueError, RuntimeError, OSError) as exc:
+            parser.exit(1, f"ERROR: {exc}\n")
     repository = getattr(args, "repository", None)
     # Workspace scope, applied once for every command: a custom reader root
     # never composes repository or discovered sources (as its server does).

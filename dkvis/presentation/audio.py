@@ -263,7 +263,7 @@ def text_chunks(text, max_chars=420, max_words=65):
     return result
 
 
-def synthesize_beat(text, label, work, settings):
+def synthesize_beat(text, label, work, settings, *, quality_cache=None):
     """Complete every word, retrying capped responses with smaller requests."""
     profile = settings["profile"]
     cache = work / "audio" / re.sub(r"[^a-zA-Z0-9_-]", "_", profile)
@@ -324,7 +324,8 @@ def synthesize_beat(text, label, work, settings):
     from dkvis.presentation.audio_quality import process_chunk, fingerprint
     processing = settings.get('postprocess', {})
     if processing.get('enabled', False):
-        parts = [process_chunk(part, work/'processed'/profile, processing) for part in parts]
+        kwargs = {} if quality_cache is None else {'measure_cache': quality_cache}
+        parts = [process_chunk(part, work/'processed'/profile, processing, **kwargs) for part in parts]
     if len(parts) == 1:
         return parts[0]
     pause = settings.get("chunk_pause_seconds", 0.12)

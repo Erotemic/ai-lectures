@@ -30,6 +30,8 @@ from __future__ import annotations
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 import itertools
+import json
+import urllib.request
 import os
 import threading
 import time
@@ -67,6 +69,31 @@ def explicit_limit():
     if not 1 <= limit <= 64:
         raise ValueError(f'{ENVIRONMENT_LIMIT} must be between 1 and 64')
     return limit
+
+
+def discover_speech_workers(endpoint, model, *, fallback=1):
+    """Best-effort ready Breeze gateway replica count (not a hardware claim).
+
+    Non-Breeze endpoints and unavailable runtime APIs remain conservative.
+    Callers that keep a recent observation can supply it as the fallback.
+    """
+    if model.lower() != 'breeze-tts2':
+        return 1
+    try:
+        with urllib.request.urlopen(
+            endpoint.removesuffix('/v1/audio/speech') + '/v1/runtime', timeout=2
+        ) as response:
+            runtime = json.load(response)
+        gateway = runtime.get('gateway', {})
+        replicas = gateway.get('workers')
+        if isinstance(replicas, list):
+            count = sum(isinstance(row, dict) and row.get('ready') is True
+                        for row in replicas)
+        else:
+            count = gateway.get('replicas', runtime.get('long_form_jobs', {}).get('workers', 1))
+        return max(1, min(64, int(count)))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return max(1, min(64, int(fallback)))
 
 
 @dataclass(eq=False)

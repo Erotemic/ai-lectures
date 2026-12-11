@@ -257,3 +257,10 @@ records the mathematical project's goals.
 [Partial rebuild instructions](dkvis/presentation/README.md#updating-one-scene)
 now live with the presentation tools, including the requirement to rebuild the
 cover when visible model attribution changes.
+
+### External narrated presentations
+
+Use `python -m ailectures narrate-slides --help` to combine arbitrary external
+slides and narration using the shared TTS and video infrastructure without
+registering a lecture pack. See [the narrated-slides guide](docs/narrated-slides.md)
+for inputs, GPU concurrency, caching, and examples.

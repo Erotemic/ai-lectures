@@ -14,7 +14,6 @@ import socket
 import sqlite3
 import time
 from urllib.parse import urlparse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import tempfile
@@ -192,26 +191,9 @@ class GenerationManager:
         cached = self._backend_workers.get(endpoint)
         if cached and time.monotonic() - cached[0] < 30:
             return cached[1]
-        workers = 1
-        try:
-            with urllib.request.urlopen(
-                endpoint.removesuffix("/v1/audio/speech") + "/v1/runtime", timeout=2
-            ) as response:
-                runtime = json.load(response)
-            gateway = runtime.get("gateway", {})
-            replicas = gateway.get("workers")
-            if isinstance(replicas, list):
-                workers = sum(
-                    isinstance(row, dict) and row.get("ready") is True
-                    for row in replicas
-                )
-            else:
-                workers = gateway.get(
-                    "replicas", runtime.get("long_form_jobs", {}).get("workers", 1)
-                )
-            workers = max(1, min(64, int(workers)))
-        except (OSError, ValueError, TypeError, AttributeError):
-            workers = cached[1] if cached else 1
+        from dkvis.presentation.speech_capacity import discover_speech_workers
+
+        workers = discover_speech_workers(endpoint, model, fallback=cached[1] if cached else 1)
         self._backend_workers[endpoint] = (time.monotonic(), workers)
         return workers
 

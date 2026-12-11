@@ -115,10 +115,11 @@ def signal_summary(samples, rate, gate=-55.):
                 opening_excess_db=onset, rms_time_seconds=times.tolist(), rms_dbfs=rms.tolist())
 
 
-def measure(path):
+def measure(path, *, cache_dir=None):
     path = Path(path).resolve()
     key = hashlib.sha256(f'{fingerprint(path)}:{VERSION}:{ffmpeg_version()}'.encode()).hexdigest()
-    target = CACHE/f'{key}.json'
+    cache_dir = CACHE if cache_dir is None else Path(cache_dir)
+    target = cache_dir/f'{key}.json'
     if target.exists():
         return {**json.loads(target.read_text()), 'file': str(path)}
     with timing().measure('audio_measure', input=str(path)):
@@ -131,12 +132,21 @@ def measure(path):
                        '-ac', '1', '-f', 'f32le', '-']).stdout
         summary = signal_summary(np.frombuffer(decoded, dtype='<f4'), rate)
         summary.update(file=str(path), source_channels=stream['channels'], loudness=loudness(path))
-    CACHE.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(summary, indent=2, allow_nan=False))
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    # Concurrent narration workers may measure identical decoded audio.
+    # Publish only complete JSON, using a distinct temporary for each writer.
+    with tempfile.NamedTemporaryFile(mode='w', dir=cache_dir, suffix='.tmp', delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            json.dump(summary, stream, indent=2, allow_nan=False)
+            stream.flush()
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
     return summary
 
 
-def process_chunk(source, directory, config=None):
+def process_chunk(source, directory, config=None, *, measure_cache=None):
     """Level a copy, compress gently, then perform measured two-pass loudnorm."""
     source, directory = Path(source).resolve(), Path(directory)
     cfg = settings(config)
@@ -150,7 +160,7 @@ def process_chunk(source, directory, config=None):
         timing().record('audio_process_cache', 0, source=str(source), output=str(target), cache_hit=True)
         return target
     directory.mkdir(parents=True, exist_ok=True)
-    before = measure(source)
+    before = measure(source, cache_dir=measure_cache)
     input_i = before['loudness']['input_i']
     filters = []
     if cfg['highpass_hz']:
@@ -183,7 +193,7 @@ def process_chunk(source, directory, config=None):
             if abs(duration(temporary)-before['seconds']) > .002:
                 raise ValueError(f'Processing changed audio duration: {duration(temporary)} versus {before["seconds"]}')
             temporary.replace(target)
-        after = measure(target)
+        after = measure(target, cache_dir=measure_cache)
         metadata.write_text(json.dumps(dict(source=str(source), settings=cfg, before=before, after=after), indent=2))
     return target
 
